@@ -389,6 +389,8 @@ export default function App() {
   const [overpassPins, setOverpassPins] = useState([])
   const overpassMarkerRefs = useRef({})
   const districtFeaturesRef = useRef([])  // GeoJSON features for PIP filtering
+  const [overpassSearching, setOverpassSearching] = useState(false)
+  const [overpassNotif, setOverpassNotif] = useState(null) // {type:'success'|'error', msg:string}
   const [overpassTooltipId, setOverpassTooltipId] = useState(null)
   const [savedOsmTooltipId, setSavedOsmTooltipId] = useState(null)
   const [overpassColorPickId, setOverpassColorPickId] = useState(null)
@@ -757,7 +759,17 @@ export default function App() {
     const b = map.current.getBounds()
     const bbox = `${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}`
     const q = query.replace(/\{\{bbox\}\}/g, bbox)
-    setLightbox(lb => ({ ...lb, loading: true, error: null }))
+    // Close lightbox immediately; show spinner on button
+    setLightbox(lb => ({ ...lb, loading: false, error: null }))
+    setLightbox(null)
+    setOverpassSearching(true)
+    setOverpassNotif(null)
+
+    // Strip [timeout:N] from query — it conflicts with our abort timer and
+    // burns a server slot for the full duration even on a failed request.
+    // Let the server use its default (usually 180s); we abort via AbortController.
+    const cleanQuery = q.replace(/\[timeout:\d+\]/gi, '').trim()
+
     const OVERPASS_MIRRORS = [
       'https://overpass-api.de/api/interpreter',
       'https://overpass.kumi.systems/api/interpreter',
@@ -765,29 +777,24 @@ export default function App() {
     ]
     const overpassFetch = async (query) => {
       const body = 'data=' + encodeURIComponent(query)
-      // Try mirrors sequentially — parallel hits burn rate-limit slots on all
-      // servers simultaneously, causing faster blocks on repeated queries.
-      // On a non-2xx response (rate limited / server error) try next mirror.
-      // On network/timeout errors also try next mirror.
       for (const url of OVERPASS_MIRRORS) {
         const ctrl = new AbortController()
-        const timer = setTimeout(() => ctrl.abort(), 28000)
+        // 35s abort — long enough for real queries, short enough to not hold slots forever
+        const timer = setTimeout(() => ctrl.abort(), 35000)
         try {
           const r = await fetch(url, { method: 'POST', body, signal: ctrl.signal })
           clearTimeout(timer)
           if (r.ok) return r
-          // 429 = rate limited on this mirror, try next
-          // 502/503 = server overloaded, try next
-          console.warn(`Overpass mirror ${url} returned ${r.status}, trying next…`)
+          console.warn(`Overpass ${url} → ${r.status}, trying next mirror…`)
         } catch (e) {
           clearTimeout(timer)
-          console.warn(`Overpass mirror ${url} failed (${e.message}), trying next…`)
+          if (e.name !== 'AbortError') console.warn(`Overpass ${url} failed: ${e.message}`)
         }
       }
-      throw new Error('All Overpass mirrors failed — wait a minute and try again, or zoom in to reduce the query area')
+      throw new Error('All Overpass mirrors failed — try again in a moment, or zoom in to reduce the query area')
     }
     try {
-      const res = await overpassFetch(q)
+      const res = await overpassFetch(cleanQuery)
       const data = await res.json()
       const elements = data.elements || []
       Object.values(overpassMarkerRefs.current).forEach(m => m.remove())
@@ -824,10 +831,17 @@ export default function App() {
         newPins.push({ id, name, coords: [lon, lat], tags: el.tags || {}, osmType: el.type, osmId: el.id })
       }
       setOverpassPins(newPins)
-      setLightbox(null)
-      if (newPins.length === 0) alert('No results found for that query.')
+      setOverpassSearching(false)
+      if (newPins.length === 0) {
+        setOverpassNotif({ type: 'error', msg: 'No results found for that query.' })
+      } else {
+        setOverpassNotif({ type: 'success', msg: `Found ${newPins.length} result${newPins.length !== 1 ? 's' : ''}` })
+      }
     } catch (err) {
-      setLightbox(lb => ({ ...lb, loading: false, error: err.message }))
+      setOverpassSearching(false)
+      // Re-open lightbox with the original query and the error message
+      setLightbox({ mode: 'overpass', query, loading: false, error: err.message })
+      setOverpassNotif({ type: 'error', msg: err.message })
     }
   }, [sentiment])
 
@@ -886,8 +900,14 @@ export default function App() {
           </button>
           <button className="nav-btn" onClick={handleExport}>Export</button>
           <button className="nav-btn" onClick={() => setLightbox({ mode:'import', text:'' })}>Import</button>
-          <button className="nav-btn overpass-btn" title="Overpass Query" onClick={() => setLightbox({ mode:'overpass', query:'', loading:false, error:null })}>
-            <span style={{fontSize:'11px',fontWeight:600,letterSpacing:'0.03em',color:'#94a3b8',marginRight:'3px'}}>OSM</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="18px" width="18px" fill="#94a3b8"><path d="M19.57,21.54l-6.4-6.4q-0.74,0.54-1.7,0.87T9.39,16.33q-2.85,0-4.84-1.99T2.56,9.5T4.55,4.66T9.39,2.67t4.84,1.99T16.21,9.5q0,1.13-0.32,2.08t-0.87,1.68l6.41,6.43l-1.87,1.85ZM9.39,13.67q1.75,0 2.96-1.21T13.56,9.5T12.35,6.54T9.39,5.33T6.43,6.54T5.21,9.5t1.21,2.96t2.96,1.21Z"/></svg>
+          <button className="nav-btn overpass-btn" title="Overpass Query"
+            disabled={overpassSearching}
+            onClick={() => !overpassSearching && setLightbox({ mode:'overpass', query:'', loading:false, error:null })}>
+            <span style={{fontSize:'11px',fontWeight:600,letterSpacing:'0.03em',color: overpassSearching ? '#475569' : '#94a3b8',marginRight:'3px'}}>OSM</span>
+            {overpassSearching
+              ? <span className="overpass-spinner" />
+              : <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="18px" width="18px" fill="#94a3b8"><path d="M19.57,21.54l-6.4-6.4q-0.74,0.54-1.7,0.87T9.39,16.33q-2.85,0-4.84-1.99T2.56,9.5T4.55,4.66T9.39,2.67t4.84,1.99T16.21,9.5q0,1.13-0.32,2.08t-0.87,1.68l6.41,6.43l-1.87,1.85ZM9.39,13.67q1.75,0 2.96-1.21T13.56,9.5T12.35,6.54T9.39,5.33T6.43,6.54T5.21,9.5t1.21,2.96t2.96,1.21Z"/></svg>
+            }
           </button>
         </div>
       </nav>
@@ -1182,10 +1202,19 @@ out center;`}
               <button className="lightbox-btn" onClick={() => setLightbox(null)} disabled={lightbox.loading}>Cancel</button>
               <button className="lightbox-btn primary" disabled={!lightbox.query?.trim() || lightbox.loading}
                 onClick={() => handleOverpassSearch(lightbox.query)}>
-                {lightbox.loading ? 'Searching…' : 'Search'}
+                Search
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {overpassNotif && (
+        <div className={`overpass-toast overpass-toast--${overpassNotif.type}`}>
+          <span className="overpass-toast-msg">{overpassNotif.msg}</span>
+          <button className="overpass-toast-close" onClick={() => setOverpassNotif(null)}>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M6.4,19.45L4.55,17.6l5.6-5.6L4.55,6.4L6.4,4.55l5.6,5.6l5.6-5.6L19.45,6.4L13.85,12l5.6,5.6L17.6,19.45L12,13.85l-5.6,5.6Z"/></svg>
+          </button>
         </div>
       )}
     </div>
