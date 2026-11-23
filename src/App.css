@@ -519,7 +519,7 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; }
 .overpass-pin svg { width: 100%; height: 100%; }
 
 /* -- Overpass nav button -- */
-.overpass-btn { padding: 3px 8px !important; font-size: 14px !important; }
+.overpass-btn { padding: 4px 8px !important; display: inline-flex; align-items: center; justify-content: center; }
 
 /* -- Overpass icon buttons -- */
 .pin-data-btn {
