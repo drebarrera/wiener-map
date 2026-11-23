@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import mapboxgl from 'mapbox-gl'
 import * as turf from '@turf/turf'
 import 'mapbox-gl/dist/mapbox-gl.css'
@@ -878,9 +878,39 @@ export default function App() {
     setOverpassTooltipId(null)
   }, [])
 
+  const [showPinsInRange, setShowPinsInRange] = useState(false)
+
   const activeStops = stopResults
     ? Object.values(stopResults).filter(r => r.best && r.best.total < timeBudget).length
     : 0
+
+  // Pins within any walking circle
+  const pinsInRange = useMemo(() => {
+    if (!stopResults || savedPins.length === 0) return []
+    const circles = []
+    for (const result of Object.values(stopResults)) {
+      if (!result.best) continue
+      const remaining = timeBudget - result.best.total
+      if (remaining <= 0) continue
+      const radiusKm = (remaining / 60) * WALK_SPEED_KMH
+      if (radiusKm < 0.05) continue
+      try { circles.push(turf.circle(result.coords, radiusKm, { steps: 32, units: 'kilometers' })) } catch {}
+    }
+    if (circles.length === 0) return []
+    return savedPins.filter(pin => {
+      const pt = turf.point(pin.coords)
+      return circles.some(c => turf.booleanPointInPolygon(pt, c))
+    })
+  }, [stopResults, savedPins, timeBudget])
+
+  const pinsInRangeByColor = useMemo(() => {
+    const counts = {}
+    for (const pin of pinsInRange) {
+      counts[pin.colorId] = (counts[pin.colorId] || 0) + 1
+    }
+    return counts
+  }, [pinsInRange])
+
   const pct = ((timeBudget - 5) / 55 * 100).toFixed(1)
 
   return (
@@ -950,6 +980,32 @@ export default function App() {
               <span className="stat-num">{activeStops}</span>
               <span className="stat-lbl"> stops in range</span>
             </div>
+            {savedPins.length > 0 && (
+              <div className="stats-row pins-in-range-row">
+                <span className="stat-num">{pinsInRange.length}</span>
+                <span className="stat-lbl"> pins in range</span>
+                <button className="pins-range-toggle" onClick={() => setShowPinsInRange(v => !v)} title={showPinsInRange ? 'Collapse' : 'Expand'}>
+                  {showPinsInRange
+                    ? <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M8.9,20.45L7.05,18.6L12,13.65l4.95,4.95L15.1,20.45L12,17.35l-3.1,3.1ZM12,10.35L7.05,5.4L8.9,3.55L12,6.65l3.1-3.1L16.95,5.4L12,10.35Z"/></svg>
+                    : <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M12,21.45L7.01,16.46l1.9-1.89L12,17.66l3.09-3.09l1.9,1.89L12,21.45ZM8.91,9.49L7.01,7.6L12,2.61L16.99,7.6l-1.9,1.89L12,6.4L8.91,9.49Z"/></svg>
+                  }
+                </button>
+              </div>
+            )}
+            {showPinsInRange && savedPins.length > 0 && (
+              <div className="pins-range-breakdown">
+                {Object.keys(pinsInRangeByColor).length === 0
+                  ? <div className="pins-range-item" style={{color:'#475569'}}>No pins in range</div>
+                  : PIN_COLORS.filter(c => pinsInRangeByColor[c.id]).map(c => (
+                      <div key={c.id} className="pins-range-item">
+                        <span className="pins-range-dot" style={{color: c.fill}}>&#9679;</span>
+                        <span className="pins-range-count">{pinsInRangeByColor[c.id]}</span>
+                        <span className="pins-range-label">{c.label}</span>
+                      </div>
+                    ))
+                }
+              </div>
+            )}
           </div>
 
           <div className="sp-section">

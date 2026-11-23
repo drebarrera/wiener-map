@@ -614,3 +614,28 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; }
   transition: opacity 0.1s;
 }
 .overpass-toast-close:hover { opacity: 1; }
+
+/* ── Pins in range row + breakdown ── */
+.pins-in-range-row { margin-top: 2px; }
+.pins-range-toggle {
+  margin-left: auto; background: none; border: none;
+  color: #475569; cursor: pointer; padding: 2px;
+  display: flex; align-items: center;
+  transition: color 0.1s;
+}
+.pins-range-toggle:hover { color: #94a3b8; }
+.pins-range-breakdown {
+  margin: 2px 0 0 0;
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 4px 6px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 5px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.pins-range-item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px;
+}
+.pins-range-dot { font-size: 10px; flex-shrink: 0; }
+.pins-range-count { font-weight: 600; color: #e2e8f0; min-width: 14px; }
+.pins-range-label { color: #94a3b8; }
