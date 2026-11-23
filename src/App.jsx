@@ -878,6 +878,7 @@ export default function App() {
     setOverpassNotif({ type: 'pending', msg: 'Requesting OSM data…' })
 
     console.log('[overpass] key present:', !!OVERPASS_CH_KEY, '| endpoints:', OVERPASS_CH_KEY ? 'overpass.ch + fallbacks' : 'public mirrors only')
+    console.log('[overpass] targeted query:', targetedQuery)
     const OVERPASS_ENDPOINTS = [
       // Primary: keyed overpass.ch (10k req/month free, no slot-based rate limiting)
       ...(OVERPASS_CH_KEY ? [`https://api.overpass.ch/v1/${OVERPASS_CH_KEY}/interpreter`] : []),
