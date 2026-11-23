@@ -640,7 +640,7 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; }
 .pins-range-count { font-weight: 600; color: #e2e8f0; min-width: 14px; }
 .pins-range-label { color: #94a3b8; }
 
-/* ── Overpass lightbox — wider to fit district panel ── */
+/* ── Overpass lightbox - wider to fit district panel ── */
 .overpass-lightbox { max-width: 520px; }
 
 /* ── District filter callout ── */
