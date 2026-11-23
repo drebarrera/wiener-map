@@ -876,27 +876,31 @@ export default function App() {
     overpassLastQueryRef.current = query
     setOverpassNotif({ type: 'pending', msg: 'Requesting OSM data…' })
 
-    const OVERPASS_MIRRORS = [
+    const OVERPASS_CH_KEY = import.meta.env.VITE_OVERPASS_CH_TOKEN
+    const OVERPASS_ENDPOINTS = [
+      // Primary: keyed overpass.ch (10k req/month free, no slot-based rate limiting)
+      ...(OVERPASS_CH_KEY ? [`https://api.overpass.ch/v1/${OVERPASS_CH_KEY}/interpreter`] : []),
+      // Fallback: public mirrors (rate-limited, used only if key missing or primary fails)
       'https://overpass-api.de/api/interpreter',
       'https://overpass.kumi.systems/api/interpreter',
       'https://overpass.private.coffee/api/interpreter',
     ]
     const overpassFetch = async (q) => {
       const body = 'data=' + encodeURIComponent(q)
-      for (const url of OVERPASS_MIRRORS) {
+      for (const url of OVERPASS_ENDPOINTS) {
         const ctrl = new AbortController()
         const timer = setTimeout(() => ctrl.abort(), 35000)
         try {
           const r = await fetch(url, { method: 'POST', body, signal: ctrl.signal })
           clearTimeout(timer)
           if (r.ok) return r
-          console.warn(`Overpass ${url} → ${r.status}, trying next mirror…`)
+          console.warn(`Overpass ${url} → ${r.status}, trying next…`)
         } catch (e) {
           clearTimeout(timer)
           if (e.name !== 'AbortError') console.warn(`Overpass ${url} failed: ${e.message}`)
         }
       }
-      throw new Error('All Overpass mirrors failed - try again in a moment, or zoom in to reduce the query area')
+      throw new Error('Overpass query failed - try again in a moment, or zoom in to reduce the query area')
     }
     try {
       const res = await overpassFetch(targetedQuery)
