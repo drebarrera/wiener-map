@@ -802,73 +802,53 @@ export default function App() {
     const b = map.current.getBounds()
     const mapBbox = `${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}`
 
-    // ── Build targeted query based on district sentiment priority ──────────────
-    // Priority: green districts > red avoidance > query bbox > full map bbox
+    // ── Build targeted queries based on district sentiment priority ─────────────
+    // Priority: green districts > red avoidance > {{bbox}} in query > full map bbox
     const usedSentiment = lbSentiment || sentiment
     const greenDistricts = new Set(Object.entries(usedSentiment).filter(([,v]) => v === 1).map(([k]) => k))
     const redDistricts   = new Set(Object.entries(usedSentiment).filter(([,v]) => v === -1).map(([k]) => k))
     const distCoords = districtCoordsRef.current
 
-    // Strip [timeout:N] from query - holds server slot for full duration even after completion
+    // Strip meta settings that conflict with our timeout/server handling
     const stripMeta = q => q.replace(/\[timeout:\d+\]/gi, '').replace(/\[maxsize:\d+\]/gi, '').trim()
+    const baseQuery = stripMeta(query)
+    const hasBboxPlaceholder = /\{\{bbox\}\}/.test(baseQuery)
 
-    // Check if the original query has a {{bbox}} placeholder (user-defined search area)
-    const hasBboxPlaceholder = /\{\{bbox\}\}/.test(query)
-
-    // Build poly: string from district number
+    // Build poly: string for a district number
     const toPoly = num => {
       const ring = distCoords[num]
       if (!ring || ring.length < 3) return null
       return ring.map(([lng, lat]) => `${lat} ${lng}`).join(' ')
     }
 
-    // Build the core filter for the query body:
-    // Replace {{bbox}} with appropriate area specification, or wrap statements
-    let targetedQuery
+    // targetedQueries is an array — one query per district when green districts
+    // are selected, otherwise a single query. Results are merged client-side.
+    let targetedQueries
     if (greenDistricts.size > 0) {
-      // TIER 1: query only green district polygons
+      // TIER 1: one query per green district, substituting {{bbox}} → poly:"..."
+      // If no {{bbox}} in query, prepend a global [bbox:poly:...] setting
       const polyStrings = [...greenDistricts].map(toPoly).filter(Boolean)
       if (polyStrings.length > 0) {
-        // Replace {{bbox}} with poly: for each district, union them
-        const makePolyFilter = poly => `(poly:"${poly}")`
-        if (hasBboxPlaceholder) {
-          // For each district: replace {{bbox}} with that district's poly
-          const distQueries = polyStrings.map(poly => {
-            return stripMeta(query).replace(/\{\{bbox\}\}/g, `poly:"${poly}"`)
-          })
-          targetedQuery = `[out:json];\n(\n${distQueries.map(q => '  ' + q).join('\n')}\n);\nout center;`
-        } else {
-          // Extract the query body (between [out:json]; and out) and wrap each statement with poly area
-          // Simple approach: union-wrap by injecting (poly:...) into area filters
-          const body = stripMeta(query).replace(/^\s*\[out:json\];?\s*/i, '').replace(/\s*out\s+[^;]+;?\s*$/i, '').trim()
-          const distParts = polyStrings.map(poly =>
-            body.split(';').filter(s => s.trim()).map(stmt =>
-              stmt.trim().startsWith('(') ? stmt : stmt.replace(/(\([a-z])/i, `$1(poly:"${poly}")`)
-            ).join(';\n') + ';'
-          )
-          targetedQuery = `[out:json];\n(\n${distParts.join('\n')}\n);\nout center;`
-        }
+        targetedQueries = polyStrings.map(poly => {
+          if (hasBboxPlaceholder) {
+            return baseQuery.replace(/\{\{bbox\}\}/g, `poly:"${poly}"`)
+          } else {
+            // Inject poly as global bbox setting — works for any complete query
+            return baseQuery.replace(/^(\s*\[out:json\][^;]*)/i, `$1[bbox:poly:"${poly}"]`)
+          }
+        })
       } else {
-        // No polygon data for selected districts - fall back to bbox
-        const q = stripMeta(query).replace(/\{\{bbox\}\}/g, mapBbox)
-        targetedQuery = q.includes('[out:json]') ? q : `[out:json];\n${q}\nout center;`
+        // No polygon data — fall back to map bbox
+        targetedQueries = [hasBboxPlaceholder
+          ? baseQuery.replace(/\{\{bbox\}\}/g, mapBbox)
+          : baseQuery.replace(/^(\s*\[out:json\][^;]*)/i, `$1[bbox:${mapBbox}]`)]
       }
     } else if (hasBboxPlaceholder) {
-      // TIER 3: user provided {{bbox}} - use it directly (map view)
-      const q = stripMeta(query).replace(/\{\{bbox\}\}/g, mapBbox)
-      targetedQuery = q.includes('[out:json]') ? q : `[out:json];\n${q}\nout center;`
+      // TIER 3: use {{bbox}} = map view
+      targetedQueries = [baseQuery.replace(/\{\{bbox\}\}/g, mapBbox)]
     } else {
-      // TIER 4: no bbox in query, no green districts - query full map area
-      const q = stripMeta(query)
-      // Insert global bbox setting if not present
-      if (/^\s*\[out:json\]/i.test(q)) {
-        targetedQuery = q.replace(/^(\s*\[out:json\][^;]*;)/i, `$1\n[bbox:${mapBbox}];`)
-        if (!targetedQuery.includes(`[bbox:`)) {
-          targetedQuery = `[out:json][bbox:${mapBbox}];\n` + q.replace(/^\s*\[out:json\][^;]*;?/i, '').trim()
-        }
-      } else {
-        targetedQuery = `[out:json][bbox:${mapBbox}];\n${q}`
-      }
+      // TIER 4: no bbox placeholder, no green districts — inject global map bbox
+      targetedQueries = [baseQuery.replace(/^(\s*\[out:json\][^;]*)/i, `$1[bbox:${mapBbox}]`)]
     }
 
     // Close lightbox immediately; show spinner on button
@@ -876,9 +856,6 @@ export default function App() {
     setOverpassSearching(true)
     overpassLastQueryRef.current = query
     setOverpassNotif({ type: 'pending', msg: 'Requesting OSM data…' })
-
-    console.log('[overpass] key present:', !!OVERPASS_CH_KEY, '| endpoints:', OVERPASS_CH_KEY ? 'overpass.ch + fallbacks' : 'public mirrors only')
-    console.log('[overpass] targeted query:', targetedQuery)
     const OVERPASS_ENDPOINTS = [
       // Primary: keyed overpass.ch (10k req/month free, no slot-based rate limiting)
       ...(OVERPASS_CH_KEY ? [`https://api.overpass.ch/v1/${OVERPASS_CH_KEY}/interpreter`] : []),
@@ -905,9 +882,20 @@ export default function App() {
       throw new Error('Overpass query failed - try again in a moment, or zoom in to reduce the query area')
     }
     try {
-      const res = await overpassFetch(targetedQuery)
-      const data = await res.json()
-      const elements = data.elements || []
+      // Run all targeted queries (one per green district, or one total) sequentially
+      const allElements = []
+      for (const tq of targetedQueries) {
+        const res = await overpassFetch(tq)
+        const data = await res.json()
+        allElements.push(...(data.elements || []))
+      }
+      // Deduplicate by type+id across district queries
+      const seen = new Set()
+      const elements = allElements.filter(el => {
+        const key = `${el.type}_${el.id}`
+        if (seen.has(key)) return false
+        seen.add(key); return true
+      })
       Object.values(overpassMarkerRefs.current).forEach(m => m.remove())
       overpassMarkerRefs.current = {}
       setOverpassPins([])
