@@ -395,8 +395,18 @@ export default function App() {
   const [savedOsmTooltipId, setSavedOsmTooltipId] = useState(null)
   const [overpassColorPickId, setOverpassColorPickId] = useState(null)
   const overpassLastQueryRef = useRef('')  // persists failed query across lightbox cycles
+  const districtCoordsRef = useRef({})    // simplified polygon coords per district num
+  const [lightboxSentiment, setLightboxSentiment] = useState(DEFAULT_SENTIMENT)
+  const [overpassLegendOpen, setOverpassLegendOpen] = useState(false)
 
   useEffect(() => { setLightbox({ mode: 'welcome' }) }, [])
+
+  // When the overpass lightbox opens with a saved sentiment (after error), restore it
+  useEffect(() => {
+    if (lightbox?.mode === 'overpass' && lightbox?.sentiment) {
+      setLightboxSentiment(lightbox.sentiment)
+    }
+  }, [lightbox?.mode, lightbox?.sentiment])
 
   useEffect(() => {
     Promise.all([
@@ -461,6 +471,35 @@ export default function App() {
           }
         }))
         districtFeaturesRef.current = districts.features.filter(f => f.geometry?.type === 'Polygon' || f.geometry?.type === 'MultiPolygon')
+        // Build simplified polygon coords for Overpass poly: filters (RDP tol=0.002°)
+        const rdpSimplify = (pts, tol) => {
+          if (pts.length < 3) return pts
+          const perpDist = (p, a, b) => {
+            const [x0,y0]=p, [x1,y1]=a, [x2,y2]=b, dx=x2-x1, dy=y2-y1
+            if (!dx && !dy) return Math.hypot(x0-x1,y0-y1)
+            return Math.abs(dy*x0-dx*y0+x2*y1-y2*x1)/Math.hypot(dx,dy)
+          }
+          const rdp = pts => {
+            if (pts.length < 3) return pts
+            let dmax=0, idx=0
+            for (let i=1;i<pts.length-1;i++) { const d=perpDist(pts[i],pts[0],pts[pts.length-1]); if(d>dmax){dmax=d;idx=i} }
+            if (dmax > tol) return [...rdp(pts.slice(0,idx+1)).slice(0,-1), ...rdp(pts.slice(idx))]
+            return [pts[0], pts[pts.length-1]]
+          }
+          return rdp(pts)
+        }
+        const coords = {}
+        for (const f of districtFeaturesRef.current) {
+          const num = f.properties.districtNum
+          if (!num) continue
+          const rings = f.geometry.type === 'Polygon'
+            ? [f.geometry.coordinates[0]]
+            : f.geometry.coordinates.map(p => p[0])
+          // Use the longest ring (main polygon body)
+          const ring = rings.reduce((a,b) => b.length > a.length ? b : a, rings[0])
+          coords[num] = rdpSimplify(ring, 0.002)
+        }
+        districtCoordsRef.current = coords
         map.current.addSource('districts', { type:'geojson', data:districts })
         map.current.addLayer({ id:'districts-fill', type:'fill', source:'districts',
           paint:{ 'fill-color':'#94a3b8', 'fill-opacity':0.15 } })
@@ -755,33 +794,113 @@ export default function App() {
   }, [])
 
   // ── Overpass query ──────────────────────────────────────────────────────────
-  const handleOverpassSearch = useCallback(async (query) => {
+  const handleOverpassSearch = useCallback(async (query, lbSentiment) => {
     if (!map.current) return
     const b = map.current.getBounds()
-    const bbox = `${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}`
-    const q = query.replace(/\{\{bbox\}\}/g, bbox)
+    const mapBbox = `${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}`
+
+    // ── Build targeted query based on district sentiment priority ──────────────
+    // Priority: green districts > red avoidance > query bbox > full map bbox
+    const usedSentiment = lbSentiment || sentiment
+    const greenDistricts = new Set(Object.entries(usedSentiment).filter(([,v]) => v === 1).map(([k]) => k))
+    const redDistricts   = new Set(Object.entries(usedSentiment).filter(([,v]) => v === -1).map(([k]) => k))
+    const distCoords = districtCoordsRef.current
+
+    // Strip [timeout:N] from query - holds server slot for full duration even after completion
+    const stripMeta = q => q.replace(/\[timeout:\d+\]/gi, '').replace(/\[maxsize:\d+\]/gi, '').trim()
+
+    // Check if the original query has a {{bbox}} placeholder (user-defined search area)
+    const hasBboxPlaceholder = /\{\{bbox\}\}/.test(query)
+
+    // Build poly: string from district number
+    const toPoly = num => {
+      const ring = distCoords[num]
+      if (!ring || ring.length < 3) return null
+      return ring.map(([lng, lat]) => `${lat} ${lng}`).join(' ')
+    }
+
+    // Build the core filter for the query body:
+    // Replace {{bbox}} with appropriate area specification, or wrap statements
+    let targetedQuery
+    if (greenDistricts.size > 0) {
+      // TIER 1: query only green district polygons
+      const polyStrings = [...greenDistricts].map(toPoly).filter(Boolean)
+      if (polyStrings.length > 0) {
+        // Replace {{bbox}} with poly: for each district, union them
+        const makePolyFilter = poly => `(poly:"${poly}")`
+        if (hasBboxPlaceholder) {
+          // For each district: replace {{bbox}} with that district's poly
+          const distQueries = polyStrings.map(poly => {
+            return stripMeta(query).replace(/\{\{bbox\}\}/g, `poly:"${poly}"`)
+          })
+          targetedQuery = `[out:json];
+(
+${distQueries.map(q => `  ${q}`).join('
+')}
+);
+out center;`
+        } else {
+          // Extract the query body (between [out:json]; and out) and wrap each statement with poly area
+          // Simple approach: union-wrap by injecting (poly:...) into area filters
+          const body = stripMeta(query).replace(/^\s*\[out:json\];?\s*/i, '').replace(/\s*out\s+[^;]+;?\s*$/i, '').trim()
+          const distParts = polyStrings.map(poly =>
+            body.split(';').filter(s => s.trim()).map(stmt =>
+              stmt.trim().startsWith('(') ? stmt : stmt.replace(/(\([a-z])/i, `$1(poly:"${poly}")`)
+            ).join(';
+') + ';'
+          )
+          targetedQuery = `[out:json];
+(
+${distParts.join('
+')}
+);
+out center;`
+        }
+      } else {
+        // No polygon data for selected districts - fall back to bbox
+        const q = stripMeta(query).replace(/\{\{bbox\}\}/g, mapBbox)
+        targetedQuery = q.includes('[out:json]') ? q : `[out:json];
+${q}
+out center;`
+      }
+    } else if (hasBboxPlaceholder) {
+      // TIER 3: user provided {{bbox}} - use it directly (map view)
+      const q = stripMeta(query).replace(/\{\{bbox\}\}/g, mapBbox)
+      targetedQuery = q.includes('[out:json]') ? q : `[out:json];
+${q}
+out center;`
+    } else {
+      // TIER 4: no bbox in query, no green districts - query full map area
+      const q = stripMeta(query)
+      // Insert global bbox setting if not present
+      if (/^\s*\[out:json\]/i.test(q)) {
+        targetedQuery = q.replace(/^(\s*\[out:json\][^;]*;)/i, `$1
+[bbox:${mapBbox}];`)
+        if (!targetedQuery.includes(`[bbox:`)) {
+          targetedQuery = `[out:json][bbox:${mapBbox}];
+` + q.replace(/^\s*\[out:json\][^;]*;?/i, '').trim()
+        }
+      } else {
+        targetedQuery = `[out:json][bbox:${mapBbox}];
+${q}`
+      }
+    }
+
     // Close lightbox immediately; show spinner on button
-    setLightbox(lb => ({ ...lb, loading: false, error: null }))
     setLightbox(null)
     setOverpassSearching(true)
     overpassLastQueryRef.current = query
     setOverpassNotif({ type: 'pending', msg: 'Requesting OSM data…' })
-
-    // Strip [timeout:N] from query - it conflicts with our abort timer and
-    // burns a server slot for the full duration even on a failed request.
-    // Let the server use its default (usually 180s); we abort via AbortController.
-    const cleanQuery = q.replace(/\[timeout:\d+\]/gi, '').trim()
 
     const OVERPASS_MIRRORS = [
       'https://overpass-api.de/api/interpreter',
       'https://overpass.kumi.systems/api/interpreter',
       'https://overpass.private.coffee/api/interpreter',
     ]
-    const overpassFetch = async (query) => {
-      const body = 'data=' + encodeURIComponent(query)
+    const overpassFetch = async (q) => {
+      const body = 'data=' + encodeURIComponent(q)
       for (const url of OVERPASS_MIRRORS) {
         const ctrl = new AbortController()
-        // 35s abort - long enough for real queries, short enough to not hold slots forever
         const timer = setTimeout(() => ctrl.abort(), 35000)
         try {
           const r = await fetch(url, { method: 'POST', body, signal: ctrl.signal })
@@ -796,24 +915,20 @@ export default function App() {
       throw new Error('All Overpass mirrors failed - try again in a moment, or zoom in to reduce the query area')
     }
     try {
-      const res = await overpassFetch(cleanQuery)
+      const res = await overpassFetch(targetedQuery)
       const data = await res.json()
       const elements = data.elements || []
       Object.values(overpassMarkerRefs.current).forEach(m => m.remove())
       overpassMarkerRefs.current = {}
       setOverpassPins([])
-      // ── District filter ─────────────────────────────────────────────────────
-      const greenDistricts = new Set(Object.entries(sentiment).filter(([,v]) => v === 1).map(([k]) => k))
-      const redDistricts   = new Set(Object.entries(sentiment).filter(([,v]) => v === -1).map(([k]) => k))
-      const distFeatures   = districtFeaturesRef.current
+      // ── Post-filter: apply red district avoidance (green was handled at query level) ─
+      const distFeatures = districtFeaturesRef.current
       const pinAllowed = (lon, lat) => {
-        if (distFeatures.length === 0) return true
+        if (redDistricts.size === 0 || distFeatures.length === 0) return true
         const pt = turf.point([lon, lat])
         const inDistrict = distFeatures.find(f => turf.booleanPointInPolygon(pt, f))
         const num = inDistrict?.properties?.districtNum
-        if (greenDistricts.size > 0) return num != null && greenDistricts.has(num)
-        if (redDistricts.size > 0)   return num == null || !redDistricts.has(num)
-        return true
+        return num == null || !redDistricts.has(num)
       }
       const newPins = []
       for (const el of elements) {
@@ -842,11 +957,12 @@ export default function App() {
       }
     } catch (err) {
       setOverpassSearching(false)
-      // Re-open lightbox with the original query and the error message
-      setLightbox({ mode: 'overpass', query, loading: false, error: err.message })
+      // Re-open lightbox with the original query, error, and preserved lightbox sentiment
+      setLightbox({ mode: 'overpass', query, loading: false, error: err.message, sentiment: lbSentiment || usedSentiment })
       setOverpassNotif({ type: 'error', msg: err.message })
     }
   }, [sentiment])
+
 
   const handleOverpassSave = useCallback((opPin, colorId) => {
     const c = PIN_COLORS.find(x => x.id === colorId) || PIN_COLORS[0]
@@ -938,6 +1054,8 @@ export default function App() {
               if (overpassSearching) {
                 setOverpassNotif(n => n ? n : { type: 'pending', msg: 'Requesting OSM data…' })
               } else {
+                setLightboxSentiment(sentiment)
+                setOverpassLegendOpen(false)
                 setLightbox({ mode:'overpass', query: overpassLastQueryRef.current, loading:false, error:null })
               }
             }}>
@@ -1243,13 +1361,65 @@ export default function App() {
 
       {lightbox?.mode === 'overpass' && (
         <div className="lightbox-overlay" onClick={e => { if (e.target === e.currentTarget && !lightbox.loading) setLightbox(null) }}>
-          <div className="lightbox">
+          <div className="lightbox overpass-lightbox">
             <div className="lightbox-header">
-              <span>Overpass Query</span>
+              <span>OSM Overpass Query</span>
               <button className="lightbox-close" onClick={() => !lightbox.loading && setLightbox(null)}>&#10005;</button>
             </div>
-            <p className="lightbox-desc">Enter a request in Overpass QL to find points of interest across the current map view - restaurants, shops, cultural venues, religious institutions, and more. Use <code style={{background:'rgba(255,255,255,0.07)',padding:'1px 4px',borderRadius:'3px',fontSize:'10px'}}>{'{{bbox}}'}</code> as a placeholder for the visible map bounds.</p>
-            <textarea className="lightbox-textarea" style={{minHeight:'120px', height:'180px'}}
+            <p className="lightbox-desc">Enter a request in Overpass QL to find points of interest - restaurants, shops, cultural venues, religious institutions, and more. Use <code style={{background:'rgba(255,255,255,0.07)',padding:'1px 4px',borderRadius:'3px',fontSize:'10px'}}>{'{{bbox}}'}</code> as a placeholder for the visible map bounds.</p>
+
+            {/* ── District Filter Callout ──────────────────────────────────── */}
+            <div className="op-district-callout">
+              <button className="op-callout-toggle" onClick={() => setOverpassLegendOpen(v => !v)}>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor" style={{flexShrink:0}}>
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                </svg>
+                <span>District filter applies to this query</span>
+                {overpassLegendOpen
+                  ? <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor" style={{marginLeft:'auto',flexShrink:0}}><path d="M8.9,20.45L7.05,18.6L12,13.65l4.95,4.95L15.1,20.45L12,17.35l-3.1,3.1ZM12,10.35L7.05,5.4L8.9,3.55L12,6.65l3.1-3.1L16.95,5.4L12,10.35Z"/></svg>
+                  : <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor" style={{marginLeft:'auto',flexShrink:0}}><path d="M12,21.45L7.01,16.46l1.9-1.89L12,17.66l3.09-3.09l1.9,1.89L12,21.45ZM8.91,9.49L7.01,7.6L12,2.61L16.99,7.6l-1.9,1.89L12,6.4L8.91,9.49Z"/></svg>
+                }
+              </button>
+              {overpassLegendOpen && (
+                <div className="op-callout-body">
+                  <div className="op-legend-rows">
+                    <div className="op-legend-row">
+                      <span className="op-legend-dot op-legend-dot--green"/>
+                      <span><strong>Green districts selected</strong> — only those districts are queried; all others are ignored</span>
+                    </div>
+                    <div className="op-legend-row">
+                      <span className="op-legend-dot op-legend-dot--red"/>
+                      <span><strong>Red districts only</strong> — results from those districts are excluded; everything else is included</span>
+                    </div>
+                    <div className="op-legend-row">
+                      <span className="op-legend-dot op-legend-dot--grey"/>
+                      <span><strong>No districts selected</strong> — query area or full map view is used as-is</span>
+                    </div>
+                  </div>
+                  <div className="op-callout-divider"/>
+                  <div className="op-callout-panel-label">Override districts for this query only:</div>
+                  <div className="op-district-mini">
+                    {Object.entries(DISTRICT_NAMES).map(([num, name]) => {
+                      const val = lightboxSentiment[num] ?? 0
+                      return (
+                        <label key={num} className="dp-row" title={name}>
+                          <span className="dp-num">{num}</span>
+                          <span className="dp-name">{name}</span>
+                          <div className="dp-checks">
+                            <input type="checkbox" checked={val === 1} onChange={() => setLightboxSentiment(p => ({...p,[num]: p[num]===1?0:1}))} />
+                            <span className="dp-plus">+</span>
+                            <input type="checkbox" checked={val === -1} onChange={() => setLightboxSentiment(p => ({...p,[num]: p[num]===-1?0:-1}))} />
+                            <span className="dp-minus">-</span>
+                          </div>
+                        </label>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <textarea className="lightbox-textarea" style={{minHeight:'100px', height:'150px'}}
               value={lightbox.query}
               placeholder="Enter your Overpass QL query here…"
               onChange={e => setLightbox(lb => ({ ...lb, query: e.target.value }))}
@@ -1259,7 +1429,7 @@ export default function App() {
             <div className="lightbox-actions">
               <button className="lightbox-btn" onClick={() => setLightbox(null)} disabled={lightbox.loading}>Cancel</button>
               <button className="lightbox-btn primary" disabled={!lightbox.query?.trim() || lightbox.loading}
-                onClick={() => handleOverpassSearch(lightbox.query)}>
+                onClick={() => handleOverpassSearch(lightbox.query, lightboxSentiment)}>
                 Search
               </button>
             </div>
