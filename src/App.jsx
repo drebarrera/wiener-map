@@ -855,7 +855,7 @@ export default function App() {
           <button className="nav-btn" onClick={handleExport}>Export</button>
           <button className="nav-btn" onClick={() => setLightbox({ mode:'import', text:'' })}>Import</button>
           <button className="nav-btn overpass-btn" title="Overpass Query" onClick={() => setLightbox({ mode:'overpass', query:'', loading:false, error:null })}>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="14px" width="14px" fill="#94a3b8"><path d="M19.57,21.54l-6.4-6.4q-0.74,0.54-1.7,0.87T9.39,16.33q-2.85,0-4.84-1.99T2.56,9.5T4.55,4.66T9.39,2.67t4.84,1.99T16.21,9.5q0,1.13-0.32,2.08t-0.87,1.68l6.41,6.43l-1.87,1.85ZM9.39,13.67q1.75,0 2.96-1.21T13.56,9.5T12.35,6.54T9.39,5.33T6.43,6.54T5.21,9.5t1.21,2.96t2.96,1.21Z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="18px" width="18px" fill="#94a3b8"><path d="M19.57,21.54l-6.4-6.4q-0.74,0.54-1.7,0.87T9.39,16.33q-2.85,0-4.84-1.99T2.56,9.5T4.55,4.66T9.39,2.67t4.84,1.99T16.21,9.5q0,1.13-0.32,2.08t-0.87,1.68l6.41,6.43l-1.87,1.85ZM9.39,13.67q1.75,0 2.96-1.21T13.56,9.5T12.35,6.54T9.39,5.33T6.43,6.54T5.21,9.5t1.21,2.96t2.96,1.21Z"/></svg>
           </button>
         </div>
       </nav>
