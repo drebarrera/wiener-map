@@ -985,12 +985,16 @@ export default function App() {
                           {pin.name}
                         </span>
                         <button className="pin-data-btn" title="View OSM data"
-                          onClick={() => setOverpassTooltipId(isTooltipOpen ? null : pin.id)}>&#128172;</button>
+                          onClick={() => setOverpassTooltipId(isTooltipOpen ? null : pin.id)}>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M6,13.86h8v-2H6v2Zm0-3H18v-2H6v2Zm0-3H18v-2H6v2Zm6,14.62L9.11,18.21H4.17q-1.11,0-1.88-0.77T1.52,15.56V4.17q0-1.11 0.77-1.88T4.17,1.52H19.83q1.11,0 1.88,0.77t0.77,1.88V15.56q0,1.11-0.77,1.88t-1.88,0.77H14.87L12,22.48Zm0-4.74l1.47-2.16h6.37V4.16H4.16V15.58h6.37L12,17.74Zm0-7.88Z"/></svg>
+                        </button>
                         <button className="pin-save-op-btn" title="Save pin"
-                          onClick={() => setOverpassColorPickId(isColorOpen ? null : pin.id)}>&#128190;</button>
+                          onClick={() => setOverpassColorPickId(isColorOpen ? null : pin.id)}>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M9.55,18.45L3.4,12.3l1.89-1.89l4.26,4.26l9.16-9.16L20.6,7.4L9.55,18.45Z"/></svg>
+                        </button>
                         <button className="pin-delete-btn" title="Delete"
                           onClick={() => handleOverpassDelete(pin.id)}>
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M7,21q-0.82,0-1.41-0.59T5,19V6H4V4H9V3h6V4h5V6H19V19q0,0.82-0.59,1.41T17,21H7ZM17,6H7V19H17V6ZM9,17h2V8H9v9Zm4,0h2V8H13v9Z"/></svg>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M6.4,19.45L4.55,17.6l5.6-5.6L4.55,6.4L6.4,4.55l5.6,5.6l5.6-5.6L19.45,6.4L13.85,12l5.6,5.6L17.6,19.45L12,13.85l-5.6,5.6Z"/></svg>
                         </button>
                       </div>
                       {isTooltipOpen && (
