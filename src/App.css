@@ -570,7 +570,7 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; }
 @keyframes overpass-spin { to { transform: rotate(360deg); } }
 .overpass-spinner {
   display: inline-block;
-  width: 14px; height: 14px;
+  width: 10px; height: 10px;
   border: 2px solid rgba(148,163,184,0.2);
   border-top-color: #94a3b8;
   border-radius: 50%;
@@ -590,6 +590,11 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; }
   max-width: 320px;
 }
 @keyframes toast-in { from { opacity:0; transform: translateY(-6px); } to { opacity:1; transform: none; } }
+.overpass-toast--pending {
+  background: rgba(15,23,42,0.97);
+  border: 1px solid rgba(148,163,184,0.25);
+  color: #94a3b8;
+}
 .overpass-toast--success {
   background: rgba(20,83,45,0.95);
   border: 1px solid rgba(74,222,128,0.3);
