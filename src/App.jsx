@@ -394,6 +394,7 @@ export default function App() {
   const [overpassTooltipId, setOverpassTooltipId] = useState(null)
   const [savedOsmTooltipId, setSavedOsmTooltipId] = useState(null)
   const [overpassColorPickId, setOverpassColorPickId] = useState(null)
+  const overpassLastQueryRef = useRef('')  // persists failed query across lightbox cycles
 
   useEffect(() => { setLightbox({ mode: 'welcome' }) }, [])
 
@@ -763,6 +764,7 @@ export default function App() {
     setLightbox(lb => ({ ...lb, loading: false, error: null }))
     setLightbox(null)
     setOverpassSearching(true)
+    overpassLastQueryRef.current = query
     setOverpassNotif({ type: 'pending', msg: 'Requesting OSM data…' })
 
     // Strip [timeout:N] from query — it conflicts with our abort timer and
@@ -832,6 +834,7 @@ export default function App() {
       }
       setOverpassPins(newPins)
       setOverpassSearching(false)
+      overpassLastQueryRef.current = ''
       if (newPins.length === 0) {
         setOverpassNotif({ type: 'error', msg: 'No results found for that query.' })
       } else {
@@ -902,7 +905,7 @@ export default function App() {
           <button className="nav-btn" onClick={() => setLightbox({ mode:'import', text:'' })}>Import</button>
           <button className="nav-btn overpass-btn" title="Overpass Query"
             disabled={overpassSearching}
-            onClick={() => !overpassSearching && setLightbox({ mode:'overpass', query:'', loading:false, error:null })}>
+            onClick={() => !overpassSearching && setLightbox({ mode:'overpass', query: overpassLastQueryRef.current, loading:false, error:null })}>
             <span style={{fontSize:'11px',fontWeight:600,letterSpacing:'0.03em',color: overpassSearching ? '#475569' : '#94a3b8',marginRight:'3px'}}>OSM</span>
             {overpassSearching
               ? <span className="overpass-spinner" />
