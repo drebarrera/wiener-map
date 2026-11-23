@@ -8,6 +8,7 @@ import './App.css'
 const DEFAULT_DEST = { coords: [16.387847, 48.173449], label: 'CEU, Quellenstraße 51, 1100 Wien' }
 const WALK_SPEED_KMH = 4.5 / 1.2 / 1.2
 const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN
+const OVERPASS_CH_KEY = import.meta.env.VITE_OVERPASS_CH_TOKEN
 const MAX_ALIGHT_WALK_MIN = 25
 const HOME_SNAP_M = 20
 
@@ -876,7 +877,7 @@ export default function App() {
     overpassLastQueryRef.current = query
     setOverpassNotif({ type: 'pending', msg: 'Requesting OSM data…' })
 
-    const OVERPASS_CH_KEY = import.meta.env.VITE_OVERPASS_CH_TOKEN
+    console.log('[overpass] key present:', !!OVERPASS_CH_KEY, '| endpoints:', OVERPASS_CH_KEY ? 'overpass.ch + fallbacks' : 'public mirrors only')
     const OVERPASS_ENDPOINTS = [
       // Primary: keyed overpass.ch (10k req/month free, no slot-based rate limiting)
       ...(OVERPASS_CH_KEY ? [`https://api.overpass.ch/v1/${OVERPASS_CH_KEY}/interpreter`] : []),
