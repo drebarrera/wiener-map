@@ -755,12 +755,21 @@ export default function App() {
     const bbox = `${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}`
     const q = query.replace(/\{\{bbox\}\}/g, bbox)
     setLightbox(lb => ({ ...lb, loading: true, error: null }))
+    const OVERPASS_MIRRORS = [
+      'https://overpass-api.de/api/interpreter',
+      'https://overpass.kumi.systems/api/interpreter',
+    ]
+    const overpassFetch = async (query) => {
+      for (const url of OVERPASS_MIRRORS) {
+        try {
+          const r = await fetch(url, { method: 'POST', body: 'data=' + encodeURIComponent(query) })
+          if (r.ok) return r
+        } catch {}
+      }
+      throw new Error('All Overpass mirrors returned an error — try again in a moment')
+    }
     try {
-      const res = await fetch('https://overpass-api.de/api/interpreter', {
-        method: 'POST',
-        body: 'data=' + encodeURIComponent(q),
-      })
-      if (!res.ok) throw new Error(`Overpass returned ${res.status}`)
+      const res = await overpassFetch(q)
       const data = await res.json()
       const elements = data.elements || []
       Object.values(overpassMarkerRefs.current).forEach(m => m.remove())
