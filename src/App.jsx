@@ -686,7 +686,7 @@ export default function App() {
 
   const handleExport = useCallback(() => {
     const data = {
-      savedPins: savedPins.map(({ id, coords, label, name, colorId, link }) => ({ id, coords, label, name, colorId, link: link || '' })),
+      savedPins: savedPins.map(({ id, coords, label, name, colorId, link, osmTags, osmType, osmId }) => ({ id, coords, label, name, colorId, link: link || '', ...(osmTags ? { osmTags, osmType, osmId } : {}) })),
       sentiment,
     }
     setLightbox({ mode: 'export', text: JSON.stringify(data, null, 2) })
