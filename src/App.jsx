@@ -626,13 +626,13 @@ export default function App() {
         dataHtml = `<div style="margin-top:6px;color:#94a3b8;font-size:11px">If boarding correct platform:</div><div style="margin-top:2px">${transitBlock(oppBest)}</div>`
       }
       let warnHtml = ''
-      if (oppId) {
+      if (oppId && oppBest) {
         const oppRoutes = rawData?.stopData?.[oppId]?.routes || []
         const oppRouteForLine = oppRoutes.find(r => r.line === wd.line)
         const oppDir = oppRouteForLine?.direction || oppResult?.best?.direction || oppRoutes[0]?.direction || ''
         warnHtml = `<span style="color:#fb923c">&#9888; <a href="#" class="opp-link" data-id="${oppId}" data-name="${name}" style="color:#fb923c;text-decoration:none">Board from the opposite platform &#8594; ${oppDir}</a></span>`
       } else {
-        warnHtml = `<span style="color:#64748b;font-size:11px">Heading away from destination - no opposite platform found</span>`
+        warnHtml = `<span style="color:#94a3b8;font-size:11px">No lines serve this stop within ${MAX_ALIGHT_WALK_MIN} min walk of destination</span>`
       }
       html = `<strong>${name}</strong><br/>${warnHtml}${dataHtml}`
     } else if (rawStop) {
