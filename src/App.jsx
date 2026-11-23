@@ -388,6 +388,7 @@ export default function App() {
   const [lightbox, setLightbox] = useState(null)
   const [overpassPins, setOverpassPins] = useState([])
   const overpassMarkerRefs = useRef({})
+  const districtFeaturesRef = useRef([])  // GeoJSON features for PIP filtering
   const [overpassTooltipId, setOverpassTooltipId] = useState(null)
   const [overpassColorPickId, setOverpassColorPickId] = useState(null)
 
@@ -455,6 +456,7 @@ export default function App() {
             districtName: f.properties[nameKey] || '',
           }
         }))
+        districtFeaturesRef.current = districts.features
         map.current.addSource('districts', { type:'geojson', data:districts })
         map.current.addLayer({ id:'districts-fill', type:'fill', source:'districts',
           paint:{ 'fill-color':'#94a3b8', 'fill-opacity':0.15 } })
@@ -775,11 +777,25 @@ export default function App() {
       Object.values(overpassMarkerRefs.current).forEach(m => m.remove())
       overpassMarkerRefs.current = {}
       setOverpassPins([])
+      // ── District filter ─────────────────────────────────────────────────────
+      const greenDistricts = new Set(Object.entries(sentiment).filter(([,v]) => v === 1).map(([k]) => k))
+      const redDistricts   = new Set(Object.entries(sentiment).filter(([,v]) => v === -1).map(([k]) => k))
+      const distFeatures   = districtFeaturesRef.current
+      const pinAllowed = (lon, lat) => {
+        if (distFeatures.length === 0) return true
+        const pt = turf.point([lon, lat])
+        const inDistrict = distFeatures.find(f => turf.booleanPointInPolygon(pt, f))
+        const num = inDistrict?.properties?.districtNum
+        if (greenDistricts.size > 0) return num != null && greenDistricts.has(num)
+        if (redDistricts.size > 0)   return num == null || !redDistricts.has(num)
+        return true
+      }
       const newPins = []
       for (const el of elements) {
         const lat = el.lat ?? el.center?.lat
         const lon = el.lon ?? el.center?.lon
         if (!lat || !lon) continue
+        if (!pinAllowed(lon, lat)) continue
         const id = `op_${el.type}_${el.id}`
         const name = el.tags?.name || el.tags?.['name:en'] || el.tags?.brand || `${el.type} ${el.id}`
         const pinEl = document.createElement('div')
@@ -797,7 +813,7 @@ export default function App() {
     } catch (err) {
       setLightbox(lb => ({ ...lb, loading: false, error: err.message }))
     }
-  }, [])
+  }, [sentiment])
 
   const handleOverpassSave = useCallback((opPin, colorId) => {
     const c = PIN_COLORS.find(x => x.id === colorId) || PIN_COLORS[0]
