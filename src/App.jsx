@@ -269,10 +269,10 @@ function WelcomeLightbox({ onClose, onStart, helpOnly, initialDest, initialBudge
         </p>
         <strong style={{color:'#e2e8f0', fontSize: "14px"}}>Use cases:</strong>
         <ul className="welcome-usecases">
-          <li><strong style={{color:'#cbd5e1'}}>Apartment hunting</strong> — find every transit stop reachable from your workplace within your commute budget</li>
-          <li><strong style={{color:'#cbd5e1'}}>Event dispersal</strong> — approximate the zone attendees re-enter as they leave a venue at a given time</li>
-          <li><strong style={{color:'#cbd5e1'}}>Transmission spread</strong> — trace a plausible dispersal radius from a known patient-zero origin</li>
-          <li><strong style={{color:'#cbd5e1'}}>15-minute city analysis</strong> — set any residential address as origin and see which destinations fall within a self-sufficient neighbourhood radius by transit and foot</li>
+          <li><strong style={{color:'#cbd5e1'}}>Apartment hunting</strong> - find every transit stop reachable from your workplace within your commute budget</li>
+          <li><strong style={{color:'#cbd5e1'}}>Event dispersal</strong> - approximate the zone attendees re-enter as they leave a venue at a given time</li>
+          <li><strong style={{color:'#cbd5e1'}}>Transmission spread</strong> - trace a plausible dispersal radius from a known patient-zero origin</li>
+          <li><strong style={{color:'#cbd5e1'}}>15-minute city analysis</strong> - set any residential address as origin and see which destinations fall within a self-sufficient neighbourhood radius by transit and foot</li>
         </ul>
 
         {!helpOnly && !importMode && (
@@ -767,7 +767,7 @@ export default function App() {
     overpassLastQueryRef.current = query
     setOverpassNotif({ type: 'pending', msg: 'Requesting OSM data…' })
 
-    // Strip [timeout:N] from query — it conflicts with our abort timer and
+    // Strip [timeout:N] from query - it conflicts with our abort timer and
     // burns a server slot for the full duration even on a failed request.
     // Let the server use its default (usually 180s); we abort via AbortController.
     const cleanQuery = q.replace(/\[timeout:\d+\]/gi, '').trim()
@@ -781,7 +781,7 @@ export default function App() {
       const body = 'data=' + encodeURIComponent(query)
       for (const url of OVERPASS_MIRRORS) {
         const ctrl = new AbortController()
-        // 35s abort — long enough for real queries, short enough to not hold slots forever
+        // 35s abort - long enough for real queries, short enough to not hold slots forever
         const timer = setTimeout(() => ctrl.abort(), 35000)
         try {
           const r = await fetch(url, { method: 'POST', body, signal: ctrl.signal })
@@ -793,7 +793,7 @@ export default function App() {
           if (e.name !== 'AbortError') console.warn(`Overpass ${url} failed: ${e.message}`)
         }
       }
-      throw new Error('All Overpass mirrors failed — try again in a moment, or zoom in to reduce the query area')
+      throw new Error('All Overpass mirrors failed - try again in a moment, or zoom in to reduce the query area')
     }
     try {
       const res = await overpassFetch(cleanQuery)
@@ -904,8 +904,13 @@ export default function App() {
           <button className="nav-btn" onClick={handleExport}>Export</button>
           <button className="nav-btn" onClick={() => setLightbox({ mode:'import', text:'' })}>Import</button>
           <button className="nav-btn overpass-btn" title="Overpass Query"
-            disabled={overpassSearching}
-            onClick={() => !overpassSearching && setLightbox({ mode:'overpass', query: overpassLastQueryRef.current, loading:false, error:null })}>
+            onClick={() => {
+              if (overpassSearching) {
+                setOverpassNotif(n => n ? n : { type: 'pending', msg: 'Requesting OSM data…' })
+              } else {
+                setLightbox({ mode:'overpass', query: overpassLastQueryRef.current, loading:false, error:null })
+              }
+            }}>
             <span style={{fontSize:'11px',fontWeight:600,letterSpacing:'0.03em',color: overpassSearching ? '#475569' : '#94a3b8',marginRight:'3px'}}>OSM</span>
             {overpassSearching
               ? <span className="overpass-spinner" />
@@ -1187,7 +1192,7 @@ export default function App() {
               <span>Overpass Query</span>
               <button className="lightbox-close" onClick={() => !lightbox.loading && setLightbox(null)}>&#10005;</button>
             </div>
-            <p className="lightbox-desc">Enter a request in Overpass QL to find points of interest across the current map view — restaurants, shops, cultural venues, religious institutions, and more. Use <code style={{background:'rgba(255,255,255,0.07)',padding:'1px 4px',borderRadius:'3px',fontSize:'10px'}}>{'{{bbox}}'}</code> as a placeholder for the visible map bounds.</p>
+            <p className="lightbox-desc">Enter a request in Overpass QL to find points of interest across the current map view - restaurants, shops, cultural venues, religious institutions, and more. Use <code style={{background:'rgba(255,255,255,0.07)',padding:'1px 4px',borderRadius:'3px',fontSize:'10px'}}>{'{{bbox}}'}</code> as a placeholder for the visible map bounds.</p>
             <textarea className="lightbox-textarea" style={{minHeight:'120px', height:'180px'}}
               value={lightbox.query}
               placeholder="Enter your Overpass QL query here…"
