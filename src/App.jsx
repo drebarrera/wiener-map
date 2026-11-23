@@ -390,6 +390,7 @@ export default function App() {
   const overpassMarkerRefs = useRef({})
   const districtFeaturesRef = useRef([])  // GeoJSON features for PIP filtering
   const [overpassTooltipId, setOverpassTooltipId] = useState(null)
+  const [savedOsmTooltipId, setSavedOsmTooltipId] = useState(null)
   const [overpassColorPickId, setOverpassColorPickId] = useState(null)
 
   useEffect(() => { setLightbox({ mode: 'welcome' }) }, [])
@@ -846,7 +847,7 @@ export default function App() {
     const marker = new mapboxgl.Marker({ element: el, anchor: 'bottom' })
       .setLngLat(opPin.coords)
       .addTo(map.current)
-    setSavedPins(prev => [...prev, { id, coords: opPin.coords, label: opPin.name, name: opPin.name, colorId, link: '', marker }])
+    setSavedPins(prev => [...prev, { id, coords: opPin.coords, label: opPin.name, name: opPin.name, colorId, link: '', marker, osmTags: opPin.tags, osmType: opPin.osmType, osmId: opPin.osmId }])
     setOverpassPins(prev => prev.filter(p => p.id !== opPin.id))
     setOverpassColorPickId(null)
     setExpandedPinId(id)
@@ -886,7 +887,7 @@ export default function App() {
           <button className="nav-btn" onClick={handleExport}>Export</button>
           <button className="nav-btn" onClick={() => setLightbox({ mode:'import', text:'' })}>Import</button>
           <button className="nav-btn overpass-btn" title="Overpass Query" onClick={() => setLightbox({ mode:'overpass', query:'', loading:false, error:null })}>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="18px" width="18px" fill="#94a3b8"><path d="M19.57,21.54l-6.4-6.4q-0.74,0.54-1.7,0.87T9.39,16.33q-2.85,0-4.84-1.99T2.56,9.5T4.55,4.66T9.39,2.67t4.84,1.99T16.21,9.5q0,1.13-0.32,2.08t-0.87,1.68l6.41,6.43l-1.87,1.85ZM9.39,13.67q1.75,0 2.96-1.21T13.56,9.5T12.35,6.54T9.39,5.33T6.43,6.54T5.21,9.5t1.21,2.96t2.96,1.21Z"/></svg>
+            <span style={{fontSize:'11px',fontWeight:600,letterSpacing:'0.03em',color:'#94a3b8',marginRight:'3px'}}>OSM</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="18px" width="18px" fill="#94a3b8"><path d="M19.57,21.54l-6.4-6.4q-0.74,0.54-1.7,0.87T9.39,16.33q-2.85,0-4.84-1.99T2.56,9.5T4.55,4.66T9.39,2.67t4.84,1.99T16.21,9.5q0,1.13-0.32,2.08t-0.87,1.68l6.41,6.43l-1.87,1.85ZM9.39,13.67q1.75,0 2.96-1.21T13.56,9.5T12.35,6.54T9.39,5.33T6.43,6.54T5.21,9.5t1.21,2.96t2.96,1.21Z"/></svg>
           </button>
         </div>
       </nav>
@@ -959,6 +960,12 @@ export default function App() {
                           onClick={() => map.current?.flyTo({ center:pin.coords, zoom:15, duration:500 })}>
                           {pin.name || pin.label.split(',')[0]}
                         </span>
+                        {pin.osmTags && (
+                          <button className="pin-data-btn" title="View OSM data"
+                            onClick={() => setSavedOsmTooltipId(savedOsmTooltipId === pin.id ? null : pin.id)}>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M6,13.86h8v-2H6v2Zm0-3H18v-2H6v2Zm0-3H18v-2H6v2Zm6,14.62L9.11,18.21H4.17q-1.11,0-1.88-0.77T1.52,15.56V4.17q0-1.11 0.77-1.88T4.17,1.52H19.83q1.11,0 1.88,0.77t0.77,1.88V15.56q0,1.11-0.77,1.88t-1.88,0.77H14.87L12,22.48Zm0-4.74l1.47-2.16h6.37V4.16H4.16V15.58h6.37L12,17.74Zm0-7.88Z"/></svg>
+                          </button>
+                        )}
                         {pin.link && (
                           <a href={pin.link.startsWith('http') ? pin.link : 'https://' + pin.link}
                             target="_blank" rel="noopener noreferrer"
@@ -972,6 +979,20 @@ export default function App() {
                           {isExpanded ? '▼' : '▶'}
                         </button>
                       </div>
+                      {savedOsmTooltipId === pin.id && pin.osmTags && (
+                        <div className="overpass-data-box">
+                          <div className="overpass-data-title">OSM {pin.osmType} · <a href={`https://www.openstreetmap.org/${pin.osmType}/${pin.osmId}`} target="_blank" rel="noopener noreferrer" style={{color:'#60a5fa',fontSize:'10px'}}>view &#8599;</a></div>
+                          {Object.entries(pin.osmTags).length === 0
+                            ? <div style={{color:'#475569',fontSize:'10px'}}>No tags</div>
+                            : Object.entries(pin.osmTags).map(([k,v]) => (
+                                <div key={k} className="overpass-tag-row">
+                                  <span className="overpass-tag-key">{k}</span>
+                                  <span className="overpass-tag-val">{v}</span>
+                                </div>
+                              ))
+                          }
+                        </div>
+                      )}
                       {isExpanded && (
                         <div className="pin-editor">
                           <input className="pin-name-input" value={pin.name || ''}
@@ -1148,8 +1169,9 @@ export default function App() {
               value={lightbox.query}
               placeholder={`[out:json];
 (
-  node["cuisine"="vietnamese"]({{bbox}});
-  way["cuisine"="vietnamese"]({{bbox}});
+  node["amenity"="restaurant"]({{bbox}});
+  node["shop"]({{bbox}});
+  node["amenity"="place_of_worship"]({{bbox}});
 );
 out center;`}
               onChange={e => setLightbox(lb => ({ ...lb, query: e.target.value }))}
@@ -1160,7 +1182,7 @@ out center;`}
               <button className="lightbox-btn" onClick={() => setLightbox(null)} disabled={lightbox.loading}>Cancel</button>
               <button className="lightbox-btn primary" disabled={!lightbox.query?.trim() || lightbox.loading}
                 onClick={() => handleOverpassSearch(lightbox.query)}>
-                {lightbox.loading ? 'Searching…' : 'Search 🔍'}
+                {lightbox.loading ? 'Searching…' : 'Search'}
               </button>
             </div>
           </div>
