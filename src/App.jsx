@@ -456,7 +456,7 @@ export default function App() {
             districtName: f.properties[nameKey] || '',
           }
         }))
-        districtFeaturesRef.current = districts.features
+        districtFeaturesRef.current = districts.features.filter(f => f.geometry?.type === 'Polygon' || f.geometry?.type === 'MultiPolygon')
         map.current.addSource('districts', { type:'geojson', data:districts })
         map.current.addLayer({ id:'districts-fill', type:'fill', source:'districts',
           paint:{ 'fill-color':'#94a3b8', 'fill-opacity':0.15 } })
