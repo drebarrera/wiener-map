@@ -396,6 +396,7 @@ export default function App() {
   const [overpassColorPickId, setOverpassColorPickId] = useState(null)
   const overpassLastQueryRef = useRef('')  // persists failed query across lightbox cycles
   const overpassLastErrorRef = useRef(null)  // persists last error message across lightbox cycles
+  const overpassLastSentimentRef = useRef(null)  // persists lightbox district sentiment across cycles on error
   const districtCoordsRef = useRef({})    // simplified polygon coords per district num
   const [lightboxSentiment, setLightboxSentiment] = useState(DEFAULT_SENTIMENT)
   const [overpassLegendOpen, setOverpassLegendOpen] = useState(false)
@@ -407,7 +408,7 @@ export default function App() {
     if (lightbox?.mode === 'overpass' && lightbox?.sentiment) {
       setLightboxSentiment(lightbox.sentiment)
     }
-  }, [lightbox?.mode, lightbox?.sentiment])
+  }, [lightbox?.mode])
 
   useEffect(() => {
     Promise.all([
@@ -934,6 +935,7 @@ export default function App() {
       setOverpassSearching(false)
       overpassLastQueryRef.current = ''
       overpassLastErrorRef.current = null
+      overpassLastSentimentRef.current = null
       if (newPins.length === 0) {
         setOverpassNotif({ type: 'error', msg: 'No results found for that query.' })
       } else {
@@ -943,6 +945,7 @@ export default function App() {
       setOverpassSearching(false)
       // Re-open lightbox with the original query, error, and preserved lightbox sentiment
       overpassLastErrorRef.current = err.message
+      overpassLastSentimentRef.current = lbSentiment || usedSentiment
       setLightbox({ mode: 'overpass', query, loading: false, error: err.message, sentiment: lbSentiment || usedSentiment })
       setOverpassNotif({ type: 'error', msg: err.message })
     }
@@ -1039,7 +1042,7 @@ export default function App() {
               if (overpassSearching) {
                 setOverpassNotif(n => n ? n : { type: 'pending', msg: 'Requesting OSM data…' })
               } else {
-                setLightboxSentiment(overpassLastErrorRef.current ? lightbox?.sentiment || sentiment : sentiment)
+                setLightboxSentiment(overpassLastErrorRef.current && overpassLastSentimentRef.current ? overpassLastSentimentRef.current : sentiment)
                 setOverpassLegendOpen(false)
                 setLightbox({ mode:'overpass', query: overpassLastQueryRef.current, loading:false, error: overpassLastErrorRef.current })
               }
