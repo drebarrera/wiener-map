@@ -1187,13 +1187,7 @@ export default function App() {
             <p className="lightbox-desc">Enter a request in Overpass QL to find points of interest across the current map view — restaurants, shops, cultural venues, religious institutions, and more. Use <code style={{background:'rgba(255,255,255,0.07)',padding:'1px 4px',borderRadius:'3px',fontSize:'10px'}}>{'{{bbox}}'}</code> as a placeholder for the visible map bounds.</p>
             <textarea className="lightbox-textarea" style={{minHeight:'120px', height:'180px'}}
               value={lightbox.query}
-              placeholder={`[out:json];
-(
-  node["amenity"="restaurant"]({{bbox}});
-  node["shop"]({{bbox}});
-  node["amenity"="place_of_worship"]({{bbox}});
-);
-out center;`}
+              placeholder="Enter your Overpass QL query here…"
               onChange={e => setLightbox(lb => ({ ...lb, query: e.target.value }))}
               spellCheck={false}
               disabled={lightbox.loading} />
