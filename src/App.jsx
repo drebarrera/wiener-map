@@ -760,13 +760,14 @@ export default function App() {
     const OVERPASS_MIRRORS = [
       'https://overpass-api.de/api/interpreter',
       'https://overpass.kumi.systems/api/interpreter',
+      'https://overpass.private.coffee/api/interpreter',
     ]
     const overpassFetch = async (query) => {
       const body = 'data=' + encodeURIComponent(query)
       // Race each mirror with a 20s per-mirror timeout; first success wins
       const tryMirror = (url) => new Promise((resolve, reject) => {
         const ctrl = new AbortController()
-        const timer = setTimeout(() => { ctrl.abort(); reject(new Error('timeout')) }, 20000)
+        const timer = setTimeout(() => { ctrl.abort(); reject(new Error('timeout')) }, 25000)
         fetch(url, { method: 'POST', body, signal: ctrl.signal })
           .then(r => { clearTimeout(timer); r.ok ? resolve(r) : reject(new Error(r.status)) })
           .catch(e => { clearTimeout(timer); reject(e) })
