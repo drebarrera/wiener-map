@@ -570,7 +570,7 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; }
 @keyframes overpass-spin { to { transform: rotate(360deg); } }
 .overpass-spinner {
   display: inline-block;
-  width: 10px; height: 10px;
+  width: 12px; height: 12px;
   border: 2px solid rgba(148,163,184,0.2);
   border-top-color: #94a3b8;
   border-radius: 50%;
