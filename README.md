@@ -7,10 +7,10 @@ The Wiener Linien Transmission Map visualises transit reach from a fixed origin 
 I built this map originally to keep track of available apartments and Wohnheime in proximity to [Central European University](ceu.edu) when searching for a place to live as a Master's student. Select **Import Demo Data** on the **Import Session** lightbox to import the demo data I was working with.
 
 **Use cases**:
-* Apartment hunting — find every transit stop reachable from your workplace within your commute budget
-* Event dispersal — approximate the zone attendees re-enter as they leave a venue at a given time
-* Transmission spread — trace a plausible dispersal radius from a known patient-zero origin
-* 15-minute city analysis — set any residential address as origin and see which destinations fall within a self-sufficient neighbourhood radius by transit and foot
+* Apartment hunting - find every transit stop reachable from your workplace within your commute budget
+* Event dispersal - approximate the zone attendees re-enter as they leave a venue at a given time
+* Transmission spread - trace a plausible dispersal radius from a known patient-zero origin
+* 15-minute city analysis - set any residential address as origin and see which destinations fall within a self-sufficient neighbourhood radius by transit and foot
 
 ## Use
 
@@ -65,8 +65,8 @@ Or connect your GitHub repo at vercel.com and add the env var there.
 
 The below data data files provide the regional data to generate the map. To fit this application to other regions, change the data in these files.
 
-- `stop_data.json` - stop metadata (name, coords, routes, opposite platforms) — core routing logic
-- `line_data.json` - line route definitions with stop sequences and distances — core routing logic
+- `stop_data.json` - stop metadata (name, coords, routes, opposite platforms) - core routing logic
+- `line_data.json` - line route definitions with stop sequences and distances - core routing logic
 - `wiener_linien_stops.geojson` - stop point geometries rendered on the Mapbox map layer
 - `wiener_linien_lines.geojson` - line path geometries rendered as route overlays on the map
 - `vienna_districts.geojson` - 25 district polygons rendered and shaded by sentiment
