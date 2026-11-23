@@ -386,6 +386,10 @@ export default function App() {
   const [pendingPoi, setPendingPoi] = useState(null)
   const [expandedPinId, setExpandedPinId] = useState(null)
   const [lightbox, setLightbox] = useState(null)
+  const [overpassPins, setOverpassPins] = useState([])
+  const overpassMarkerRefs = useRef({})
+  const [overpassTooltipId, setOverpassTooltipId] = useState(null)
+  const [overpassColorPickId, setOverpassColorPickId] = useState(null)
 
   useEffect(() => { setLightbox({ mode: 'welcome' }) }, [])
 
@@ -744,6 +748,78 @@ export default function App() {
     setLightbox(null)
   }, [])
 
+  // ── Overpass query ──────────────────────────────────────────────────────────
+  const handleOverpassSearch = useCallback(async (query) => {
+    if (!map.current) return
+    const b = map.current.getBounds()
+    const bbox = `${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}`
+    const q = query.replace(/\{\{bbox\}\}/g, bbox)
+    setLightbox(lb => ({ ...lb, loading: true, error: null }))
+    try {
+      const res = await fetch('https://overpass-api.de/api/interpreter', {
+        method: 'POST',
+        body: 'data=' + encodeURIComponent(q),
+      })
+      if (!res.ok) throw new Error(`Overpass returned ${res.status}`)
+      const data = await res.json()
+      const elements = data.elements || []
+      Object.values(overpassMarkerRefs.current).forEach(m => m.remove())
+      overpassMarkerRefs.current = {}
+      setOverpassPins([])
+      const newPins = []
+      for (const el of elements) {
+        const lat = el.lat ?? el.center?.lat
+        const lon = el.lon ?? el.center?.lon
+        if (!lat || !lon) continue
+        const id = `op_${el.type}_${el.id}`
+        const name = el.tags?.name || el.tags?.['name:en'] || el.tags?.brand || `${el.type} ${el.id}`
+        const pinEl = document.createElement('div')
+        pinEl.className = 'overpass-pin'
+        pinEl.innerHTML = `<svg viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C7.58 0 4 3.58 4 8c0 5.25 8 16 8 16s8-10.75 8-16c0-4.42-3.58-8-8-8z" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/><circle cx="12" cy="8" r="3" fill="white"/></svg>`
+        const marker = new mapboxgl.Marker({ element: pinEl, anchor: 'bottom' })
+          .setLngLat([lon, lat])
+          .addTo(map.current)
+        overpassMarkerRefs.current[id] = marker
+        newPins.push({ id, name, coords: [lon, lat], tags: el.tags || {}, osmType: el.type, osmId: el.id })
+      }
+      setOverpassPins(newPins)
+      setLightbox(null)
+      if (newPins.length === 0) alert('No results found for that query.')
+    } catch (err) {
+      setLightbox(lb => ({ ...lb, loading: false, error: err.message }))
+    }
+  }, [])
+
+  const handleOverpassSave = useCallback((opPin, colorId) => {
+    const c = PIN_COLORS.find(x => x.id === colorId) || PIN_COLORS[0]
+    const el = makePinEl(c.fill, c.stroke, 'saved-pin')
+    const id = Date.now() + Math.random()
+    el.addEventListener('click', () => {
+      setSavedPins(current => {
+        const pin = current.find(p => p.id === id)
+        if (pin?.link) window.open(pin.link.startsWith('http') ? pin.link : 'https://' + pin.link, '_blank')
+        return current
+      })
+    })
+    overpassMarkerRefs.current[opPin.id]?.remove()
+    delete overpassMarkerRefs.current[opPin.id]
+    const marker = new mapboxgl.Marker({ element: el, anchor: 'bottom' })
+      .setLngLat(opPin.coords)
+      .addTo(map.current)
+    setSavedPins(prev => [...prev, { id, coords: opPin.coords, label: opPin.name, name: opPin.name, colorId, link: '', marker }])
+    setOverpassPins(prev => prev.filter(p => p.id !== opPin.id))
+    setOverpassColorPickId(null)
+    setExpandedPinId(id)
+  }, [])
+
+  const handleOverpassDelete = useCallback((id) => {
+    overpassMarkerRefs.current[id]?.remove()
+    delete overpassMarkerRefs.current[id]
+    setOverpassPins(prev => prev.filter(p => p.id !== id))
+    setOverpassColorPickId(null)
+    setOverpassTooltipId(null)
+  }, [])
+
   const activeStops = stopResults
     ? Object.values(stopResults).filter(r => r.best && r.best.total < timeBudget).length
     : 0
@@ -769,6 +845,7 @@ export default function App() {
           </button>
           <button className="nav-btn" onClick={handleExport}>Export</button>
           <button className="nav-btn" onClick={() => setLightbox({ mode:'import', text:'' })}>Import</button>
+          <button className="nav-btn overpass-btn" title="Overpass Query" onClick={() => setLightbox({ mode:'overpass', query:'', loading:false, error:null })}>&#128269;</button>
         </div>
       </nav>
 
@@ -883,6 +960,65 @@ export default function App() {
             </div>
           )}
 
+          {overpassPins.length > 0 && (
+            <div className="sp-section mobile-full">
+              <div className="sp-label">&#128269; Query Results <span style={{color:'#475569',fontWeight:400,textTransform:'none',letterSpacing:'normal',fontSize:'10px'}}>({overpassPins.length})</span></div>
+              <div className="saved-pins-list">
+                {overpassPins.map(pin => {
+                  const isTooltipOpen = overpassTooltipId === pin.id
+                  const isColorOpen = overpassColorPickId === pin.id
+                  return (
+                    <div key={pin.id} className="saved-pin-entry">
+                      <div className="saved-pin-row">
+                        <span className="saved-pin-dot" style={{color:'#94a3b8'}}>&#9679;</span>
+                        <span className="saved-pin-label"
+                          onClick={() => map.current?.flyTo({ center: pin.coords, zoom: 16, duration: 500 })}>
+                          {pin.name}
+                        </span>
+                        <button className="pin-data-btn" title="View OSM data"
+                          onClick={() => setOverpassTooltipId(isTooltipOpen ? null : pin.id)}>&#128172;</button>
+                        <button className="pin-save-op-btn" title="Save pin"
+                          onClick={() => setOverpassColorPickId(isColorOpen ? null : pin.id)}>&#128190;</button>
+                        <button className="pin-delete-btn" title="Delete"
+                          onClick={() => handleOverpassDelete(pin.id)}>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M7,21q-0.82,0-1.41-0.59T5,19V6H4V4H9V3h6V4h5V6H19V19q0,0.82-0.59,1.41T17,21H7ZM17,6H7V19H17V6ZM9,17h2V8H9v9Zm4,0h2V8H13v9Z"/></svg>
+                        </button>
+                      </div>
+                      {isTooltipOpen && (
+                        <div className="overpass-data-box">
+                          <div className="overpass-data-title">OSM {pin.osmType} · <a href={`https://www.openstreetmap.org/${pin.osmType}/${pin.osmId}`} target="_blank" rel="noopener noreferrer" style={{color:'#60a5fa',fontSize:'10px'}}>view &#8599;</a></div>
+                          {Object.entries(pin.tags).length === 0
+                            ? <div style={{color:'#475569',fontSize:'10px'}}>No tags</div>
+                            : Object.entries(pin.tags).map(([k,v]) => (
+                                <div key={k} className="overpass-tag-row">
+                                  <span className="overpass-tag-key">{k}</span>
+                                  <span className="overpass-tag-val">{v}</span>
+                                </div>
+                              ))
+                          }
+                        </div>
+                      )}
+                      {isColorOpen && (
+                        <div className="pin-editor" style={{paddingTop:'6px'}}>
+                          <div style={{fontSize:'10px',color:'#64748b',marginBottom:'2px'}}>Pick a color to save:</div>
+                          <div className="pin-color-row">
+                            {PIN_COLORS.map(col => (
+                              <button key={col.id}
+                                className="color-swatch"
+                                style={{ background: col.fill, borderColor: col.fill }}
+                                title={col.label}
+                                onClick={() => handleOverpassSave(pin, col.id)} />
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          )}
+
           <div className="sp-section mobile-full">
             <button className="sp-toggle" onClick={() => setShowDistricts(v => !v)}>
               Districts {showDistricts ? '▼' : '▶'}
@@ -949,6 +1085,37 @@ export default function App() {
                   </>
               }
               <button className="lightbox-btn" onClick={() => setLightbox(null)}>Close</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {lightbox?.mode === 'overpass' && (
+        <div className="lightbox-overlay" onClick={e => { if (e.target === e.currentTarget && !lightbox.loading) setLightbox(null) }}>
+          <div className="lightbox">
+            <div className="lightbox-header">
+              <span>&#128269; Overpass Query</span>
+              <button className="lightbox-close" onClick={() => !lightbox.loading && setLightbox(null)}>&#10005;</button>
+            </div>
+            <p className="lightbox-desc">Enter a request in Overpass QL to find points of interest across the current map view — restaurants, shops, cultural venues, religious institutions, and more. Use <code style={{background:'rgba(255,255,255,0.07)',padding:'1px 4px',borderRadius:'3px',fontSize:'10px'}}>{'{{bbox}}'}</code> as a placeholder for the visible map bounds.</p>
+            <textarea className="lightbox-textarea" style={{minHeight:'120px', height:'180px'}}
+              value={lightbox.query}
+              placeholder={`[out:json][timeout:25];
+(
+  node["cuisine"="vietnamese"]({{bbox}});
+  way["cuisine"="vietnamese"]({{bbox}});
+);
+out center;`}
+              onChange={e => setLightbox(lb => ({ ...lb, query: e.target.value }))}
+              spellCheck={false}
+              disabled={lightbox.loading} />
+            {lightbox.error && <p style={{color:'#f87171',fontSize:'11px',margin:0}}>Error: {lightbox.error}</p>}
+            <div className="lightbox-actions">
+              <button className="lightbox-btn" onClick={() => setLightbox(null)} disabled={lightbox.loading}>Cancel</button>
+              <button className="lightbox-btn primary" disabled={!lightbox.query?.trim() || lightbox.loading}
+                onClick={() => handleOverpassSearch(lightbox.query)}>
+                {lightbox.loading ? 'Searching…' : 'Search 🔍'}
+              </button>
             </div>
           </div>
         </div>
