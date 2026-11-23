@@ -762,13 +762,20 @@ export default function App() {
       'https://overpass.kumi.systems/api/interpreter',
     ]
     const overpassFetch = async (query) => {
-      for (const url of OVERPASS_MIRRORS) {
-        try {
-          const r = await fetch(url, { method: 'POST', body: 'data=' + encodeURIComponent(query) })
-          if (r.ok) return r
-        } catch {}
-      }
-      throw new Error('All Overpass mirrors returned an error — try again in a moment')
+      const body = 'data=' + encodeURIComponent(query)
+      // Race each mirror with a 20s per-mirror timeout; first success wins
+      const tryMirror = (url) => new Promise((resolve, reject) => {
+        const ctrl = new AbortController()
+        const timer = setTimeout(() => { ctrl.abort(); reject(new Error('timeout')) }, 20000)
+        fetch(url, { method: 'POST', body, signal: ctrl.signal })
+          .then(r => { clearTimeout(timer); r.ok ? resolve(r) : reject(new Error(r.status)) })
+          .catch(e => { clearTimeout(timer); reject(e) })
+      })
+      // Try mirrors in parallel; settle on first success
+      const results = await Promise.allSettled(OVERPASS_MIRRORS.map(tryMirror))
+      const success = results.find(r => r.status === 'fulfilled')
+      if (success) return success.value
+      throw new Error('Overpass servers unavailable — try again in a moment, or zoom in to reduce query area')
     }
     try {
       const res = await overpassFetch(q)
