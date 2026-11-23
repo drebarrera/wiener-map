@@ -326,11 +326,13 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; }
 /* ── Pin editor footer (colors + trash) ── */
 .pin-editor-footer { display: flex; align-items: center; justify-content: space-between; }
 .pin-delete-btn {
-  background: none; border: none; cursor: pointer;
-  font-size: 13px; padding: 2px 4px; border-radius: 3px;
-  color: #475569; transition: color 0.1s, background 0.1s;
+  flex-shrink: 0; background: none; border: none;
+  color: #f87171; cursor: pointer;
+  padding: 2px 3px; border-radius: 3px; line-height: 1;
+  display: flex; align-items: center;
+  transition: color 0.1s, background 0.1s;
 }
-.pin-delete-btn:hover { color: #f87171; background: rgba(248,113,113,0.12); }
+.pin-delete-btn:hover { color: #fca5a5; background: rgba(248,113,113,0.1); }
 
 /* ── Welcome lightbox ── */
 .welcome-lightbox { width: 520px; font-family: -apple-system, sans-serif; }
@@ -522,19 +524,21 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; }
 /* -- Overpass icon buttons -- */
 .pin-data-btn {
   flex-shrink: 0; background: none; border: none;
-  color: #475569; font-size: 13px; cursor: pointer;
+  color: #94a3b8; cursor: pointer;
   padding: 2px 3px; border-radius: 3px; line-height: 1;
+  display: flex; align-items: center;
   transition: color 0.1s, background 0.1s;
 }
-.pin-data-btn:hover { color: #60a5fa; background: rgba(96,165,250,0.1); }
+.pin-data-btn:hover { color: #f1f5f9; background: rgba(241,245,249,0.08); }
 
 .pin-save-op-btn {
   flex-shrink: 0; background: none; border: none;
-  color: #475569; font-size: 13px; cursor: pointer;
+  color: #4ade80; cursor: pointer;
   padding: 2px 3px; border-radius: 3px; line-height: 1;
+  display: flex; align-items: center;
   transition: color 0.1s, background 0.1s;
 }
-.pin-save-op-btn:hover { color: #4ade80; background: rgba(74,222,128,0.1); }
+.pin-save-op-btn:hover { color: #86efac; background: rgba(74,222,128,0.1); }
 
 /* -- Overpass OSM data box -- */
 .overpass-data-box {
