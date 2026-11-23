@@ -395,6 +395,7 @@ export default function App() {
   const [savedOsmTooltipId, setSavedOsmTooltipId] = useState(null)
   const [overpassColorPickId, setOverpassColorPickId] = useState(null)
   const overpassLastQueryRef = useRef('')  // persists failed query across lightbox cycles
+  const overpassLastErrorRef = useRef(null)  // persists last error message across lightbox cycles
   const districtCoordsRef = useRef({})    // simplified polygon coords per district num
   const [lightboxSentiment, setLightboxSentiment] = useState(DEFAULT_SENTIMENT)
   const [overpassLegendOpen, setOverpassLegendOpen] = useState(false)
@@ -932,6 +933,7 @@ export default function App() {
       setOverpassPins(newPins)
       setOverpassSearching(false)
       overpassLastQueryRef.current = ''
+      overpassLastErrorRef.current = null
       if (newPins.length === 0) {
         setOverpassNotif({ type: 'error', msg: 'No results found for that query.' })
       } else {
@@ -940,6 +942,7 @@ export default function App() {
     } catch (err) {
       setOverpassSearching(false)
       // Re-open lightbox with the original query, error, and preserved lightbox sentiment
+      overpassLastErrorRef.current = err.message
       setLightbox({ mode: 'overpass', query, loading: false, error: err.message, sentiment: lbSentiment || usedSentiment })
       setOverpassNotif({ type: 'error', msg: err.message })
     }
@@ -1036,9 +1039,9 @@ export default function App() {
               if (overpassSearching) {
                 setOverpassNotif(n => n ? n : { type: 'pending', msg: 'Requesting OSM data…' })
               } else {
-                setLightboxSentiment(sentiment)
+                setLightboxSentiment(overpassLastErrorRef.current ? lightbox?.sentiment || sentiment : sentiment)
                 setOverpassLegendOpen(false)
-                setLightbox({ mode:'overpass', query: overpassLastQueryRef.current, loading:false, error:null })
+                setLightbox({ mode:'overpass', query: overpassLastQueryRef.current, loading:false, error: overpassLastErrorRef.current })
               }
             }}>
             <span style={{fontSize:'11px',fontWeight:600,letterSpacing:'0.03em',color: overpassSearching ? '#475569' : '#94a3b8',marginRight:'3px'}}>OSM</span>
@@ -1367,15 +1370,15 @@ export default function App() {
                   <div className="op-legend-rows">
                     <div className="op-legend-row">
                       <span className="op-legend-dot op-legend-dot--green"/>
-                      <span><strong>Green districts selected</strong> — only those districts are queried; all others are ignored</span>
+                      <span><strong>Green districts selected</strong> - only those districts are queried; all others are ignored</span>
                     </div>
                     <div className="op-legend-row">
                       <span className="op-legend-dot op-legend-dot--red"/>
-                      <span><strong>Red districts only</strong> — results from those districts are excluded; everything else is included</span>
+                      <span><strong>Red districts only</strong> - results from those districts are excluded; everything else is included</span>
                     </div>
                     <div className="op-legend-row">
                       <span className="op-legend-dot op-legend-dot--grey"/>
-                      <span><strong>No districts selected</strong> — query area or full map view is used as-is</span>
+                      <span><strong>No districts selected</strong> - query area or full map view is used as-is</span>
                     </div>
                   </div>
                   <div className="op-callout-divider"/>
