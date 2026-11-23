@@ -833,12 +833,7 @@ export default function App() {
           const distQueries = polyStrings.map(poly => {
             return stripMeta(query).replace(/\{\{bbox\}\}/g, `poly:"${poly}"`)
           })
-          targetedQuery = `[out:json];
-(
-${distQueries.map(q => `  ${q}`).join('
-')}
-);
-out center;`
+          targetedQuery = `[out:json];\n(\n${distQueries.map(q => '  ' + q).join('\n')}\n);\nout center;`
         } else {
           // Extract the query body (between [out:json]; and out) and wrap each statement with poly area
           // Simple approach: union-wrap by injecting (poly:...) into area filters
@@ -846,43 +841,30 @@ out center;`
           const distParts = polyStrings.map(poly =>
             body.split(';').filter(s => s.trim()).map(stmt =>
               stmt.trim().startsWith('(') ? stmt : stmt.replace(/(\([a-z])/i, `$1(poly:"${poly}")`)
-            ).join(';
-') + ';'
+            ).join(';\n') + ';'
           )
-          targetedQuery = `[out:json];
-(
-${distParts.join('
-')}
-);
-out center;`
+          targetedQuery = `[out:json];\n(\n${distParts.join('\n')}\n);\nout center;`
         }
       } else {
         // No polygon data for selected districts - fall back to bbox
         const q = stripMeta(query).replace(/\{\{bbox\}\}/g, mapBbox)
-        targetedQuery = q.includes('[out:json]') ? q : `[out:json];
-${q}
-out center;`
+        targetedQuery = q.includes('[out:json]') ? q : `[out:json];\n${q}\nout center;`
       }
     } else if (hasBboxPlaceholder) {
       // TIER 3: user provided {{bbox}} - use it directly (map view)
       const q = stripMeta(query).replace(/\{\{bbox\}\}/g, mapBbox)
-      targetedQuery = q.includes('[out:json]') ? q : `[out:json];
-${q}
-out center;`
+      targetedQuery = q.includes('[out:json]') ? q : `[out:json];\n${q}\nout center;`
     } else {
       // TIER 4: no bbox in query, no green districts - query full map area
       const q = stripMeta(query)
       // Insert global bbox setting if not present
       if (/^\s*\[out:json\]/i.test(q)) {
-        targetedQuery = q.replace(/^(\s*\[out:json\][^;]*;)/i, `$1
-[bbox:${mapBbox}];`)
+        targetedQuery = q.replace(/^(\s*\[out:json\][^;]*;)/i, `$1\n[bbox:${mapBbox}];`)
         if (!targetedQuery.includes(`[bbox:`)) {
-          targetedQuery = `[out:json][bbox:${mapBbox}];
-` + q.replace(/^\s*\[out:json\][^;]*;?/i, '').trim()
+          targetedQuery = `[out:json][bbox:${mapBbox}];\n` + q.replace(/^\s*\[out:json\][^;]*;?/i, '').trim()
         }
       } else {
-        targetedQuery = `[out:json][bbox:${mapBbox}];
-${q}`
+        targetedQuery = `[out:json][bbox:${mapBbox}];\n${q}`
       }
     }
 
