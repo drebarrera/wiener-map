@@ -511,3 +511,53 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; }
 }
 .welcome-usecases li { color: #64748b; }
 
+
+/* -- Overpass pin marker -- */
+.overpass-pin { width: 22px; height: 29px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); cursor: default; }
+.overpass-pin svg { width: 100%; height: 100%; }
+
+/* -- Overpass nav button -- */
+.overpass-btn { padding: 3px 8px !important; font-size: 14px !important; }
+
+/* -- Overpass icon buttons -- */
+.pin-data-btn {
+  flex-shrink: 0; background: none; border: none;
+  color: #475569; font-size: 13px; cursor: pointer;
+  padding: 2px 3px; border-radius: 3px; line-height: 1;
+  transition: color 0.1s, background 0.1s;
+}
+.pin-data-btn:hover { color: #60a5fa; background: rgba(96,165,250,0.1); }
+
+.pin-save-op-btn {
+  flex-shrink: 0; background: none; border: none;
+  color: #475569; font-size: 13px; cursor: pointer;
+  padding: 2px 3px; border-radius: 3px; line-height: 1;
+  transition: color 0.1s, background 0.1s;
+}
+.pin-save-op-btn:hover { color: #4ade80; background: rgba(74,222,128,0.1); }
+
+/* -- Overpass OSM data box -- */
+.overpass-data-box {
+  margin: 2px 0 2px 18px;
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 5px;
+  padding: 6px 8px;
+  display: flex; flex-direction: column; gap: 2px;
+  max-height: 160px; overflow-y: auto;
+}
+.overpass-data-title {
+  font-size: 10px; font-weight: 600; color: #64748b;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  margin-bottom: 3px;
+}
+.overpass-tag-row { display: flex; gap: 6px; align-items: baseline; }
+.overpass-tag-key {
+  font-size: 10px; color: #60a5fa; font-family: 'Menlo','Monaco','Consolas',monospace;
+  flex-shrink: 0; min-width: 60px; max-width: 90px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.overpass-tag-val {
+  font-size: 10px; color: #94a3b8; font-family: 'Menlo','Monaco','Consolas',monospace;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;
+}
