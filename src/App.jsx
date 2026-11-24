@@ -398,7 +398,6 @@ export default function App() {
   const overpassLastQueryRef = useRef('')  // persists failed query across lightbox cycles
   const overpassLastErrorRef = useRef(null)  // persists last error message across lightbox cycles
   const overpassLastSentimentRef = useRef(null)  // persists lightbox district sentiment across cycles on error
-  const districtCoordsRef = useRef({})    // simplified polygon coords per district num
   const [lightboxSentiment, setLightboxSentiment] = useState(DEFAULT_SENTIMENT)
   const [overpassLegendOpen, setOverpassLegendOpen] = useState(false)
 
@@ -474,35 +473,6 @@ export default function App() {
           }
         }))
         districtFeaturesRef.current = districts.features.filter(f => f.geometry?.type === 'Polygon' || f.geometry?.type === 'MultiPolygon')
-        // Build simplified polygon coords for Overpass poly: filters (RDP tol=0.002°)
-        const rdpSimplify = (pts, tol) => {
-          if (pts.length < 3) return pts
-          const perpDist = (p, a, b) => {
-            const [x0,y0]=p, [x1,y1]=a, [x2,y2]=b, dx=x2-x1, dy=y2-y1
-            if (!dx && !dy) return Math.hypot(x0-x1,y0-y1)
-            return Math.abs(dy*x0-dx*y0+x2*y1-y2*x1)/Math.hypot(dx,dy)
-          }
-          const rdp = pts => {
-            if (pts.length < 3) return pts
-            let dmax=0, idx=0
-            for (let i=1;i<pts.length-1;i++) { const d=perpDist(pts[i],pts[0],pts[pts.length-1]); if(d>dmax){dmax=d;idx=i} }
-            if (dmax > tol) return [...rdp(pts.slice(0,idx+1)).slice(0,-1), ...rdp(pts.slice(idx))]
-            return [pts[0], pts[pts.length-1]]
-          }
-          return rdp(pts)
-        }
-        const coords = {}
-        for (const f of districtFeaturesRef.current) {
-          const num = f.properties.districtNum
-          if (!num) continue
-          const rings = f.geometry.type === 'Polygon'
-            ? [f.geometry.coordinates[0]]
-            : f.geometry.coordinates.map(p => p[0])
-          // Use the longest ring (main polygon body)
-          const ring = rings.reduce((a,b) => b.length > a.length ? b : a, rings[0])
-          coords[num] = rdpSimplify(ring, 0.002)
-        }
-        districtCoordsRef.current = coords
         map.current.addSource('districts', { type:'geojson', data:districts })
         map.current.addLayer({ id:'districts-fill', type:'fill', source:'districts',
           paint:{ 'fill-color':'#94a3b8', 'fill-opacity':0.15 } })
@@ -807,36 +777,68 @@ export default function App() {
     const usedSentiment = lbSentiment || sentiment
     const greenDistricts = new Set(Object.entries(usedSentiment).filter(([,v]) => v === 1).map(([k]) => k))
     const redDistricts   = new Set(Object.entries(usedSentiment).filter(([,v]) => v === -1).map(([k]) => k))
-    const distCoords = districtCoordsRef.current
-
     // Strip meta settings that conflict with our timeout/server handling
     const stripMeta = q => q.replace(/\[timeout:\d+\]/gi, '').replace(/\[maxsize:\d+\]/gi, '').trim()
     const baseQuery = stripMeta(query)
     const hasBboxPlaceholder = /\{\{bbox\}\}/.test(baseQuery)
 
-    // Build poly: string for a district number
-    const toPoly = num => {
-      const ring = distCoords[num]
-      if (!ring || ring.length < 3) return null
-      return ring.map(([lng, lat]) => `${lat} ${lng}`).join(' ')
+    // Build a single merged poly: string by unioning all selected district polygons.
+    // This keeps every Overpass query to exactly one API call regardless of district count.
+    const buildMergedPoly = (districtNums) => {
+      const features = districtFeaturesRef.current.filter(f => districtNums.has(String(f.properties.districtNum)))
+      if (!features.length) return null
+      try {
+        // Union all selected district polygons into one shape
+        let merged = turf.feature(features[0].geometry)
+        for (let i = 1; i < features.length; i++) {
+          merged = turf.union(turf.featureCollection([merged, turf.feature(features[i].geometry)]))
+          if (!merged) return null
+        }
+        // Extract outer ring of the merged polygon
+        const geom = merged.geometry
+        const ring = geom.type === 'Polygon'
+          ? geom.coordinates[0]
+          : geom.coordinates.reduce((a, b) => b[0].length > a[0].length ? b : a, geom.coordinates[0])[0]
+        // RDP-simplify the merged ring and format as "lat lon lat lon ..."
+        const rdpSimplify = (pts, tol) => {
+          if (pts.length < 3) return pts
+          const sq = (a, b) => (a[0]-b[0])**2 + (a[1]-b[1])**2
+          const perp = (pt, a, b) => {
+            const d = sq(a, b)
+            if (d === 0) return sq(pt, a)
+            let t = ((pt[0]-a[0])*(b[0]-a[0]) + (pt[1]-a[1])*(b[1]-a[1])) / d
+            t = Math.max(0, Math.min(1, t))
+            return sq(pt, [a[0]+t*(b[0]-a[0]), a[1]+t*(b[1]-a[1])])
+          }
+          let maxD = 0, idx = 0
+          for (let i = 1; i < pts.length - 1; i++) {
+            const d = perp(pts[i], pts[0], pts[pts.length-1])
+            if (d > maxD) { maxD = d; idx = i }
+          }
+          if (maxD > tol*tol) {
+            const l = rdpSimplify(pts.slice(0, idx+1), tol)
+            const r = rdpSimplify(pts.slice(idx), tol)
+            return [...l.slice(0,-1), ...r]
+          }
+          return [pts[0], pts[pts.length-1]]
+        }
+        const simplified = rdpSimplify(ring, 0.002)
+        return simplified.map(([lng, lat]) => `${lat} ${lng}`).join(' ')
+      } catch {
+        return null
+      }
     }
 
-    // targetedQueries is an array — one query per district when green districts
-    // are selected, otherwise a single query. Results are merged client-side.
+    // Always produce exactly one query — merged poly for green districts, bbox otherwise
     let targetedQueries
     if (greenDistricts.size > 0) {
-      // TIER 1: one query per green district, substituting {{bbox}} → poly:"..."
-      // If no {{bbox}} in query, prepend a global [bbox:poly:...] setting
-      const polyStrings = [...greenDistricts].map(toPoly).filter(Boolean)
-      if (polyStrings.length > 0) {
-        targetedQueries = polyStrings.map(poly => {
-          if (hasBboxPlaceholder) {
-            return baseQuery.replace(/\{\{bbox\}\}/g, `poly:"${poly}"`)
-          } else {
-            // Inject poly as global bbox setting — works for any complete query
-            return baseQuery.replace(/^(\s*\[out:json\][^;]*)/i, `$1[bbox:poly:"${poly}"]`)
-          }
-        })
+      // TIER 1: union all green districts into one poly, run a single query
+      const mergedPoly = buildMergedPoly(greenDistricts)
+      if (mergedPoly) {
+        const q = hasBboxPlaceholder
+          ? baseQuery.replace(/\{\{bbox\}\}/g, `poly:"${mergedPoly}"`)
+          : baseQuery.replace(/^(\s*\[out:json\][^;]*)/i, `$1[bbox:poly:"${mergedPoly}"]`)
+        targetedQueries = [q]
       } else {
         // No polygon data — fall back to map bbox
         targetedQueries = [hasBboxPlaceholder
@@ -882,7 +884,7 @@ export default function App() {
       throw new Error('Overpass query failed - try again in a moment, or zoom in to reduce the query area')
     }
     try {
-      // Run all targeted queries (one per green district, or one total) sequentially
+      // Run the single merged query (green districts are unioned into one poly)
       const allElements = []
       for (const tq of targetedQueries) {
         const res = await overpassFetch(tq)
