@@ -782,76 +782,117 @@ export default function App() {
     const baseQuery = stripMeta(query)
     const hasBboxPlaceholder = /\{\{bbox\}\}/.test(baseQuery)
 
-    // Build a single merged poly: string by unioning all selected district polygons.
-    // This keeps every Overpass query to exactly one API call regardless of district count.
-    const buildMergedPoly = (districtNums) => {
-      const features = districtFeaturesRef.current.filter(f => districtNums.has(String(f.properties.districtNum)))
-      if (!features.length) return null
-      try {
-        // Union all selected district polygons into one shape
-        let merged = turf.feature(features[0].geometry)
-        for (let i = 1; i < features.length; i++) {
-          merged = turf.union(turf.featureCollection([merged, turf.feature(features[i].geometry)]))
-          if (!merged) return null
+    // Build a poly: string from simplified district ring coords
+    const districtCoordsRef_current = districtFeaturesRef.current
+    const toPoly = (num) => {
+      const f = districtCoordsRef_current.find(f => String(f.properties.districtNum) === String(num))
+      if (!f) return null
+      const rings = f.geometry.type === 'Polygon'
+        ? [f.geometry.coordinates[0]]
+        : f.geometry.coordinates.map(p => p[0])
+      const ring = rings.reduce((a, b) => b.length > a.length ? b : a, rings[0])
+      // RDP simplify
+      const rdp = (pts, tol) => {
+        if (pts.length < 3) return pts
+        const perp = (pt, a, b) => {
+          const dx = b[0]-a[0], dy = b[1]-a[1], d = dx*dx+dy*dy
+          if (!d) return (pt[0]-a[0])**2+(pt[1]-a[1])**2
+          const t = Math.max(0,Math.min(1,((pt[0]-a[0])*dx+(pt[1]-a[1])*dy)/d))
+          return (pt[0]-a[0]-t*dx)**2+(pt[1]-a[1]-t*dy)**2
         }
-        // Extract outer ring of the merged polygon
-        const geom = merged.geometry
-        const ring = geom.type === 'Polygon'
-          ? geom.coordinates[0]
-          : geom.coordinates.reduce((a, b) => b[0].length > a[0].length ? b : a, geom.coordinates[0])[0]
-        // RDP-simplify the merged ring and format as "lat lon lat lon ..."
-        const rdpSimplify = (pts, tol) => {
-          if (pts.length < 3) return pts
-          const sq = (a, b) => (a[0]-b[0])**2 + (a[1]-b[1])**2
-          const perp = (pt, a, b) => {
-            const d = sq(a, b)
-            if (d === 0) return sq(pt, a)
-            let t = ((pt[0]-a[0])*(b[0]-a[0]) + (pt[1]-a[1])*(b[1]-a[1])) / d
-            t = Math.max(0, Math.min(1, t))
-            return sq(pt, [a[0]+t*(b[0]-a[0]), a[1]+t*(b[1]-a[1])])
-          }
-          let maxD = 0, idx = 0
-          for (let i = 1; i < pts.length - 1; i++) {
-            const d = perp(pts[i], pts[0], pts[pts.length-1])
-            if (d > maxD) { maxD = d; idx = i }
-          }
-          if (maxD > tol*tol) {
-            const l = rdpSimplify(pts.slice(0, idx+1), tol)
-            const r = rdpSimplify(pts.slice(idx), tol)
-            return [...l.slice(0,-1), ...r]
-          }
-          return [pts[0], pts[pts.length-1]]
-        }
-        const simplified = rdpSimplify(ring, 0.002)
-        return simplified.map(([lng, lat]) => `${lat} ${lng}`).join(' ')
-      } catch {
-        return null
+        let dmax=0, idx=0
+        for (let i=1;i<pts.length-1;i++){const d=perp(pts[i],pts[0],pts[pts.length-1]);if(d>dmax){dmax=d;idx=i}}
+        if (dmax > tol*tol) return [...rdp(pts.slice(0,idx+1),tol).slice(0,-1),...rdp(pts.slice(idx),tol)]
+        return [pts[0],pts[pts.length-1]]
       }
+      return rdp(ring, 0.002).map(([lng,lat]) => `${lat} ${lng}`).join(' ')
     }
 
-    // Always produce exactly one query — merged poly for green districts, bbox otherwise
-    let targetedQueries
+    const buildSingleQuery = (areaFilters) => {
+      // areaFilters: array of strings — poly:"lat lon ..." or bbox:s,w,n,e
+      const headerMatch = baseQuery.match(/^(\s*\[out:json\][^;]*;)/i)
+      const header = headerMatch ? headerMatch[1].trim() : '[out:json];'
+      const body = headerMatch ? baseQuery.slice(headerMatch[0].length).trim() : baseQuery.trim()
+
+      // Recursively extract leaf data statements, flattening union blocks.
+      // A union block is (...) that contains semicolons at depth 0 inside it.
+      const extractStmts = (text) => {
+        const stmts = []
+        let depth = 0, cur = '', i = 0
+        while (i < text.length) {
+          const ch = text[i]
+          if (ch === '(' && depth === 0) {
+            // Collect the whole (...) block
+            const blockStart = i
+            let bd = 1; i++
+            while (i < text.length && bd > 0) {
+              if (text[i] === '(') bd++
+              else if (text[i] === ')') bd--
+              i++
+            }
+            const block = text.slice(blockStart, i).trim()
+            const inner = block.slice(1, -1).trim()
+            // Is it a union block? Has ; at depth 0 inside
+            let d2 = 0, hasSemi = false
+            for (const c of inner) {
+              if (c === '(') d2++; else if (c === ')') d2--
+              if (c === ';' && d2 === 0) { hasSemi = true; break }
+            }
+            if (hasSemi) {
+              stmts.push(...extractStmts(inner)) // recurse — flatten the union
+            } else {
+              cur += block // it's a filter like (poly:...) — keep as part of stmt
+            }
+          } else {
+            if (ch === '(') depth++; else if (ch === ')') depth--
+            if (ch === ';' && depth === 0) {
+              const s = cur.trim(); if (s) stmts.push(s); cur = ''
+            } else { cur += ch }
+            i++
+          }
+        }
+        if (cur.trim()) stmts.push(cur.trim())
+        return stmts
+      }
+
+      const allStmts = extractStmts(body)
+      const terminalRe = /^(out\b|>>?|<<?|convert\b|make\b)/i
+      const dataStmts = allStmts.filter(s => !terminalRe.test(s))
+      const termStmts = allStmts.filter(s => terminalRe.test(s))
+      const outStmt = termStmts.length ? termStmts.map(s => s + ';').join('\n') : 'out body;'
+
+      const applyArea = (stmt, filter) => {
+        if (/\{\{bbox\}\}/.test(stmt)) return stmt.replace(/\{\{bbox\}\}/g, filter)
+        if (/\((?:poly|bbox):[^)]*\)/.test(stmt)) return stmt.replace(/\((?:poly|bbox):[^)]*\)/g, `(${filter})`)
+        return stmt + `(${filter})`
+      }
+
+      const unionLines = areaFilters.flatMap(f => dataStmts.map(s => '  ' + applyArea(s, f) + ';')).join('\n')
+      return `${header}\n(\n${unionLines}\n);\n${outStmt}`
+    }
+
+    // Single query to send — always exactly one HTTP request
+    let finalQuery
     if (greenDistricts.size > 0) {
-      // TIER 1: union all green districts into one poly, run a single query
-      const mergedPoly = buildMergedPoly(greenDistricts)
-      if (mergedPoly) {
-        const q = hasBboxPlaceholder
-          ? baseQuery.replace(/\{\{bbox\}\}/g, `poly:"${mergedPoly}"`)
-          : baseQuery.replace(/^(\s*\[out:json\][^;]*)/i, `$1[bbox:poly:"${mergedPoly}"]`)
-        targetedQueries = [q]
+      // TIER 1: green districts — one poly filter per district, all in one union query
+      const polyFilters = [...greenDistricts].map(num => {
+        const p = toPoly(num)
+        return p ? `poly:"${p}"` : null
+      }).filter(Boolean)
+      if (polyFilters.length > 0) {
+        finalQuery = buildSingleQuery(polyFilters)
       } else {
-        // No polygon data — fall back to map bbox
-        targetedQueries = [hasBboxPlaceholder
-          ? baseQuery.replace(/\{\{bbox\}\}/g, mapBbox)
-          : baseQuery.replace(/^(\s*\[out:json\][^;]*)/i, `$1[bbox:${mapBbox}]`)]
+        // No polygon data for selected districts — fall back to map bbox
+        finalQuery = buildSingleQuery([`bbox:${mapBbox}`])
       }
     } else if (hasBboxPlaceholder) {
-      // TIER 3: use {{bbox}} = map view
-      targetedQueries = [baseQuery.replace(/\{\{bbox\}\}/g, mapBbox)]
+      // TIER 3: query has explicit {{bbox}} — substitute map view bbox
+      finalQuery = baseQuery.replace(/\{\{bbox\}\}/g, mapBbox)
     } else {
-      // TIER 4: no bbox placeholder, no green districts — inject global map bbox
-      targetedQueries = [baseQuery.replace(/^(\s*\[out:json\][^;]*)/i, `$1[bbox:${mapBbox}]`)]
+      // TIER 4: no districts, no placeholder — inject global map bbox
+      finalQuery = baseQuery.replace(/^(\s*\[out:json\][^;]*)/i, `$1[bbox:${mapBbox}]`)
     }
+    const targetedQueries = [finalQuery]
 
     // Close lightbox immediately; show spinner on button
     setLightbox(null)
@@ -884,16 +925,11 @@ export default function App() {
       throw new Error('Overpass query failed - try again in a moment, or zoom in to reduce the query area')
     }
     try {
-      // Run the single merged query (green districts are unioned into one poly)
-      const allElements = []
-      for (const tq of targetedQueries) {
-        const res = await overpassFetch(tq)
-        const data = await res.json()
-        allElements.push(...(data.elements || []))
-      }
-      // Deduplicate by type+id across district queries
+      // Single HTTP request — district filtering is handled inside the query itself
+      const res = await overpassFetch(targetedQueries[0])
+      const data = await res.json()
       const seen = new Set()
-      const elements = allElements.filter(el => {
+      const elements = (data.elements || []).filter(el => {
         const key = `${el.type}_${el.id}`
         if (seen.has(key)) return false
         seen.add(key); return true
