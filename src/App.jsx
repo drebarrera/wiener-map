@@ -463,6 +463,26 @@ export default function App() {
     })
   }, [activeQueryIdx])
 
+  // Show/hide saved pin markers based on active pinFilters
+  useEffect(() => {
+    savedPins.forEach(pin => {
+      const visible = pinFilters.every(f => {
+        if (!f.key) return true
+        if (!pin.metadata) return false
+        const val = pin.metadata[f.key]
+        if (val == null) return false
+        if (!f.value) return true
+        return String(val) === f.value
+      })
+      if (!pin.marker) return
+      if (visible) {
+        if (map.current) pin.marker.addTo(map.current)
+      } else {
+        pin.marker.remove()
+      }
+    })
+  }, [pinFilters, savedPins])
+
   useEffect(() => { setLightbox({ mode: 'welcome' }) }, [])
 
   // When the overpass lightbox opens with a saved sentiment (after error), restore it
