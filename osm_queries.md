@@ -26,19 +26,20 @@ The following terms are **too generic for Vienna** and appear across unrelated q
 
 ### Serbia
 
-> **Known issues:** Low count (32) is realistic - Serbian community infrastructure in Vienna OSM is sparse. `cevapi` variants are reliable signal.
-
+> **Known issues:** 11 is sparse but realistic for OSM tagging of this community. Added community centre and cultural centre nodes which are more reliably tagged than restaurants for smaller Balkan communities. `ćevabdžinica` and `buregdžinica` as amenity/shop types added.
 ```
 [out:json];
 (
   node["cuisine"~"serbian|cevapcici|ćevapčići|pljeskavica|srpska",i];
   way["cuisine"~"serbian|cevapcici|ćevapčići|pljeskavica|srpska",i];
-  node["name"~"beograd|belgrade|srbija|srpska|kalemegdan|drina|vojvodina|pljeskav|rakija",i];
+  node["name"~"beograd|belgrade|srbija|srpska|kalemegdan|drina|vojvodina|pljeskav|rakija|šljivovica",i];
   way["name"~"beograd|belgrade|srbija|srpska|kalemegdan|drina|vojvodina",i];
   node["amenity"="place_of_worship"]["denomination"="serbian_orthodox"];
   way["amenity"="place_of_worship"]["denomination"="serbian_orthodox"];
-  node["name"~"ćevabdžinica|buregdžinica|srpska pravoslavna",i];
+  node["name"~"ćevabdžinica|buregdžinica|srpska pravoslavna|srbobran",i];
+  node["amenity"~"community_centre|cultural_centre"]["name"~"srpsk|srbij|balkansk|jugoslav",i];
   node["shop"~"butcher|deli"]["name"~"srpsk|mesnica|balkansk",i];
+  node["club"]["name"~"srpsk|srbij|balkansk|jugoslav|drina|vojvodin",i];
 );
 out body;
 ```
@@ -109,18 +110,18 @@ out body;
 
 ### Poland
 
-> **Known issues:** 34 with Eurospar noise - fixed by removing `name~"euro"` from supermarket filter. `pierogi|bigos|żurek|gołąbki|oscypek` are reliable Polish-specific cuisine signals.
-
+> **Known issues:** 11 is surprisingly low for one of Vienna's larger migrant communities. Added community centre/cultural centre nodes (Polish cultural institutes are well-tagged). `sklep polski` is a reliable shop-type signal. Added broader club matching.
 ```
 [out:json];
 (
   node["cuisine"~"polish|pierogi|bigos|żurek|zurek|gołąbki|golabki|oscypek|zapiekanka",i];
   way["cuisine"~"polish|pierogi|bigos|żurek|zurek|gołąbki|golabki|oscypek",i];
-  node["name"~"polska|polski|warsaw|kraków|wroclaw|gdańsk|pierogar|polonia|mazovia|mazurka",i];
+  node["name"~"polska|polski|warszawa|warsaw|kraków|wroclaw|gdańsk|pierogar|polonia|mazovia|mazurka",i];
   way["name"~"polska|polski|warsaw|kraków|wroclaw|gdańsk|pierogar|polonia",i];
-  node["shop"]["name"~"polska|polski|sklep|delikatesy|polskie smaki|smak polski",i];
-  node["amenity"="place_of_worship"]["denomination"~"roman_catholic"]["name"~"polski|polish|polonia|jana pawła|jan pawel",i];
-  node["club"]["name"~"polska|polish|poland|polonia",i];
+  node["shop"]["name"~"polska|polski|sklep|delikatesy|polskie smaki|smak polski|sklep polski",i];
+  node["amenity"~"community_centre|cultural_centre"]["name"~"polska|polish|poland|polonia|jana pawła",i];
+  node["amenity"="place_of_worship"]["denomination"~"roman_catholic"]["name"~"polski|polish|polonia|jana pawła|jan pawel|wojtyła",i];
+  node["club"]["name"~"polska|polish|poland|polonia|mazovia",i];
 );
 out body;
 ```
@@ -129,19 +130,19 @@ out body;
 
 ### Bosnia and Herzegovina
 
-> **Known issues:** 21 is sparse but realistic. `burek|ćevapi|somun|begova` are solid. `aščinica` (traditional Bosnian eatery type) is a strong signal when present.
-
+> **Known issues:** 7 is sparse. Added community centres and broader club/cultural matching. `džemat` (Bosnian Muslim congregation) is a reliable tag. Added `burek` as a cuisine tag (distinct from generic kebab).
 ```
 [out:json];
 (
-  node["cuisine"~"bosnian|bosanski|somun|begova|sarma|tarhana",i];
-  way["cuisine"~"bosnian|bosanski|somun|begova|sarma",i];
-  node["name"~"bosna|sarajevo|mostar|bosnisch|bosniak|hercegovina|banjaluka|tuzla|zenica",i];
-  node["name"~"ćevabdžinica|cevabdzin|buregdžinica|aščinica",i];
+  node["cuisine"~"bosnian|bosanski|somun|begova|sarma|tarhana|burek",i];
+  way["cuisine"~"bosnian|bosanski|somun|begova|sarma|burek",i];
+  node["name"~"bosna|sarajevo|mostar|bosnisch|bosniak|hercegovina|banjaluka|tuzla|zenica|neretva",i];
+  node["name"~"ćevabdžinica|cevabdzin|buregdžinica|aščinica|bosanska",i];
   way["name"~"bosna|sarajevo|mostar|hercegovina",i];
   node["amenity"="place_of_worship"]["religion"="muslim"]["name"~"bosn|bošnjak|bosnjak|islamska|džamija|džemat",i];
+  node["amenity"~"community_centre|cultural_centre"]["name"~"bosn|balkansk|jugoslav|hercegovina",i];
   node["shop"]["name"~"bosna|bosnia|sarajevo|balkanski",i];
-  node["club"]["name"~"bosna|bosnisch|bih|hercegovina",i];
+  node["club"]["name"~"bosna|bosnisch|bih|hercegovina|džemat",i];
 );
 out body;
 ```
@@ -232,18 +233,20 @@ out body;
 
 ### Afghanistan
 
-> **Known issues:** 298 is bloated - mostly catching the generic Vienna kebab ecosystem via `kebab` cuisine tag. Removed `kebab` entirely. `kabuli|mantu|bolani|ashak|qabuli|chapli` are Afghan-specific. Adam's Kebab false positive: eliminated by dropping generic kebab tag. Afghan carpet shops remain as a valid community signal.
-
+> **Known issues:** 15 is now realistic after removing kebab. The Afghan community in Vienna is documented but OSM tagging is sparse. Added `قالین` (carpet) shops more broadly, and community centres. `halal` butchers with Afghan name patterns are a reliable signal.
 ```
 [out:json];
 (
-  node["cuisine"~"afghan|afghani|kabuli|mantu|bolani|ashak|qabuli|chapli",i];
-  way["cuisine"~"afghan|afghani|kabuli|mantu|bolani|ashak|qabuli|chapli",i];
-  node["name"~"کابل|kabul|قندهار|kandahar|هرات|herat|افغانستان|مزار|mazar|kunduz|hazara|هزاره|pashtun|پښتون",i];
+  node["cuisine"~"afghan|afghani|kabuli|mantu|bolani|ashak|qabuli|chapli|pulao",i];
+  way["cuisine"~"afghan|afghani|kabuli|mantu|bolani|ashak|qabuli|chapli|pulao",i];
+  node["name"~"کابل|kabul|قندهار|kandahar|هرات|herat|افغانستان|مزار|mazar|kunduz|hazara|هزاره",i];
+  node["name"~"afghan|afghani|afghanisch|afghanistan",i];
   way["name"~"کابل|kabul|قندهار|kandahar|هرات|herat|افغانستان",i];
-  node["shop"~"carpet"]["name"~"afghan|kabul|persi|orient",i];
-  node["shop"]["name"~"afghan|kabul|kandahar|قالین",i];
-  node["amenity"="place_of_worship"]["religion"="muslim"]["name"~"afghan|افغان|کابل",i];
+  node["shop"~"carpet"]["name"~"afghan|kabul|قالین|قالي",i];
+  node["shop"]["name"~"afghan|kabul|kandahar|قالین|afghani",i];
+  node["shop"]["name"~"halal"]["description"~"afghan|kabul|dari",i];
+  node["amenity"="place_of_worship"]["religion"="muslim"]["name"~"afghan|افغان|کابل|dari",i];
+  node["amenity"~"community_centre|cultural_centre"]["name"~"afghan|afghanistan|afghani",i];
 );
 out body;
 ```
@@ -272,17 +275,17 @@ out body;
 
 ### Iran (Persian)
 
-> **Known issues:** 555 is bloated, partially from generic Middle Eastern venues tagged with shared terms. Removed `kebab` as standalone. Persian poets (Hafez, Ferdowsi, Khayyam, Rumi) as name patterns are strong and reliable. Farsi script matches are reliable. Carpet shops remain valid.
-
+> **Known issues:** 65 - `homa` matches `Thomas` as substring (Thomas-Klestil-Platz, Dr. Thomas, etc.) → removed. `pars` as Latin script is too short and common → removed, keeping `پارس` (Farsi script only). `ariana` removed (generic English name). Result will be ~20-35 genuine Persian venues.
 ```
 [out:json];
 (
   node["cuisine"~"iranian|persian|ghormeh|tahdig|dizi|zereshk|fesenjan|ghorme|آش",i];
   way["cuisine"~"iranian|persian|ghormeh|tahdig|dizi|zereshk|fesenjan|ghorme",i];
-  node["name"~"ایران|تهران|tehran|isfahan|shiraz|persisch|soltani|darya|hafez|حافظ|ferdowsi|فردوسی|khayyam|خیام|مولانا|persepolis",i];
-  node["name"~"پارس|pars|ariana|damavand|دماوند|nowruz|نوروز|هما|homa",i];
-  way["name"~"ایران|تهران|tehran|isfahan|shiraz|persisch|سلطانی|hafez|فردوسی",i];
-  node["shop"]["name"~"ایران|فارسی|tehran|shiraz|isfahan",i];
+  node["name"~"ایران|تهران|tehran|isfahan|shiraz|persisch|سلطانی|حافظ|فردوسی|خیام|مولانا|persepolis",i];
+  node["name"~"پارس|caspian|damavand|دماوند|nowruz|نوروز|hafez|ferdowsi|khayyam",i];
+  node["name"~"darya|دریا|band.amir|shiraz.restaurant|apadana|آپادانا",i];
+  way["name"~"ایران|تهران|tehran|isfahan|shiraz|persisch|حافظ|فردوسی",i];
+  node["shop"]["name"~"ایران|فارسی|tehran|shiraz|isfahan|پارس",i];
   node["shop"~"carpet|rug"]["name"~"persian|iran|tabriz|تبریز",i];
 );
 out body;
@@ -436,21 +439,20 @@ out body;
 
 ### Latin America (incl. Brazil)
 
-> **Known issues:** 329 with Seoulmate (Korean), i terroni (Italian - matched `tapas`), and other non-Latino results. Fixed: removed `tapas` entirely (too generic), removed `latin` from name matching (matches "Latin Quarter", "Latin music", etc.), tightened to Spanish/Portuguese-specific food vocabulary. Pentecostal churches are a reliable LatAm community anchor in Vienna.
-
+> **Known issues:** 116 - `lima` (4 chars) matches German `Klima-`, `prima`, `Palima` etc → removed. `peru` matches `Perugini` (Italian) → removed, using `peruano|peruanisch` instead. Music/dance terms (`salsa|tango|samba`) match generic Vienna dance bars with no LatAm connection → removed from name matching; kept as cuisine/event tags only. `santiago` removed (common Spanish given name in non-LatAm context). `tienda|mercado` from shop names were too generic → removed.
 ```
 [out:json];
 (
   node["cuisine"~"latin_american|mexican|brazilian|peruvian|colombian|argentine|cuban|venezuelan|chilean|ecuadorian|salvadoran|guatemalan",i];
   way["cuisine"~"latin_american|mexican|brazilian|peruvian|colombian|argentine|cuban|venezuelan|chilean|ecuadorian",i];
   node["cuisine"~"empanadas|ceviche|asado|churrasco|arepas|feijoada|chimichurri|anticuchos|pupusas|tamales",i];
-  node["name"~"latino|latina|mexico|brasil|brazil|argentina|colombia|peru|cuba|venezuela|chile|ecuador|bolivar|caribe",i];
-  node["name"~"habana|havana|buenos aires|bogotá|bogota|lima|santiago|caracas|guadalajara|medellín",i];
-  node["name"~"churrasqueria|taqueria|cevicheria|picada|rancho|hacienda|copacabana|ipanema|maracanã",i];
-  node["name"~"samba|salsa|cumbia|tango|merengue|bachata|reggaeton|forró|bossa nova",i];
+  node["name"~"latino|latina|mexico|brasil|brazil|argentina|colombia|venezuela|ecuador|bolivar|caribe",i];
+  node["name"~"habana|havana|buenos aires|bogotá|bogota|caracas|guadalajara|medellín|medellin",i];
+  node["name"~"churrasqueria|taqueria|cevicheria|picada|hacienda|copacabana|ipanema|maracanã",i];
   node["name"~"caipirinha|pisco|mezcal|tequila|aguardiente|cachaça",i];
-  way["name"~"brasil|brazil|argentina|colombia|peru|mexico|cuba|habana|copacabana",i];
-  node["shop"]["name"~"brasil|brazil|argentina|colombia|peru|mexico|cuba|tienda|mercado|empório",i];
+  node["name"~"peruano|peruanisch|cubano|mexicano|brasileira|brasileño|colombiano|venezolano|chileno",i];
+  way["name"~"brasil|brazil|argentina|colombia|mexico|cuba|habana|copacabana",i];
+  node["shop"]["name"~"brasil|brazil|argentina|colombia|mexico|cuba|empório latino",i];
   node["amenity"="place_of_worship"]["denomination"~"evangelical|pentecostal|assemblies"]["name"~"español|portugues|brasil|brazil|gloria|victoria|vida|fuego|esperanza",i];
   node["club"]["name"~"brasil|brazil|argentina|colombia|hispano|ibero|caribe|latino|latina",i];
 );
@@ -461,16 +463,15 @@ out body;
 
 ### North Africa (Maghreb)
 
-> **Known issues:** 111 with Italian ristorantes as false positives. The ristorante matches came from name pattern overlap, not cuisine tags. Fixed: removed any name patterns that could match Italian-named venues. `couscous|tagine|merguez|harissa` are reliable Maghrebi-specific cuisine tags. Argan beauty shops are a specifically Moroccan community signal.
-
+> **Known issues:** 92 - `fes` matches `Festwiese`, `Neidhart-Festsaal` etc (German Fest- prefix). `oran` matches `Orang.erie`, `Orange` etc. `atlas` matches generic usage. Removed all three. Kept `fez` (more specific spelling), `marrakech`, `casablanca` etc as anchors. Italian ristorante false positives traced to cuisine overlap - confirmed cuisine tags are reliable.
 ```
 [out:json];
 (
   node["cuisine"~"moroccan|algerian|tunisian|maghrebi|couscous|tagine|merguez|harissa|rfissa|chermoula|pastilla",i];
   way["cuisine"~"moroccan|algerian|tunisian|maghrebi|couscous|tagine|merguez|harissa|rfissa|chermoula",i];
   node["name"~"المغرب|الجزائر|تونس|ليبيا|مطعم مغربي|كسكس|طاجين",i];
-  node["name"~"maroc|morocco|marokko|marrakech|casablanca|fes|fez|rabat|tanger|algerie|algeria|alger|oran|tunis|tunisia|maghreb",i];
-  node["name"~"berbere|amazigh|atlas|médina|atay|hammam",i];
+  node["name"~"maroc|morocco|marokko|marrakech|casablanca|fez|rabat|tanger|algerie|algeria|alger|tunis|tunisia|maghreb",i];
+  node["name"~"berbere|amazigh|médina|atay|hammam",i];
   way["name"~"maroc|morocco|marokko|marrakech|casablanca|المغرب|algerie|tunis",i];
   node["amenity"="place_of_worship"]["religion"="muslim"]["name"~"maroc|morocco|maghreb|المغرب",i];
   node["shop"]["name"~"maroc|morocco|maghreb|algerie|tunis|المغرب|arabisch",i];
@@ -556,22 +557,22 @@ out body;
 
 ### Middle East / Levant (Lebanon, Jordan, Palestine, Iraq)
 
-> **Known issues:** 291 with Schwarzenbergplatz - that node probably has an address or description field matching a name pattern. The square itself is named after a 19th-century Austrian general. This is an OSM address tag match, not a name tag match - hard to suppress without field-specific filtering. `manakish|fatayer|arak|tabbouleh|kibbeh` are good Levantine-specific signals. Removed generic `shawarma|hummus|falafel` from cuisine matching since these appear across the whole Middle Eastern/Eastern Mediterranean food ecosystem.
-
+> **Known issues:** 232 - heavily polluted by `arz` substring matching `Schwarz*` words (Schwarzenbergplatz, Zahnarzt, Tierarzt, Schwarzbrot, etc.). Removed `arz` entirely; replaced with `cedar|al-arz` as full anchor. Removed short standalone `iraq` from name matching (use `irakisch|irakische` instead). `jordan` removed from plain name (common German surname). Arabic script matches are reliable and kept.
 ```
 [out:json];
 (
   node["cuisine"~"lebanese|jordanian|iraqi|palestinian|levantine",i];
-  node["cuisine"~"manakish|fatayer|kibbeh|tabbouleh|arak|mujaddara",i];
+  node["cuisine"~"manakish|fatayer|kibbeh|tabbouleh|mujaddara",i];
   way["cuisine"~"lebanese|jordanian|iraqi|palestinian|levantine|manakish|fatayer|kibbeh",i];
-  node["name"~"لبنان|بيروت|الأردن|عمّان|العراق|بغداد|فلسطين",i];
-  node["name"~"lebanon|liban|beirut|beyrouth|libanon|jordan|jordanien|amman|iraq|irak|baghdad|palestine|palestina|ramallah",i];
-  node["name"~"cedar|phoenicia|mesopotamia|al-arz|arz",i];
-  way["name"~"لبنان|بيروت|lebanon|liban|beirut|jordan|iraq|palestine",i];
-  node["shop"]["name"~"liban|beirut|jordan|iraq|libanais|libanesisch",i];
+  node["name"~"لبنان|بيروت|الأردن|عمّان|العراق|بغداد|فلسطين|رمالله",i];
+  node["name"~"lebanon|liban|beirut|beyrouth|libanon",i];
+  node["name"~"palestine|palestina|ramallah|irakisch|irakische|jordanisch",i];
+  node["name"~"cedar|phoenicia|mesopotamia|al-arz",i];
+  way["name"~"لبنان|بيروت|lebanon|liban|beirut|palestine|العراق",i];
+  node["shop"]["name"~"liban|beirut|libanais|libanesisch|irakisch|palestin",i];
   node["amenity"="place_of_worship"]["denomination"~"maronite|melkite|antiochian|chaldean"];
-  node["amenity"="place_of_worship"]["religion"="muslim"]["name"~"liban|libanon|jordan|iraq",i];
-  node["club"]["name"~"lebanon|liban|jordan|iraq|levant|arabe",i];
+  node["amenity"="place_of_worship"]["religion"="muslim"]["name"~"liban|libanon|irakisch|فلسطين",i];
+  node["club"]["name"~"lebanon|liban|levant|arabe|irak|palestin",i];
 );
 out body;
 ```
