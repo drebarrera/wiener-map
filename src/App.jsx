@@ -1192,10 +1192,20 @@ export default function App() {
     }
     if (circles.length === 0) return []
     return savedPins.filter(pin => {
+      // Apply active metadata filters
+      const passesFilter = pinFilters.every(f => {
+        if (!f.key) return true
+        if (!pin.metadata) return false
+        const val = pin.metadata[f.key]
+        if (val == null) return false
+        if (!f.value) return true
+        return String(val).toLowerCase().includes(f.value.toLowerCase())
+      })
+      if (!passesFilter) return false
       const pt = turf.point(pin.coords)
       return circles.some(c => turf.booleanPointInPolygon(pt, c))
     })
-  }, [stopResults, savedPins, timeBudget])
+  }, [stopResults, savedPins, timeBudget, pinFilters])
 
   const pinsInRangeByColor = useMemo(() => {
     const counts = {}
