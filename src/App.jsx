@@ -229,7 +229,9 @@ function DistrictPanel({ sentiment, onChange, onSelectAll, onClearAll }) {
     <>
       {(onSelectAll || onClearAll) && (
         <div className="dp-selectall-row">
+          <span className="dp-selectall-spacer"/>
           {onSelectAll && <button className="dp-selectall-btn dp-selectall-btn--plus" title="Select all" onClick={onSelectAll}>+</button>}
+          <span className="dp-selectall-spacer"/>
           {onClearAll  && <button className="dp-selectall-btn dp-selectall-btn--minus" title="Deselect all" onClick={onClearAll}>-</button>}
         </div>
       )}
@@ -1454,7 +1456,7 @@ export default function App() {
                           pins.forEach(pin => handleOverpassSave(pin, saveAllColor))
                           setShowSaveAllPicker(false)
                         }}>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="11px" width="11px" fill="currentColor"><path d="M9.55,18.45L3.4,12.3l1.89-1.89l4.26,4.26l9.16-9.16L20.6,7.4L9.55,18.45Z"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="11px" width="11px" fill="#4ade80"><path d="M9.55,18.45L3.4,12.3l1.89-1.89l4.26,4.26l9.16-9.16L20.6,7.4L9.55,18.45Z"/></svg>
                         Save All
                       </button>
                     </div>
@@ -1463,7 +1465,7 @@ export default function App() {
                         const pins = [...(activeSet?.pins || [])]
                         pins.forEach(pin => handleOverpassDelete(pin.id))
                       }}>
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="11px" width="11px" fill="currentColor"><path d="M6.4,19.45L4.55,17.6l5.6-5.6L4.55,6.4L6.4,4.55l5.6,5.6l5.6-5.6L19.45,6.4L13.85,12l5.6,5.6L17.6,19.45L12,13.85l-5.6,5.6Z"/></svg>
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="11px" width="11px" fill="#f87171"><path d="M6.4,19.45L4.55,17.6l5.6-5.6L4.55,6.4L6.4,4.55l5.6,5.6l5.6-5.6L19.45,6.4L13.85,12l5.6,5.6L17.6,19.45L12,13.85l-5.6,5.6Z"/></svg>
                       Clear All
                     </button>
                   </div>
@@ -1646,7 +1648,9 @@ export default function App() {
                   <div className="op-callout-divider"/>
                   <div className="op-callout-panel-label">Override districts for this query only:</div>
                   <div className="dp-selectall-row">
+                    <span className="dp-selectall-spacer"/>
                     <button className="dp-selectall-btn dp-selectall-btn--plus" title="Select all" onClick={() => setLightboxSentiment(Object.fromEntries(Object.keys(DISTRICT_NAMES).map(k => [k, 1])))}>+</button>
+                    <span className="dp-selectall-spacer"/>
                     <button className="dp-selectall-btn dp-selectall-btn--minus" title="Deselect all" onClick={() => setLightboxSentiment(Object.fromEntries(Object.keys(DISTRICT_NAMES).map(k => [k, 0])))}>-</button>
                   </div>
                   <div className="op-district-mini">
