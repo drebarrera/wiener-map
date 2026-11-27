@@ -617,3 +617,30 @@ out body;
 | West Africa | 44 | ~35-40 | Added Korean/East Asian exclusion logic |
 | Slovakia | 71 | ~5-15 | Removed `martin` as name pattern |
 | C. Asia | 22 | ~5-10 | Removed `orient` from name matching |
+
+---
+
+### Western Balkans (combined: Serbia, Bosnia, Croatia, Slovenia, Montenegro, Kosovo, Albania, North Macedonia)
+
+> **Known issues:** Combined query to capture the full ex-Yugoslav + Albanian diaspora in one pass. Excludes Turkey and Greece (covered separately or not at all). Serbian Orthodox and Bosniak mosque tags are reliable anchors. `šljivovica|rakija` are pan-Balkan spirits that often appear on venue signage. Kosovo Albanian community represented via Albanian-language terms (`shqip|shqipëri|kosovë|prishtina`). Slovenia included via Ljubljana/Triglav/Planica cultural markers (Austrian neighbour, smaller community but present). Montenegro via `crna gora|nikšić|podgorica`. False positive risk: `jadran` could match Italian Adriatic context — mitigated by pairing with other Balkan terms.
+
+```
+[out:json];
+(
+  node["cuisine"~"serbian|bosnian|bosanski|croatian|dalmatian|macedonian|albanian|slovenian|cevapcici|ćevapčići|pljeskavica|burek|somun|begova|peka|strukli|tavče gravče|tavche gravche",i];
+  way["cuisine"~"serbian|bosnian|bosanski|croatian|dalmatian|macedonian|albanian|cevapcici|ćevapčići|pljeskavica|burek|somun|peka|strukli",i];
+  node["name"~"beograd|belgrade|srbija|srpska|vojvodina|bosna|sarajevo|mostar|hercegovina|hrvatska|zagreb|split|dubrovnik|dalmacija|makedonija|skopje|ohrid",i];
+  node["name"~"ljubljana|triglav|planica|slovenija|slovenisch|crna gora|nikšić|podgorica|montenegrin|shqipëri|shqip|kosovë|prishtina|tirana|albanien|albanisch",i];
+  way["name"~"beograd|srbija|bosna|sarajevo|hrvatska|zagreb|makedonija|skopje|ljubljana|slovenija|crna gora|tirana",i];
+  node["name"~"ćevabdžinica|buregdžinica|aščinica|bosanska|rakija|šljivovica|balkanski|balkanska|jugoslav|kroatisch|kroat",i];
+  node["name"~"дрина|vojvodina|kalemegdan|jadransko|jadran|dalmacija|slavonija",i];
+  node["amenity"="place_of_worship"]["denomination"="serbian_orthodox"];
+  node["amenity"="place_of_worship"]["denomination"="bulgarian_orthodox"];
+  node["amenity"="place_of_worship"]["religion"="muslim"]["name"~"bosn|bošnjak|bosnjak|islamska|džamija|džemat|shqip|kosovar|arbnor",i];
+  node["amenity"="place_of_worship"]["denomination"~"roman_catholic"]["name"~"kroat|croat|hrvatska|slovenisch|sloven",i];
+  node["amenity"~"community_centre|cultural_centre"]["name"~"srpsk|srbij|bosn|balkansk|jugoslav|hercegovina|kroat|croat|makedon|slovenij|shqip|albanisch",i];
+  node["club"]["name"~"srpsk|srbij|bosna|bosnisch|jugoslav|drina|vojvodin|hrvatska|kroat|jadran|dalmacija|makedon|vardar|slovenij|triglav|crna gora|shqip|kosovar",i];
+  node["shop"]["name"~"bosna|sarajevo|balkanski|srpska|hrvatska|dalmacija|mesnica",i];
+);
+out body;
+```
