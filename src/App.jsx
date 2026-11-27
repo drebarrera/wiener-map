@@ -450,6 +450,7 @@ export default function App() {
   const overpassLastSentimentRef = useRef(null)  // persists lightbox district sentiment across cycles on error
   const [lightboxSentiment, setLightboxSentiment] = useState(DEFAULT_SENTIMENT)
   const [overpassLegendOpen, setOverpassLegendOpen] = useState(false)
+  const [pinFilters, setPinFilters] = useState([]) // [{key, value}]
 
   // Show only markers belonging to the active query set
   useEffect(() => {
@@ -1359,8 +1360,47 @@ export default function App() {
                 &#128205; Saved pins
                 <InfoTip text={TOOLTIPS.savedPins} />
               </div>
+              {(() => {
+                const metaKeys = [...new Set(savedPins.flatMap(p => p.metadata ? Object.keys(p.metadata) : []))].sort()
+                const metaValues = key => [...new Set(savedPins.flatMap(p => p.metadata && p.metadata[key] != null ? [String(p.metadata[key])] : []))].sort()
+                return metaKeys.length > 0 ? (
+                  <div className="pin-filter-section">
+                    <div className="pin-filter-header">
+                      <span className="pin-filter-title">Filter by</span>
+                      {pinFilters.length > 0 && (
+                        <button className="pin-filter-clear-all" onClick={() => setPinFilters([])}>clear all</button>
+                      )}
+                    </div>
+                    {pinFilters.map((f, fi) => (
+                      <div key={fi} className="pin-filter-row">
+                        <select className="pin-filter-select" value={f.key}
+                          onChange={e => setPinFilters(prev => prev.map((x, i) => i === fi ? {key: e.target.value, value: ''} : x))}>
+                          <option value="">— key —</option>
+                          {metaKeys.map(k => <option key={k} value={k}>{k}</option>)}
+                        </select>
+                        {f.key && (
+                          <select className="pin-filter-select" value={f.value}
+                            onChange={e => setPinFilters(prev => prev.map((x, i) => i === fi ? {...x, value: e.target.value} : x))}>
+                            <option value="">— any —</option>
+                            {metaValues(f.key).map(v => <option key={v} value={v}>{v}</option>)}
+                          </select>
+                        )}
+                        <button className="pin-filter-remove" onClick={() => setPinFilters(prev => prev.filter((_, i) => i !== fi))}>✕</button>
+                      </div>
+                    ))}
+                    <button className="pin-filter-add" onClick={() => setPinFilters(prev => [...prev, {key: '', value: ''}])}>+ Add filter</button>
+                  </div>
+                ) : null
+              })()}
               <div className="saved-pins-list">
-                {savedPins.map(pin => {
+                {savedPins.filter(pin => pinFilters.every(f => {
+                  if (!f.key) return true
+                  if (!pin.metadata) return false
+                  const val = pin.metadata[f.key]
+                  if (val == null) return false
+                  if (!f.value) return true
+                  return String(val) === f.value
+                })).map(pin => {
                   const c = PIN_COLORS.find(x => x.id === pin.colorId) || PIN_COLORS[0]
                   const isExpanded = expandedPinId === pin.id
                   return (
