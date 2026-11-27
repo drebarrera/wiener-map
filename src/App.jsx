@@ -472,7 +472,7 @@ export default function App() {
         const val = pin.metadata[f.key]
         if (val == null) return false
         if (!f.value) return true
-        return String(val) === f.value
+        return String(val).toLowerCase().includes(f.value.toLowerCase())
       })
       if (!pin.marker) return
       if (visible) {
@@ -1382,7 +1382,7 @@ export default function App() {
               </div>
               {(() => {
                 const metaKeys = [...new Set(savedPins.flatMap(p => p.metadata ? Object.keys(p.metadata) : []))].sort()
-                const metaValues = key => [...new Set(savedPins.flatMap(p => p.metadata && p.metadata[key] != null ? [String(p.metadata[key])] : []))].sort()
+                const metaValues = key => [...new Set(savedPins.flatMap(p => p.metadata && p.metadata[key] != null && p.metadata[key] !== '' ? [String(p.metadata[key])] : []))].sort()
                 return metaKeys.length > 0 ? (
                   <div className="pin-filter-section">
                     <div className="pin-filter-header">
@@ -1419,7 +1419,7 @@ export default function App() {
                   const val = pin.metadata[f.key]
                   if (val == null) return false
                   if (!f.value) return true
-                  return String(val) === f.value
+                  return String(val).toLowerCase().includes(f.value.toLowerCase())
                 })).map(pin => {
                   const c = PIN_COLORS.find(x => x.id === pin.colorId) || PIN_COLORS[0]
                   const isExpanded = expandedPinId === pin.id
