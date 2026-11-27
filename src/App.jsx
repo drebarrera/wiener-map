@@ -430,6 +430,8 @@ export default function App() {
   const [sentiment, setSentiment] = useState(DEFAULT_SENTIMENT)
   const [showDistricts, setShowDistricts] = useState(false)
   const [savedPins, setSavedPins] = useState([])
+  const savedPinsRef = useRef([])
+  useEffect(() => { savedPinsRef.current = savedPins }, [savedPins])
   const [pendingPoi, setPendingPoi] = useState(null)
   const [expandedPinId, setExpandedPinId] = useState(null)
   const [lightbox, setLightbox] = useState(null)
@@ -462,6 +464,28 @@ export default function App() {
       }
     })
   }, [activeQueryIdx])
+
+  // Backfill markers for pins imported before map was ready (marker === null)
+  useEffect(() => {
+    if (!mapReady) return
+    const markerless = savedPinsRef.current.filter(p => !p.marker)
+    if (markerless.length === 0) return
+    setSavedPins(prev => prev.map(pin => {
+      if (pin.marker) return pin
+      const c = PIN_COLORS.find(x => x.id === pin.colorId) || PIN_COLORS[0]
+      const el = makePinEl(c.fill, c.stroke, 'saved-pin')
+      const id = pin.id
+      el.addEventListener('click', () => {
+        setSavedPins(current => {
+          const p = current.find(p => p.id === id)
+          if (p?.link) window.open(p.link.startsWith('http') ? p.link : 'https://' + p.link, '_blank')
+          return current
+        })
+      })
+      const marker = new mapboxgl.Marker({ element: el, anchor: 'bottom' }).setLngLat(pin.coords).addTo(map.current)
+      return { ...pin, marker }
+    }))
+  }, [mapReady])
 
   // Show/hide saved pin markers based on active pinFilters
   useEffect(() => {
