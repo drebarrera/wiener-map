@@ -225,14 +225,45 @@ function GeoSearch({ placeholder, icon, iconColor, onSelect, onClear, onRegister
 
 // ── District checkboxes ───────────────────────────────────────────────────────
 function DistrictPanel({ sentiment, onChange, onSelectAll, onClearAll }) {
+  const keys = Object.keys(DISTRICT_NAMES)
+  const allPlus  = onSelectAll && keys.every(k => (sentiment[k] ?? 0) === 1)
+  const allMinus = onClearAll  && keys.every(k => (sentiment[k] ?? 0) === -1)
+
+  const handleSelectAll = () => {
+    if (allPlus) {
+      // already all-on → toggle off (clear to 0)
+      onSelectAll && onChange && keys.forEach(k => onChange(k, 0))
+    } else {
+      onSelectAll()
+    }
+  }
+  const handleClearAll = () => {
+    if (allMinus) {
+      // already all-on → toggle off (clear to 0)
+      onClearAll && onChange && keys.forEach(k => onChange(k, 0))
+    } else {
+      onClearAll()
+    }
+  }
+
   return (
     <>
       {(onSelectAll || onClearAll) && (
         <div className="dp-selectall-row">
           <span className="dp-selectall-spacer"/>
-          {onSelectAll && <button className="dp-selectall-btn dp-selectall-btn--plus" title="Select all" onClick={onSelectAll}>+</button>}
+          {onSelectAll && (
+            <button
+              className={'dp-selectall-btn dp-selectall-btn--plus' + (allPlus ? ' active' : '')}
+              title={allPlus ? 'Deselect all (+)' : 'Select all (+)'}
+              onClick={handleSelectAll}>+</button>
+          )}
           <span className="dp-selectall-spacer"/>
-          {onClearAll  && <button className="dp-selectall-btn dp-selectall-btn--minus" title="Deselect all" onClick={onClearAll}>-</button>}
+          {onClearAll && (
+            <button
+              className={'dp-selectall-btn dp-selectall-btn--minus' + (allMinus ? ' active' : '')}
+              title={allMinus ? 'Deselect all (-)' : 'Select all (-)'}
+              onClick={handleClearAll}>-</button>
+          )}
         </div>
       )}
       <div className="dp-grid">
@@ -1657,12 +1688,25 @@ export default function App() {
                   </div>
                   <div className="op-callout-divider"/>
                   <div className="op-callout-panel-label">Override districts for this query only:</div>
-                  <div className="dp-selectall-row">
-                    <span className="dp-selectall-spacer"/>
-                    <button className="dp-selectall-btn dp-selectall-btn--plus" title="Select all" onClick={() => setLightboxSentiment(Object.fromEntries(Object.keys(DISTRICT_NAMES).map(k => [k, 1])))}>+</button>
-                    <span className="dp-selectall-spacer"/>
-                    <button className="dp-selectall-btn dp-selectall-btn--minus" title="Deselect all" onClick={() => setLightboxSentiment(Object.fromEntries(Object.keys(DISTRICT_NAMES).map(k => [k, -1])))}>-</button>
-                  </div>
+                  {(() => {
+                    const lbKeys = Object.keys(DISTRICT_NAMES)
+                    const lbAllPlus  = lbKeys.every(k => (lightboxSentiment[k] ?? 0) === 1)
+                    const lbAllMinus = lbKeys.every(k => (lightboxSentiment[k] ?? 0) === -1)
+                    return (
+                      <div className="dp-selectall-row">
+                        <span className="dp-selectall-spacer"/>
+                        <button
+                          className={'dp-selectall-btn dp-selectall-btn--plus' + (lbAllPlus ? ' active' : '')}
+                          title={lbAllPlus ? 'Deselect all (+)' : 'Select all (+)'}
+                          onClick={() => setLightboxSentiment(Object.fromEntries(lbKeys.map(k => [k, lbAllPlus ? 0 : 1])))}>+</button>
+                        <span className="dp-selectall-spacer"/>
+                        <button
+                          className={'dp-selectall-btn dp-selectall-btn--minus' + (lbAllMinus ? ' active' : '')}
+                          title={lbAllMinus ? 'Deselect all (-)' : 'Select all (-)'}
+                          onClick={() => setLightboxSentiment(Object.fromEntries(lbKeys.map(k => [k, lbAllMinus ? 0 : -1])))}>-</button>
+                      </div>
+                    )
+                  })()}
                   <div className="op-district-mini">
                     {Object.entries(DISTRICT_NAMES).map(([num, name]) => {
                       const val = lightboxSentiment[num] ?? 0
