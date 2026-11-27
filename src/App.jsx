@@ -1551,7 +1551,7 @@ export default function App() {
                 sentiment={sentiment}
                 onChange={(num,val) => setSentiment(p => ({...p,[num]:val}))}
                 onSelectAll={() => setSentiment(Object.fromEntries(Object.keys(DISTRICT_NAMES).map(k => [k, 1])))}
-                onClearAll={() => setSentiment(Object.fromEntries(Object.keys(DISTRICT_NAMES).map(k => [k, 0])))}
+                onClearAll={() => setSentiment(Object.fromEntries(Object.keys(DISTRICT_NAMES).map(k => [k, -1])))}
               />
             )}
           </div>
@@ -1661,7 +1661,7 @@ export default function App() {
                     <span className="dp-selectall-spacer"/>
                     <button className="dp-selectall-btn dp-selectall-btn--plus" title="Select all" onClick={() => setLightboxSentiment(Object.fromEntries(Object.keys(DISTRICT_NAMES).map(k => [k, 1])))}>+</button>
                     <span className="dp-selectall-spacer"/>
-                    <button className="dp-selectall-btn dp-selectall-btn--minus" title="Deselect all" onClick={() => setLightboxSentiment(Object.fromEntries(Object.keys(DISTRICT_NAMES).map(k => [k, 0])))}>-</button>
+                    <button className="dp-selectall-btn dp-selectall-btn--minus" title="Deselect all" onClick={() => setLightboxSentiment(Object.fromEntries(Object.keys(DISTRICT_NAMES).map(k => [k, -1])))}>-</button>
                   </div>
                   <div className="op-district-mini">
                     {Object.entries(DISTRICT_NAMES).map(([num, name]) => {
