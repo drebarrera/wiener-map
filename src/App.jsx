@@ -274,6 +274,7 @@ function WelcomeLightbox({ onClose, onStart, helpOnly, initialDest, initialBudge
           <li><strong style={{color:'#cbd5e1'}}>Event dispersal</strong> - approximate the zone attendees re-enter as they leave a venue at a given time</li>
           <li><strong style={{color:'#cbd5e1'}}>Transmission spread</strong> - trace a plausible dispersal radius from a known patient-zero origin</li>
           <li><strong style={{color:'#cbd5e1'}}>15-minute city analysis</strong> - set any residential address as origin and see which destinations fall within a self-sufficient neighbourhood radius by transit and foot</li>
+          <li><strong style={{color:'#cbd5e1'}}>OSM Overpass search</strong> - select districts and run an Overpass QL query to plot OpenStreetMap points of interest (restaurants, shops, places of worship, clubs) as markers on the map</li>
         </ul>
 
         {!helpOnly && !importMode && (
@@ -354,6 +355,10 @@ function WelcomeLightbox({ onClose, onStart, helpOnly, initialDest, initialBudge
               <div className="help-section">
                 <div className="help-section-title">&#128190; Export / Import</div>
                 <p>Export saves your pins and district preferences as JSON you can paste back into any future session.</p>
+              </div>
+              <div className="help-section">
+                <div className="help-section-title">&#128269; OSM Overpass Search</div>
+                <p>Select one or more districts and enter an <a href="https://overpass-turbo.eu" target="_blank" rel="noopener noreferrer" style={{color:'#60a5fa'}}>Overpass QL</a> query to fetch OpenStreetMap points of interest within those district boundaries. Results are plotted as markers on the map. Use the included query file for curated searches by community and cuisine.</p>
               </div>
             </div>
             <div className="lightbox-actions">
