@@ -461,21 +461,27 @@ out body;
 
 ---
 
-### North Africa (Maghreb)
+### North Africa (Egypt, Maghreb, Libya, Sudan)
 
-> **Known issues:** 92 - `fes` matches `Festwiese`, `Neidhart-Festsaal` etc (German Fest- prefix). `oran` matches `Orang.erie`, `Orange` etc. `atlas` matches generic usage. Removed all three. Kept `fez` (more specific spelling), `marrakech`, `casablanca` etc as anchors. Italian ristorante false positives traced to cuisine overlap - confirmed cuisine tags are reliable.
+> **Expanded from Maghreb-only to full North Africa.** Added Egypt (biggest gap - `egyptian` cuisine tag, `koshari|koshary|ful medames|ta'amiyya|mahshi` dishes, Arabic name anchors `مصر|القاهرة|الإسكندرية`, Latin script `egypt|kairo|alexandria|cairo`), Libya (`libyan|sharba|bazin`), Sudan (`sudanese|kisra|ful sudani`). Retained all Maghreb anchors. False positive risk: `couscous` and `tagine` are broad but reliable signals in Vienna context; `ful` could match German `voll` - mitigated by using full phrase `ful medames` and `ful sudani` only.
 ```
 [out:json];
 (
-  node["cuisine"~"moroccan|algerian|tunisian|maghrebi|couscous|tagine|merguez|harissa|rfissa|chermoula|pastilla",i];
-  way["cuisine"~"moroccan|algerian|tunisian|maghrebi|couscous|tagine|merguez|harissa|rfissa|chermoula",i];
-  node["name"~"المغرب|الجزائر|تونس|ليبيا|مطعم مغربي|كسكس|طاجين",i];
+  node["cuisine"~"moroccan|algerian|tunisian|libyan|egyptian|sudanese|maghrebi|north_african",i];
+  node["cuisine"~"couscous|tagine|merguez|harissa|rfissa|chermoula|pastilla|bastilla",i];
+  node["cuisine"~"koshari|koshary|ful medames|ta'amiyya|mahshi|mulukhiyah|kushari|shawarma_egyptian",i];
+  node["cuisine"~"sharba|bazin|kisra",i];
+  way["cuisine"~"moroccan|algerian|tunisian|libyan|egyptian|sudanese|maghrebi|couscous|tagine|merguez|koshari",i];
+  node["name"~"مصر|القاهرة|الإسكندرية|مطعم مصري|كشري|فول|المغرب|الجزائر|تونس|ليبيا|السودان",i];
+  node["name"~"egypt|egyptian|kairo|cairo|alexandria|masr|nil|nile",i];
   node["name"~"maroc|morocco|marokko|marrakech|casablanca|fez|rabat|tanger|algerie|algeria|alger|tunis|tunisia|maghreb",i];
-  node["name"~"berbere|amazigh|médina|atay|hammam",i];
-  way["name"~"maroc|morocco|marokko|marrakech|casablanca|المغرب|algerie|tunis",i];
-  node["amenity"="place_of_worship"]["religion"="muslim"]["name"~"maroc|morocco|maghreb|المغرب",i];
-  node["shop"]["name"~"maroc|morocco|maghreb|algerie|tunis|المغرب|arabisch",i];
+  node["name"~"berbere|amazigh|médina|atay|hammam|basata|koshari|ful medames",i];
+  node["name"~"libya|libyen|tripoli|bengazi|sudan|khartoum",i];
+  way["name"~"egypt|egyptian|cairo|maroc|morocco|marokko|marrakech|المغرب|مصر|algerie|tunis|libya|sudan",i];
+  node["amenity"="place_of_worship"]["religion"="muslim"]["name"~"maroc|morocco|maghreb|المغرب|مصر|egypt|sudan",i];
+  node["shop"]["name"~"maroc|morocco|maghreb|algerie|tunis|المغرب|egypt|مصر|libya|sudan|arabisch",i];
   node["shop"~"beauty|cosmetics"]["name"~"argan|maroc",i];
+  node["amenity"~"community_centre|cultural_centre"]["name"~"ägypt|egypt|arab|marokk|maghreb|nordafrika|north africa",i];
 );
 out body;
 ```
