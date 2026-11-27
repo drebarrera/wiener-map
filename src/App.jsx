@@ -759,7 +759,7 @@ export default function App() {
 
   const handleExport = useCallback(() => {
     const data = {
-      savedPins: savedPins.map(({ id, coords, label, name, colorId, link, osmTags, osmType, osmId }) => ({ id, coords, label, name, colorId, link: link || '', ...(osmTags ? { osmTags, osmType, osmId } : {}) })),
+      savedPins: savedPins.map(({ id, coords, label, name, colorId, link, metadata, osmType, osmId }) => ({ id, coords, label, name, colorId, link: link || '', ...(metadata ? { metadata, osmType, osmId } : {}) })),
       sentiment,
     }
     setLightbox({ mode: 'export', text: JSON.stringify(data, null, 2) })
@@ -1136,7 +1136,7 @@ export default function App() {
     const marker = new mapboxgl.Marker({ element: el, anchor: 'bottom' })
       .setLngLat(opPin.coords)
       .addTo(map.current)
-    setSavedPins(prev => [...prev, { id, coords: opPin.coords, label: opPin.name, name: opPin.name, colorId, link: '', marker, osmTags: opPin.tags, osmType: opPin.osmType, osmId: opPin.osmId }])
+    setSavedPins(prev => [...prev, { id, coords: opPin.coords, label: opPin.name, name: opPin.name, colorId, link: '', marker, metadata: opPin.tags, osmType: opPin.osmType, osmId: opPin.osmId }])
     setOverpassQuerySets(prev => prev.map((qs, i) => i === activeQueryIdx ? { ...qs, pins: qs.pins.filter(p => p.id !== opPin.id) } : qs))
     setOverpassColorPickId(null)
     if (expand) setExpandedPinId(id)
@@ -1371,7 +1371,7 @@ export default function App() {
                           onClick={() => map.current?.flyTo({ center:pin.coords, zoom:15, duration:500 })}>
                           {pin.name || pin.label.split(',')[0]}
                         </span>
-                        {pin.osmTags && (
+                        {pin.metadata && (
                           <button className="pin-data-btn" title="View OSM data"
                             onClick={() => setSavedOsmTooltipId(savedOsmTooltipId === pin.id ? null : pin.id)}>
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M6,13.86h8v-2H6v2Zm0-3H18v-2H6v2Zm0-3H18v-2H6v2Zm6,14.62L9.11,18.21H4.17q-1.11,0-1.88-0.77T1.52,15.56V4.17q0-1.11 0.77-1.88T4.17,1.52H19.83q1.11,0 1.88,0.77t0.77,1.88V15.56q0,1.11-0.77,1.88t-1.88,0.77H14.87L12,22.48Zm0-4.74l1.47-2.16h6.37V4.16H4.16V15.58h6.37L12,17.74Zm0-7.88Z"/></svg>
@@ -1390,12 +1390,12 @@ export default function App() {
                           {isExpanded ? '▼' : '▶'}
                         </button>
                       </div>
-                      {savedOsmTooltipId === pin.id && pin.osmTags && (
+                      {savedOsmTooltipId === pin.id && pin.metadata && (
                         <div className="overpass-data-box">
                           <div className="overpass-data-title">OSM {pin.osmType} · <a href={`https://www.openstreetmap.org/${pin.osmType}/${pin.osmId}`} target="_blank" rel="noopener noreferrer" style={{color:'#60a5fa',fontSize:'10px'}}>view &#8599;</a></div>
-                          {Object.entries(pin.osmTags).length === 0
+                          {Object.entries(pin.metadata).length === 0
                             ? <div style={{color:'#475569',fontSize:'10px'}}>No tags</div>
-                            : Object.entries(pin.osmTags).map(([k,v]) => (
+                            : Object.entries(pin.metadata).map(([k,v]) => (
                                 <div key={k} className="overpass-tag-row">
                                   <span className="overpass-tag-key">{k}</span>
                                   <span className="overpass-tag-val">{v}</span>
