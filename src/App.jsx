@@ -224,9 +224,16 @@ function GeoSearch({ placeholder, icon, iconColor, onSelect, onClear, onRegister
 }
 
 // ── District checkboxes ───────────────────────────────────────────────────────
-function DistrictPanel({ sentiment, onChange }) {
+function DistrictPanel({ sentiment, onChange, onSelectAll, onClearAll }) {
   return (
-    <div className="dp-grid">
+    <>
+      {(onSelectAll || onClearAll) && (
+        <div className="dp-selectall-row">
+          {onSelectAll && <button className="dp-selectall-btn dp-selectall-btn--plus" title="Select all" onClick={onSelectAll}>+</button>}
+          {onClearAll  && <button className="dp-selectall-btn dp-selectall-btn--minus" title="Deselect all" onClick={onClearAll}>-</button>}
+        </div>
+      )}
+      <div className="dp-grid">
       {Object.entries(DISTRICT_NAMES).map(([num, name]) => {
         const val = sentiment[num] ?? 0
         return (
@@ -243,6 +250,7 @@ function DistrictPanel({ sentiment, onChange }) {
         )
       })}
     </div>
+    </>
   )
 }
 
@@ -402,6 +410,8 @@ export default function App() {
   const [overpassTooltipId, setOverpassTooltipId] = useState(null)
   const [savedOsmTooltipId, setSavedOsmTooltipId] = useState(null)
   const [overpassColorPickId, setOverpassColorPickId] = useState(null)
+  const [saveAllColor, setSaveAllColor] = useState(PIN_COLORS[0].id)
+  const [showSaveAllPicker, setShowSaveAllPicker] = useState(false)
   const overpassLastQueryRef = useRef('')  // persists failed query across lightbox cycles
   const overpassLastErrorRef = useRef(null)  // persists last error message across lightbox cycles
   const overpassLastSentimentRef = useRef(null)  // persists lightbox district sentiment across cycles on error
@@ -1415,6 +1425,47 @@ export default function App() {
                     ))}
                   </select>
                 )}
+                {(activeSet?.pins?.length ?? 0) > 0 && (
+                  <div className="osm-saveall-row">
+                    <div className="osm-saveall-left">
+                      <div className="osm-color-swatch-btn-wrap">
+                        <button
+                          className="osm-color-swatch-btn"
+                          style={{ background: (PIN_COLORS.find(c => c.id === saveAllColor) || PIN_COLORS[0]).fill }}
+                          title="Pick color"
+                          onClick={() => setShowSaveAllPicker(v => !v)}
+                        />
+                        {showSaveAllPicker && (
+                          <div className="osm-color-palette-tooltip">
+                            {PIN_COLORS.map(col => (
+                              <button key={col.id}
+                                className={`color-swatch${saveAllColor === col.id ? ' selected' : ''}`}
+                                style={{ background: col.fill, borderColor: saveAllColor === col.id ? '#fff' : col.fill }}
+                                title={col.label}
+                                onClick={() => { setSaveAllColor(col.id); setShowSaveAllPicker(false) }}
+                              />
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                      <button className="osm-saveall-btn osm-saveall-btn--save" title="Save all results"
+                        onClick={() => {
+                          const pins = [...(activeSet?.pins || [])]
+                          pins.forEach(pin => handleOverpassSave(pin, saveAllColor))
+                          setShowSaveAllPicker(false)
+                        }}>
+                        <span style={{color:'#4ade80'}}>&#10003;</span> Save All
+                      </button>
+                    </div>
+                    <button className="osm-saveall-btn osm-saveall-btn--clear" title="Clear all results"
+                      onClick={() => {
+                        const pins = [...(activeSet?.pins || [])]
+                        pins.forEach(pin => handleOverpassDelete(pin.id))
+                      }}>
+                      <span style={{color:'#f87171'}}>&#10007;</span> Clear All
+                    </button>
+                  </div>
+                )}
                 <div className="saved-pins-list">
                   {(activeSet?.pins || []).map(pin => {
                     const isTooltipOpen = overpassTooltipId === pin.id
@@ -1482,7 +1533,12 @@ export default function App() {
               Districts {showDistricts ? '▼' : '▶'}
             </button>
             {showDistricts && (
-              <DistrictPanel sentiment={sentiment} onChange={(num,val) => setSentiment(p => ({...p,[num]:val}))} />
+              <DistrictPanel
+                sentiment={sentiment}
+                onChange={(num,val) => setSentiment(p => ({...p,[num]:val}))}
+                onSelectAll={() => setSentiment(Object.fromEntries(Object.keys(DISTRICT_NAMES).map(k => [k, 1])))}
+                onClearAll={() => setSentiment(Object.fromEntries(Object.keys(DISTRICT_NAMES).map(k => [k, 0])))}
+              />
             )}
           </div>
         </div>
@@ -1587,6 +1643,10 @@ export default function App() {
                   </div>
                   <div className="op-callout-divider"/>
                   <div className="op-callout-panel-label">Override districts for this query only:</div>
+                  <div className="dp-selectall-row">
+                    <button className="dp-selectall-btn dp-selectall-btn--plus" title="Select all" onClick={() => setLightboxSentiment(Object.fromEntries(Object.keys(DISTRICT_NAMES).map(k => [k, 1])))}>+</button>
+                    <button className="dp-selectall-btn dp-selectall-btn--minus" title="Deselect all" onClick={() => setLightboxSentiment(Object.fromEntries(Object.keys(DISTRICT_NAMES).map(k => [k, 0])))}>-</button>
+                  </div>
                   <div className="op-district-mini">
                     {Object.entries(DISTRICT_NAMES).map(([num, name]) => {
                       const val = lightboxSentiment[num] ?? 0
