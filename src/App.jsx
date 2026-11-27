@@ -392,10 +392,12 @@ export default function App() {
   const [pendingPoi, setPendingPoi] = useState(null)
   const [expandedPinId, setExpandedPinId] = useState(null)
   const [lightbox, setLightbox] = useState(null)
-  const [overpassPins, setOverpassPins] = useState([])
-  const overpassMarkerRefs = useRef({})
+  const [overpassQuerySets, setOverpassQuerySets] = useState([]) // [{name, query, pins:[]}]
+  const [activeQueryIdx, setActiveQueryIdx] = useState(0)
+  const overpassMarkerRefs = useRef({})  // keyed by `${queryIdx}_${pinId}`
   const districtFeaturesRef = useRef([])  // GeoJSON features for PIP filtering
   const [overpassSearching, setOverpassSearching] = useState(false)
+  const [overpassSearchProgress, setOverpassSearchProgress] = useState(null) // {current, total}
   const [overpassNotif, setOverpassNotif] = useState(null) // {type:'success'|'error', msg:string}
   const [overpassTooltipId, setOverpassTooltipId] = useState(null)
   const [savedOsmTooltipId, setSavedOsmTooltipId] = useState(null)
@@ -405,6 +407,17 @@ export default function App() {
   const overpassLastSentimentRef = useRef(null)  // persists lightbox district sentiment across cycles on error
   const [lightboxSentiment, setLightboxSentiment] = useState(DEFAULT_SENTIMENT)
   const [overpassLegendOpen, setOverpassLegendOpen] = useState(false)
+
+  // Show only markers belonging to the active query set
+  useEffect(() => {
+    Object.entries(overpassMarkerRefs.current).forEach(([, entry]) => {
+      if (entry.qi === activeQueryIdx) {
+        if (map.current) entry.marker.addTo(map.current)
+      } else {
+        entry.marker.remove()
+      }
+    })
+  }, [activeQueryIdx])
 
   useEffect(() => { setLightbox({ mode: 'welcome' }) }, [])
 
@@ -772,6 +785,32 @@ export default function App() {
   }, [])
 
   // ── Overpass query ──────────────────────────────────────────────────────────
+  // Parse multi-query textarea: blocks separated by lines starting with #
+  // A line "# Serbia" becomes the query name; block text below it is the QL.
+  // A block with no # header gets name "Query N".
+  const parseQueryBlocks = (raw) => {
+    const lines = raw.split('\n')
+    const blocks = []
+    let curName = null
+    let curLines = []
+    const flush = () => {
+      const ql = curLines.join('\n').trim()
+      if (ql) blocks.push({ name: curName, ql })
+      curLines = []
+      curName = null
+    }
+    for (const line of lines) {
+      if (/^#/.test(line.trim())) {
+        flush()
+        curName = line.trim().replace(/^#+\s*/, '').trim() || null
+      } else {
+        curLines.push(line)
+      }
+    }
+    flush()
+    return blocks.map((b, i) => ({ name: b.name || `Query ${i + 1}`, ql: b.ql }))
+  }
+
   const handleOverpassSearch = useCallback(async (query, lbSentiment) => {
     if (!map.current) return
     const b = map.current.getBounds()
@@ -813,11 +852,13 @@ export default function App() {
       return rdp(ring, 0.002).map(([lng,lat]) => `${lat} ${lng}`).join(' ')
     }
 
-    const buildSingleQuery = (areaFilters) => {
+    const buildSingleQuery = (areaFilters, overrideBase) => {
       // areaFilters: array of strings — poly:"lat lon ..." or bbox:s,w,n,e
-      const headerMatch = baseQuery.match(/^(\s*\[out:json\][^;]*;)/i)
+      // overrideBase: optional — when called from the multi-query loop, pass the block's baseQl
+      const qBase = overrideBase !== undefined ? overrideBase : baseQuery
+      const headerMatch = qBase.match(/^(\s*\[out:json\][^;]*;)/i)
       const header = headerMatch ? headerMatch[1].trim() : '[out:json];'
-      const body = headerMatch ? baseQuery.slice(headerMatch[0].length).trim() : baseQuery.trim()
+      const body = headerMatch ? qBase.slice(headerMatch[0].length).trim() : qBase.trim()
 
       // Recursively extract leaf data statements, flattening union blocks.
       // A union block is (...) that contains semicolons at depth 0 inside it.
@@ -929,58 +970,105 @@ export default function App() {
       }
       throw new Error('Overpass query failed - try again in a moment, or zoom in to reduce the query area')
     }
+
+    // ── Post-filter helper ───────────────────────────────────────────────────
+    const distFeatures = districtFeaturesRef.current
+    const pinAllowed = (lon, lat) => {
+      if (redDistricts.size === 0 || distFeatures.length === 0) return true
+      const pt = turf.point([lon, lat])
+      const inDistrict = distFeatures.find(f => turf.booleanPointInPolygon(pt, f))
+      const num = inDistrict?.properties?.districtNum
+      return num == null || !redDistricts.has(num)
+    }
+
+    // ── Parse multi-query blocks from textarea ───────────────────────────────
+    const queryBlocks = parseQueryBlocks(query)
+    setOverpassSearchProgress({ current: 0, total: queryBlocks.length })
+
+    // Clear all existing overpass markers
+    Object.values(overpassMarkerRefs.current).forEach(e => (e?.marker || e)?.remove())
+    overpassMarkerRefs.current = {}
+    setOverpassQuerySets([])
+    setActiveQueryIdx(0)
+
+    // Marker colours cycle through a small palette so different query sets are visually distinct
+    const QUERY_COLORS = ['#94a3b8','#60a5fa','#34d399','#f97316','#c084fc','#fb7185','#facc15','#38bdf8']
+
     try {
-      // Single HTTP request — district filtering is handled inside the query itself
-      const res = await overpassFetch(targetedQueries[0])
-      const data = await res.json()
-      const seen = new Set()
-      const elements = (data.elements || []).filter(el => {
-        const key = `${el.type}_${el.id}`
-        if (seen.has(key)) return false
-        seen.add(key); return true
-      })
-      Object.values(overpassMarkerRefs.current).forEach(m => m.remove())
-      overpassMarkerRefs.current = {}
-      setOverpassPins([])
-      // ── Post-filter: apply red district avoidance (green was handled at query level) ─
-      const distFeatures = districtFeaturesRef.current
-      const pinAllowed = (lon, lat) => {
-        if (redDistricts.size === 0 || distFeatures.length === 0) return true
-        const pt = turf.point([lon, lat])
-        const inDistrict = distFeatures.find(f => turf.booleanPointInPolygon(pt, f))
-        const num = inDistrict?.properties?.districtNum
-        return num == null || !redDistricts.has(num)
+      const resultSets = []
+      for (let qi = 0; qi < queryBlocks.length; qi++) {
+        const { name: blockName, ql: blockQl } = queryBlocks[qi]
+        setOverpassSearchProgress({ current: qi + 1, total: queryBlocks.length })
+        setOverpassNotif({ type: 'pending', msg: queryBlocks.length > 1 ? `Query ${qi + 1}/${queryBlocks.length}: ${blockName}…` : 'Requesting OSM data…' })
+
+        // Build the targeted query for this block
+        const stripMetaBlock = q => q.replace(/\[timeout:\d+\]/gi, '').replace(/\[maxsize:\d+\]/gi, '').trim()
+        const baseQl = stripMetaBlock(blockQl)
+        const hasBboxBlock = /\{\{bbox\}\}/.test(baseQl)
+
+        // Reuse the same buildSingleQuery / toPoly closures defined above
+        let finalQl
+        if (greenDistricts.size > 0) {
+          const polyFilters = [...greenDistricts].map(num => {
+            const p = toPoly(num); return p ? `poly:"${p}"` : null
+          }).filter(Boolean)
+          finalQl = polyFilters.length > 0 ? buildSingleQuery(polyFilters, baseQl) : buildSingleQuery([`bbox:${mapBbox}`], baseQl)
+        } else if (hasBboxBlock) {
+          finalQl = baseQl.replace(/\{\{bbox\}\}/g, mapBbox)
+        } else {
+          finalQl = baseQl.replace(/^(\s*\[out:json\][^;]*)/i, `$1[bbox:${mapBbox}]`)
+        }
+
+        const res = await overpassFetch(finalQl)
+        const data = await res.json()
+        const seen = new Set()
+        const elements = (data.elements || []).filter(el => {
+          const key = `${el.type}_${el.id}`
+          if (seen.has(key)) return false
+          seen.add(key); return true
+        })
+
+        const markerColor = QUERY_COLORS[qi % QUERY_COLORS.length]
+        const newPins = []
+        for (const el of elements) {
+          const lat = el.lat ?? el.center?.lat
+          const lon = el.lon ?? el.center?.lon
+          if (!lat || !lon) continue
+          if (!pinAllowed(lon, lat)) continue
+          const id = `op_${qi}_${el.type}_${el.id}`
+          const name = el.tags?.name || el.tags?.['name:en'] || el.tags?.brand || `${el.type} ${el.id}`
+          const pinEl = document.createElement('div')
+          pinEl.className = 'overpass-pin'
+          pinEl.innerHTML = `<svg viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C7.58 0 4 3.58 4 8c0 5.25 8 16 8 16s8-10.75 8-16c0-4.42-3.58-8-8-8z" fill="${markerColor}" stroke="#1e293b" stroke-width="1.5"/><circle cx="12" cy="8" r="3" fill="white"/></svg>`
+          const marker = new mapboxgl.Marker({ element: pinEl, anchor: 'bottom' })
+            .setLngLat([lon, lat])
+          // Only add to map if this is the first query set (activeQueryIdx = 0)
+          if (qi === 0) marker.addTo(map.current)
+          const markerKey = id
+          overpassMarkerRefs.current[markerKey] = { marker, qi }
+          newPins.push({ id, name, coords: [lon, lat], tags: el.tags || {}, osmType: el.type, osmId: el.id })
+        }
+        resultSets.push({ name: blockName, query: blockQl, pins: newPins })
       }
-      const newPins = []
-      for (const el of elements) {
-        const lat = el.lat ?? el.center?.lat
-        const lon = el.lon ?? el.center?.lon
-        if (!lat || !lon) continue
-        if (!pinAllowed(lon, lat)) continue
-        const id = `op_${el.type}_${el.id}`
-        const name = el.tags?.name || el.tags?.['name:en'] || el.tags?.brand || `${el.type} ${el.id}`
-        const pinEl = document.createElement('div')
-        pinEl.className = 'overpass-pin'
-        pinEl.innerHTML = `<svg viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C7.58 0 4 3.58 4 8c0 5.25 8 16 8 16s8-10.75 8-16c0-4.42-3.58-8-8-8z" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/><circle cx="12" cy="8" r="3" fill="white"/></svg>`
-        const marker = new mapboxgl.Marker({ element: pinEl, anchor: 'bottom' })
-          .setLngLat([lon, lat])
-          .addTo(map.current)
-        overpassMarkerRefs.current[id] = marker
-        newPins.push({ id, name, coords: [lon, lat], tags: el.tags || {}, osmType: el.type, osmId: el.id })
-      }
-      setOverpassPins(newPins)
+
+      setOverpassQuerySets(resultSets)
+      setActiveQueryIdx(0)
       setOverpassSearching(false)
+      setOverpassSearchProgress(null)
       overpassLastQueryRef.current = ''
       overpassLastErrorRef.current = null
       overpassLastSentimentRef.current = null
-      if (newPins.length === 0) {
-        setOverpassNotif({ type: 'error', msg: 'No results found for that query.' })
+      const totalPins = resultSets.reduce((s, r) => s + r.pins.length, 0)
+      if (totalPins === 0) {
+        setOverpassNotif({ type: 'error', msg: 'No results found.' })
+      } else if (resultSets.length === 1) {
+        setOverpassNotif({ type: 'success', msg: `Found ${totalPins} result${totalPins !== 1 ? 's' : ''}` })
       } else {
-        setOverpassNotif({ type: 'success', msg: `Found ${newPins.length} result${newPins.length !== 1 ? 's' : ''}` })
+        setOverpassNotif({ type: 'success', msg: `${resultSets.length} queries complete — ${totalPins} total results` })
       }
     } catch (err) {
       setOverpassSearching(false)
-      // Re-open lightbox with the original query, error, and preserved lightbox sentiment
+      setOverpassSearchProgress(null)
       overpassLastErrorRef.current = err.message
       overpassLastSentimentRef.current = lbSentiment || usedSentiment
       setLightbox({ mode: 'overpass', query, loading: false, error: err.message, sentiment: lbSentiment || usedSentiment })
@@ -1000,21 +1088,21 @@ export default function App() {
         return current
       })
     })
-    overpassMarkerRefs.current[opPin.id]?.remove()
+    overpassMarkerRefs.current[opPin.id]?.marker?.remove()
     delete overpassMarkerRefs.current[opPin.id]
     const marker = new mapboxgl.Marker({ element: el, anchor: 'bottom' })
       .setLngLat(opPin.coords)
       .addTo(map.current)
     setSavedPins(prev => [...prev, { id, coords: opPin.coords, label: opPin.name, name: opPin.name, colorId, link: '', marker, osmTags: opPin.tags, osmType: opPin.osmType, osmId: opPin.osmId }])
-    setOverpassPins(prev => prev.filter(p => p.id !== opPin.id))
+    setOverpassQuerySets(prev => prev.map((qs, i) => i === activeQueryIdx ? { ...qs, pins: qs.pins.filter(p => p.id !== opPin.id) } : qs))
     setOverpassColorPickId(null)
     setExpandedPinId(id)
   }, [])
 
   const handleOverpassDelete = useCallback((id) => {
-    overpassMarkerRefs.current[id]?.remove()
+    overpassMarkerRefs.current[id]?.marker?.remove()
     delete overpassMarkerRefs.current[id]
-    setOverpassPins(prev => prev.filter(p => p.id !== id))
+    setOverpassQuerySets(prev => prev.map(qs => ({ ...qs, pins: qs.pins.filter(p => p.id !== id) })))
     setOverpassColorPickId(null)
     setOverpassTooltipId(null)
   }, [])
@@ -1250,68 +1338,91 @@ export default function App() {
             </div>
           )}
 
-          {overpassPins.length > 0 && (
-            <div className="sp-section mobile-full">
-              <div className="sp-label">Query Results <span style={{color:'#475569',fontWeight:400,textTransform:'none',letterSpacing:'normal',fontSize:'10px'}}>({overpassPins.length})</span></div>
-              <div className="saved-pins-list">
-                {overpassPins.map(pin => {
-                  const isTooltipOpen = overpassTooltipId === pin.id
-                  const isColorOpen = overpassColorPickId === pin.id
-                  return (
-                    <div key={pin.id} className="saved-pin-entry">
-                      <div className="saved-pin-row">
-                        <span className="saved-pin-dot" style={{color:'#94a3b8'}}>&#9679;</span>
-                        <span className="saved-pin-label"
-                          onClick={() => map.current?.flyTo({ center: pin.coords, zoom: 16, duration: 500 })}>
-                          {pin.name}
-                        </span>
-                        <button className="pin-data-btn" title="View OSM data"
-                          onClick={() => setOverpassTooltipId(isTooltipOpen ? null : pin.id)}>
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M6,13.86h8v-2H6v2Zm0-3H18v-2H6v2Zm0-3H18v-2H6v2Zm6,14.62L9.11,18.21H4.17q-1.11,0-1.88-0.77T1.52,15.56V4.17q0-1.11 0.77-1.88T4.17,1.52H19.83q1.11,0 1.88,0.77t0.77,1.88V15.56q0,1.11-0.77,1.88t-1.88,0.77H14.87L12,22.48Zm0-4.74l1.47-2.16h6.37V4.16H4.16V15.58h6.37L12,17.74Zm0-7.88Z"/></svg>
-                        </button>
-                        <button className="pin-save-op-btn" title="Save pin"
-                          onClick={() => setOverpassColorPickId(isColorOpen ? null : pin.id)}>
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M9.55,18.45L3.4,12.3l1.89-1.89l4.26,4.26l9.16-9.16L20.6,7.4L9.55,18.45Z"/></svg>
-                        </button>
-                        <button className="pin-delete-btn" title="Delete"
-                          onClick={() => handleOverpassDelete(pin.id)}>
-                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M6.4,19.45L4.55,17.6l5.6-5.6L4.55,6.4L6.4,4.55l5.6,5.6l5.6-5.6L19.45,6.4L13.85,12l5.6,5.6L17.6,19.45L12,13.85l-5.6,5.6Z"/></svg>
-                        </button>
-                      </div>
-                      {isTooltipOpen && (
-                        <div className="overpass-data-box">
-                          <div className="overpass-data-title">OSM {pin.osmType} · <a href={`https://www.openstreetmap.org/${pin.osmType}/${pin.osmId}`} target="_blank" rel="noopener noreferrer" style={{color:'#60a5fa',fontSize:'10px'}}>view &#8599;</a></div>
-                          {Object.entries(pin.tags).length === 0
-                            ? <div style={{color:'#475569',fontSize:'10px'}}>No tags</div>
-                            : Object.entries(pin.tags).map(([k,v]) => (
-                                <div key={k} className="overpass-tag-row">
-                                  <span className="overpass-tag-key">{k}</span>
-                                  <span className="overpass-tag-val">{v}</span>
-                                </div>
-                              ))
-                          }
+          {overpassQuerySets.length > 0 && (() => {
+            const activeSet = overpassQuerySets[activeQueryIdx] || overpassQuerySets[0]
+            const QUERY_COLORS = ['#94a3b8','#60a5fa','#34d399','#f97316','#c084fc','#fb7185','#facc15','#38bdf8']
+            return (
+              <div className="sp-section mobile-full">
+                <div className="sp-label">
+                  Query Results
+                  <span style={{color:'#475569',fontWeight:400,textTransform:'none',letterSpacing:'normal',fontSize:'10px',marginLeft:'4px'}}>
+                    ({activeSet?.pins?.length ?? 0})
+                  </span>
+                </div>
+                {overpassQuerySets.length > 1 && (
+                  <select
+                    className="overpass-query-select"
+                    value={activeQueryIdx}
+                    onChange={e => { setActiveQueryIdx(Number(e.target.value)); setOverpassTooltipId(null); setOverpassColorPickId(null) }}
+                  >
+                    {overpassQuerySets.map((qs, i) => (
+                      <option key={i} value={i}>
+                        {qs.name} ({qs.pins.length})
+                      </option>
+                    ))}
+                  </select>
+                )}
+                <div className="saved-pins-list">
+                  {(activeSet?.pins || []).map(pin => {
+                    const isTooltipOpen = overpassTooltipId === pin.id
+                    const isColorOpen = overpassColorPickId === pin.id
+                    const dotColor = QUERY_COLORS[activeQueryIdx % QUERY_COLORS.length]
+                    return (
+                      <div key={pin.id} className="saved-pin-entry">
+                        <div className="saved-pin-row">
+                          <span className="saved-pin-dot" style={{color: dotColor}}>&#9679;</span>
+                          <span className="saved-pin-label"
+                            onClick={() => map.current?.flyTo({ center: pin.coords, zoom: 16, duration: 500 })}>
+                            {pin.name}
+                          </span>
+                          <button className="pin-data-btn" title="View OSM data"
+                            onClick={() => setOverpassTooltipId(isTooltipOpen ? null : pin.id)}>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M6,13.86h8v-2H6v2Zm0-3H18v-2H6v2Zm0-3H18v-2H6v2Zm6,14.62L9.11,18.21H4.17q-1.11,0-1.88-0.77T1.52,15.56V4.17q0-1.11 0.77-1.88T4.17,1.52H19.83q1.11,0 1.88,0.77t0.77,1.88V15.56q0,1.11-0.77,1.88t-1.88,0.77H14.87L12,22.48Zm0-4.74l1.47-2.16h6.37V4.16H4.16V15.58h6.37L12,17.74Zm0-7.88Z"/></svg>
+                          </button>
+                          <button className="pin-save-op-btn" title="Save pin"
+                            onClick={() => setOverpassColorPickId(isColorOpen ? null : pin.id)}>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M9.55,18.45L3.4,12.3l1.89-1.89l4.26,4.26l9.16-9.16L20.6,7.4L9.55,18.45Z"/></svg>
+                          </button>
+                          <button className="pin-delete-btn" title="Delete"
+                            onClick={() => handleOverpassDelete(pin.id)}>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M6.4,19.45L4.55,17.6l5.6-5.6L4.55,6.4L6.4,4.55l5.6,5.6l5.6-5.6L19.45,6.4L13.85,12l5.6,5.6L17.6,19.45L12,13.85l-5.6,5.6Z"/></svg>
+                          </button>
                         </div>
-                      )}
-                      {isColorOpen && (
-                        <div className="pin-editor" style={{paddingTop:'6px'}}>
-                          <div style={{fontSize:'10px',color:'#64748b',marginBottom:'2px'}}>Pick a color to save:</div>
-                          <div className="pin-color-row">
-                            {PIN_COLORS.map(col => (
-                              <button key={col.id}
-                                className="color-swatch"
-                                style={{ background: col.fill, borderColor: col.fill }}
-                                title={col.label}
-                                onClick={() => handleOverpassSave(pin, col.id)} />
-                            ))}
+                        {isTooltipOpen && (
+                          <div className="overpass-data-box">
+                            <div className="overpass-data-title">OSM {pin.osmType} · <a href={`https://www.openstreetmap.org/${pin.osmType}/${pin.osmId}`} target="_blank" rel="noopener noreferrer" style={{color:'#60a5fa',fontSize:'10px'}}>view &#8599;</a></div>
+                            {Object.entries(pin.tags).length === 0
+                              ? <div style={{color:'#475569',fontSize:'10px'}}>No tags</div>
+                              : Object.entries(pin.tags).map(([k,v]) => (
+                                  <div key={k} className="overpass-tag-row">
+                                    <span className="overpass-tag-key">{k}</span>
+                                    <span className="overpass-tag-val">{v}</span>
+                                  </div>
+                                ))
+                            }
                           </div>
-                        </div>
-                      )}
-                    </div>
-                  )
-                })}
+                        )}
+                        {isColorOpen && (
+                          <div className="pin-editor" style={{paddingTop:'6px'}}>
+                            <div style={{fontSize:'10px',color:'#64748b',marginBottom:'2px'}}>Pick a color to save:</div>
+                            <div className="pin-color-row">
+                              {PIN_COLORS.map(col => (
+                                <button key={col.id}
+                                  className="color-swatch"
+                                  style={{ background: col.fill, borderColor: col.fill }}
+                                  title={col.label}
+                                  onClick={() => handleOverpassSave(pin, col.id)} />
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )
+                  })}
+                </div>
               </div>
-            </div>
-          )}
+            )
+          })()}
 
           <div className="sp-section mobile-full">
             <button className="sp-toggle" onClick={() => setShowDistricts(v => !v)}>
@@ -1391,7 +1502,7 @@ export default function App() {
               <span>OSM Overpass Query</span>
               <button className="lightbox-close" onClick={() => !lightbox.loading && setLightbox(null)}>&#10005;</button>
             </div>
-            <p className="lightbox-desc">Enter a request in Overpass QL to find points of interest - restaurants, shops, cultural venues, religious institutions, and more. Use <code style={{background:'rgba(255,255,255,0.07)',padding:'1px 4px',borderRadius:'3px',fontSize:'10px'}}>{'{{bbox}}'}</code> as a placeholder for the visible map bounds.</p>
+            <p className="lightbox-desc">Enter one or more Overpass QL queries. Separate multiple queries with a <code style={{background:'rgba(255,255,255,0.07)',padding:'1px 4px',borderRadius:'3px',fontSize:'10px'}}># Query Name</code> header line — each runs in sequence and results appear in a dropdown. Use <code style={{background:'rgba(255,255,255,0.07)',padding:'1px 4px',borderRadius:'3px',fontSize:'10px'}}>{'{{bbox}}'}</code> as a placeholder for the visible map bounds.</p>
 
             {/* ── District Filter Callout ──────────────────────────────────── */}
             <div className="op-district-callout">
@@ -1446,7 +1557,7 @@ export default function App() {
 
             <textarea className="lightbox-textarea" style={{minHeight:'100px', height:'150px'}}
               value={lightbox.query}
-              placeholder="Enter your Overpass QL query here…"
+              placeholder={"# Serbia\n[out:json];\n(\n  node[\"cuisine\"~\"serbian|cevapcici\",i];\n);\nout body;\n\n# Turkey\n[out:json];\n(\n  node[\"cuisine\"~\"turkish|pide\",i];\n);\nout body;"}
               onChange={e => setLightbox(lb => ({ ...lb, query: e.target.value }))}
               spellCheck={false}
               disabled={lightbox.loading} />
