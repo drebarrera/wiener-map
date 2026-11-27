@@ -992,7 +992,7 @@ export default function App() {
     setActiveQueryIdx(0)
 
     // Marker colours cycle through a small palette so different query sets are visually distinct
-    const QUERY_COLORS = ['#94a3b8','#60a5fa','#34d399','#f97316','#c084fc','#fb7185','#facc15','#38bdf8']
+    const QUERY_COLORS = ['#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8']
 
     try {
       const resultSets = []
@@ -1108,6 +1108,7 @@ export default function App() {
   }, [])
 
   const [showPinsInRange, setShowPinsInRange] = useState(false)
+  const [showOsmInRange, setShowOsmInRange] = useState(false)
 
   const activeStops = stopResults
     ? Object.values(stopResults).filter(r => r.best && r.best.total < timeBudget).length
@@ -1139,6 +1140,30 @@ export default function App() {
     }
     return counts
   }, [pinsInRange])
+
+  // OSM query results in range (all sets combined, then per-set breakdown)
+  const osmInRange = useMemo(() => {
+    if (!stopResults || overpassQuerySets.length === 0) return []
+    const circles = []
+    for (const result of Object.values(stopResults)) {
+      if (!result.best) continue
+      const remaining = timeBudget - result.best.total
+      if (remaining <= 0) continue
+      const radiusKm = (remaining / 60) * WALK_SPEED_KMH
+      if (radiusKm < 0.05) continue
+      try { circles.push(turf.circle(result.coords, radiusKm, { steps: 32, units: 'kilometers' })) } catch {}
+    }
+    if (circles.length === 0) return []
+    return overpassQuerySets.map(qs => ({
+      name: qs.name,
+      count: qs.pins.filter(pin => {
+        const pt = turf.point(pin.coords)
+        return circles.some(c => turf.booleanPointInPolygon(pt, c))
+      }).length
+    }))
+  }, [stopResults, overpassQuerySets, timeBudget])
+
+  const osmInRangeTotal = useMemo(() => osmInRange.reduce((s, r) => s + r.count, 0), [osmInRange])
 
   const pct = ((timeBudget - 5) / 55 * 100).toFixed(1)
 
@@ -1232,6 +1257,34 @@ export default function App() {
                         <span className="pins-range-dot" style={{color: c.fill}}>&#9679;</span>
                         <span className="pins-range-count">{pinsInRangeByColor[c.id]}</span>
                         <span className="pins-range-label">{c.label}</span>
+                      </div>
+                    ))
+                }
+              </div>
+            )}
+            {overpassQuerySets.length > 0 && (
+              <div className="stats-row pins-in-range-row">
+                <span className="stat-num">{osmInRangeTotal}</span>
+                <span className="stat-lbl"> OSM results in range</span>
+                {osmInRange.length > 1 && (
+                  <button className="pins-range-toggle" onClick={() => setShowOsmInRange(v => !v)} title={showOsmInRange ? 'Collapse' : 'Expand'}>
+                    {showOsmInRange
+                      ? <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M8.9,20.45L7.05,18.6L12,13.65l4.95,4.95L15.1,20.45L12,17.35l-3.1,3.1ZM12,10.35L7.05,5.4L8.9,3.55L12,6.65l3.1-3.1L16.95,5.4L12,10.35Z"/></svg>
+                      : <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M12,21.45L7.01,16.46l1.9-1.89L12,17.66l3.09-3.09l1.9,1.89L12,21.45ZM8.91,9.49L7.01,7.6L12,2.61L16.99,7.6l-1.9,1.89L12,6.4L8.91,9.49Z"/></svg>
+                    }
+                  </button>
+                )}
+              </div>
+            )}
+            {showOsmInRange && overpassQuerySets.length > 1 && (
+              <div className="pins-range-breakdown">
+                {osmInRange.every(r => r.count === 0)
+                  ? <div className="pins-range-item" style={{color:'#475569'}}>No OSM results in range</div>
+                  : osmInRange.filter(r => r.count > 0).map((r, i) => (
+                      <div key={i} className="pins-range-item">
+                        <span className="pins-range-dot" style={{color:'#94a3b8'}}>&#9679;</span>
+                        <span className="pins-range-count">{r.count}</span>
+                        <span className="pins-range-label">{r.name}</span>
                       </div>
                     ))
                 }
@@ -1340,7 +1393,7 @@ export default function App() {
 
           {overpassQuerySets.length > 0 && (() => {
             const activeSet = overpassQuerySets[activeQueryIdx] || overpassQuerySets[0]
-            const QUERY_COLORS = ['#94a3b8','#60a5fa','#34d399','#f97316','#c084fc','#fb7185','#facc15','#38bdf8']
+            const QUERY_COLORS = ['#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8']
             return (
               <div className="sp-section mobile-full">
                 <div className="sp-label">
@@ -1502,7 +1555,7 @@ export default function App() {
               <span>OSM Overpass Query</span>
               <button className="lightbox-close" onClick={() => !lightbox.loading && setLightbox(null)}>&#10005;</button>
             </div>
-            <p className="lightbox-desc">Enter one or more Overpass QL queries. Separate multiple queries with a <code style={{background:'rgba(255,255,255,0.07)',padding:'1px 4px',borderRadius:'3px',fontSize:'10px'}}># Query Name</code> header line — each runs in sequence and results appear in a dropdown. Use <code style={{background:'rgba(255,255,255,0.07)',padding:'1px 4px',borderRadius:'3px',fontSize:'10px'}}>{'{{bbox}}'}</code> as a placeholder for the visible map bounds.</p>
+            <p className="lightbox-desc">Enter an Overpass QL query to find OSM points of interest. Paste multiple queries at once by separating them with a <code style={{background:'rgba(255,255,255,0.07)',padding:'1px 4px',borderRadius:'3px',fontSize:'10px'}}># Query Name</code> header line - each runs in sequence and the side panel shows results per named set via a dropdown. Use <code style={{background:'rgba(255,255,255,0.07)',padding:'1px 4px',borderRadius:'3px',fontSize:'10px'}}>{'{{bbox}}'}</code> as a placeholder for the visible map bounds.</p>
 
             {/* ── District Filter Callout ──────────────────────────────────── */}
             <div className="op-district-callout">
@@ -1557,7 +1610,7 @@ export default function App() {
 
             <textarea className="lightbox-textarea" style={{minHeight:'100px', height:'150px'}}
               value={lightbox.query}
-              placeholder={"# Serbia\n[out:json];\n(\n  node[\"cuisine\"~\"serbian|cevapcici\",i];\n);\nout body;\n\n# Turkey\n[out:json];\n(\n  node[\"cuisine\"~\"turkish|pide\",i];\n);\nout body;"}
+              placeholder="Enter Overpass QL query here..."
               onChange={e => setLightbox(lb => ({ ...lb, query: e.target.value }))}
               spellCheck={false}
               disabled={lightbox.loading} />
