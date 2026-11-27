@@ -11,6 +11,7 @@ I built this map originally to keep track of available apartments and Wohnheime 
 * Event dispersal - approximate the zone attendees re-enter as they leave a venue at a given time
 * Transmission spread - trace a plausible dispersal radius from a known patient-zero origin
 * 15-minute city analysis - set any residential address as origin and see which destinations fall within a self-sufficient neighbourhood radius by transit and foot
+* OSM Overpass search - select one or more districts and run an [Overpass QL](https://overpass-turbo.eu) query to plot OpenStreetMap points of interest (restaurants, shops, places of worship, cultural clubs) as markers within those district boundaries
 
 ## Use
 
@@ -31,6 +32,9 @@ Use the **Districts** panel to mark districts as preferred (**+**) or to avoid (
 
 💾 Export / Import
 Export saves your pins and district preferences as JSON you can paste back into any future session. Select **Import Demo Data** to import apartment and Wohnheim listing data in proximity to CEU.
+
+🔍 OSM Overpass Search
+Select one or more districts in the **Districts** panel (green preferred, red to avoid, or any marked district). Open the **Overpass** panel, paste an [Overpass QL](https://overpass-turbo.eu) query, and run it. The app builds a single HTTP request covering all selected district polygons and plots results as markers on the map. See `osm_queries.md` for curated queries by immigrant community, cuisine type, and region.
 
 
 ## Setup
