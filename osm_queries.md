@@ -651,22 +651,3 @@ out body;
 out body;
 ```
 
----
-
-### Supermarkets & Grocery Stores
-
-> All major supermarket and grocery chains operating in Vienna, matched by brand name. Covers discounters (Hofer, Penny, Lidl), full-service (Billa, Billa Plus, Spar, Eurospar, Interspar, Merkur), premium (Mpreis, Denn's Biomarkt, Alnatura), and ethnic/specialty grocers (Naschmarkt stalls tagged as shops, Türk Supermarkt, Asian grocery chains). `shop=supermarket` and `shop=convenience` are the standard OSM tags. Name regex covers brand variants and common misspellings in OSM data.
-
-```
-[out:json];
-(
-  node["shop"~"supermarket|grocery|convenience|greengrocer|deli|butcher|bakery|health_food"];
-  way["shop"~"supermarket|grocery|convenience"];
-  node["name"~"^hofer|^billa|^spar|^penny|^lidl|^aldi|^merkur|^mpreis|^unimarkt|^nah&frisch|^adeg|^maximarkt|^interspar|^eurospar|^billa plus",i];
-  way["name"~"^hofer|^billa|^spar|^penny|^lidl|^aldi|^merkur|^mpreis|^unimarkt|^nah&frisch|^adeg|^maximarkt|^interspar|^eurospar|^billa plus",i];
-  node["name"~"^denn's|^alnatura|^bio markt|^reformhaus|^dm |^müller |^rossmann",i];
-  node["brand"~"hofer|billa|spar|penny|lidl|merkur|mpreis|unimarkt|interspar|eurospar|alnatura|denn's",i];
-  way["brand"~"hofer|billa|spar|penny|lidl|merkur|mpreis|unimarkt|interspar|eurospar",i];
-);
-out body;
-```
