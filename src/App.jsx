@@ -1089,7 +1089,7 @@ export default function App() {
   }, [sentiment])
 
 
-  const handleOverpassSave = useCallback((opPin, colorId) => {
+  const handleOverpassSave = useCallback((opPin, colorId, { expand = true } = {}) => {
     const c = PIN_COLORS.find(x => x.id === colorId) || PIN_COLORS[0]
     const el = makePinEl(c.fill, c.stroke, 'saved-pin')
     const id = Date.now() + Math.random()
@@ -1108,7 +1108,7 @@ export default function App() {
     setSavedPins(prev => [...prev, { id, coords: opPin.coords, label: opPin.name, name: opPin.name, colorId, link: '', marker, osmTags: opPin.tags, osmType: opPin.osmType, osmId: opPin.osmId }])
     setOverpassQuerySets(prev => prev.map((qs, i) => i === activeQueryIdx ? { ...qs, pins: qs.pins.filter(p => p.id !== opPin.id) } : qs))
     setOverpassColorPickId(null)
-    setExpandedPinId(id)
+    if (expand) setExpandedPinId(id)
   }, [])
 
   const handleOverpassDelete = useCallback((id) => {
@@ -1453,7 +1453,7 @@ export default function App() {
                       <button className="osm-saveall-btn osm-saveall-btn--save" title="Save all results"
                         onClick={() => {
                           const pins = [...(activeSet?.pins || [])]
-                          pins.forEach(pin => handleOverpassSave(pin, saveAllColor))
+                          pins.forEach(pin => handleOverpassSave(pin, saveAllColor, { expand: false }))
                           setShowSaveAllPicker(false)
                           setOverpassQuerySets(prev => {
                             const next = prev.filter((_, i) => i !== activeQueryIdx)
