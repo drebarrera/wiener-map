@@ -414,3 +414,16 @@ out body;
   node["shop"]["name"~"bosna|sarajevo|balkanski|srpska|hrvatska|dalmacija|mesnica",i];
 );
 out body;
+
+# Supermarkets & Grocery Stores
+[out:json];
+(
+  node["shop"~"supermarket|grocery|convenience|greengrocer|deli|butcher|bakery|health_food"];
+  way["shop"~"supermarket|grocery|convenience"];
+  node["name"~"^hofer|^billa|^spar|^penny|^lidl|^aldi|^merkur|^mpreis|^unimarkt|^nah&frisch|^adeg|^maximarkt|^interspar|^eurospar|^billa plus",i];
+  way["name"~"^hofer|^billa|^spar|^penny|^lidl|^aldi|^merkur|^mpreis|^unimarkt|^nah&frisch|^adeg|^maximarkt|^interspar|^eurospar|^billa plus",i];
+  node["name"~"^denn's|^alnatura|^bio markt|^reformhaus|^dm |^müller |^rossmann",i];
+  node["brand"~"hofer|billa|spar|penny|lidl|merkur|mpreis|unimarkt|interspar|eurospar|alnatura|denn's",i];
+  way["brand"~"hofer|billa|spar|penny|lidl|merkur|mpreis|unimarkt|interspar|eurospar",i];
+);
+out body;
