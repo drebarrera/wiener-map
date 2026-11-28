@@ -93,6 +93,10 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; }
 .lines-row { display: flex; flex-wrap: wrap; gap: 3px; }
 .lbadge { font-size: 10px; font-weight: 700; color: #fff; padding: 1px 5px; border-radius: 3px; }
 .tram-lines-callout { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 5px; padding: 6px 7px; background: #fff; border-radius: 6px; border: 1px solid rgba(0,0,0,0.12); }
+.line-toggle { cursor: pointer; user-select: none; transition: opacity 0.15s; }
+.line-toggle:hover { filter: brightness(1.15); }
+.line-toggle-off { opacity: 0.35 !important; }
+.line-toggle-partial { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.6); }
 
 /* ── Districts ── */
 .dp-grid { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
