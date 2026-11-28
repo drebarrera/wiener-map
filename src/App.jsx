@@ -1748,13 +1748,7 @@ export default function App() {
               </div>
             )
           })()}
-
-              </>}
-            </div>
-          )}
-
-              </>}
-            </div>
+          </div>
           )}
 
           <div className="sp-section mobile-full">
