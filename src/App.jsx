@@ -57,10 +57,11 @@ const LINE_COLORS = {
 const QUERY_COLORS = ['#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8']
 
 const TOOLTIPS = {
-  destination: 'Your origin point. Walking radius circles appear around every transit stop reachable within your time budget from here. Drag the blue pin on the map to reposition.',
-  timeBudget: 'Maximum total commute time (transit + walk from the stop). Stops whose best route fits within this budget show a walking radius circle indicating how far you could go on foot after alighting.',
+  destination: 'Your origin point for transit analysis. Walking-radius circles appear around every reachable stop within your time budget. Drag the indigo pin on the map to reposition.',
+  timeBudget: 'Maximum total travel time (transit ride + walk from the stop to your destination). Stops reachable within this budget show a walking-radius circle.',
   legend: 'District shading reflects your preferences from the Districts panel. Green = preferred, red = avoid, grey = neutral.',
-  savedPins: 'Apartments or locations saved for comparison. Click a pin name to fly to it. Use the chevron to edit name, link, and color.',
+  savedPins: 'Locations saved for comparison. Click a pin name to fly to it. Expand the chevron to rename, add a link, or change color.',
+  mode: 'MAP shows the base map with pins and districts. TRANSPORTATION overlays Wiener Linien U-Bahn and tram lines. TRANSMISSION adds transit-reach analysis — walking-radius circles from a chosen origin within a time budget.',
 }
 
 function getLineColor(ref, routeType) {
@@ -383,21 +384,20 @@ function WelcomeLightbox({ onClose, onStart, helpOnly, initialDest, initialBudge
         </div>
 
         <p className="lightbox-desc welcome-intro">
-          A Vienna social-data map for apartment hunters and urban explorers. Pin locations, shade districts by preference, search OpenStreetMap via Overpass QL, and - in Transportation and Transmission modes - visualise Wiener Linien transit reach from any origin using walking-radius circles. Transit analysis assumes direct service with no transfers.
+          This map visualizes Vienna's urban infrastructure - layering saved locations, district preferences, and OpenStreetMap data over Wiener Linien's U-Bahn and tram network. Switch into Transmission mode to analyze transit reach from any origin: every reachable stop within your time budget shows a walking-radius circle, and the panel counts how many of your saved pins fall within range.
         </p>
         <strong style={{color:'#1e293b', fontSize: "14px"}}>Use cases:</strong>
         <ul className="welcome-usecases">
-          <li><strong style={{color:'#334155'}}>Apartment hunting</strong> - find every transit stop reachable from your workplace within your commute budget</li>
-          <li><strong style={{color:'#334155'}}>Event dispersal</strong> - approximate the zone attendees re-enter as they leave a venue at a given time</li>
-          <li><strong style={{color:'#334155'}}>Transmission spread</strong> - trace a plausible dispersal radius from a known patient-zero origin</li>
-          <li><strong style={{color:'#334155'}}>15-minute city analysis</strong> - set any residential address as origin and see which destinations fall within a self-sufficient neighbourhood radius by transit and foot</li>
-          <li><strong style={{color:'#334155'}}>OSM Overpass search</strong> - select districts and run an Overpass QL query to plot OpenStreetMap points of interest (restaurants, shops, places of worship, clubs) as markers on the map</li>
+          <li><strong style={{color:'#334155'}}>Apartment hunting</strong> - find every neighborhood reachable from your workplace within your commute budget; color-code listings by preference</li>
+          <li><strong style={{color:'#334155'}}>15-minute city analysis</strong> - set a residential address as origin and map which destinations fall within a self-sufficient radius by transit and foot</li>
+          <li><strong style={{color:'#334155'}}>Event dispersal</strong> - approximate the transit corridors attendees use leaving a venue, based on reachable stops at a given time budget</li>
+          <li><strong style={{color:'#334155'}}>Community planning</strong> - overlay OSM points of interest (shops, places of worship, clinics, parks) across selected districts to identify service gaps or clustering</li>
         </ul>
 
         {!helpOnly && !importMode && (
           <>
             <div className="welcome-field">
-              <label className="welcome-label">Where are you commuting from?</label>
+              <label className="welcome-label">Where are you starting from?</label>
               <GeoSearch
                 placeholder="Search an address or place..."
                 icon="&#128205;" iconColor="#6366f1"
@@ -454,28 +454,21 @@ function WelcomeLightbox({ onClose, onStart, helpOnly, initialDest, initialBudge
           <>
             <div className="help-sections">
               <div className="help-section">
-                <div className="help-section-title">&#128205; Origin &amp; time budget</div>
-                <p>Set your origin in the left panel. Drag the blue pin on the map to adjust. The slider controls maximum total minutes (transit + walk back from the stop). The map assumes no transfers.</p>
+                <p>This map visualizes Vienna's urban infrastructure - layering saved locations, district preferences, and OpenStreetMap data over Wiener Linien's U-Bahn and tram network. Switch into Transmission mode to analyze transit reach from any origin: every reachable stop within your time budget shows a walking-radius circle, and the panel counts how many of your saved pins fall within range.</p>
+                <p style={{marginTop:'6px'}}><strong>Use cases:</strong> Apartment hunting &middot; 15-minute city analysis &middot; Event dispersal &middot; Community planning</p>
               </div>
               <div className="help-section">
-                <div className="help-section-title">&#11093; Walking circles</div>
-                <p>Every transit stop reachable within your budget shows a circle. Its radius is the walking distance you would have left over after riding to the nearest stop to your destination.</p>
-              </div>
-              <div className="help-section">
-                <div className="help-section-title">&#127968; Saving pins</div>
-                <p>Search for an address in the top bar and click Save. Pins appear in the left panel where you can rename them, add a listing link, and colour-code by preference. Use the chevron to expand a pin's settings, and the trash icon inside to delete it.</p>
+                <div className="help-section-title">&#127758; Map Mode</div>
+                <p>The base layer for exploring Vienna. Switch the mode selector to MAP to hide transit overlays and focus on locations and districts.</p>
+                <ul style={{margin:'4px 0 0 14px', fontSize:'12px', lineHeight:'1.7'}}>
+                  <li><strong>Add pins</strong> - search an address in the top bar and click Save. Pins appear in the left panel where you can rename them, add a link, and color-code by preference. Click a pin name to fly to it; expand the chevron to edit or delete.</li>
+                  <li><strong>OSM Overpass</strong> - open the OSM panel from the header, write an <a href="https://overpass-turbo.eu" target="_blank" rel="noopener noreferrer" style={{color:'#6366f1'}}>Overpass QL</a> query, and results are plotted as markers. Use <code style={{fontSize:'10px',background:'rgba(0,0,0,0.06)',padding:'1px 4px',borderRadius:'3px'}}>{'{{bbox}}'}</code> for the visible map bounds, or filter by district using the callout. Multiple named queries run in sequence and appear as separate sets in the panel.</li>
+                  <li><strong>Import / Export</strong> - Export saves your pins and district preferences as JSON. Import restores a previous session; add <code style={{fontSize:'10px',background:'rgba(0,0,0,0.06)',padding:'1px 4px',borderRadius:'3px'}}>"integration": "update"</code> to merge rather than replace.</li>
+                </ul>
               </div>
               <div className="help-section">
                 <div className="help-section-title">&#128506; Districts</div>
-                <p>Use the Districts panel to mark districts as preferred (+) or to avoid (-). The map shades them green or red. Your preferences export with your session.</p>
-              </div>
-              <div className="help-section">
-                <div className="help-section-title">&#128190; Export / Import</div>
-                <p>Export saves your pins and district preferences as JSON you can paste back into any future session.</p>
-              </div>
-              <div className="help-section">
-                <div className="help-section-title">&#128269; OSM Overpass Search</div>
-                <p>Select one or more districts and enter an <a href="https://overpass-turbo.eu" target="_blank" rel="noopener noreferrer" style={{color:'#6366f1'}}>Overpass QL</a> query to fetch OpenStreetMap points of interest within those district boundaries. Results are plotted as markers on the map. Use the included query file for curated searches by community and cuisine.</p>
+                <p>Mark districts as preferred (+) or to avoid (-) from the Districts panel. The map shades them green or red. District preferences export with your session and can be used to scope Overpass queries.</p>
               </div>
             </div>
             <div className="lightbox-actions">
@@ -1437,8 +1430,6 @@ export default function App() {
           <button className="nav-btn help-btn" onClick={() => setLightbox({ mode: 'help' })}>
             Help <span className="help-btn-icon">?</span>
           </button>
-          <button className="nav-btn" onClick={handleExport}>Export</button>
-          <button className="nav-btn" onClick={() => setLightbox({ mode:'import', text:'' })}>Import</button>
           <button className="nav-btn overpass-btn" title="Overpass Query"
             onClick={() => {
               if (overpassSearching) {
@@ -1455,6 +1446,8 @@ export default function App() {
               : <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="16px" width="16px" fill="#94a3b8"><path d="M19.57,21.54l-6.4-6.4q-0.74,0.54-1.7,0.87T9.39,16.33q-2.85,0-4.84-1.99T2.56,9.5T4.55,4.66T9.39,2.67t4.84,1.99T16.21,9.5q0,1.13-0.32,2.08t-0.87,1.68l6.41,6.43l-1.87,1.85ZM9.39,13.67q1.75,0 2.96-1.21T13.56,9.5T12.35,6.54T9.39,5.33T6.43,6.54T5.21,9.5t1.21,2.96t2.96,1.21Z"/></svg>
             }
           </button>
+          <button className="nav-btn" onClick={() => setLightbox({ mode:'import', text:'' })}>Import</button>
+          <button className="nav-btn" onClick={handleExport}>Export</button>
         </div>
       </nav>
 
@@ -1467,7 +1460,7 @@ export default function App() {
           <div className="sp-section mode-section">
             <div className="sp-label">
               MODE
-              <InfoTip text="MAP hides transit lines and walking circles. TRANSPORTATION shows transit lines and stops. TRANSMISSION shows full travel-time analysis from a chosen origin." />
+              <InfoTip text={TOOLTIPS.mode} />
             </div>
             <select className="mode-select" value={mapMode} onChange={e => setMapMode(e.target.value)}>
               <option value="MAP">MAP</option>
@@ -1903,7 +1896,7 @@ export default function App() {
             <p className="lightbox-desc">
               {lightbox.mode === 'export'
                 ? 'Copy the JSON below to save your pins and district selections.'
-                : <span style={{display:'flex',alignItems:'center',gap:'4px'}}>Paste a previously exported JSON to restore your session. <InfoTip text={'Add "integration": "update" to merge with the current map — appends new pins and patch-updates only the districts present in the data. Omit or set "set" to replace everything.'} /></span>}
+                : Paste a previously exported JSON to restore your session. Add “integration”: “update” to merge with the current map rather than replace it.}
             </p>
             <textarea className="lightbox-textarea"
               value={lightbox.text}
