@@ -944,10 +944,11 @@ export default function App() {
       const integration = data.integration || 'set'
       if (Array.isArray(data.savedPins)) {
         if (integration === 'update') {
-          // Merge: add new pins without removing existing ones; skip duplicate IDs
+          // Merge: add new pins; deduplicate by coords to avoid re-adding same pin from same file
           setSavedPins(prev => {
-            const existingIds = new Set(prev.map(p => p.id))
-            const added = buildPins(data.savedPins, existingIds)
+            const existingCoords = new Set(prev.map(p => p.coords?.join(',')))
+            const fresh = data.savedPins.filter(p => !existingCoords.has(p.coords?.join(',')))
+            const added = buildPins(fresh)
             return [...prev, ...added]
           })
           if (data.sentiment) {
