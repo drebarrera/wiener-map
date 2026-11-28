@@ -238,7 +238,7 @@ function GeoSearch({ placeholder, icon, iconColor, onSelect, onClear, onRegister
 }
 
 // ── District checkboxes ───────────────────────────────────────────────────────
-function DistrictPanel({ sentiment, onChange, onSelectAll, onClearAll, savedPins, districtFeatures }) {
+function DistrictPanel({ sentiment, onChange, onSelectAll, onClearAll, savedPins, districtFeatures, pinFilters, pinPassesFilters }) {
   const [expandedDistrict, setExpandedDistrict] = useState(null)
   const keys = Object.keys(DISTRICT_NAMES)
   const allPlus  = onSelectAll && keys.every(k => (sentiment[k] ?? 0) === 1)
@@ -262,8 +262,11 @@ function DistrictPanel({ sentiment, onChange, onSelectAll, onClearAll, savedPins
   // compute pins-per-district once per render (pins and features are small)
   const pinsByDistrict = useMemo(() => {
     const result = {}
-    if (!savedPins?.length || !districtFeatures?.length) return result
-    savedPins.forEach(pin => {
+    const visiblePins = (pinFilters?.length && pinPassesFilters)
+      ? savedPins.filter(p => pinPassesFilters(p, pinFilters))
+      : savedPins
+    if (!visiblePins?.length || !districtFeatures?.length) return result
+    visiblePins.forEach(pin => {
       try {
         const pt = turf.point(pin.coords)
         const feat = districtFeatures.find(f => turf.booleanPointInPolygon(pt, f))
@@ -1825,6 +1828,8 @@ export default function App() {
                 onClearAll={() => setSentiment(Object.fromEntries(Object.keys(DISTRICT_NAMES).map(k => [k, -1])))}
                 savedPins={savedPins}
                 districtFeatures={districtFeatures}
+                pinFilters={pinFilters}
+                pinPassesFilters={pinPassesFilters}
               />
             )}
           </div>
