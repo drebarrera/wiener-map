@@ -531,7 +531,7 @@ export default function App() {
     setSavedPinsOpen(true)
     requestAnimationFrame(() => {
       const el = pinListRef.current?.querySelector(`[data-pin-id="${scrollToPinId}"]`)
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
       setHighlightPinId(scrollToPinId)
       setScrollToPinId(null)
     })
