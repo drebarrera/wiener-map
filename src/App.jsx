@@ -487,18 +487,30 @@ export default function App() {
     }))
   }, [mapReady])
 
+  // Returns true if pin passes the combined filter ruleset.
+  // Filters are grouped by key. Within each key:
+  //   == rows union (pin must match at least one, if any == rows exist)
+  //   != rows intersect as exclusions (pin must not match any)
+  // Across different keys the groups are ANDed together.
+  const pinPassesFilters = (pin, filters) => {
+    const active = filters.filter(f => f.key)
+    if (active.length === 0) return true
+    const groups = {}
+    active.forEach(f => { if (!groups[f.key]) groups[f.key] = { inc: [], exc: [] }; (f.op === '!=' ? groups[f.key].exc : groups[f.key].inc).push(f.value) })
+    return Object.entries(groups).every(([key, { inc, exc }]) => {
+      const raw = pin.metadata ? pin.metadata[key] : undefined
+      const val = raw != null ? String(raw).toLowerCase() : null
+      const matches = v => val != null && (v === '' || val.includes(v.toLowerCase()))
+      if (inc.length > 0 && !inc.some(matches)) return false
+      if (exc.some(matches)) return false
+      return true
+    })
+  }
+
   // Show/hide saved pin markers based on active pinFilters
   useEffect(() => {
     savedPins.forEach(pin => {
-      const visible = pinFilters.length === 0 || pinFilters.every(f => !f.key) || pinFilters.some(f => {
-        if (!f.key) return false
-        if (!pin.metadata) return false
-        const val = pin.metadata[f.key]
-        if (val == null) return f.op === '!='
-        if (!f.value) return f.op !== '!='
-        const matches = String(val).toLowerCase().includes(f.value.toLowerCase())
-        return f.op === '!=' ? !matches : matches
-      })
+      const visible = pinPassesFilters(pin, pinFilters)
       if (!pin.marker) return
       if (visible) {
         if (map.current) pin.marker.addTo(map.current)
@@ -1224,15 +1236,7 @@ export default function App() {
     if (circles.length === 0) return []
     return savedPins.filter(pin => {
       // Apply active metadata filters
-      const passesFilter = pinFilters.length === 0 || pinFilters.every(f => !f.key) || pinFilters.some(f => {
-        if (!f.key) return false
-        if (!pin.metadata) return false
-        const val = pin.metadata[f.key]
-        if (val == null) return f.op === '!='
-        if (!f.value) return f.op !== '!='
-        const matches = String(val).toLowerCase().includes(f.value.toLowerCase())
-        return f.op === '!=' ? !matches : matches
-      })
+      const passesFilter = pinPassesFilters(pin, pinFilters)
       if (!passesFilter) return false
       const pt = turf.point(pin.coords)
       return circles.some(c => turf.booleanPointInPolygon(pt, c))
@@ -1462,15 +1466,7 @@ export default function App() {
                 ) : null
               })()}
               <div className="saved-pins-list">
-                {savedPins.filter(pin => pinFilters.length === 0 || pinFilters.every(f => !f.key) || pinFilters.some(f => {
-                  if (!f.key) return false
-                  if (!pin.metadata) return false
-                  const val = pin.metadata[f.key]
-                  if (val == null) return f.op === '!='
-                  if (!f.value) return f.op !== '!='
-                  const matches = String(val).toLowerCase().includes(f.value.toLowerCase())
-                  return f.op === '!=' ? !matches : matches
-                })).map(pin => {
+                {savedPins.filter(pin => pinPassesFilters(pin, pinFilters)).map(pin => {
                   const c = PIN_COLORS.find(x => x.id === pin.colorId) || PIN_COLORS[0]
                   const isExpanded = expandedPinId === pin.id
                   return (
