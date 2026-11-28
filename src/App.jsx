@@ -1459,7 +1459,6 @@ export default function App() {
                 }
               </div>
             )}
-          </div>
             </>}
           </div>
           )} {/* end TRANSMISSION only */}
