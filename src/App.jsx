@@ -495,6 +495,18 @@ export default function App() {
   const [savedPins, setSavedPins] = useState([])
   const savedPinsRef = useRef([])
   useEffect(() => { savedPinsRef.current = savedPins }, [savedPins])
+
+  // When a map marker is clicked, open the pin list and scroll to the entry
+  useEffect(() => {
+    if (!scrollToPinId) return
+    setSavedPinsOpen(true)
+    // Allow the list to render/open before scrolling
+    requestAnimationFrame(() => {
+      const el = pinListRef.current?.querySelector(`[data-pin-id="${scrollToPinId}"]`)
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      setScrollToPinId(null)
+    })
+  }, [scrollToPinId])
   const [pendingPoi, setPendingPoi] = useState(null)
   const [expandedPinId, setExpandedPinId] = useState(null)
   const [lightbox, setLightbox] = useState(null)
@@ -520,6 +532,8 @@ export default function App() {
   const [mapMode, setMapMode] = useState('MAP') // MAP | TRANSPORTATION | TRANSMISSION
   const [transmissionOpen, setTransmissionOpen] = useState(true)
   const [savedPinsOpen, setSavedPinsOpen] = useState(true)
+  const [scrollToPinId, setScrollToPinId] = useState(null)
+  const pinListRef = useRef(null)
 
   // Show only markers belonging to the active query set
   useEffect(() => {
@@ -543,11 +557,7 @@ export default function App() {
       const el = makePinEl(c.fill, c.stroke, 'saved-pin')
       const id = pin.id
       el.addEventListener('click', () => {
-        setSavedPins(current => {
-          const p = current.find(p => p.id === id)
-          if (p?.link) window.open(p.link.startsWith('http') ? p.link : 'https://' + p.link, '_blank')
-          return current
-        })
+        setScrollToPinId(id)
       })
       const marker = new mapboxgl.Marker({ element: el, anchor: 'bottom' }).setLngLat(pin.coords).addTo(map.current)
       return { ...pin, marker }
@@ -922,11 +932,7 @@ export default function App() {
       if (!id || seenIds.has(id)) id = crypto.randomUUID()
       seenIds.add(id)
       el.addEventListener('click', () => {
-        setSavedPins(current => {
-          const pin = current.find(pin => pin.id === id)
-          if (pin?.link) window.open(pin.link.startsWith('http') ? pin.link : 'https://' + pin.link, '_blank')
-          return current
-        })
+        setScrollToPinId(id)
       })
       const marker = map.current
         ? new mapboxgl.Marker({ element: el, anchor: 'bottom' }).setLngLat(p.coords).addTo(map.current)
@@ -1605,12 +1611,12 @@ export default function App() {
                   </div>
                 ) : null
               })()}
-              <div className="saved-pins-list">
+              <div className="saved-pins-list" ref={pinListRef}>
                 {savedPins.filter(pin => pinPassesFilters(pin, pinFilters)).map(pin => {
                   const c = PIN_COLORS.find(x => x.id === pin.colorId) || PIN_COLORS[0]
                   const isExpanded = expandedPinId === pin.id
                   return (
-                    <div key={pin.id} className="saved-pin-entry">
+                    <div key={pin.id} data-pin-id={pin.id} className="saved-pin-entry">
                       <div className="saved-pin-row">
                         <span className="saved-pin-dot" style={{ color: c.fill }}>&#9679;</span>
                         <span className="saved-pin-label"
@@ -1764,7 +1770,7 @@ export default function App() {
                     const isColorOpen = overpassColorPickId === pin.id
                     const dotColor = QUERY_COLORS[activeQueryIdx % QUERY_COLORS.length]
                     return (
-                      <div key={pin.id} className="saved-pin-entry">
+                      <div key={pin.id} data-pin-id={pin.id} className="saved-pin-entry">
                         <div className="saved-pin-row">
                           <span className="saved-pin-dot" style={{color: dotColor}}>&#9679;</span>
                           <span className="saved-pin-label"
