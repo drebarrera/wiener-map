@@ -814,6 +814,25 @@ export default function App() {
     }
   }, [mapMode, mapReady])
 
+  // Dim disabled transit lines on the map
+  useEffect(() => {
+    if (!mapReady) return
+    const lineOpacityExpr = disabledLines.size === 0
+      ? 0.85
+      : ['case',
+          ...Array.from(disabledLines).flatMap(ref => [['==', ['get', 'ref'], ref], 0.15]),
+          0.85
+        ]
+    const lineWidthExpr = disabledLines.size === 0
+      ? ['case',['==',['get','route'],'subway'],3,1.5]
+      : ['case',
+          ...Array.from(disabledLines).flatMap(ref => [['==', ['get', 'ref'], ref], 0.7]),
+          ['case',['==',['get','route'],'subway'],3,1.5]
+        ]
+    try { map.current?.setPaintProperty('transit-lines-layer', 'line-opacity', lineOpacityExpr) } catch {}
+    try { map.current?.setPaintProperty('transit-lines-layer', 'line-width', lineWidthExpr) } catch {}
+  }, [mapReady, disabledLines])
+
   useEffect(() => {
     if (!clickedStop || !mapReady) return
     if (popupRef.current) { popupRef.current.remove(); popupRef.current = null }
