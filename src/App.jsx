@@ -931,7 +931,10 @@ export default function App() {
       const marker = map.current
         ? new mapboxgl.Marker({ element: el, anchor: 'bottom' }).setLngLat(p.coords).addTo(map.current)
         : null
-      return { ...p, id, marker }
+      const metadata = p.metadata
+        ? Object.fromEntries(Object.entries(p.metadata).map(([k, v]) => [k.toLowerCase(), v]))
+        : p.metadata
+      return { ...p, id, marker, metadata }
     })
   }, [])
 
