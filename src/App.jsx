@@ -727,6 +727,25 @@ export default function App() {
     return () => { map.current?.remove(); map.current = null }
   }, [])
 
+  // Helper: get district sentiment value (1=pos,-1=neg,0=neu) for a stop coords
+  const getStopSentiment = useCallback((coords) => {
+    const pt = turf.point(coords)
+    const feat = districtFeaturesRef.current.find(f => {
+      try { return turf.booleanPointInPolygon(pt, f) } catch { return false }
+    })
+    if (!feat) return 0
+    return sentiment[feat.properties.districtNum] ?? 0
+  }, [sentiment])
+
+  // Helper: does a stop's district pass the current legend filter?
+  const stopPassesLegendFilter = useCallback((coords) => {
+    const val = getStopSentiment(coords)
+    if (val === 1  && !legendFilter.pos) return false
+    if (val === -1 && !legendFilter.neg) return false
+    if (val === 0  && !legendFilter.neu) return false
+    return true
+  }, [getStopSentiment, legendFilter])
+
   useEffect(() => {
     if (!mapReady || !stopResults) return
     const circles = []
@@ -1426,25 +1445,6 @@ export default function App() {
   }, [stopResults, overpassQuerySets, timeBudget])
 
   const osmInRangeTotal = useMemo(() => osmInRange.reduce((s, r) => s + r.count, 0), [osmInRange])
-
-  // Helper: get district sentiment value (1=pos,-1=neg,0=neu) for a stop coords
-  const getStopSentiment = useCallback((coords) => {
-    const pt = turf.point(coords)
-    const feat = districtFeaturesRef.current.find(f => {
-      try { return turf.booleanPointInPolygon(pt, f) } catch { return false }
-    })
-    if (!feat) return 0
-    return sentiment[feat.properties.districtNum] ?? 0
-  }, [sentiment])
-
-  // Helper: does a stop's district pass the current legend filter?
-  const stopPassesLegendFilter = useCallback((coords) => {
-    const val = getStopSentiment(coords)
-    if (val === 1  && !legendFilter.pos) return false
-    if (val === -1 && !legendFilter.neg) return false
-    if (val === 0  && !legendFilter.neu) return false
-    return true
-  }, [getStopSentiment, legendFilter])
 
   // Pins within walking radius of ANY station (Transportation mode)
   const pinsNearStations = useMemo(() => {
