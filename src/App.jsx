@@ -519,6 +519,9 @@ export default function App() {
   const [savedOsmTooltipId, setSavedOsmTooltipId] = useState(null)
   const [overpassColorPickId, setOverpassColorPickId] = useState(null)
   const [saveAllColor, setSaveAllColor] = useState(PIN_COLORS[0].id)
+  const [transWalkMin, setTransWalkMin] = useState(5)   // Transportation mode walk-radius minutes
+  const [stationCirclesActive, setStationCirclesActive] = useState(false)  // show only while dragging slider
+  const stationCirclesActiveRef = useRef(false)
   const [showSaveAllPicker, setShowSaveAllPicker] = useState(false)
   const overpassLastRef = useRef({ query: '', error: null, sentiment: null })  // persists query/error/sentiment across lightbox cycles
   const [lightboxSentiment, setLightboxSentiment] = useState(DEFAULT_SENTIMENT)
@@ -677,6 +680,14 @@ export default function App() {
         paint:{ 'fill-color':'#6366f1', 'fill-opacity':0.06 } })
       map.current.addLayer({ id:'walking-circles-border', type:'line', source:'walking-circles',
         paint:{ 'line-color':'#6366f1', 'line-width':1, 'line-opacity':0.3 } })
+      // Per-station walking circles for Transportation mode
+      map.current.addSource('station-circles', { type:'geojson', data:{ type:'FeatureCollection', features:[] } })
+      map.current.addLayer({ id:'station-circles-fill', type:'fill', source:'station-circles',
+        layout:{ visibility:'none' },
+        paint:{ 'fill-color':'#0ea5e9', 'fill-opacity':0.07 } })
+      map.current.addLayer({ id:'station-circles-border', type:'line', source:'station-circles',
+        layout:{ visibility:'none' },
+        paint:{ 'line-color':'#0ea5e9', 'line-width':1, 'line-opacity':0.35 } })
       if (districts) {
         const sp = districts.features[0]?.properties || {}
         const numKey = ['ref','BEZNR','BEZ','district'].find(k => sp[k] !== undefined && /^\d+$/.test(String(sp[k])))
@@ -749,6 +760,18 @@ export default function App() {
     map.current?.getSource('walking-circles')?.setData({ type:'FeatureCollection', features:circles })
   }, [mapReady, stopResults, timeBudget])
 
+  // Update station-circles source whenever walk budget or rawData changes
+  useEffect(() => {
+    if (!mapReady || !rawData?.stopData) return
+    const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
+    const features = []
+    for (const stop of Object.values(rawData.stopData)) {
+      if (!stop.coords) continue
+      try { features.push(turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' })) } catch {}
+    }
+    map.current?.getSource('station-circles')?.setData({ type:'FeatureCollection', features })
+  }, [mapReady, rawData, transWalkMin])
+
   // Show/hide transit lines and walking circles based on mapMode
   useEffect(() => {
     if (!mapReady || !map.current) return
@@ -759,6 +782,13 @@ export default function App() {
     setVis('transit-stops-layer', showTransit)
     setVis('walking-circles-fill', showCircles)
     setVis('walking-circles-border', showCircles)
+    // Station circles only shown on slider drag in TRANSPORTATION mode; hide on mode change
+    if (!showTransit || mapMode !== 'TRANSPORTATION') {
+      setVis('station-circles-fill', false)
+      setVis('station-circles-border', false)
+      stationCirclesActiveRef.current = false
+      setStationCirclesActive(false)
+    }
     // Hide origin pin in plain map mode
     if (destMarkerRef.current) {
       destMarkerRef.current.getElement().style.display = showTransit ? '' : 'none'
@@ -1410,6 +1440,32 @@ export default function App() {
 
   const osmInRangeTotal = useMemo(() => osmInRange.reduce((s, r) => s + r.count, 0), [osmInRange])
 
+  // Pins within walking radius of ANY station (Transportation mode)
+  const pinsNearStations = useMemo(() => {
+    if (!rawData?.stopData || savedPins.length === 0) return []
+    const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
+    const covered = new Set()
+    for (const stop of Object.values(rawData.stopData)) {
+      if (!stop.coords) continue
+      let circle
+      try { circle = turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' }) } catch { continue }
+      for (const pin of savedPins) {
+        if (covered.has(pin.id)) continue
+        if (!pinPassesFilters(pin, pinFilters)) continue
+        if (turf.booleanPointInPolygon(turf.point(pin.coords), circle)) covered.add(pin.id)
+      }
+    }
+    return savedPins.filter(p => covered.has(p.id))
+  }, [rawData, savedPins, transWalkMin, pinFilters, pinPassesFilters])
+
+  const pinsNearStationsByColor = useMemo(() => {
+    const counts = {}
+    for (const pin of pinsNearStations) {
+      counts[pin.colorId] = (counts[pin.colorId] || 0) + 1
+    }
+    return counts
+  }, [pinsNearStations])
+
   const pct = ((timeBudget - 5) / 55 * 100).toFixed(1)
 
   return (
@@ -1427,9 +1483,6 @@ export default function App() {
             onClick={handleSavePin} disabled={!pendingPoi} title="Save this pin">Save</button>
         </div>
         <div className="nav-actions nav-actions-btns">
-          <button className="nav-btn help-btn" onClick={() => setLightbox({ mode: 'help' })}>
-            Help <span className="help-btn-icon">?</span>
-          </button>
           <button className="nav-btn overpass-btn" title="Overpass Query"
             onClick={() => {
               if (overpassSearching) {
@@ -1448,6 +1501,9 @@ export default function App() {
           </button>
           <button className="nav-btn" onClick={() => setLightbox({ mode:'import', text:'' })}>Import</button>
           <button className="nav-btn" onClick={handleExport}>Export</button>
+          <button className="nav-btn help-btn" onClick={() => setLightbox({ mode: 'help' })}>
+            Help <span className="help-btn-icon">?</span>
+          </button>
         </div>
       </nav>
 
@@ -1486,7 +1542,61 @@ export default function App() {
             )}
           </div>
 
-          {mapMode === 'TRANSMISSION' && (
+          {mapMode === 'TRANSPORTATION' && (
+          <div className="sp-section">
+            <div className="sp-label">Transportation Settings</div>
+            <div className="sp-row" style={{marginTop:'8px'}}>
+              <span className="sp-row-label">Walk radius</span>
+              <span className="sp-row-value">{transWalkMin} min</span>
+            </div>
+            <input
+              type="range" min={1} max={20} step={1} value={transWalkMin}
+              className="time-budget-slider"
+              style={{width:'100%',marginTop:'4px'}}
+              onChange={e => setTransWalkMin(Number(e.target.value))}
+              onPointerDown={() => {
+                stationCirclesActiveRef.current = true
+                setStationCirclesActive(true)
+                if (map.current) {
+                  try { map.current.setLayoutProperty('station-circles-fill','visibility','visible') } catch {}
+                  try { map.current.setLayoutProperty('station-circles-border','visibility','visible') } catch {}
+                }
+              }}
+              onPointerUp={() => {
+                stationCirclesActiveRef.current = false
+                setStationCirclesActive(false)
+                if (map.current) {
+                  try { map.current.setLayoutProperty('station-circles-fill','visibility','none') } catch {}
+                  try { map.current.setLayoutProperty('station-circles-border','visibility','none') } catch {}
+                }
+              }}
+            />
+            <div style={{marginTop:'10px',fontSize:'12px',color:'#334155'}}>
+              <span style={{fontWeight:600,color: pinsNearStations.length > 0 ? '#16a34a' : '#94a3b8'}}>
+                {pinsNearStations.length}
+              </span>
+              {' '}pin{pinsNearStations.length !== 1 ? 's' : ''} within walk radius
+              {pinsNearStations.length > 0 && (
+                <span style={{marginLeft:'6px',display:'inline-flex',gap:'3px',flexWrap:'wrap'}}>
+                  {Object.entries(pinsNearStationsByColor).map(([colorId, count]) => {
+                    const c = PIN_COLORS.find(x => x.id === colorId)
+                    return c ? (
+                      <span key={colorId} style={{
+                        display:'inline-flex',alignItems:'center',gap:'2px',
+                        background: c.fill + '33', border:`1px solid ${c.fill}`,
+                        borderRadius:'10px', padding:'1px 6px', fontSize:'11px'
+                      }}>
+                        <span style={{width:'6px',height:'6px',borderRadius:'50%',background:c.fill,display:'inline-block'}}/>
+                        {count}
+                      </span>
+                    ) : null
+                  })}
+                </span>
+              )}
+            </div>
+          </div>
+        )}
+        {mapMode === 'TRANSMISSION' && (
           <div className="sp-section collapsible-section">
             <div className="collapsible-header" onClick={() => setTransmissionOpen(o => !o)} style={{marginBottom: transmissionOpen ? '6px' : 0}}>
               <span className="collapsible-chevron">{transmissionOpen ? '▾' : '▸'}</span>
