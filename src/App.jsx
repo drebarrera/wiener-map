@@ -502,6 +502,7 @@ export default function App() {
   const [saveAllColor, setSaveAllColor] = useState(PIN_COLORS[0].id)
   const [transportOpen, setTransportOpen] = useState(true)  // Transportation Settings collapsible
   const [tramExpanded, setTramExpanded] = useState(false)  // Tram lines callout in legend
+  const [legendFilter, setLegendFilter] = useState({ pos: true, neg: true, neu: true })
   const [transWalkMin, setTransWalkMin] = useState(5)   // Transportation mode walk-radius minutes
   const [stationCirclesActive, setStationCirclesActive] = useState(false)  // show only while dragging slider
   const stationCirclesActiveRef = useRef(false)
@@ -731,6 +732,7 @@ export default function App() {
     const circles = []
     for (const result of Object.values(stopResults)) {
       if (!result.best) continue
+      if (!stopPassesLegendFilter(result.coords)) continue
       const remaining = timeBudget - result.best.total
       if (remaining <= 0) continue
       const radiusKm = (remaining / 60) * WALK_SPEED_KMH
@@ -741,19 +743,20 @@ export default function App() {
       } catch {}
     }
     map.current?.getSource('walking-circles')?.setData({ type:'FeatureCollection', features:circles })
-  }, [mapReady, stopResults, timeBudget])
+  }, [mapReady, stopResults, timeBudget, stopPassesLegendFilter])
 
-  // Update station-circles source whenever walk budget or rawData changes
+  // Update station-circles source whenever walk budget, rawData, or legendFilter changes
   useEffect(() => {
     if (!mapReady || !rawData?.stopData) return
     const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
     const features = []
     for (const stop of Object.values(rawData.stopData)) {
       if (!stop.coords) continue
+      if (!stopPassesLegendFilter(stop.coords)) continue
       try { features.push(turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' })) } catch {}
     }
     map.current?.getSource('station-circles')?.setData({ type:'FeatureCollection', features })
-  }, [mapReady, rawData, transWalkMin])
+  }, [mapReady, rawData, transWalkMin, stopPassesLegendFilter])
 
   // Show/hide transit lines and walking circles based on mapMode
   useEffect(() => {
@@ -1366,7 +1369,7 @@ export default function App() {
   const [showOsmInRange, setShowOsmInRange] = useState(false)
 
   const activeStops = stopResults
-    ? Object.values(stopResults).filter(r => r.best && r.best.total < timeBudget).length
+    ? Object.values(stopResults).filter(r => r.best && r.best.total < timeBudget && stopPassesLegendFilter(r.coords)).length
     : 0
 
   // Pins within any walking circle
@@ -1375,6 +1378,7 @@ export default function App() {
     const circles = []
     for (const result of Object.values(stopResults)) {
       if (!result.best) continue
+      if (!stopPassesLegendFilter(result.coords)) continue
       const remaining = timeBudget - result.best.total
       if (remaining <= 0) continue
       const radiusKm = (remaining / 60) * WALK_SPEED_KMH
@@ -1389,7 +1393,7 @@ export default function App() {
       const pt = turf.point(pin.coords)
       return circles.some(c => turf.booleanPointInPolygon(pt, c))
     })
-  }, [stopResults, savedPins, timeBudget, pinFilters])
+  }, [stopResults, savedPins, timeBudget, pinFilters, stopPassesLegendFilter])
 
   const pinsInRangeByColor = useMemo(() => {
     const counts = {}
@@ -1423,6 +1427,25 @@ export default function App() {
 
   const osmInRangeTotal = useMemo(() => osmInRange.reduce((s, r) => s + r.count, 0), [osmInRange])
 
+  // Helper: get district sentiment value (1=pos,-1=neg,0=neu) for a stop coords
+  const getStopSentiment = useCallback((coords) => {
+    const pt = turf.point(coords)
+    const feat = districtFeaturesRef.current.find(f => {
+      try { return turf.booleanPointInPolygon(pt, f) } catch { return false }
+    })
+    if (!feat) return 0
+    return sentiment[feat.properties.districtNum] ?? 0
+  }, [sentiment])
+
+  // Helper: does a stop's district pass the current legend filter?
+  const stopPassesLegendFilter = useCallback((coords) => {
+    const val = getStopSentiment(coords)
+    if (val === 1  && !legendFilter.pos) return false
+    if (val === -1 && !legendFilter.neg) return false
+    if (val === 0  && !legendFilter.neu) return false
+    return true
+  }, [getStopSentiment, legendFilter])
+
   // Pins within walking radius of ANY station (Transportation mode)
   const pinsNearStations = useMemo(() => {
     if (!rawData?.stopData || savedPins.length === 0) return []
@@ -1430,6 +1453,7 @@ export default function App() {
     const covered = new Set()
     for (const stop of Object.values(rawData.stopData)) {
       if (!stop.coords) continue
+      if (!stopPassesLegendFilter(stop.coords)) continue
       let circle
       try { circle = turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' }) } catch { continue }
       for (const pin of savedPins) {
@@ -1439,7 +1463,7 @@ export default function App() {
       }
     }
     return savedPins.filter(p => covered.has(p.id))
-  }, [rawData, savedPins, transWalkMin, pinFilters, pinPassesFilters])
+  }, [rawData, savedPins, transWalkMin, pinFilters, pinPassesFilters, stopPassesLegendFilter])
 
   const pinsNearStationsByColor = useMemo(() => {
     const counts = {}
@@ -1511,9 +1535,21 @@ export default function App() {
               <InfoTip text={TOOLTIPS.legend} />
             </div>
             <div className="legend-row">
-              <span className="sw pos"/><span>Positive</span>
-              <span className="sw neg"/><span>Negative</span>
-              <span className="sw neu"/><span>Neutral</span>
+              {[
+                { key:'pos', cls:'pos', label:'Positive' },
+                { key:'neg', cls:'neg', label:'Negative' },
+                { key:'neu', cls:'neu', label:'Neutral'  },
+              ].map(({ key, cls, label }) => (
+                <span
+                  key={key}
+                  className={`legend-toggle${!legendFilter[key] ? ' legend-toggle-off' : ''}`}
+                  onClick={() => setLegendFilter(f => ({ ...f, [key]: !f[key] }))}
+                  title={legendFilter[key] ? `Hide ${label} districts` : `Show ${label} districts`}
+                >
+                  <span className={`sw ${cls}`} style={{opacity: legendFilter[key] ? 1 : 0.3}}/>
+                  <span style={{opacity: legendFilter[key] ? 1 : 0.4}}>{label}</span>
+                </span>
+              ))}
             </div>
             {mapMode !== 'MAP' && (
             <>
@@ -1559,7 +1595,7 @@ export default function App() {
               Walk radius
             </div>
             <div className="slider-row">
-              <input type="range" min={1} max={20} step={1} value={transWalkMin}
+              <input type="range" min={1} max={60} step={1} value={transWalkMin}
                 style={{'--pct':`${((transWalkMin - 1) / 19 * 100).toFixed(1)}%`}}
                 className="slider"
                 onChange={e => setTransWalkMin(Number(e.target.value))}
@@ -1976,9 +2012,21 @@ export default function App() {
         <div ref={mapContainer} className="map-container">
           <div className="mobile-legend">
             <div className="legend-row">
-              <span className="sw pos"/><span>Positive</span>
-              <span className="sw neg"/><span>Negative</span>
-              <span className="sw neu"/><span>Neutral</span>
+              {[
+                { key:'pos', cls:'pos', label:'Positive' },
+                { key:'neg', cls:'neg', label:'Negative' },
+                { key:'neu', cls:'neu', label:'Neutral'  },
+              ].map(({ key, cls, label }) => (
+                <span
+                  key={key}
+                  className={`legend-toggle${!legendFilter[key] ? ' legend-toggle-off' : ''}`}
+                  onClick={() => setLegendFilter(f => ({ ...f, [key]: !f[key] }))}
+                  title={legendFilter[key] ? `Hide ${label} districts` : `Show ${label} districts`}
+                >
+                  <span className={`sw ${cls}`} style={{opacity: legendFilter[key] ? 1 : 0.3}}/>
+                  <span style={{opacity: legendFilter[key] ? 1 : 0.4}}>{label}</span>
+                </span>
+              ))}
             </div>
             <div className="lines-row">
               {Object.entries(LINE_COLORS).filter(([k]) => k.startsWith('U')).map(([ref,color]) => (
