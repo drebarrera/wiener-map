@@ -329,12 +329,12 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; }
 .pin-editor-footer { display: flex; align-items: center; justify-content: space-between; }
 .pin-delete-btn {
   flex-shrink: 0; background: none; border: none;
-  color: #475569; cursor: pointer;
+  color: #dc4a4a; cursor: pointer;
   padding: 2px 3px; border-radius: 3px; line-height: 1;
   display: flex; align-items: center;
   transition: color 0.1s, background 0.1s;
 }
-.pin-delete-btn:hover { color: #ef4444; background: rgba(220,38,38,0.08); }
+.pin-delete-btn:hover { color: #b91c1c; background: rgba(220,38,38,0.08); }
 
 /* ── Welcome lightbox ── */
 .welcome-lightbox { width: 520px; font-family: -apple-system, sans-serif; }
