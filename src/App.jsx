@@ -501,6 +501,7 @@ export default function App() {
   const [overpassColorPickId, setOverpassColorPickId] = useState(null)
   const [saveAllColor, setSaveAllColor] = useState(PIN_COLORS[0].id)
   const [transportOpen, setTransportOpen] = useState(true)  // Transportation Settings collapsible
+  const [tramExpanded, setTramExpanded] = useState(false)  // Tram lines callout in legend
   const [transWalkMin, setTransWalkMin] = useState(5)   // Transportation mode walk-radius minutes
   const [stationCirclesActive, setStationCirclesActive] = useState(false)  // show only while dragging slider
   const stationCirclesActiveRef = useRef(false)
@@ -666,10 +667,10 @@ export default function App() {
       map.current.addSource('station-circles', { type:'geojson', data:{ type:'FeatureCollection', features:[] } })
       map.current.addLayer({ id:'station-circles-fill', type:'fill', source:'station-circles',
         layout:{ visibility:'none' },
-        paint:{ 'fill-color':'#0ea5e9', 'fill-opacity':0.07 } })
+        paint:{ 'fill-color':'#6366f1', 'fill-opacity':0.06 } })
       map.current.addLayer({ id:'station-circles-border', type:'line', source:'station-circles',
         layout:{ visibility:'none' },
-        paint:{ 'line-color':'#0ea5e9', 'line-width':1, 'line-opacity':0.35 } })
+        paint:{ 'line-color':'#6366f1', 'line-width':1, 'line-opacity':0.3 } })
       if (districts) {
         const sp = districts.features[0]?.properties || {}
         const numKey = ['ref','BEZNR','BEZ','district'].find(k => sp[k] !== undefined && /^\d+$/.test(String(sp[k])))
@@ -1515,12 +1516,35 @@ export default function App() {
               <span className="sw neu"/><span>Neutral</span>
             </div>
             {mapMode !== 'MAP' && (
+            <>
             <div className="lines-row">
               {Object.entries(LINE_COLORS).filter(([k]) => k.startsWith('U')).map(([ref,color]) => (
                 <span key={ref} className="lbadge" style={{background:color}}>{ref}</span>
               ))}
-              <span className="lbadge" style={{background:LINE_COLORS.tram}}>Tram</span>
+              <span
+                className="lbadge"
+                style={{background:LINE_COLORS.tram, cursor:'pointer', userSelect:'none'}}
+                onClick={() => setTramExpanded(v => !v)}
+                title={tramExpanded ? 'Hide tram lines' : 'Show tram lines'}
+              >Tram {tramExpanded ? '▾' : '▸'}</span>
             </div>
+            {tramExpanded && rawData?.lineData && (
+              <div className="tram-lines-callout">
+                {Object.entries(rawData.lineData)
+                  .filter(([,info]) => info.route_type === 'tram')
+                  .sort(([a],[b]) => {
+                    const na = isNaN(Number(a)), nb = isNaN(Number(b))
+                    if (na && nb) return a.localeCompare(b)
+                    if (na) return 1; if (nb) return -1
+                    return Number(a) - Number(b)
+                  })
+                  .map(([ref]) => (
+                    <span key={ref} className="lbadge" style={{background:LINE_COLORS.tram}}>{ref}</span>
+                  ))
+                }
+              </div>
+            )}
+            </>
             )}
           </div>
 

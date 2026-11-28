@@ -89,6 +89,7 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; }
 .sw.neu { background: rgba(100,116,139,0.25); border: 1px solid #64748b; }
 .lines-row { display: flex; flex-wrap: wrap; gap: 3px; }
 .lbadge { font-size: 10px; font-weight: 700; color: #fff; padding: 1px 5px; border-radius: 3px; }
+.tram-lines-callout { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 5px; padding: 6px 7px; background: #fff; border-radius: 6px; border: 1px solid rgba(0,0,0,0.12); }
 
 /* ── Districts ── */
 .dp-grid { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
