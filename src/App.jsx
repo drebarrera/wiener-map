@@ -54,6 +54,8 @@ const LINE_COLORS = {
   U1:'#E3000F', U2:'#A862A4', U3:'#EF7C00', U4:'#319F49', U6:'#9D6830', tram:'#C8102E',
 }
 
+const QUERY_COLORS = ['#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8']
+
 const TOOLTIPS = {
   destination: 'Your origin point. Walking radius circles appear around every transit stop reachable within your time budget from here. Drag the blue pin on the map to reposition.',
   timeBudget: 'Maximum total commute time (transit + walk from the stop). Stops whose best route fits within this budget show a walking radius circle indicating how far you could go on foot after alighting.',
@@ -237,6 +239,18 @@ function GeoSearch({ placeholder, icon, iconColor, onSelect, onClear, onRegister
   )
 }
 
+// ── Chevron icon components (expand = arrows-out, collapse = arrows-in) ─────
+const ChevronExpand = ({ size = '13px', style }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height={size} width={size} fill="currentColor" style={style}>
+    <path d="M12,21.45L7.01,16.46l1.9-1.89L12,17.66l3.09-3.09l1.9,1.89L12,21.45ZM8.91,9.49L7.01,7.6L12,2.61L16.99,7.6l-1.9,1.89L12,6.4L8.91,9.49Z"/>
+  </svg>
+)
+const ChevronCollapse = ({ size = '13px', style }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height={size} width={size} fill="currentColor" style={style}>
+    <path d="M8.9,20.45L7.05,18.6L12,13.65l4.95,4.95L15.1,20.45L12,17.35l-3.1,3.1ZM12,10.35L7.05,5.4L8.9,3.55L12,6.65l3.1-3.1L16.95,5.4L12,10.35Z"/>
+  </svg>
+)
+
 // ── District checkboxes ───────────────────────────────────────────────────────
 function DistrictPanel({ sentiment, onChange, onSelectAll, onClearAll, savedPins, districtFeatures, pinFilters, pinPassesFilters }) {
   const [expandedDistrict, setExpandedDistrict] = useState(null)
@@ -279,7 +293,7 @@ function DistrictPanel({ sentiment, onChange, onSelectAll, onClearAll, savedPins
       } catch {}
     })
     return result
-  }, [savedPins, districtFeatures])
+  }, [savedPins, districtFeatures, pinFilters, pinPassesFilters])
 
   return (
     <>
@@ -369,7 +383,7 @@ function WelcomeLightbox({ onClose, onStart, helpOnly, initialDest, initialBudge
         </div>
 
         <p className="lightbox-desc welcome-intro">
-          This map visualises transit reach from a fixed origin using Wiener Linien U-Bahn and Tram services: every stop reachable within your time budget is shown with a walking radius circle, indicating the approximate radial distance you could cover on foot after exiting at that stop. The map assumes direct service with no transfers.
+          A Vienna social-data map for apartment hunters and urban explorers. Pin locations, shade districts by preference, search OpenStreetMap via Overpass QL, and - in Transportation and Transmission modes - visualise Wiener Linien transit reach from any origin using walking-radius circles. Transit analysis assumes direct service with no transfers.
         </p>
         <strong style={{color:'#e2e8f0', fontSize: "14px"}}>Use cases:</strong>
         <ul className="welcome-usecases">
@@ -502,7 +516,9 @@ export default function App() {
   const [overpassQuerySets, setOverpassQuerySets] = useState([]) // [{name, query, pins:[]}]
   const [activeQueryIdx, setActiveQueryIdx] = useState(0)
   const overpassMarkerRefs = useRef({})  // keyed by `${queryIdx}_${pinId}`
-  const districtFeaturesRef = useRef([])  // GeoJSON features for PIP filtering
+  // districtFeaturesRef: used in synchronous event callbacks where stale state would cause missed PIP checks.
+  // districtFeatures state: triggers re-renders in DistrictPanel and useMemo deps. Both are set together on load.
+  const districtFeaturesRef = useRef([])
   const [overpassSearching, setOverpassSearching] = useState(false)
   const [overpassSearchProgress, setOverpassSearchProgress] = useState(null) // {current, total}
   const [overpassNotif, setOverpassNotif] = useState(null) // {type:'success'|'error', msg:string}
@@ -511,9 +527,7 @@ export default function App() {
   const [overpassColorPickId, setOverpassColorPickId] = useState(null)
   const [saveAllColor, setSaveAllColor] = useState(PIN_COLORS[0].id)
   const [showSaveAllPicker, setShowSaveAllPicker] = useState(false)
-  const overpassLastQueryRef = useRef('')  // persists failed query across lightbox cycles
-  const overpassLastErrorRef = useRef(null)  // persists last error message across lightbox cycles
-  const overpassLastSentimentRef = useRef(null)  // persists lightbox district sentiment across cycles on error
+  const overpassLastRef = useRef({ query: '', error: null, sentiment: null })  // persists query/error/sentiment across lightbox cycles
   const [lightboxSentiment, setLightboxSentiment] = useState(DEFAULT_SENTIMENT)
   const [overpassLegendOpen, setOverpassLegendOpen] = useState(false)
   const [pinFilters, setPinFilters] = useState([]) // [{combinator, key, value}]
@@ -525,7 +539,9 @@ export default function App() {
   const [highlightPinId, setHighlightPinId] = useState(null)
   const pinListRef = useRef(null)
 
-  // When a map marker is clicked, open the pin list, scroll to the entry, and highlight it
+  // When a map marker is clicked, open the pin list, scroll to the entry, and highlight it.
+  // requestAnimationFrame defers the DOM query until after setSavedPinsOpen(true) has caused
+  // a re-render and the pin list is visible -- querying immediately would find no element.
   useEffect(() => {
     if (!scrollToPinId) return
     setSavedPinsOpen(true)
@@ -877,13 +893,7 @@ export default function App() {
     const el = makePinEl(c.fill, c.stroke, 'saved-pin')
     const id = Date.now()
     const marker = new mapboxgl.Marker({ element:el, anchor:'bottom' }).setLngLat(coords).addTo(map.current)
-    el.addEventListener('click', () => {
-      setSavedPins(current => {
-        const pin = current.find(p => p.id === id)
-        if (pin?.link) window.open(pin.link.startsWith('http') ? pin.link : 'https://' + pin.link, '_blank')
-        return current
-      })
-    })
+    el.addEventListener('click', () => setScrollToPinId(id))
     setSavedPins(prev => [...prev, { id, coords, label, name: label.split(',')[0], colorId:'yellow', link:'', marker }])
     setExpandedPinId(id)
     poiMarkerRef.current?.remove()
@@ -923,8 +933,15 @@ export default function App() {
     setLightbox({ mode: 'export', text: JSON.stringify(data, null, 2) })
   }, [savedPins, sentiment])
 
-  // Shared helper: build marker+pin objects from raw JSON pin array
-  // existingIds: Set of IDs already in savedPins (to avoid collisions)
+  /**
+   * Build marker+pin objects from a raw JSON pin array and attach them to map.current.
+   * @param {object[]} rawPins    - Raw pin data (from export JSON or Overpass save).
+   * @param {Set<string>} existingIds - IDs already in savedPins; collisions get a new UUID.
+   * @returns {object[]} Pin objects with { ...rawPin, id, marker, metadata }.
+   * Side effect: each marker is added to map.current (if the map is ready).
+   * Must be called outside a setSavedPins updater -- React StrictMode double-invokes
+   * updaters, which would create orphaned markers.
+   */
   const buildPins = useCallback((rawPins, existingIds = new Set()) => {
     const seenIds = new Set(existingIds)
     return rawPins.map(p => {
@@ -1173,7 +1190,7 @@ export default function App() {
     // Close lightbox immediately; show spinner on button
     setLightbox(null)
     setOverpassSearching(true)
-    overpassLastQueryRef.current = query
+    overpassLastRef.current.query = query
     setOverpassNotif({ type: 'pending', msg: 'Requesting OSM data…' })
     const OVERPASS_ENDPOINTS = [
       // Primary: keyed overpass.ch (10k req/month free, no slot-based rate limiting)
@@ -1222,7 +1239,6 @@ export default function App() {
     setActiveQueryIdx(0)
 
     // Marker colours cycle through a small palette so different query sets are visually distinct
-    const QUERY_COLORS = ['#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8']
 
     try {
       const resultSets = []
@@ -1285,9 +1301,9 @@ export default function App() {
       setActiveQueryIdx(0)
       setOverpassSearching(false)
       setOverpassSearchProgress(null)
-      overpassLastQueryRef.current = ''
-      overpassLastErrorRef.current = null
-      overpassLastSentimentRef.current = null
+      overpassLastRef.current.query = ''
+      overpassLastRef.current.error = null
+      overpassLastRef.current.sentiment = null
       const totalPins = resultSets.reduce((s, r) => s + r.pins.length, 0)
       if (totalPins === 0) {
         setOverpassNotif({ type: 'error', msg: 'No results found.' })
@@ -1299,8 +1315,8 @@ export default function App() {
     } catch (err) {
       setOverpassSearching(false)
       setOverpassSearchProgress(null)
-      overpassLastErrorRef.current = err.message
-      overpassLastSentimentRef.current = lbSentiment || usedSentiment
+      overpassLastRef.current.error = err.message
+      overpassLastRef.current.sentiment = lbSentiment || usedSentiment
       setLightbox({ mode: 'overpass', query, loading: false, error: err.message, sentiment: lbSentiment || usedSentiment })
       setOverpassNotif({ type: 'error', msg: err.message })
     }
@@ -1311,13 +1327,7 @@ export default function App() {
     const c = PIN_COLORS.find(x => x.id === colorId) || PIN_COLORS[0]
     const el = makePinEl(c.fill, c.stroke, 'saved-pin')
     const id = Date.now() + Math.random()
-    el.addEventListener('click', () => {
-      setSavedPins(current => {
-        const pin = current.find(p => p.id === id)
-        if (pin?.link) window.open(pin.link.startsWith('http') ? pin.link : 'https://' + pin.link, '_blank')
-        return current
-      })
-    })
+    el.addEventListener('click', () => setScrollToPinId(id))
     overpassMarkerRefs.current[opPin.id]?.marker?.remove()
     delete overpassMarkerRefs.current[opPin.id]
     const marker = new mapboxgl.Marker({ element: el, anchor: 'bottom' })
@@ -1425,9 +1435,9 @@ export default function App() {
               if (overpassSearching) {
                 setOverpassNotif(n => n ? n : { type: 'pending', msg: 'Requesting OSM data…' })
               } else {
-                setLightboxSentiment(overpassLastErrorRef.current && overpassLastSentimentRef.current ? overpassLastSentimentRef.current : sentiment)
+                setLightboxSentiment(overpassLastRef.current.error && overpassLastRef.current.sentiment ? overpassLastRef.current.sentiment : sentiment)
                 setOverpassLegendOpen(false)
-                setLightbox({ mode:'overpass', query: overpassLastQueryRef.current, loading:false, error: overpassLastErrorRef.current })
+                setLightbox({ mode:'overpass', query: overpassLastRef.current.query, loading:false, error: overpassLastRef.current.error })
               }
             }}>
             <span style={{fontSize:'11px',fontWeight:600,letterSpacing:'0.03em',color: overpassSearching ? '#475569' : '#94a3b8',marginRight:'3px'}}>OSM</span>
@@ -1508,8 +1518,8 @@ export default function App() {
                 <span className="stat-lbl"> pins in range</span>
                 <button className="pins-range-toggle" onClick={() => setShowPinsInRange(v => !v)} title={showPinsInRange ? 'Collapse' : 'Expand'}>
                   {showPinsInRange
-                    ? <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M8.9,20.45L7.05,18.6L12,13.65l4.95,4.95L15.1,20.45L12,17.35l-3.1,3.1ZM12,10.35L7.05,5.4L8.9,3.55L12,6.65l3.1-3.1L16.95,5.4L12,10.35Z"/></svg>
-                    : <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M12,21.45L7.01,16.46l1.9-1.89L12,17.66l3.09-3.09l1.9,1.89L12,21.45ZM8.91,9.49L7.01,7.6L12,2.61L16.99,7.6l-1.9,1.89L12,6.4L8.91,9.49Z"/></svg>
+                    ? <ChevronCollapse />
+                    : <ChevronExpand />
                   }
                 </button>
               </div>
@@ -1535,8 +1545,8 @@ export default function App() {
                 {osmInRange.length > 1 && (
                   <button className="pins-range-toggle" onClick={() => setShowOsmInRange(v => !v)} title={showOsmInRange ? 'Collapse' : 'Expand'}>
                     {showOsmInRange
-                      ? <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M8.9,20.45L7.05,18.6L12,13.65l4.95,4.95L15.1,20.45L12,17.35l-3.1,3.1ZM12,10.35L7.05,5.4L8.9,3.55L12,6.65l3.1-3.1L16.95,5.4L12,10.35Z"/></svg>
-                      : <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M12,21.45L7.01,16.46l1.9-1.89L12,17.66l3.09-3.09l1.9,1.89L12,21.45ZM8.91,9.49L7.01,7.6L12,2.61L16.99,7.6l-1.9,1.89L12,6.4L8.91,9.49Z"/></svg>
+                      ? <ChevronCollapse />
+                      : <ChevronExpand />
                     }
                   </button>
                 )}
@@ -1577,7 +1587,7 @@ export default function App() {
                   <div className="pin-filter-section">
                     <div className="pin-filter-header" onClick={() => setPinFilterOpen(o => !o)} style={{cursor:'pointer'}}>
                       <span className="pin-filter-title">
-                        <span className="pin-filter-chevron">{pinFilterOpen ? <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="11px" width="11px" fill="currentColor"><path d="M8.9,20.45L7.05,18.6L12,13.65l4.95,4.95L15.1,20.45L12,17.35l-3.1,3.1ZM12,10.35L7.05,5.4L8.9,3.55L12,6.65l3.1-3.1L16.95,5.4L12,10.35Z"/></svg> : <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="11px" width="11px" fill="currentColor"><path d="M12,21.45L7.01,16.46l1.9-1.89L12,17.66l3.09-3.09l1.9,1.89L12,21.45ZM8.91,9.49L7.01,7.6L12,2.61L16.99,7.6l-1.9,1.89L12,6.4L8.91,9.49Z"/></svg>}</span> Filter by
+                        <span className="pin-filter-chevron">{pinFilterOpen ? <ChevronCollapse size="11px" /> : <ChevronExpand size="11px" />}</span> Filter by
                       </span>
                       {pinFilters.length > 0 && (
                         <button className="pin-filter-clear-all" onClick={e => { e.stopPropagation(); setPinFilters([]) }}>clear all</button>
@@ -1691,7 +1701,6 @@ export default function App() {
 
           {overpassQuerySets.length > 0 && (() => {
             const activeSet = overpassQuerySets[activeQueryIdx] || overpassQuerySets[0]
-            const QUERY_COLORS = ['#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8']
             return (
               <div className="sp-section mobile-full">
                 <div className="sp-label">
@@ -1926,8 +1935,8 @@ export default function App() {
                 </svg>
                 <span>District filter applies to this query</span>
                 {overpassLegendOpen
-                  ? <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor" style={{marginLeft:'auto',flexShrink:0}}><path d="M8.9,20.45L7.05,18.6L12,13.65l4.95,4.95L15.1,20.45L12,17.35l-3.1,3.1ZM12,10.35L7.05,5.4L8.9,3.55L12,6.65l3.1-3.1L16.95,5.4L12,10.35Z"/></svg>
-                  : <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor" style={{marginLeft:'auto',flexShrink:0}}><path d="M12,21.45L7.01,16.46l1.9-1.89L12,17.66l3.09-3.09l1.9,1.89L12,21.45ZM8.91,9.49L7.01,7.6L12,2.61L16.99,7.6l-1.9,1.89L12,6.4L8.91,9.49Z"/></svg>
+                  ? <ChevronCollapse style={{marginLeft:'auto',flexShrink:0}} />
+                  : <ChevronExpand style={{marginLeft:'auto',flexShrink:0}} />
                 }
               </button>
               {overpassLegendOpen && (
