@@ -503,6 +503,7 @@ export default function App() {
   const [transportOpen, setTransportOpen] = useState(true)  // Transportation Settings collapsible
   const [tramExpanded, setTramExpanded] = useState(false)  // Tram lines callout in legend
   const [legendFilter, setLegendFilter] = useState({ pos: true, neg: true, neu: true })
+  const [disabledLines, setDisabledLines] = useState(new Set())  // line refs that are toggled OFF
   const [transWalkMin, setTransWalkMin] = useState(5)   // Transportation mode walk-radius minutes
   const [stationCirclesActive, setStationCirclesActive] = useState(false)  // show only while dragging slider
   const stationCirclesActiveRef = useRef(false)
@@ -746,12 +747,26 @@ export default function App() {
     return true
   }, [getStopSentiment, legendFilter])
 
+  // Helper: does a stop serve at least one enabled line?
+  const stopPassesLineFilter = useCallback((stop) => {
+    if (!disabledLines.size) return true          // fast path: nothing disabled
+    if (!stop.routes?.length) return true         // stop has no route info — keep it
+    return stop.routes.some(r => !disabledLines.has(r.line))
+  }, [disabledLines])
+
+  // Combined gate: stop must pass both district and line filters
+  const stopPasses = useCallback((stop) => {
+    if (!stop.coords) return false
+    return stopPassesLegendFilter(stop.coords) && stopPassesLineFilter(stop)
+  }, [stopPassesLegendFilter, stopPassesLineFilter])
+
   useEffect(() => {
     if (!mapReady || !stopResults) return
     const circles = []
-    for (const result of Object.values(stopResults)) {
+    for (const [osmId, result] of Object.entries(stopResults)) {
       if (!result.best) continue
-      if (!stopPassesLegendFilter(result.coords)) continue
+      const rawStop = rawData?.stopData?.[osmId]
+      if (!rawStop || !stopPasses(rawStop)) continue
       const remaining = timeBudget - result.best.total
       if (remaining <= 0) continue
       const radiusKm = (remaining / 60) * WALK_SPEED_KMH
@@ -762,7 +777,7 @@ export default function App() {
       } catch {}
     }
     map.current?.getSource('walking-circles')?.setData({ type:'FeatureCollection', features:circles })
-  }, [mapReady, stopResults, timeBudget, stopPassesLegendFilter])
+  }, [mapReady, stopResults, rawData, timeBudget, stopPasses])
 
   // Update station-circles source whenever walk budget, rawData, or legendFilter changes
   useEffect(() => {
@@ -770,12 +785,11 @@ export default function App() {
     const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
     const features = []
     for (const stop of Object.values(rawData.stopData)) {
-      if (!stop.coords) continue
-      if (!stopPassesLegendFilter(stop.coords)) continue
+      if (!stopPasses(stop)) continue
       try { features.push(turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' })) } catch {}
     }
     map.current?.getSource('station-circles')?.setData({ type:'FeatureCollection', features })
-  }, [mapReady, rawData, transWalkMin, stopPassesLegendFilter])
+  }, [mapReady, rawData, transWalkMin, stopPasses])
 
   // Show/hide transit lines and walking circles based on mapMode
   useEffect(() => {
@@ -1388,16 +1402,17 @@ export default function App() {
   const [showOsmInRange, setShowOsmInRange] = useState(false)
 
   const activeStops = stopResults
-    ? Object.values(stopResults).filter(r => r.best && r.best.total < timeBudget && stopPassesLegendFilter(r.coords)).length
+    ? Object.entries(stopResults).filter(([id,r]) => r.best && r.best.total < timeBudget && rawData?.stopData?.[id] && stopPasses(rawData.stopData[id])).length
     : 0
 
   // Pins within any walking circle
   const pinsInRange = useMemo(() => {
     if (!stopResults || savedPins.length === 0) return []
     const circles = []
-    for (const result of Object.values(stopResults)) {
+    for (const [osmId, result] of Object.entries(stopResults)) {
       if (!result.best) continue
-      if (!stopPassesLegendFilter(result.coords)) continue
+      const rawStop = rawData?.stopData?.[osmId]
+      if (!rawStop || !stopPasses(rawStop)) continue
       const remaining = timeBudget - result.best.total
       if (remaining <= 0) continue
       const radiusKm = (remaining / 60) * WALK_SPEED_KMH
@@ -1412,7 +1427,7 @@ export default function App() {
       const pt = turf.point(pin.coords)
       return circles.some(c => turf.booleanPointInPolygon(pt, c))
     })
-  }, [stopResults, savedPins, timeBudget, pinFilters, stopPassesLegendFilter])
+  }, [stopResults, rawData, savedPins, timeBudget, pinFilters, stopPasses])
 
   const pinsInRangeByColor = useMemo(() => {
     const counts = {}
@@ -1452,8 +1467,7 @@ export default function App() {
     const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
     const covered = new Set()
     for (const stop of Object.values(rawData.stopData)) {
-      if (!stop.coords) continue
-      if (!stopPassesLegendFilter(stop.coords)) continue
+      if (!stopPasses(stop)) continue
       let circle
       try { circle = turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' }) } catch { continue }
       for (const pin of savedPins) {
@@ -1463,7 +1477,7 @@ export default function App() {
       }
     }
     return savedPins.filter(p => covered.has(p.id))
-  }, [rawData, savedPins, transWalkMin, pinFilters, pinPassesFilters, stopPassesLegendFilter])
+  }, [rawData, savedPins, transWalkMin, pinFilters, pinPassesFilters, stopPasses])
 
   const pinsNearStationsByColor = useMemo(() => {
     const counts = {}
@@ -1554,29 +1568,60 @@ export default function App() {
             {mapMode !== 'MAP' && (
             <>
             <div className="lines-row">
-              {Object.entries(LINE_COLORS).filter(([k]) => k.startsWith('U')).map(([ref,color]) => (
-                <span key={ref} className="lbadge" style={{background:color}}>{ref}</span>
-              ))}
-              <span
-                className="lbadge"
-                style={{background:LINE_COLORS.tram, cursor:'pointer', userSelect:'none'}}
-                onClick={() => setTramExpanded(v => !v)}
-                title={tramExpanded ? 'Hide tram lines' : 'Show tram lines'}
-              >Tram {tramExpanded ? '▾' : '▸'}</span>
+              {Object.entries(LINE_COLORS).filter(([k]) => k.startsWith('U')).map(([ref,color]) => {
+                const off = disabledLines.has(ref)
+                return (
+                  <span key={ref}
+                    className={`lbadge line-toggle${off ? ' line-toggle-off' : ''}`}
+                    style={{background:color, opacity: off ? 0.35 : 1}}
+                    onClick={() => setDisabledLines(s => { const n = new Set(s); if(n.has(ref)) n.delete(ref); else n.add(ref); return n })}
+                    title={off ? `Enable ${ref}` : `Disable ${ref}`}
+                  >{ref}</span>
+                )
+              })}
+              {(() => {
+                const tramRefs = rawData?.lineData
+                  ? Object.entries(rawData.lineData)
+                      .filter(([,info]) => info.route_type === 'tram')
+                      .sort(([a],[b]) => { const na=isNaN(+a),nb=isNaN(+b); if(na&&nb) return a.localeCompare(b); if(na) return 1; if(nb) return -1; return +a - +b })
+                      .map(([ref]) => ref)
+                  : []
+                const allTramOff = tramRefs.length > 0 && tramRefs.every(r => disabledLines.has(r))
+                const someTramOff = tramRefs.some(r => disabledLines.has(r))
+                const toggleAllTram = () => setDisabledLines(s => {
+                  const n = new Set(s)
+                  if (allTramOff) tramRefs.forEach(r => n.delete(r))
+                  else tramRefs.forEach(r => n.add(r))
+                  return n
+                })
+                return (
+                  <span
+                    className={`lbadge line-toggle${allTramOff ? ' line-toggle-off' : someTramOff ? ' line-toggle-partial' : ''}`}
+                    style={{background:LINE_COLORS.tram, opacity: allTramOff ? 0.35 : 1, cursor:'pointer', userSelect:'none', paddingRight:'2px'}}
+                    title={allTramOff ? 'Enable all tram lines' : 'Disable all tram lines (click arrow to expand)'}
+                  >
+                    <span onClick={toggleAllTram}>Tram{someTramOff && !allTramOff ? ' ~' : ''}</span>
+                    <span onClick={e => { e.stopPropagation(); setTramExpanded(v => !v) }} style={{paddingLeft:'3px', opacity:0.85}}>{tramExpanded ? '▾' : '▸'}</span>
+                  </span>
+                )
+              })()}
             </div>
             {tramExpanded && rawData?.lineData && (
               <div className="tram-lines-callout">
                 {Object.entries(rawData.lineData)
                   .filter(([,info]) => info.route_type === 'tram')
-                  .sort(([a],[b]) => {
-                    const na = isNaN(Number(a)), nb = isNaN(Number(b))
-                    if (na && nb) return a.localeCompare(b)
-                    if (na) return 1; if (nb) return -1
-                    return Number(a) - Number(b)
+                  .sort(([a],[b]) => { const na=isNaN(+a),nb=isNaN(+b); if(na&&nb) return a.localeCompare(b); if(na) return 1; if(nb) return -1; return +a - +b })
+                  .map(([ref]) => {
+                    const off = disabledLines.has(ref)
+                    return (
+                      <span key={ref}
+                        className={`lbadge line-toggle${off ? ' line-toggle-off' : ''}`}
+                        style={{background:LINE_COLORS.tram, opacity: off ? 0.35 : 1}}
+                        onClick={() => setDisabledLines(s => { const n = new Set(s); if(n.has(ref)) n.delete(ref); else n.add(ref); return n })}
+                        title={off ? `Enable tram ${ref}` : `Disable tram ${ref}`}
+                      >{ref}</span>
+                    )
                   })
-                  .map(([ref]) => (
-                    <span key={ref} className="lbadge" style={{background:LINE_COLORS.tram}}>{ref}</span>
-                  ))
                 }
               </div>
             )}
@@ -1596,7 +1641,7 @@ export default function App() {
             </div>
             <div className="slider-row">
               <input type="range" min={1} max={60} step={1} value={transWalkMin}
-                style={{'--pct':`${((transWalkMin - 1) / 19 * 100).toFixed(1)}%`}}
+                style={{'--pct':`${((transWalkMin - 1) / 59 * 100).toFixed(1)}%`}}
                 className="slider"
                 onChange={e => setTransWalkMin(Number(e.target.value))}
                 onPointerDown={() => {
