@@ -1748,8 +1748,6 @@ export default function App() {
               </div>
             )
           })()}
-          </div>
-          )}
 
           <div className="sp-section mobile-full">
             <button className="sp-toggle" onClick={() => setShowDistricts(v => !v)}>
