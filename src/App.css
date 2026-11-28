@@ -83,6 +83,9 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; }
 
 /* ── Legend ── */
 .legend-row { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #475569; flex-wrap: wrap; }
+.legend-toggle { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; border-radius: 4px; padding: 1px 3px; transition: background 0.15s; user-select: none; }
+.legend-toggle:hover { background: rgba(0,0,0,0.06); }
+.legend-toggle-off { opacity: 0.6; }
 .sw { width: 11px; height: 11px; border-radius: 2px; flex-shrink: 0; }
 .sw.pos { background: rgba(74,222,128,0.5); border: 1px solid #22c55e; }
 .sw.neg { background: rgba(248,113,113,0.5); border: 1px solid #ef4444; }
