@@ -522,9 +522,10 @@ export default function App() {
   const [transmissionOpen, setTransmissionOpen] = useState(true)
   const [savedPinsOpen, setSavedPinsOpen] = useState(true)
   const [scrollToPinId, setScrollToPinId] = useState(null)
+  const [highlightPinId, setHighlightPinId] = useState(null)
   const pinListRef = useRef(null)
 
-  // When a map marker is clicked, open the pin list and scroll to the entry
+  // When a map marker is clicked, open the pin list, scroll to the entry, and highlight it
   useEffect(() => {
     if (!scrollToPinId) return
     setSavedPinsOpen(true)
@@ -532,7 +533,10 @@ export default function App() {
     requestAnimationFrame(() => {
       const el = pinListRef.current?.querySelector(`[data-pin-id="${scrollToPinId}"]`)
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      setHighlightPinId(scrollToPinId)
       setScrollToPinId(null)
+      // Clear highlight after animation completes (1.2s)
+      setTimeout(() => setHighlightPinId(null), 1200)
     })
   }, [scrollToPinId])
 
@@ -1617,7 +1621,7 @@ export default function App() {
                   const c = PIN_COLORS.find(x => x.id === pin.colorId) || PIN_COLORS[0]
                   const isExpanded = expandedPinId === pin.id
                   return (
-                    <div key={pin.id} data-pin-id={pin.id} className="saved-pin-entry">
+                    <div key={pin.id} data-pin-id={pin.id} className={`saved-pin-entry${highlightPinId === pin.id ? ' pin-highlight' : ''}`}>
                       <div className="saved-pin-row">
                         <span className="saved-pin-dot" style={{ color: c.fill }}>&#9679;</span>
                         <span className="saved-pin-label"
@@ -1771,7 +1775,7 @@ export default function App() {
                     const isColorOpen = overpassColorPickId === pin.id
                     const dotColor = QUERY_COLORS[activeQueryIdx % QUERY_COLORS.length]
                     return (
-                      <div key={pin.id} data-pin-id={pin.id} className="saved-pin-entry">
+                      <div key={pin.id} data-pin-id={pin.id} className={`saved-pin-entry${highlightPinId === pin.id ? ' pin-highlight' : ''}`}>
                         <div className="saved-pin-row">
                           <span className="saved-pin-dot" style={{color: dotColor}}>&#9679;</span>
                           <span className="saved-pin-label"
