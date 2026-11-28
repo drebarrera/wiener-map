@@ -400,7 +400,7 @@ function WelcomeLightbox({ onClose, onStart, helpOnly, initialDest, initialBudge
               <label className="welcome-label">Where are you commuting from?</label>
               <GeoSearch
                 placeholder="Search an address or place..."
-                icon="&#128205;" iconColor="#d97706"
+                icon="&#128205;" iconColor="#3d6b55"
                 onSelect={setDest}
                 initialLabel={dest.label}
                 label={dest.label}
@@ -475,7 +475,7 @@ function WelcomeLightbox({ onClose, onStart, helpOnly, initialDest, initialBudge
               </div>
               <div className="help-section">
                 <div className="help-section-title">&#128269; OSM Overpass Search</div>
-                <p>Select one or more districts and enter an <a href="https://overpass-turbo.eu" target="_blank" rel="noopener noreferrer" style={{color:'#d97706'}}>Overpass QL</a> query to fetch OpenStreetMap points of interest within those district boundaries. Results are plotted as markers on the map. Use the included query file for curated searches by community and cuisine.</p>
+                <p>Select one or more districts and enter an <a href="https://overpass-turbo.eu" target="_blank" rel="noopener noreferrer" style={{color:'#3d6b55'}}>Overpass QL</a> query to fetch OpenStreetMap points of interest within those district boundaries. Results are plotted as markers on the map. Use the included query file for curated searches by community and cuisine.</p>
               </div>
             </div>
             <div className="lightbox-actions">
@@ -669,7 +669,7 @@ export default function App() {
     mapboxgl.accessToken = MAPBOX_TOKEN
     map.current = new mapboxgl.Map({
       container: mapContainer.current,
-      style: 'mapbox://styles/mapbox/dark-v11',
+      style: 'mapbox://styles/mapbox/light-v11',
       center: DEFAULT_DEST.coords, zoom: 12,
     })
     map.current.on('error', e => console.error('Mapbox:', e.error))
@@ -681,9 +681,9 @@ export default function App() {
       ])
       map.current.addSource('walking-circles', { type:'geojson', data:{ type:'FeatureCollection', features:[] } })
       map.current.addLayer({ id:'walking-circles-fill', type:'fill', source:'walking-circles',
-        paint:{ 'fill-color':'#d97706', 'fill-opacity':0.06 } })
+        paint:{ 'fill-color':'#3d6b55', 'fill-opacity':0.06 } })
       map.current.addLayer({ id:'walking-circles-border', type:'line', source:'walking-circles',
-        paint:{ 'line-color':'#d97706', 'line-width':1, 'line-opacity':0.3 } })
+        paint:{ 'line-color':'#3d6b55', 'line-width':1, 'line-opacity':0.3 } })
       if (districts) {
         const sp = districts.features[0]?.properties || {}
         const numKey = ['ref','BEZNR','BEZ','district'].find(k => sp[k] !== undefined && /^\d+$/.test(String(sp[k])))
@@ -721,7 +721,7 @@ export default function App() {
           'circle-color':'#fff', 'circle-stroke-color':'#555', 'circle-stroke-width':1, 'circle-opacity':0.85 } })
       const destEl = document.createElement('div')
       destEl.className = 'dest-pin'
-      destEl.innerHTML = '<svg viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C7.58 0 4 3.58 4 8c0 5.25 8 16 8 16s8-10.75 8-16c0-4.42-3.58-8-8-8z" fill="#d97706" stroke="#78350f" stroke-width="1.5"/><circle cx="12" cy="8" r="3" fill="white"/></svg>'
+      destEl.innerHTML = '<svg viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C7.58 0 4 3.58 4 8c0 5.25 8 16 8 16s8-10.75 8-16c0-4.42-3.58-8-8-8z" fill="#3d6b55" stroke="#1a3329" stroke-width="1.5"/><circle cx="12" cy="8" r="3" fill="white"/></svg>'
       destMarkerRef.current = new mapboxgl.Marker({ element:destEl, anchor:'bottom', draggable:true })
         .setLngLat(DEFAULT_DEST.coords).addTo(map.current)
       destMarkerRef.current.on('dragend', () => {
@@ -793,7 +793,7 @@ export default function App() {
       const withinBudget = remaining > 0
       const radius = withinBudget ? ((remaining / 60) * WALK_SPEED_KMH * 1000).toFixed(0) : 0
       const status = withinBudget
-        ? `<span style="color:#d97706">&#11093; ${radius}m walk radius</span>`
+        ? `<span style="color:#3d6b55">&#11093; ${radius}m walk radius</span>`
         : `<span style="color:#f87171">Outside ${timeBudget} min budget</span>`
       return `&#128647; <strong>${b.transit_min.toFixed(0)}</strong> min transit
         &#128694; <strong>${b.walk_min.toFixed(0)}</strong> min walk from ${b.line}, ${b.alight_name}<br/>
@@ -874,7 +874,7 @@ export default function App() {
   const handlePoiSelect = useCallback(({ coords, label }) => {
     if (!map.current) return
     poiMarkerRef.current?.remove()
-    const el = makePinEl('#f97316', '#7c2d00', 'poi-pin')
+    const el = makePinEl('#52a37a', '#1a3329', 'poi-pin')
     poiMarkerRef.current = new mapboxgl.Marker({ element:el, anchor:'bottom' }).setLngLat(coords).addTo(map.current)
     setPendingPoi({ coords, label })
     map.current.flyTo({ center:coords, zoom:14, duration:600 })
@@ -1421,7 +1421,7 @@ export default function App() {
             <span>Wien Social Data Map</span>
           </div>
         <div className="poi-search-wrap" ref={poiGeoSearchRef}>
-          <GeoSearch placeholder="Drop a pin anywhere..." icon="&#128205;" iconColor="#f97316"
+          <GeoSearch placeholder="Drop a pin anywhere..." icon="&#128205;" iconColor="#3d6b55"
             onSelect={handlePoiSelect} onClear={handlePoiClear}
             onRegisterClear={fn => { poiGeoSearchRef.current = { _clear: fn } }} />
           <button className={`save-pin-btn${pendingPoi ? ' active' : ''}`}
@@ -1498,7 +1498,7 @@ export default function App() {
               <span style={{"fontSize":"14px"}}>&#9873;</span> Origin
               <InfoTip text={TOOLTIPS.destination} />
             </div>
-            <GeoSearch placeholder="Set destination..." icon="&#128205;" iconColor="#d97706"
+            <GeoSearch placeholder="Set destination..." icon="&#128205;" iconColor="#3d6b55"
               onSelect={setDest} initialLabel={DEFAULT_DEST.label} label={dest.label} />
 
             <div className="sp-label" style={{marginTop:'8px'}}>
@@ -1659,7 +1659,7 @@ export default function App() {
                       </div>
                       {savedOsmTooltipId === pin.id && pin.metadata && (
                         <div className="overpass-data-box">
-                          <div className="overpass-data-title">OSM {pin.osmType} · <a href={`https://www.openstreetmap.org/${pin.osmType}/${pin.osmId}`} target="_blank" rel="noopener noreferrer" style={{color:'#d97706',fontSize:'10px'}}>view &#8599;</a></div>
+                          <div className="overpass-data-title">OSM {pin.osmType} · <a href={`https://www.openstreetmap.org/${pin.osmType}/${pin.osmId}`} target="_blank" rel="noopener noreferrer" style={{color:'#3d6b55',fontSize:'10px'}}>view &#8599;</a></div>
                           {Object.entries(pin.metadata).length === 0
                             ? <div style={{color:'#64748b',fontSize:'10px'}}>No tags</div>
                             : Object.entries(pin.metadata).map(([k,v]) => (
@@ -1806,7 +1806,7 @@ export default function App() {
                         </div>
                         {isTooltipOpen && (
                           <div className="overpass-data-box">
-                            <div className="overpass-data-title">OSM {pin.osmType} · <a href={`https://www.openstreetmap.org/${pin.osmType}/${pin.osmId}`} target="_blank" rel="noopener noreferrer" style={{color:'#d97706',fontSize:'10px'}}>view &#8599;</a></div>
+                            <div className="overpass-data-title">OSM {pin.osmType} · <a href={`https://www.openstreetmap.org/${pin.osmType}/${pin.osmId}`} target="_blank" rel="noopener noreferrer" style={{color:'#3d6b55',fontSize:'10px'}}>view &#8599;</a></div>
                             {Object.entries(pin.tags).length === 0
                               ? <div style={{color:'#64748b',fontSize:'10px'}}>No tags</div>
                               : Object.entries(pin.tags).map(([k,v]) => (
