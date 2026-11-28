@@ -300,8 +300,8 @@ function WelcomeLightbox({ onClose, onStart, helpOnly, initialDest, initialBudge
       <div className="lightbox welcome-lightbox">
         <div className="lightbox-header">
           <div className="welcome-title-row nav-title-main" style={{display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "center"}}>
-            <span style={{fontSize: "26px", marginTop: "-4px"}}>&#128647;</span>
-            <span>Wiener Linien Transmission Map</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" height="18px" width="27px" style={{marginRight:"6px",flexShrink:0,borderRadius:"2px",overflow:"hidden"}}><rect width="30" height="20" fill="#ED2939"/><rect y="6.67" width="30" height="6.67" fill="#fff"/></svg>
+            <span>Wien Social Data Map</span>
           </div>
           <button className="lightbox-close" onClick={onClose}>&#10005;</button>
         </div>
@@ -453,7 +453,10 @@ export default function App() {
   const [lightboxSentiment, setLightboxSentiment] = useState(DEFAULT_SENTIMENT)
   const [overpassLegendOpen, setOverpassLegendOpen] = useState(false)
   const [pinFilters, setPinFilters] = useState([]) // [{combinator, key, value}]
-  const [pinFilterOpen, setPinFilterOpen] = useState(true)
+  const [pinFilterOpen, setPinFilterOpen] = useState(false)
+  const [mapMode, setMapMode] = useState('MAP') // MAP | TRANSPORTATION | TRANSMISSION
+  const [transmissionOpen, setTransmissionOpen] = useState(true)
+  const [savedPinsOpen, setSavedPinsOpen] = useState(true)
 
   // Show only markers belonging to the active query set
   useEffect(() => {
@@ -659,6 +662,18 @@ export default function App() {
     }
     map.current?.getSource('walking-circles')?.setData({ type:'FeatureCollection', features:circles })
   }, [mapReady, stopResults, timeBudget])
+
+  // Show/hide transit lines and walking circles based on mapMode
+  useEffect(() => {
+    if (!mapReady || !map.current) return
+    const showTransit = mapMode !== 'MAP'
+    const showCircles = mapMode === 'TRANSMISSION'
+    const setVis = (id, show) => { try { map.current.setLayoutProperty(id, 'visibility', show ? 'visible' : 'none') } catch {} }
+    setVis('transit-lines-layer', showTransit)
+    setVis('transit-stops-layer', showTransit)
+    setVis('walking-circles-fill', showCircles)
+    setVis('walking-circles-border', showCircles)
+  }, [mapMode, mapReady])
 
   useEffect(() => {
     if (!clickedStop || !mapReady) return
@@ -1313,7 +1328,7 @@ export default function App() {
       <nav className="navbar">
         <div className="welcome-title-row nav-title-main" style={{display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "center"}}>
             <span style={{fontSize: "26px", marginTop: "-4px"}}>&#128647;</span>
-            <span>Wiener Linien Transmission Map</span>
+            <span>Wien Social Data Map</span>
           </div>
         <div className="poi-search-wrap" ref={poiGeoSearchRef}>
           <GeoSearch placeholder="Drop a pin anywhere..." icon="&#128205;" iconColor="#f97316"
@@ -1350,20 +1365,33 @@ export default function App() {
       <div className="app-body">
         <div className="side-panel">
           <div className="mobile-panel-title">
-            <span style={{fontSize:"18px", marginTop:"-3px", display:"inline-block"}}>&#128647;</span>
-            {' '}Wiener Linien Transmission Map
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" height="14px" width="21px" style={{marginRight:"4px",verticalAlign:"middle",borderRadius:"1px",overflow:"hidden"}}><rect width="30" height="20" fill="#ED2939"/><rect y="6.67" width="30" height="6.67" fill="#fff"/></svg>
+            {' '}Wien Social Data Map
           </div>
-          <div className="sp-section mobile-half">
+          <div className="sp-section mode-section">
+            <div className="sp-label">MODE</div>
+            <select className="mode-select" value={mapMode} onChange={e => setMapMode(e.target.value)}>
+              <option value="MAP">MAP</option>
+              <option value="TRANSPORTATION">TRANSPORTATION</option>
+              <option value="TRANSMISSION">TRANSMISSION</option>
+            </select>
+          </div>
+
+          {mapMode === 'TRANSMISSION' && (
+          <div className="sp-section collapsible-section">
+            <div className="collapsible-header" onClick={() => setTransmissionOpen(o => !o)} style={{marginBottom: transmissionOpen ? '6px' : 0}}>
+              <span className="collapsible-chevron">{transmissionOpen ? '▾' : '▸'}</span>
+              <span className="collapsible-title">Transmission Settings</span>
+            </div>
+            {transmissionOpen && <>
             <div className="sp-label">
               <span style={{"fontSize":"14px"}}>&#9873;</span> Origin
               <InfoTip text={TOOLTIPS.destination} />
             </div>
             <GeoSearch placeholder="Set destination..." icon="&#128205;" iconColor="#60a5fa"
               onSelect={setDest} initialLabel={DEFAULT_DEST.label} label={dest.label} />
-          </div>
 
-          <div className="sp-section mobile-half">
-            <div className="sp-label">
+            <div className="sp-label" style={{marginTop:'8px'}}>
               <span style={{"fontSize":"14px"}}>⏱</span> Time budget
               <InfoTip text={TOOLTIPS.timeBudget} />
             </div>
@@ -1432,6 +1460,9 @@ export default function App() {
               </div>
             )}
           </div>
+            </>}
+          </div>
+          )} {/* end TRANSMISSION only */}
 
           <div className="sp-section">
             <div className="sp-label">
@@ -1443,20 +1474,24 @@ export default function App() {
               <span className="sw neg"/><span>Negative</span>
               <span className="sw neu"/><span>Neutral</span>
             </div>
+            {mapMode !== 'MAP' && (
             <div className="lines-row">
               {Object.entries(LINE_COLORS).filter(([k]) => k.startsWith('U')).map(([ref,color]) => (
                 <span key={ref} className="lbadge" style={{background:color}}>{ref}</span>
               ))}
               <span className="lbadge" style={{background:LINE_COLORS.tram}}>Tram</span>
             </div>
+            )}
           </div>
 
           {savedPins.length > 0 && (
             <div className="sp-section mobile-full">
-              <div className="sp-label">
-                &#128205; Saved pins
+              <div className="collapsible-header sp-label" onClick={() => setSavedPinsOpen(o => !o)} style={{cursor:'pointer',marginBottom:'4px'}}>
+                <span className="collapsible-chevron">{savedPinsOpen ? '▾' : '▸'}</span>
+                <span>&#128205; Saved pins</span>
                 <InfoTip text={TOOLTIPS.savedPins} />
               </div>
+              {savedPinsOpen && <>
               {(() => {
                 const metaKeys = [...new Set(savedPins.flatMap(p => p.metadata ? Object.keys(p.metadata) : []))].sort()
                 const metaValues = key => [...new Set(savedPins.flatMap(p => p.metadata && p.metadata[key] != null && p.metadata[key] !== '' ? [String(p.metadata[key])] : []))].sort()
@@ -1464,7 +1499,7 @@ export default function App() {
                   <div className="pin-filter-section">
                     <div className="pin-filter-header" onClick={() => setPinFilterOpen(o => !o)} style={{cursor:'pointer'}}>
                       <span className="pin-filter-title">
-                        <span className="pin-filter-chevron">{pinFilterOpen ? '⊟' : '⊞'}</span> Filter by
+                        <span className="pin-filter-chevron">{pinFilterOpen ? <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="11px" width="11px" fill="currentColor"><path d="M8.9,20.45L7.05,18.6L12,13.65l4.95,4.95L15.1,20.45L12,17.35l-3.1,3.1ZM12,10.35L7.05,5.4L8.9,3.55L12,6.65l3.1-3.1L16.95,5.4L12,10.35Z"/></svg> : <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="11px" width="11px" fill="currentColor"><path d="M12,21.45L7.01,16.46l1.9-1.89L12,17.66l3.09-3.09l1.9,1.89L12,21.45ZM8.91,9.49L7.01,7.6L12,2.61L16.99,7.6l-1.9,1.89L12,6.4L8.91,9.49Z"/></svg>}</span> Filter by
                       </span>
                       {pinFilters.length > 0 && (
                         <button className="pin-filter-clear-all" onClick={e => { e.stopPropagation(); setPinFilters([]) }}>clear all</button>
@@ -1714,6 +1749,14 @@ export default function App() {
             )
           })()}
 
+              </>}
+            </div>
+          )}
+
+              </>}
+            </div>
+          )}
+
           <div className="sp-section mobile-full">
             <button className="sp-toggle" onClick={() => setShowDistricts(v => !v)}>
               Districts {showDistricts ? '▼' : '▶'}
@@ -1766,7 +1809,10 @@ export default function App() {
             <p className="lightbox-desc">
               {lightbox.mode === 'export'
                 ? 'Copy the JSON below to save your pins and district selections.'
-                : 'Paste a previously exported JSON to restore your session.'}
+                : <>Paste a previously exported JSON to restore your session. <span style={{position:'relative',display:'inline-block'}}><span
+                    style={{cursor:'help',color:'#60a5fa',fontWeight:600,fontSize:'11px'}}
+                    title={'Add \"integration\": \"update\" to merge with the current map — appends new pins and patch-updates only the districts present in the data. Omit or set \"set\" to replace everything.'}
+                  >?</span></span></>}
             </p>
             <textarea className="lightbox-textarea"
               value={lightbox.text}
