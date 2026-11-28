@@ -722,6 +722,7 @@ export default function App() {
       const destEl = document.createElement('div')
       destEl.className = 'dest-pin'
       destEl.innerHTML = '<svg viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C7.58 0 4 3.58 4 8c0 5.25 8 16 8 16s8-10.75 8-16c0-4.42-3.58-8-8-8z" fill="#6366f1" stroke="#c7d2fe" stroke-width="1.5"/><circle cx="12" cy="8" r="3" fill="white"/></svg>'
+      destEl.style.display = 'none'  // hidden until TRANSPORTATION/TRANSMISSION mode
       destMarkerRef.current = new mapboxgl.Marker({ element:destEl, anchor:'bottom', draggable:true })
         .setLngLat(DEFAULT_DEST.coords).addTo(map.current)
       destMarkerRef.current.on('dragend', () => {
