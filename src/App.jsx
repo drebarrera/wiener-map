@@ -529,14 +529,11 @@ export default function App() {
   useEffect(() => {
     if (!scrollToPinId) return
     setSavedPinsOpen(true)
-    // Allow the list to render/open before scrolling
     requestAnimationFrame(() => {
       const el = pinListRef.current?.querySelector(`[data-pin-id="${scrollToPinId}"]`)
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
       setHighlightPinId(scrollToPinId)
       setScrollToPinId(null)
-      // Clear highlight after animation completes (1.2s)
-      setTimeout(() => setHighlightPinId(null), 1200)
     })
   }, [scrollToPinId])
 
@@ -1625,7 +1622,7 @@ export default function App() {
                       <div className="saved-pin-row">
                         <span className="saved-pin-dot" style={{ color: c.fill }}>&#9679;</span>
                         <span className="saved-pin-label"
-                          onClick={() => map.current?.flyTo({ center:pin.coords, zoom:15, duration:500 })}>
+                          onClick={() => { map.current?.flyTo({ center:pin.coords, zoom:15, duration:500 }); setHighlightPinId(pin.id) }}>
                           {pin.name || pin.label.split(',')[0]}
                         </span>
                         {pin.metadata && (
