@@ -944,13 +944,14 @@ export default function App() {
       const integration = data.integration || 'set'
       if (Array.isArray(data.savedPins)) {
         if (integration === 'update') {
-          // Merge: add new pins; deduplicate by coords to avoid re-adding same pin from same file
-          setSavedPins(prev => {
-            const existingCoords = new Set(prev.map(p => p.coords?.join(',')))
-            const fresh = data.savedPins.filter(p => !existingCoords.has(p.coords?.join(',')))
-            const added = buildPins(fresh)
-            return [...prev, ...added]
-          })
+          // Build pins OUTSIDE setSavedPins updater — React 18 StrictMode double-invokes
+          // updater functions, which would call buildPins twice and add orphaned markers to
+          // the map that the filter effect never sees (not tracked in state) and can't remove.
+          // Use savedPinsRef.current to read current coords synchronously without needing prev.
+          const existingCoords = new Set(savedPinsRef.current.map(p => p.coords?.join(',')))
+          const fresh = data.savedPins.filter(p => !existingCoords.has(p.coords?.join(',')))
+          const added = buildPins(fresh)
+          setSavedPins(prev => [...prev, ...added])
           if (data.sentiment) {
             setSentiment(prev => ({ ...prev, ...data.sentiment }))
           }
@@ -983,11 +984,11 @@ export default function App() {
         const integration = data.integration || 'set'
         if (Array.isArray(data.savedPins)) {
           if (integration === 'update') {
-            setSavedPins(prev => {
-              const existingIds = new Set(prev.map(p => p.id))
-              const added = buildPins(data.savedPins, existingIds)
-              return [...prev, ...added]
-            })
+            // Same fix as handleImport: build outside updater to avoid StrictMode double-invoke
+            const existingCoords = new Set(savedPinsRef.current.map(p => p.coords?.join(',')))
+            const fresh = data.savedPins.filter(p => !existingCoords.has(p.coords?.join(',')))
+            const added = buildPins(fresh)
+            setSavedPins(prev => [...prev, ...added])
             if (data.sentiment) setSentiment(prev => ({ ...prev, ...data.sentiment }))
           } else {
             if (data.sentiment) setSentiment(data.sentiment)
