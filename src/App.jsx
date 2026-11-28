@@ -926,12 +926,15 @@ export default function App() {
   }, [])
 
   const handleExport = useCallback(() => {
+    const pinsToExport = pinFilters.length
+      ? savedPins.filter(p => pinPassesFilters(p, pinFilters))
+      : savedPins
     const data = {
-      savedPins: savedPins.map(({ id, coords, label, name, colorId, link, metadata, osmType, osmId }) => ({ id, coords, label, name, colorId, link: link || '', ...(metadata ? { metadata, osmType, osmId } : {}) })),
+      savedPins: pinsToExport.map(({ id, coords, label, name, colorId, link, metadata, osmType, osmId }) => ({ id, coords, label, name, colorId, link: link || '', ...(metadata ? { metadata, osmType, osmId } : {}) })),
       sentiment,
     }
     setLightbox({ mode: 'export', text: JSON.stringify(data, null, 2) })
-  }, [savedPins, sentiment])
+  }, [savedPins, sentiment, pinFilters, pinPassesFilters])
 
   /**
    * Build marker+pin objects from a raw JSON pin array and attach them to map.current.
