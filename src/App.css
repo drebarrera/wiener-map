@@ -757,9 +757,9 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; }
 
 
 /* ── Pin Filter By ─────────────────────────────────────── */
-.pin-filter-section { margin: 4px 0 6px; padding: 6px 8px; background: rgba(15,23,42,0.5); border: 1px solid rgba(100,116,139,0.2); border-radius: 6px; }
+.pin-filter-section { margin: 4px 0 6px; padding: 6px 8px 2px; background: rgba(15,23,42,0.5); border: 1px solid rgba(100,116,139,0.2); border-radius: 6px; }
 .pin-filter-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; user-select: none; }
-.pin-filter-title { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; }
+.pin-filter-title { display: flex; align-items: center; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; }
 .pin-filter-clear-all { font-size: 10px; color: #64748b; background: none; border: none; cursor: pointer; padding: 0; text-decoration: underline; }
 .pin-filter-clear-all:hover { color: #94a3b8; }
 .pin-filter-row { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; }
