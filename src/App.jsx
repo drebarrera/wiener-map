@@ -12,6 +12,20 @@ const OVERPASS_CH_KEY = import.meta.env.VITE_OVERPASS_CH_TOKEN
 const MAX_ALIGHT_WALK_MIN = 25
 const HOME_SNAP_M = 20
 
+const WIEN_LOGO = (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" height="22px" width="33px" style={{flexShrink:0,marginRight:"6px"}} fill="none">
+    <clipPath id="wien-a"><path d="M549 201H351s1 69 5 106c4 36 18 79 35 106 13 23 36 45 59 46 23 0 46-24 59-46 17-28 31-71 35-106 4-37 5-105 5-106"/></clipPath>
+    <path fill="#fff" d="M0 0h900v600H0z"/>
+    <path fill="#da121a" d="M0 0h900v300H0z"/>
+    <g transform="translate(-69.247 -80.77)scale(1.15385)" clipPath="url(#wien-a)">
+      <path style={{fill:"#da121a"}} d="M350 200h200v260H350z"/>
+      <path style={{stroke:"#fff",strokeWidth:42}} d="M450 200v260M348 299h200"/>
+      <path style={{stroke:"#000",strokeWidth:2}} d="M428 201v76h-78m0 44h78v139m44 0V321h78m0-44h-78v-77m-37 0v84h-85m0 30h85v160m30 0V314h85m0-30h-85v-85"/>
+    </g>
+    <path style={{stroke:"#000",strokeWidth:2}} d="M549 171H351s1.2 68.6 5 106c4.2 36 18.2 79 35 106 13.4 22.7 36 45 59 46 23 0 45.6-24.2 59-46 16.7-27.9 30.7-71 35-106 4.2-37.2 5.3-105 5-106z" transform="translate(-69.247 -46.154)scale(1.15385)"/>
+  </svg>
+)
+
 const PIN_COLORS = [
   { id:'yellow', fill:'#eab308', stroke:'#713f12', label:'Yellow' },
   { id:'red',    fill:'#ef4444', stroke:'#7f1d1d', label:'Red'    },
@@ -345,7 +359,7 @@ function WelcomeLightbox({ onClose, onStart, helpOnly, initialDest, initialBudge
       <div className="lightbox welcome-lightbox">
         <div className="lightbox-header">
           <div className="welcome-title-row nav-title-main" style={{display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "center"}}>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" height="18px" width="27px" style={{marginRight:"6px",flexShrink:0,borderRadius:"2px",overflow:"hidden"}}><rect width="30" height="20" fill="#ED2939"/><rect y="6.67" width="30" height="6.67" fill="#fff"/></svg>
+            {WIEN_LOGO}
             <span>Wien Social Data Map</span>
           </div>
           <button className="lightbox-close" onClick={onClose}>&#10005;</button>
@@ -1374,7 +1388,7 @@ export default function App() {
     <div className="app">
       <nav className="navbar">
         <div className="welcome-title-row nav-title-main" style={{display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "center"}}>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" height="18px" width="27px" style={{marginRight:"6px",flexShrink:0,borderRadius:"2px",overflow:"hidden"}}><rect width="30" height="20" fill="#ED2939"/><rect y="6.67" width="30" height="6.67" fill="#fff"/></svg>
+            {WIEN_LOGO}
             <span>Wien Social Data Map</span>
           </div>
         <div className="poi-search-wrap" ref={poiGeoSearchRef}>
@@ -1412,7 +1426,7 @@ export default function App() {
       <div className="app-body">
         <div className="side-panel">
           <div className="mobile-panel-title">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" height="14px" width="21px" style={{marginRight:"4px",verticalAlign:"middle",borderRadius:"1px",overflow:"hidden"}}><rect width="30" height="20" fill="#ED2939"/><rect y="6.67" width="30" height="6.67" fill="#fff"/></svg>
+            {WIEN_LOGO}
             {' '}Wien Social Data Map
           </div>
           <div className="sp-section mode-section">
