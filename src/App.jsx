@@ -832,36 +832,64 @@ export default function App() {
     setLightbox({ mode: 'export', text: JSON.stringify(data, null, 2) })
   }, [savedPins, sentiment])
 
+  // Shared helper: build marker+pin objects from raw JSON pin array
+  // existingIds: Set of IDs already in savedPins (to avoid collisions)
+  const buildPins = useCallback((rawPins, existingIds = new Set()) => {
+    const seenIds = new Set(existingIds)
+    return rawPins.map(p => {
+      const c = PIN_COLORS.find(x => x.id === p.colorId) || PIN_COLORS[0]
+      const el = makePinEl(c.fill, c.stroke, 'saved-pin')
+      let id = p.id
+      if (!id || seenIds.has(id)) id = crypto.randomUUID()
+      seenIds.add(id)
+      el.addEventListener('click', () => {
+        setSavedPins(current => {
+          const pin = current.find(pin => pin.id === id)
+          if (pin?.link) window.open(pin.link.startsWith('http') ? pin.link : 'https://' + pin.link, '_blank')
+          return current
+        })
+      })
+      const marker = map.current
+        ? new mapboxgl.Marker({ element: el, anchor: 'bottom' }).setLngLat(p.coords).addTo(map.current)
+        : null
+      return { ...p, id, marker }
+    })
+  }, [])
+
   const handleImport = useCallback((jsonText) => {
     try {
       const data = JSON.parse(jsonText)
-      if (data.sentiment) setSentiment(data.sentiment)
-      if (Array.isArray(data.savedPins) && map.current) {
-        setSavedPins(prev => { prev.forEach(p => p.marker?.remove()); return [] })
-        const seenIds = new Set()
-        const newPins = data.savedPins.map(p => {
-          const c = PIN_COLORS.find(x => x.id === p.colorId) || PIN_COLORS[0]
-          const el = makePinEl(c.fill, c.stroke, 'saved-pin')
-          let id = p.id
-          if (!id || seenIds.has(id)) id = crypto.randomUUID()
-          seenIds.add(id)
-          el.addEventListener('click', () => {
-            setSavedPins(current => {
-              const pin = current.find(pin => pin.id === id)
-              if (pin?.link) window.open(pin.link.startsWith('http') ? pin.link : 'https://' + pin.link, '_blank')
-              return current
-            })
+      const integration = data.integration || 'set'
+      if (Array.isArray(data.savedPins)) {
+        if (integration === 'update') {
+          // Merge: add new pins without removing existing ones; skip duplicate IDs
+          setSavedPins(prev => {
+            const existingIds = new Set(prev.map(p => p.id))
+            const added = buildPins(data.savedPins, existingIds)
+            return [...prev, ...added]
           })
-          const marker = new mapboxgl.Marker({ element: el, anchor: 'bottom' }).setLngLat(p.coords).addTo(map.current)
-          return { ...p, id, marker }
-        })
-        setSavedPins(newPins)
+          if (data.sentiment) {
+            setSentiment(prev => ({ ...prev, ...data.sentiment }))
+          }
+        } else {
+          // set (default): replace everything
+          if (data.sentiment) setSentiment(data.sentiment)
+          setSavedPins(prev => { prev.forEach(p => p.marker?.remove()); return [] })
+          const newPins = buildPins(data.savedPins)
+          setSavedPins(newPins)
+        }
+      } else if (data.sentiment) {
+        if (integration === 'update') {
+          setSentiment(prev => ({ ...prev, ...data.sentiment }))
+        } else {
+          setSentiment(data.sentiment)
+        }
       }
       setLightbox(null)
     } catch {
       alert('Invalid JSON - please check the data and try again.')
     }
-  }, [])
+  }, [buildPins])
 
   const handleWelcomeStart = useCallback(({ dest: newDest, budget, importJson }) => {
     if (newDest) setDest(newDest)
@@ -869,29 +897,23 @@ export default function App() {
     if (importJson) {
       try {
         const data = JSON.parse(importJson)
-        if (data.sentiment) setSentiment(data.sentiment)
+        const integration = data.integration || 'set'
         if (Array.isArray(data.savedPins)) {
-          setSavedPins(prev => { prev.forEach(p => p.marker?.remove()); return [] })
-          const seenIds = new Set()
-          const newPins = data.savedPins.map(p => {
-            const c = PIN_COLORS.find(x => x.id === p.colorId) || PIN_COLORS[0]
-            const el = makePinEl(c.fill, c.stroke, 'saved-pin')
-            let id = p.id
-            if (!id || seenIds.has(id)) id = crypto.randomUUID()
-            seenIds.add(id)
-            el.addEventListener('click', () => {
-              setSavedPins(current => {
-                const pin = current.find(pin => pin.id === id)
-                if (pin?.link) window.open(pin.link.startsWith('http') ? pin.link : 'https://' + pin.link, '_blank')
-                return current
-              })
+          if (integration === 'update') {
+            setSavedPins(prev => {
+              const existingIds = new Set(prev.map(p => p.id))
+              const added = buildPins(data.savedPins, existingIds)
+              return [...prev, ...added]
             })
-            const marker = map.current
-              ? new mapboxgl.Marker({ element: el, anchor: 'bottom' }).setLngLat(p.coords).addTo(map.current)
-              : null
-            return { ...p, id, marker }
-          })
-          setSavedPins(newPins)
+            if (data.sentiment) setSentiment(prev => ({ ...prev, ...data.sentiment }))
+          } else {
+            if (data.sentiment) setSentiment(data.sentiment)
+            setSavedPins(prev => { prev.forEach(p => p.marker?.remove()); return [] })
+            setSavedPins(buildPins(data.savedPins))
+          }
+        } else if (data.sentiment) {
+          if (integration === 'update') setSentiment(prev => ({ ...prev, ...data.sentiment }))
+          else setSentiment(data.sentiment)
         }
       } catch {
         alert('Invalid JSON in import - pins were not restored.')
@@ -1442,7 +1464,7 @@ export default function App() {
                   <div className="pin-filter-section">
                     <div className="pin-filter-header" onClick={() => setPinFilterOpen(o => !o)} style={{cursor:'pointer'}}>
                       <span className="pin-filter-title">
-                        <span className="pin-filter-chevron">{pinFilterOpen ? '▾' : '▸'}</span> Filter by
+                        <span className="pin-filter-chevron">{pinFilterOpen ? '⊟' : '⊞'}</span> Filter by
                       </span>
                       {pinFilters.length > 0 && (
                         <button className="pin-filter-clear-all" onClick={e => { e.stopPropagation(); setPinFilters([]) }}>clear all</button>
