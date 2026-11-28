@@ -473,7 +473,8 @@ export default function App() {
   const [stopResults, setStopResults] = useState(null)
   const [clickedStop, setClickedStop] = useState(null)
   const [sentiment, setSentiment] = useState(DEFAULT_SENTIMENT)
-  const [showDistricts, setShowDistricts] = useState(false)
+  const [showDistricts, setShowDistricts] = useState(true)
+  const [districtFeatures, setDistrictFeatures] = useState([])
   const [savedPins, setSavedPins] = useState([])
   const savedPinsRef = useRef([])
   useEffect(() => { savedPinsRef.current = savedPins }, [savedPins])
@@ -649,6 +650,7 @@ export default function App() {
           }
         }))
         districtFeaturesRef.current = districts.features.filter(f => f.geometry?.type === 'Polygon' || f.geometry?.type === 'MultiPolygon')
+        setDistrictFeatures(districtFeaturesRef.current)
         map.current.addSource('districts', { type:'geojson', data:districts })
         map.current.addLayer({ id:'districts-fill', type:'fill', source:'districts',
           paint:{ 'fill-color':'#94a3b8', 'fill-opacity':0.15 } })
@@ -1808,7 +1810,7 @@ export default function App() {
                 onSelectAll={() => setSentiment(Object.fromEntries(Object.keys(DISTRICT_NAMES).map(k => [k, 1])))}
                 onClearAll={() => setSentiment(Object.fromEntries(Object.keys(DISTRICT_NAMES).map(k => [k, -1])))}
                 savedPins={savedPins}
-                districtFeatures={districtFeaturesRef.current}
+                districtFeatures={districtFeatures}
               />
             )}
           </div>
