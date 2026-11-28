@@ -217,7 +217,7 @@ function GeoSearch({ placeholder, icon, iconColor, onSelect, onClear, onRegister
   return (
     <div className="geo-wrap" ref={wrapRef}>
       <div className="geo-box">
-        <span className="geo-pin" style={{ color: iconColor || '#94a3b8' }}>{icon || '📍'}</span>
+        <span className="geo-pin" style={{ color: iconColor || '#64748b' }}>{icon || '📍'}</span>
         <input ref={inputRef} className="geo-input" type="text"
           placeholder={placeholder || 'Search...'} value={query}
           onChange={handleChange}
@@ -344,7 +344,7 @@ function DistrictPanel({ sentiment, onChange, onSelectAll, onClearAll, savedPins
             {distPins && isOpen && (
               <div className="dp-pin-breakdown">
                 <div className="dp-pin-breakdown-total">
-                  PINS <span style={{color:'#cbd5e1',fontWeight:700}}>{distPins.total}</span>
+                  PINS <span style={{color:'#334155',fontWeight:700}}>{distPins.total}</span>
                 </div>
                 {PIN_COLORS.filter(c => distPins.byColor[c.id]).map(c => (
                   <div key={c.id} className="dp-pin-breakdown-row">
@@ -385,13 +385,13 @@ function WelcomeLightbox({ onClose, onStart, helpOnly, initialDest, initialBudge
         <p className="lightbox-desc welcome-intro">
           A Vienna social-data map for apartment hunters and urban explorers. Pin locations, shade districts by preference, search OpenStreetMap via Overpass QL, and - in Transportation and Transmission modes - visualise Wiener Linien transit reach from any origin using walking-radius circles. Transit analysis assumes direct service with no transfers.
         </p>
-        <strong style={{color:'#e2e8f0', fontSize: "14px"}}>Use cases:</strong>
+        <strong style={{color:'#1e293b', fontSize: "14px"}}>Use cases:</strong>
         <ul className="welcome-usecases">
-          <li><strong style={{color:'#cbd5e1'}}>Apartment hunting</strong> - find every transit stop reachable from your workplace within your commute budget</li>
-          <li><strong style={{color:'#cbd5e1'}}>Event dispersal</strong> - approximate the zone attendees re-enter as they leave a venue at a given time</li>
-          <li><strong style={{color:'#cbd5e1'}}>Transmission spread</strong> - trace a plausible dispersal radius from a known patient-zero origin</li>
-          <li><strong style={{color:'#cbd5e1'}}>15-minute city analysis</strong> - set any residential address as origin and see which destinations fall within a self-sufficient neighbourhood radius by transit and foot</li>
-          <li><strong style={{color:'#cbd5e1'}}>OSM Overpass search</strong> - select districts and run an Overpass QL query to plot OpenStreetMap points of interest (restaurants, shops, places of worship, clubs) as markers on the map</li>
+          <li><strong style={{color:'#334155'}}>Apartment hunting</strong> - find every transit stop reachable from your workplace within your commute budget</li>
+          <li><strong style={{color:'#334155'}}>Event dispersal</strong> - approximate the zone attendees re-enter as they leave a venue at a given time</li>
+          <li><strong style={{color:'#334155'}}>Transmission spread</strong> - trace a plausible dispersal radius from a known patient-zero origin</li>
+          <li><strong style={{color:'#334155'}}>15-minute city analysis</strong> - set any residential address as origin and see which destinations fall within a self-sufficient neighbourhood radius by transit and foot</li>
+          <li><strong style={{color:'#334155'}}>OSM Overpass search</strong> - select districts and run an Overpass QL query to plot OpenStreetMap points of interest (restaurants, shops, places of worship, clubs) as markers on the map</li>
         </ul>
 
         {!helpOnly && !importMode && (
@@ -475,7 +475,7 @@ function WelcomeLightbox({ onClose, onStart, helpOnly, initialDest, initialBudge
               </div>
               <div className="help-section">
                 <div className="help-section-title">&#128269; OSM Overpass Search</div>
-                <p>Select one or more districts and enter an <a href="https://overpass-turbo.eu" target="_blank" rel="noopener noreferrer" style={{color:'#60a5fa'}}>Overpass QL</a> query to fetch OpenStreetMap points of interest within those district boundaries. Results are plotted as markers on the map. Use the included query file for curated searches by community and cuisine.</p>
+                <p>Select one or more districts and enter an <a href="https://overpass-turbo.eu" target="_blank" rel="noopener noreferrer" style={{color:'#2563eb'}}>Overpass QL</a> query to fetch OpenStreetMap points of interest within those district boundaries. Results are plotted as markers on the map. Use the included query file for curated searches by community and cuisine.</p>
               </div>
             </div>
             <div className="lightbox-actions">
@@ -1443,7 +1443,7 @@ export default function App() {
                 setLightbox({ mode:'overpass', query: overpassLastRef.current.query, loading:false, error: overpassLastRef.current.error })
               }
             }}>
-            <span style={{fontSize:'11px',fontWeight:600,letterSpacing:'0.03em',color: overpassSearching ? '#475569' : '#94a3b8',marginRight:'3px'}}>OSM</span>
+            <span style={{fontSize:'11px',fontWeight:600,letterSpacing:'0.03em',color: overpassSearching ? '#334155' : '#64748b',marginRight:'3px'}}>OSM</span>
             {overpassSearching
               ? <span className="overpass-spinner" />
               : <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="16px" width="16px" fill="#94a3b8"><path d="M19.57,21.54l-6.4-6.4q-0.74,0.54-1.7,0.87T9.39,16.33q-2.85,0-4.84-1.99T2.56,9.5T4.55,4.66T9.39,2.67t4.84,1.99T16.21,9.5q0,1.13-0.32,2.08t-0.87,1.68l6.41,6.43l-1.87,1.85ZM9.39,13.67q1.75,0 2.96-1.21T13.56,9.5T12.35,6.54T9.39,5.33T6.43,6.54T5.21,9.5t1.21,2.96t2.96,1.21Z"/></svg>
@@ -1530,7 +1530,7 @@ export default function App() {
             {showPinsInRange && savedPins.length > 0 && (
               <div className="pins-range-breakdown">
                 {Object.keys(pinsInRangeByColor).length === 0
-                  ? <div className="pins-range-item" style={{color:'#475569'}}>No pins in range</div>
+                  ? <div className="pins-range-item" style={{color:'#64748b'}}>No pins in range</div>
                   : PIN_COLORS.filter(c => pinsInRangeByColor[c.id]).map(c => (
                       <div key={c.id} className="pins-range-item">
                         <span className="pins-range-dot" style={{color: c.fill}}>&#9679;</span>
@@ -1558,7 +1558,7 @@ export default function App() {
             {showOsmInRange && overpassQuerySets.length > 1 && (
               <div className="pins-range-breakdown">
                 {osmInRange.every(r => r.count === 0)
-                  ? <div className="pins-range-item" style={{color:'#475569'}}>No OSM results in range</div>
+                  ? <div className="pins-range-item" style={{color:'#64748b'}}>No OSM results in range</div>
                   : osmInRange.filter(r => r.count > 0).map((r, i) => (
                       <div key={i} className="pins-range-item">
                         <span className="pins-range-dot" style={{color:'#94a3b8'}}>&#9679;</span>
@@ -1659,9 +1659,9 @@ export default function App() {
                       </div>
                       {savedOsmTooltipId === pin.id && pin.metadata && (
                         <div className="overpass-data-box">
-                          <div className="overpass-data-title">OSM {pin.osmType} · <a href={`https://www.openstreetmap.org/${pin.osmType}/${pin.osmId}`} target="_blank" rel="noopener noreferrer" style={{color:'#60a5fa',fontSize:'10px'}}>view &#8599;</a></div>
+                          <div className="overpass-data-title">OSM {pin.osmType} · <a href={`https://www.openstreetmap.org/${pin.osmType}/${pin.osmId}`} target="_blank" rel="noopener noreferrer" style={{color:'#2563eb',fontSize:'10px'}}>view &#8599;</a></div>
                           {Object.entries(pin.metadata).length === 0
-                            ? <div style={{color:'#475569',fontSize:'10px'}}>No tags</div>
+                            ? <div style={{color:'#64748b',fontSize:'10px'}}>No tags</div>
                             : Object.entries(pin.metadata).map(([k,v]) => (
                                 <div key={k} className="overpass-tag-row">
                                   <span className="overpass-tag-key">{k}</span>
@@ -1708,7 +1708,7 @@ export default function App() {
               <div className="sp-section mobile-full">
                 <div className="sp-label">
                   Query Results
-                  <span style={{color:'#475569',fontWeight:400,textTransform:'none',letterSpacing:'normal',fontSize:'10px',marginLeft:'4px'}}>
+                  <span style={{color:'#64748b',fontWeight:400,textTransform:'none',letterSpacing:'normal',fontSize:'10px',marginLeft:'4px'}}>
                     ({activeSet?.pins?.length ?? 0})
                   </span>
                 </div>
@@ -1806,9 +1806,9 @@ export default function App() {
                         </div>
                         {isTooltipOpen && (
                           <div className="overpass-data-box">
-                            <div className="overpass-data-title">OSM {pin.osmType} · <a href={`https://www.openstreetmap.org/${pin.osmType}/${pin.osmId}`} target="_blank" rel="noopener noreferrer" style={{color:'#60a5fa',fontSize:'10px'}}>view &#8599;</a></div>
+                            <div className="overpass-data-title">OSM {pin.osmType} · <a href={`https://www.openstreetmap.org/${pin.osmType}/${pin.osmId}`} target="_blank" rel="noopener noreferrer" style={{color:'#2563eb',fontSize:'10px'}}>view &#8599;</a></div>
                             {Object.entries(pin.tags).length === 0
-                              ? <div style={{color:'#475569',fontSize:'10px'}}>No tags</div>
+                              ? <div style={{color:'#64748b',fontSize:'10px'}}>No tags</div>
                               : Object.entries(pin.tags).map(([k,v]) => (
                                   <div key={k} className="overpass-tag-row">
                                     <span className="overpass-tag-key">{k}</span>
