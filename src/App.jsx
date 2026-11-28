@@ -1532,11 +1532,12 @@ export default function App() {
             </div>
             {transportOpen && <>
             <div className="sp-label" style={{marginTop:'4px'}}>
-              <span style={{"fontSize":"14px"}}>🚶</span> Walk radius
+              Walk radius
             </div>
             <div className="slider-row">
-              <select
-                value={transWalkMin}
+              <input type="range" min={1} max={20} step={1} value={transWalkMin}
+                style={{'--pct':`${((transWalkMin - 1) / 19 * 100).toFixed(1)}%`}}
+                className="slider"
                 onChange={e => setTransWalkMin(Number(e.target.value))}
                 onPointerDown={() => {
                   stationCirclesActiveRef.current = true
@@ -1554,12 +1555,8 @@ export default function App() {
                     try { map.current.setLayoutProperty('station-circles-border','visibility','none') } catch {}
                   }
                 }}
-                style={{flex:1,padding:'4px 6px',borderRadius:'6px',border:'1px solid rgba(0,0,0,0.18)',background:'#fff',fontSize:'13px',cursor:'pointer'}}
-              >
-                {[1,2,3,4,5,6,7,8,9,10,12,15,20].map(m => (
-                  <option key={m} value={m}>{m} min</option>
-                ))}
-              </select>
+              />
+              <span className="slider-val">{transWalkMin}m</span>
             </div>
             <div className="stats-row">
               <span className="stat-num">{pinsNearStations.length}</span>
@@ -1567,16 +1564,13 @@ export default function App() {
             </div>
             {pinsNearStations.length > 0 && (
               <div className="pins-range-breakdown">
-                {Object.entries(pinsNearStationsByColor).map(([colorId, count]) => {
-                  const c = PIN_COLORS.find(x => x.id === colorId)
-                  return c ? (
-                    <div key={colorId} className="pins-range-row">
-                      <span className="pins-range-dot" style={{background:c.fill}}/>
-                      <span className="pins-range-count">{count}</span>
-                      <span className="pins-range-label">{c.id}</span>
-                    </div>
-                  ) : null
-                })}
+                {PIN_COLORS.filter(c => pinsNearStationsByColor[c.id]).map(c => (
+                  <div key={c.id} className="pins-range-item">
+                    <span className="pins-range-dot" style={{color: c.fill}}>&#9679;</span>
+                    <span className="pins-range-count">{pinsNearStationsByColor[c.id]}</span>
+                    <span className="pins-range-label">{c.label}</span>
+                  </div>
+                ))}
               </div>
             )}
             </>}
