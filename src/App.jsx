@@ -1327,7 +1327,7 @@ export default function App() {
     <div className="app">
       <nav className="navbar">
         <div className="welcome-title-row nav-title-main" style={{display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "center"}}>
-            <span style={{fontSize: "26px", marginTop: "-4px"}}>&#128647;</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" height="18px" width="27px" style={{marginRight:"6px",flexShrink:0,borderRadius:"2px",overflow:"hidden"}}><rect width="30" height="20" fill="#ED2939"/><rect y="6.67" width="30" height="6.67" fill="#fff"/></svg>
             <span>Wien Social Data Map</span>
           </div>
         <div className="poi-search-wrap" ref={poiGeoSearchRef}>
@@ -1369,18 +1369,39 @@ export default function App() {
             {' '}Wien Social Data Map
           </div>
           <div className="sp-section mode-section">
-            <div className="sp-label">MODE</div>
+            <div className="sp-label">
+              MODE
+              <InfoTip text="MAP hides transit lines and walking circles. TRANSPORTATION shows transit lines and stops. TRANSMISSION shows full travel-time analysis from a chosen origin." />
+            </div>
             <select className="mode-select" value={mapMode} onChange={e => setMapMode(e.target.value)}>
               <option value="MAP">MAP</option>
               <option value="TRANSPORTATION">TRANSPORTATION</option>
               <option value="TRANSMISSION">TRANSMISSION</option>
             </select>
+            <div className="sp-label" style={{marginTop:'2px'}}>
+              Legend
+              <InfoTip text={TOOLTIPS.legend} />
+            </div>
+            <div className="legend-row">
+              <span className="sw pos"/><span>Positive</span>
+              <span className="sw neg"/><span>Negative</span>
+              <span className="sw neu"/><span>Neutral</span>
+            </div>
+            {mapMode !== 'MAP' && (
+            <div className="lines-row">
+              {Object.entries(LINE_COLORS).filter(([k]) => k.startsWith('U')).map(([ref,color]) => (
+                <span key={ref} className="lbadge" style={{background:color}}>{ref}</span>
+              ))}
+              <span className="lbadge" style={{background:LINE_COLORS.tram}}>Tram</span>
+            </div>
+            )}
           </div>
 
           {mapMode === 'TRANSMISSION' && (
           <div className="sp-section collapsible-section">
             <div className="collapsible-header" onClick={() => setTransmissionOpen(o => !o)} style={{marginBottom: transmissionOpen ? '6px' : 0}}>
               <span className="collapsible-chevron">{transmissionOpen ? '▾' : '▸'}</span>
+              <span style={{fontSize:'13px',marginRight:'2px'}}>🚇</span>
               <span className="collapsible-title">Transmission Settings</span>
             </div>
             {transmissionOpen && <>
@@ -1463,25 +1484,7 @@ export default function App() {
           </div>
           )} {/* end TRANSMISSION only */}
 
-          <div className="sp-section">
-            <div className="sp-label">
-              Legend
-              <InfoTip text={TOOLTIPS.legend} />
-            </div>
-            <div className="legend-row">
-              <span className="sw pos"/><span>Positive</span>
-              <span className="sw neg"/><span>Negative</span>
-              <span className="sw neu"/><span>Neutral</span>
-            </div>
-            {mapMode !== 'MAP' && (
-            <div className="lines-row">
-              {Object.entries(LINE_COLORS).filter(([k]) => k.startsWith('U')).map(([ref,color]) => (
-                <span key={ref} className="lbadge" style={{background:color}}>{ref}</span>
-              ))}
-              <span className="lbadge" style={{background:LINE_COLORS.tram}}>Tram</span>
-            </div>
-            )}
-          </div>
+
 
           {savedPins.length > 0 && (
             <div className="sp-section mobile-full">
@@ -1749,10 +1752,11 @@ export default function App() {
             )
           })()}
 
-          <div className="sp-section mobile-full">
-            <button className="sp-toggle" onClick={() => setShowDistricts(v => !v)}>
-              Districts {showDistricts ? '▼' : '▶'}
-            </button>
+          <div className="sp-section mobile-full collapsible-section">
+            <div className="collapsible-header" onClick={() => setShowDistricts(v => !v)} style={{marginBottom: showDistricts ? '4px' : 0}}>
+              <span className="collapsible-chevron">{showDistricts ? '▾' : '▸'}</span>
+              <span className="collapsible-title">Districts</span>
+            </div>
             {showDistricts && (
               <DistrictPanel
                 sentiment={sentiment}
