@@ -820,7 +820,7 @@ export default function App() {
     const lineOpacityExpr = disabledLines.size === 0
       ? 0.85
       : ['case',
-          ...Array.from(disabledLines).flatMap(ref => [['==', ['get', 'ref'], ref], 0.42]),
+          ...Array.from(disabledLines).flatMap(ref => [['==', ['get', 'ref'], ref], 0.34]),
           0.85
         ]
     try { map.current?.setPaintProperty('transit-lines-layer', 'line-opacity', lineOpacityExpr) } catch {}
@@ -1612,7 +1612,13 @@ export default function App() {
                     style={{background:LINE_COLORS.tram, opacity: allTramOff ? 0.35 : 1, cursor:'pointer', userSelect:'none', paddingRight:'2px'}}
                     title={allTramOff ? 'Enable all tram lines' : 'Disable all tram lines (click arrow to expand)'}
                   >
-                    <span onClick={toggleAllTram}>Tram{someTramOff && !allTramOff ? ' ~' : ''}</span>
+                    <span
+                      onPointerDown={e => { const t = setTimeout(() => { e.currentTarget._fired = true; toggleAllTram() }, 1000); e.currentTarget._timer = t }}
+                      onPointerUp={e => { clearTimeout(e.currentTarget._timer); if (!e.currentTarget._fired) setTramExpanded(v => !v); e.currentTarget._fired = false }}
+                      onPointerLeave={e => { clearTimeout(e.currentTarget._timer); e.currentTarget._fired = false }}
+                      style={{cursor:'pointer'}}
+                      title="Click to expand · Hold 1s to toggle all"
+                    >Tram{someTramOff && !allTramOff ? ' ~' : ''}</span>
                     <span onClick={e => { e.stopPropagation(); setTramExpanded(v => !v) }} style={{paddingLeft:'3px', opacity:0.85}}>{tramExpanded ? '▾' : '▸'}</span>
                   </span>
                 )
