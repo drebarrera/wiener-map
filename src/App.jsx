@@ -225,7 +225,7 @@ function GeoSearch({ placeholder, icon, iconColor, onSelect, onClear, onRegister
 
 // ── District checkboxes ───────────────────────────────────────────────────────
 function DistrictPanel({ sentiment, onChange, onSelectAll, onClearAll, savedPins, districtFeatures }) {
-  const [expandedDistrict, setExpandedDistrict] = React.useState(null)
+  const [expandedDistrict, setExpandedDistrict] = useState(null)
   const keys = Object.keys(DISTRICT_NAMES)
   const allPlus  = onSelectAll && keys.every(k => (sentiment[k] ?? 0) === 1)
   const allMinus = onClearAll  && keys.every(k => (sentiment[k] ?? 0) === -1)
@@ -246,7 +246,7 @@ function DistrictPanel({ sentiment, onChange, onSelectAll, onClearAll, savedPins
   }
 
   // compute pins-per-district once per render (pins and features are small)
-  const pinsByDistrict = React.useMemo(() => {
+  const pinsByDistrict = useMemo(() => {
     const result = {}
     if (!savedPins?.length || !districtFeatures?.length) return result
     savedPins.forEach(pin => {
