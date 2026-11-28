@@ -327,7 +327,7 @@ function DistrictPanel({ sentiment, onChange, onSelectAll, onClearAll, savedPins
             {distPins && isOpen && (
               <div className="dp-pin-breakdown">
                 <div className="dp-pin-breakdown-total">
-                  <span style={{color:'#94a3b8'}}>Total:</span> <strong>{distPins.total}</strong>
+                  PINS <span style={{color:'#cbd5e1',fontWeight:700}}>{distPins.total}</span>
                 </div>
                 {PIN_COLORS.filter(c => distPins.byColor[c.id]).map(c => (
                   <div key={c.id} className="dp-pin-breakdown-row">
@@ -1867,10 +1867,7 @@ export default function App() {
             <p className="lightbox-desc">
               {lightbox.mode === 'export'
                 ? 'Copy the JSON below to save your pins and district selections.'
-                : <>Paste a previously exported JSON to restore your session. <span style={{position:'relative',display:'inline-block'}}><span
-                    style={{cursor:'help',color:'#60a5fa',fontWeight:600,fontSize:'11px'}}
-                    title={'Add \"integration\": \"update\" to merge with the current map — appends new pins and patch-updates only the districts present in the data. Omit or set \"set\" to replace everything.'}
-                  >?</span></span></>}
+                : <span style={{display:'flex',alignItems:'center',gap:'4px'}}>Paste a previously exported JSON to restore your session. <InfoTip text={'Add "integration": "update" to merge with the current map — appends new pins and patch-updates only the districts present in the data. Omit or set "set" to replace everything.'} /></span>}
             </p>
             <textarea className="lightbox-textarea"
               value={lightbox.text}
