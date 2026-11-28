@@ -1626,6 +1626,25 @@ export default function App() {
             </div>
             {tramExpanded && rawData?.lineData && (
               <div className="tram-lines-callout">
+                {(() => {
+                  const tramRefs2 = Object.entries(rawData.lineData)
+                    .filter(([,info]) => info.route_type === 'tram')
+                    .map(([ref]) => ref)
+                  const allOff2 = tramRefs2.length > 0 && tramRefs2.every(r => disabledLines.has(r))
+                  return (
+                    <span
+                      className={`lbadge line-toggle${allOff2 ? ' line-toggle-off' : ''}`}
+                      style={{background: LINE_COLORS.tram, opacity: allOff2 ? 0.35 : 1, fontWeight: 600}}
+                      onClick={() => setDisabledLines(s => {
+                        const n = new Set(s)
+                        if (allOff2) tramRefs2.forEach(r => n.delete(r))
+                        else tramRefs2.forEach(r => n.add(r))
+                        return n
+                      })}
+                      title={allOff2 ? 'Enable all tram lines' : 'Disable all tram lines'}
+                    >All</span>
+                  )
+                })()}
                 {Object.entries(rawData.lineData)
                   .filter(([,info]) => info.route_type === 'tram')
                   .sort(([a],[b]) => { const na=isNaN(+a),nb=isNaN(+b); if(na&&nb) return a.localeCompare(b); if(na) return 1; if(nb) return -1; return +a - +b })
