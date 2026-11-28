@@ -496,17 +496,6 @@ export default function App() {
   const savedPinsRef = useRef([])
   useEffect(() => { savedPinsRef.current = savedPins }, [savedPins])
 
-  // When a map marker is clicked, open the pin list and scroll to the entry
-  useEffect(() => {
-    if (!scrollToPinId) return
-    setSavedPinsOpen(true)
-    // Allow the list to render/open before scrolling
-    requestAnimationFrame(() => {
-      const el = pinListRef.current?.querySelector(`[data-pin-id="${scrollToPinId}"]`)
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-      setScrollToPinId(null)
-    })
-  }, [scrollToPinId])
   const [pendingPoi, setPendingPoi] = useState(null)
   const [expandedPinId, setExpandedPinId] = useState(null)
   const [lightbox, setLightbox] = useState(null)
@@ -534,6 +523,18 @@ export default function App() {
   const [savedPinsOpen, setSavedPinsOpen] = useState(true)
   const [scrollToPinId, setScrollToPinId] = useState(null)
   const pinListRef = useRef(null)
+
+  // When a map marker is clicked, open the pin list and scroll to the entry
+  useEffect(() => {
+    if (!scrollToPinId) return
+    setSavedPinsOpen(true)
+    // Allow the list to render/open before scrolling
+    requestAnimationFrame(() => {
+      const el = pinListRef.current?.querySelector(`[data-pin-id="${scrollToPinId}"]`)
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      setScrollToPinId(null)
+    })
+  }, [scrollToPinId])
 
   // Show only markers belonging to the active query set
   useEffect(() => {
