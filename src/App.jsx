@@ -452,7 +452,8 @@ export default function App() {
   const overpassLastSentimentRef = useRef(null)  // persists lightbox district sentiment across cycles on error
   const [lightboxSentiment, setLightboxSentiment] = useState(DEFAULT_SENTIMENT)
   const [overpassLegendOpen, setOverpassLegendOpen] = useState(false)
-  const [pinFilters, setPinFilters] = useState([]) // [{key, value}]
+  const [pinFilters, setPinFilters] = useState([]) // [{combinator, key, value}]
+  const [pinFilterOpen, setPinFilterOpen] = useState(true)
 
   // Show only markers belonging to the active query set
   useEffect(() => {
@@ -493,18 +494,26 @@ export default function App() {
   //   != rows intersect as exclusions (pin must not match any)
   // Across different keys the groups are ANDed together.
   const pinPassesFilters = (pin, filters) => {
+    // combinators: & = AND include, | = OR include, &! = AND exclude, |! = OR exclude
     const active = filters.filter(f => f.key)
     if (active.length === 0) return true
-    const groups = {}
-    active.forEach(f => { if (!groups[f.key]) groups[f.key] = { inc: [], exc: [] }; (f.op === '!=' ? groups[f.key].exc : groups[f.key].inc).push(f.value) })
-    return Object.entries(groups).every(([key, { inc, exc }]) => {
+    const val = key => {
       const raw = pin.metadata ? pin.metadata[key] : undefined
-      const val = raw != null ? String(raw).toLowerCase() : null
-      const matches = v => val != null && (v === '' || val.includes(v.toLowerCase()))
-      if (inc.length > 0 && !inc.some(matches)) return false
-      if (exc.some(matches)) return false
-      return true
-    })
+      return raw != null ? String(raw).toLowerCase() : null
+    }
+    const matches = (key, v) => { const s = val(key); return s != null && (v === '' || s.includes(v.toLowerCase())) }
+    // Process & and &! first (they can veto outright)
+    for (const f of active) {
+      if (f.combinator === '&' && !matches(f.key, f.value)) return false
+      if (f.combinator === '&!' && matches(f.key, f.value)) return false
+    }
+    // Then | and |!: if any | rows exist, at least one must match
+    const orInc = active.filter(f => f.combinator === '|')
+    if (orInc.length > 0 && !orInc.some(f => matches(f.key, f.value))) return false
+    // |! : if any match, exclude
+    const orExc = active.filter(f => f.combinator === '|!')
+    if (orExc.some(f => matches(f.key, f.value))) return false
+    return true
   }
 
   // Show/hide saved pin markers based on active pinFilters
@@ -1431,37 +1440,41 @@ export default function App() {
                 const metaValues = key => [...new Set(savedPins.flatMap(p => p.metadata && p.metadata[key] != null && p.metadata[key] !== '' ? [String(p.metadata[key])] : []))].sort()
                 return metaKeys.length > 0 ? (
                   <div className="pin-filter-section">
-                    <div className="pin-filter-header">
-                      <span className="pin-filter-title">Filter by</span>
+                    <div className="pin-filter-header" onClick={() => setPinFilterOpen(o => !o)} style={{cursor:'pointer'}}>
+                      <span className="pin-filter-title">
+                        <span className="pin-filter-chevron">{pinFilterOpen ? '▾' : '▸'}</span> Filter by
+                      </span>
                       {pinFilters.length > 0 && (
-                        <button className="pin-filter-clear-all" onClick={() => setPinFilters([])}>clear all</button>
+                        <button className="pin-filter-clear-all" onClick={e => { e.stopPropagation(); setPinFilters([]) }}>clear all</button>
                       )}
                     </div>
+                    {pinFilterOpen && <>
                     {pinFilters.map((f, fi) => (
                       <div key={fi} className="pin-filter-row">
+                        <select className="pin-filter-combinator" value={f.combinator || '&'}
+                          onChange={e => setPinFilters(prev => prev.map((x, i) => i === fi ? {...x, combinator: e.target.value} : x))}>
+                          <option value="&">&</option>
+                          <option value="|">|</option>
+                          <option value="&!">&!</option>
+                          <option value="|!">|!</option>
+                        </select>
                         <select className="pin-filter-select" value={f.key}
-                          onChange={e => setPinFilters(prev => prev.map((x, i) => i === fi ? {key: e.target.value, op: x.op || '==', value: ''} : x))}>
+                          onChange={e => setPinFilters(prev => prev.map((x, i) => i === fi ? {combinator: x.combinator || '&', key: e.target.value, value: ''} : x))}>
                           <option value="">— key —</option>
                           {metaKeys.map(k => <option key={k} value={k}>{k}</option>)}
                         </select>
                         {f.key && (
-                          <>
-                            <select className="pin-filter-op" value={f.op || '=='}
-                              onChange={e => setPinFilters(prev => prev.map((x, i) => i === fi ? {...x, op: e.target.value} : x))}>
-                              <option value="==">==</option>
-                              <option value="!=">!=</option>
-                            </select>
-                            <select className="pin-filter-select" value={f.value}
-                              onChange={e => setPinFilters(prev => prev.map((x, i) => i === fi ? {...x, value: e.target.value} : x))}>
-                              <option value="">— any —</option>
-                              {metaValues(f.key).map(v => <option key={v} value={v}>{v}</option>)}
-                            </select>
-                          </>
+                          <select className="pin-filter-select" value={f.value}
+                            onChange={e => setPinFilters(prev => prev.map((x, i) => i === fi ? {...x, value: e.target.value} : x))}>
+                            <option value="">— any —</option>
+                            {metaValues(f.key).map(v => <option key={v} value={v}>{v}</option>)}
+                          </select>
                         )}
                         <button className="pin-filter-remove" onClick={() => setPinFilters(prev => prev.filter((_, i) => i !== fi))}>✕</button>
                       </div>
                     ))}
-                    <button className="pin-filter-add" onClick={() => setPinFilters(prev => [...prev, {key: '', op: '==', value: ''}])}>+ Add filter</button>
+                    <button className="pin-filter-add" onClick={() => setPinFilters(prev => [...prev, {combinator: '&', key: '', value: ''}])}>+ Add filter</button>
+                    </>}
                   </div>
                 ) : null
               })()}
