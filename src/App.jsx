@@ -1896,7 +1896,7 @@ export default function App() {
             <p className="lightbox-desc">
               {lightbox.mode === 'export'
                 ? 'Copy the JSON below to save your pins and district selections.'
-                : Paste a previously exported JSON to restore your session. Add “integration”: “update” to merge with the current map rather than replace it.}
+                : 'Paste a previously exported JSON to restore your session. Add “integration”: “update” to merge with the current map rather than replace it.'}
             </p>
             <textarea className="lightbox-textarea"
               value={lightbox.text}
