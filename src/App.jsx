@@ -224,14 +224,14 @@ function GeoSearch({ placeholder, icon, iconColor, onSelect, onClear, onRegister
 }
 
 // ── District checkboxes ───────────────────────────────────────────────────────
-function DistrictPanel({ sentiment, onChange, onSelectAll, onClearAll }) {
+function DistrictPanel({ sentiment, onChange, onSelectAll, onClearAll, savedPins, districtFeatures }) {
+  const [expandedDistrict, setExpandedDistrict] = React.useState(null)
   const keys = Object.keys(DISTRICT_NAMES)
   const allPlus  = onSelectAll && keys.every(k => (sentiment[k] ?? 0) === 1)
   const allMinus = onClearAll  && keys.every(k => (sentiment[k] ?? 0) === -1)
 
   const handleSelectAll = () => {
     if (allPlus) {
-      // already all-on → toggle off (clear to 0)
       onSelectAll && onChange && keys.forEach(k => onChange(k, 0))
     } else {
       onSelectAll()
@@ -239,12 +239,30 @@ function DistrictPanel({ sentiment, onChange, onSelectAll, onClearAll }) {
   }
   const handleClearAll = () => {
     if (allMinus) {
-      // already all-on → toggle off (clear to 0)
       onClearAll && onChange && keys.forEach(k => onChange(k, 0))
     } else {
       onClearAll()
     }
   }
+
+  // compute pins-per-district once per render (pins and features are small)
+  const pinsByDistrict = React.useMemo(() => {
+    const result = {}
+    if (!savedPins?.length || !districtFeatures?.length) return result
+    savedPins.forEach(pin => {
+      try {
+        const pt = turf.point(pin.coords)
+        const feat = districtFeatures.find(f => turf.booleanPointInPolygon(pt, f))
+        const num = feat?.properties?.districtNum
+        if (!num) return
+        if (!result[num]) result[num] = { total: 0, byColor: {} }
+        result[num].total++
+        const colorId = pin.colorId || 'yellow'
+        result[num].byColor[colorId] = (result[num].byColor[colorId] || 0) + 1
+      } catch {}
+    })
+    return result
+  }, [savedPins, districtFeatures])
 
   return (
     <>
@@ -269,17 +287,44 @@ function DistrictPanel({ sentiment, onChange, onSelectAll, onClearAll }) {
       <div className="dp-grid">
       {Object.entries(DISTRICT_NAMES).map(([num, name]) => {
         const val = sentiment[num] ?? 0
+        const distPins = pinsByDistrict[num]
+        const isOpen = expandedDistrict === num
         return (
-          <label key={num} className="dp-row" title={name}>
-            <span className="dp-num">{num}</span>
-            <span className="dp-name">{name}</span>
-            <div className="dp-checks">
-              <input type="checkbox" checked={val === 1} onChange={() => onChange(num, val === 1 ? 0 : 1)} />
-              <span className="dp-plus">+</span>
-              <input type="checkbox" checked={val === -1} onChange={() => onChange(num, val === -1 ? 0 : -1)} />
-              <span className="dp-minus">-</span>
+          <div key={num} className="dp-district-block">
+            <div className="dp-row">
+              <span className="dp-num">{num}</span>
+              <span className="dp-name">{name}</span>
+              {distPins && (
+                <button
+                  className={'dp-pin-count-btn' + (isOpen ? ' open' : '')}
+                  onClick={() => setExpandedDistrict(isOpen ? null : num)}
+                  title={isOpen ? 'Collapse' : `${distPins.total} pin${distPins.total !== 1 ? 's' : ''} in this district`}>
+                  <span className="dp-pin-count-num">{distPins.total}</span>
+                  <span className="dp-pin-count-chevron">{isOpen ? '▾' : '▸'}</span>
+                </button>
+              )}
+              <div className="dp-checks">
+                <input type="checkbox" checked={val === 1} onChange={() => onChange(num, val === 1 ? 0 : 1)} />
+                <span className="dp-plus">+</span>
+                <input type="checkbox" checked={val === -1} onChange={() => onChange(num, val === -1 ? 0 : -1)} />
+                <span className="dp-minus">-</span>
+              </div>
             </div>
-          </label>
+            {distPins && isOpen && (
+              <div className="dp-pin-breakdown">
+                <div className="dp-pin-breakdown-total">
+                  <span style={{color:'#94a3b8'}}>Total:</span> <strong>{distPins.total}</strong>
+                </div>
+                {PIN_COLORS.filter(c => distPins.byColor[c.id]).map(c => (
+                  <div key={c.id} className="dp-pin-breakdown-row">
+                    <span className="dp-pin-breakdown-dot" style={{color: c.fill}}>&#9679;</span>
+                    <span className="dp-pin-breakdown-label">{c.label}</span>
+                    <span className="dp-pin-breakdown-count">{distPins.byColor[c.id]}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         )
       })}
     </div>
@@ -1401,7 +1446,6 @@ export default function App() {
           <div className="sp-section collapsible-section">
             <div className="collapsible-header" onClick={() => setTransmissionOpen(o => !o)} style={{marginBottom: transmissionOpen ? '6px' : 0}}>
               <span className="collapsible-chevron">{transmissionOpen ? '▾' : '▸'}</span>
-              <span style={{fontSize:'13px',marginRight:'2px'}}>🚇</span>
               <span className="collapsible-title">Transmission Settings</span>
             </div>
             {transmissionOpen && <>
@@ -1763,6 +1807,8 @@ export default function App() {
                 onChange={(num,val) => setSentiment(p => ({...p,[num]:val}))}
                 onSelectAll={() => setSentiment(Object.fromEntries(Object.keys(DISTRICT_NAMES).map(k => [k, 1])))}
                 onClearAll={() => setSentiment(Object.fromEntries(Object.keys(DISTRICT_NAMES).map(k => [k, -1])))}
+                savedPins={savedPins}
+                districtFeatures={districtFeaturesRef.current}
               />
             )}
           </div>
