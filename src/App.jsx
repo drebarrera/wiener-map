@@ -490,7 +490,7 @@ export default function App() {
   // Show/hide saved pin markers based on active pinFilters
   useEffect(() => {
     savedPins.forEach(pin => {
-      const visible = pinFilters.length === 0 || pinFilters.some(f => {
+      const visible = pinFilters.length === 0 || pinFilters.every(f => !f.key) || pinFilters.some(f => {
         if (!f.key) return false
         if (!pin.metadata) return false
         const val = pin.metadata[f.key]
@@ -1223,7 +1223,7 @@ export default function App() {
     if (circles.length === 0) return []
     return savedPins.filter(pin => {
       // Apply active metadata filters
-      const passesFilter = pinFilters.length === 0 || pinFilters.some(f => {
+      const passesFilter = pinFilters.length === 0 || pinFilters.every(f => !f.key) || pinFilters.some(f => {
         if (!f.key) return false
         if (!pin.metadata) return false
         const val = pin.metadata[f.key]
@@ -1453,7 +1453,7 @@ export default function App() {
                 ) : null
               })()}
               <div className="saved-pins-list">
-                {savedPins.filter(pin => pinFilters.length === 0 || pinFilters.some(f => {
+                {savedPins.filter(pin => pinFilters.length === 0 || pinFilters.every(f => !f.key) || pinFilters.some(f => {
                   if (!f.key) return false
                   if (!pin.metadata) return false
                   const val = pin.metadata[f.key]
