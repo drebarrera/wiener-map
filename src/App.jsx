@@ -765,6 +765,10 @@ export default function App() {
     setVis('transit-stops-layer', showTransit)
     setVis('walking-circles-fill', showCircles)
     setVis('walking-circles-border', showCircles)
+    // Hide origin pin in plain map mode
+    if (destMarkerRef.current) {
+      destMarkerRef.current.getElement().style.display = showTransit ? '' : 'none'
+    }
   }, [mapMode, mapReady])
 
   useEffect(() => {
@@ -874,7 +878,8 @@ export default function App() {
   const handlePoiSelect = useCallback(({ coords, label }) => {
     if (!map.current) return
     poiMarkerRef.current?.remove()
-    const el = makePinEl('#818cf8', '#c7d2fe', 'poi-pin')
+    const c0 = PIN_COLORS[0]
+    const el = makePinEl(c0.fill, c0.stroke, 'poi-pin')
     poiMarkerRef.current = new mapboxgl.Marker({ element:el, anchor:'bottom' }).setLngLat(coords).addTo(map.current)
     setPendingPoi({ coords, label })
     map.current.flyTo({ center:coords, zoom:14, duration:600 })
