@@ -27,12 +27,12 @@ const WIEN_LOGO = (
 )
 
 const PIN_COLORS = [
-  { id:'yellow', fill:'#eab308', stroke:'#713f12', label:'Yellow' },
-  { id:'red',    fill:'#ef4444', stroke:'#7f1d1d', label:'Red'    },
-  { id:'green',  fill:'#22c55e', stroke:'#14532d', label:'Green'  },
-  { id:'blue',   fill:'#3b82f6', stroke:'#1e3a5f', label:'Blue'   },
-  { id:'purple', fill:'#a855f7', stroke:'#4a1d96', label:'Purple' },
-  { id:'pink',   fill:'#ec4899', stroke:'#831843', label:'Pink'   },
+  { id:'yellow', fill:'#eab308', stroke:'#fcd34d', label:'Yellow' },
+  { id:'red',    fill:'#ef4444', stroke:'#fca5a5', label:'Red'    },
+  { id:'green',  fill:'#22c55e', stroke:'#86efac', label:'Green'  },
+  { id:'blue',   fill:'#3b82f6', stroke:'#93c5fd', label:'Blue'   },
+  { id:'purple', fill:'#a855f7', stroke:'#d8b4fe', label:'Purple' },
+  { id:'pink',   fill:'#ec4899', stroke:'#f9a8d4', label:'Pink'   },
 ]
 
 const DISTRICT_NAMES = {
@@ -721,7 +721,7 @@ export default function App() {
           'circle-color':'#fff', 'circle-stroke-color':'#555', 'circle-stroke-width':1, 'circle-opacity':0.85 } })
       const destEl = document.createElement('div')
       destEl.className = 'dest-pin'
-      destEl.innerHTML = '<svg viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C7.58 0 4 3.58 4 8c0 5.25 8 16 8 16s8-10.75 8-16c0-4.42-3.58-8-8-8z" fill="#6366f1" stroke="#312e81" stroke-width="1.5"/><circle cx="12" cy="8" r="3" fill="white"/></svg>'
+      destEl.innerHTML = '<svg viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C7.58 0 4 3.58 4 8c0 5.25 8 16 8 16s8-10.75 8-16c0-4.42-3.58-8-8-8z" fill="#6366f1" stroke="#c7d2fe" stroke-width="1.5"/><circle cx="12" cy="8" r="3" fill="white"/></svg>'
       destMarkerRef.current = new mapboxgl.Marker({ element:destEl, anchor:'bottom', draggable:true })
         .setLngLat(DEFAULT_DEST.coords).addTo(map.current)
       destMarkerRef.current.on('dragend', () => {
@@ -874,7 +874,7 @@ export default function App() {
   const handlePoiSelect = useCallback(({ coords, label }) => {
     if (!map.current) return
     poiMarkerRef.current?.remove()
-    const el = makePinEl('#52a37a', '#1a3329', 'poi-pin')
+    const el = makePinEl('#818cf8', '#c7d2fe', 'poi-pin')
     poiMarkerRef.current = new mapboxgl.Marker({ element:el, anchor:'bottom' }).setLngLat(coords).addTo(map.current)
     setPendingPoi({ coords, label })
     map.current.flyTo({ center:coords, zoom:14, duration:600 })
@@ -1288,7 +1288,7 @@ export default function App() {
           const name = el.tags?.name || el.tags?.['name:en'] || el.tags?.brand || `${el.type} ${el.id}`
           const pinEl = document.createElement('div')
           pinEl.className = 'overpass-pin'
-          pinEl.innerHTML = `<svg viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C7.58 0 4 3.58 4 8c0 5.25 8 16 8 16s8-10.75 8-16c0-4.42-3.58-8-8-8z" fill="${markerColor}" stroke="#1e293b" stroke-width="1.5"/><circle cx="12" cy="8" r="3" fill="white"/></svg>`
+          pinEl.innerHTML = `<svg viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C7.58 0 4 3.58 4 8c0 5.25 8 16 8 16s8-10.75 8-16c0-4.42-3.58-8-8-8z" fill="${markerColor}" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/><circle cx="12" cy="8" r="3" fill="white"/></svg>`
           const marker = new mapboxgl.Marker({ element: pinEl, anchor: 'bottom' })
             .setLngLat([lon, lat])
           // Only add to map if this is the first query set (activeQueryIdx = 0)
