@@ -820,13 +820,13 @@ export default function App() {
     const lineOpacityExpr = disabledLines.size === 0
       ? 0.85
       : ['case',
-          ...Array.from(disabledLines).flatMap(ref => [['==', ['get', 'ref'], ref], 0.15]),
+          ...Array.from(disabledLines).flatMap(ref => [['==', ['get', 'ref'], ref], 0.35]),
           0.85
         ]
     const lineWidthExpr = disabledLines.size === 0
       ? ['case',['==',['get','route'],'subway'],3,1.5]
       : ['case',
-          ...Array.from(disabledLines).flatMap(ref => [['==', ['get', 'ref'], ref], 0.7]),
+          ...Array.from(disabledLines).flatMap(ref => [['==', ['get', 'ref'], ref], 1.2]),
           ['case',['==',['get','route'],'subway'],3,1.5]
         ]
     try { map.current?.setPaintProperty('transit-lines-layer', 'line-opacity', lineOpacityExpr) } catch {}
