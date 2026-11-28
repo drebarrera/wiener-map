@@ -494,9 +494,10 @@ export default function App() {
         if (!f.key) return false
         if (!pin.metadata) return false
         const val = pin.metadata[f.key]
-        if (val == null) return false
-        if (!f.value) return true
-        return String(val).toLowerCase().includes(f.value.toLowerCase())
+        if (val == null) return f.op === '!='
+        if (!f.value) return f.op !== '!='
+        const matches = String(val).toLowerCase().includes(f.value.toLowerCase())
+        return f.op === '!=' ? !matches : matches
       })
       if (!pin.marker) return
       if (visible) {
@@ -1227,9 +1228,10 @@ export default function App() {
         if (!f.key) return false
         if (!pin.metadata) return false
         const val = pin.metadata[f.key]
-        if (val == null) return false
-        if (!f.value) return true
-        return String(val).toLowerCase().includes(f.value.toLowerCase())
+        if (val == null) return f.op === '!='
+        if (!f.value) return f.op !== '!='
+        const matches = String(val).toLowerCase().includes(f.value.toLowerCase())
+        return f.op === '!=' ? !matches : matches
       })
       if (!passesFilter) return false
       const pt = turf.point(pin.coords)
@@ -1434,21 +1436,28 @@ export default function App() {
                     {pinFilters.map((f, fi) => (
                       <div key={fi} className="pin-filter-row">
                         <select className="pin-filter-select" value={f.key}
-                          onChange={e => setPinFilters(prev => prev.map((x, i) => i === fi ? {key: e.target.value, value: ''} : x))}>
+                          onChange={e => setPinFilters(prev => prev.map((x, i) => i === fi ? {key: e.target.value, op: x.op || '==', value: ''} : x))}>
                           <option value="">— key —</option>
                           {metaKeys.map(k => <option key={k} value={k}>{k}</option>)}
                         </select>
                         {f.key && (
-                          <select className="pin-filter-select" value={f.value}
-                            onChange={e => setPinFilters(prev => prev.map((x, i) => i === fi ? {...x, value: e.target.value} : x))}>
-                            <option value="">— any —</option>
-                            {metaValues(f.key).map(v => <option key={v} value={v}>{v}</option>)}
-                          </select>
+                          <>
+                            <select className="pin-filter-op" value={f.op || '=='}
+                              onChange={e => setPinFilters(prev => prev.map((x, i) => i === fi ? {...x, op: e.target.value} : x))}>
+                              <option value="==">==</option>
+                              <option value="!=">!=</option>
+                            </select>
+                            <select className="pin-filter-select" value={f.value}
+                              onChange={e => setPinFilters(prev => prev.map((x, i) => i === fi ? {...x, value: e.target.value} : x))}>
+                              <option value="">— any —</option>
+                              {metaValues(f.key).map(v => <option key={v} value={v}>{v}</option>)}
+                            </select>
+                          </>
                         )}
                         <button className="pin-filter-remove" onClick={() => setPinFilters(prev => prev.filter((_, i) => i !== fi))}>✕</button>
                       </div>
                     ))}
-                    <button className="pin-filter-add" onClick={() => setPinFilters(prev => [...prev, {key: '', value: ''}])}>+ Add filter</button>
+                    <button className="pin-filter-add" onClick={() => setPinFilters(prev => [...prev, {key: '', op: '==', value: ''}])}>+ Add filter</button>
                   </div>
                 ) : null
               })()}
@@ -1457,9 +1466,10 @@ export default function App() {
                   if (!f.key) return false
                   if (!pin.metadata) return false
                   const val = pin.metadata[f.key]
-                  if (val == null) return false
-                  if (!f.value) return true
-                  return String(val).toLowerCase().includes(f.value.toLowerCase())
+                  if (val == null) return f.op === '!='
+                  if (!f.value) return f.op !== '!='
+                  const matches = String(val).toLowerCase().includes(f.value.toLowerCase())
+                  return f.op === '!=' ? !matches : matches
                 })).map(pin => {
                   const c = PIN_COLORS.find(x => x.id === pin.colorId) || PIN_COLORS[0]
                   const isExpanded = expandedPinId === pin.id
