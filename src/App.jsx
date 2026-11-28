@@ -396,25 +396,6 @@ function WelcomeLightbox({ onClose, onStart, helpOnly, initialDest, initialBudge
 
         {!helpOnly && !importMode && (
           <>
-            <div className="welcome-field">
-              <label className="welcome-label">Where are you starting from?</label>
-              <GeoSearch
-                placeholder="Search an address or place..."
-                icon="&#128205;" iconColor="#6366f1"
-                onSelect={setDest}
-                initialLabel={dest.label}
-                label={dest.label}
-              />
-            </div>
-            <div className="welcome-field">
-              <label className="welcome-label">Maximum commute time</label>
-              <div className="slider-row" style={{ marginTop: 4 }}>
-                <input type="range" min={5} max={60} step={1} value={budget}
-                  style={{'--pct':`${pct}%`}} onChange={e => setBudget(Number(e.target.value))}
-                  className="slider" />
-                <span className="slider-val">{budget}m</span>
-              </div>
-            </div>
             <div className="lightbox-actions welcome-actions">
               <button className="lightbox-btn" onClick={() => setImportMode(true)}>
                 Import previous session
@@ -519,6 +500,7 @@ export default function App() {
   const [savedOsmTooltipId, setSavedOsmTooltipId] = useState(null)
   const [overpassColorPickId, setOverpassColorPickId] = useState(null)
   const [saveAllColor, setSaveAllColor] = useState(PIN_COLORS[0].id)
+  const [transportOpen, setTransportOpen] = useState(true)  // Transportation Settings collapsible
   const [transWalkMin, setTransWalkMin] = useState(5)   // Transportation mode walk-radius minutes
   const [stationCirclesActive, setStationCirclesActive] = useState(false)  // show only while dragging slider
   const stationCirclesActiveRef = useRef(false)
@@ -791,7 +773,7 @@ export default function App() {
     }
     // Hide origin pin in plain map mode
     if (destMarkerRef.current) {
-      destMarkerRef.current.getElement().style.display = showTransit ? '' : 'none'
+      destMarkerRef.current.getElement().style.display = mapMode === 'TRANSMISSION' ? '' : 'none'
     }
   }, [mapMode, mapReady])
 
@@ -1543,57 +1525,61 @@ export default function App() {
           </div>
 
           {mapMode === 'TRANSPORTATION' && (
-          <div className="sp-section">
-            <div className="sp-label">Transportation Settings</div>
-            <div className="sp-row" style={{marginTop:'8px'}}>
-              <span className="sp-row-label">Walk radius</span>
-              <span className="sp-row-value">{transWalkMin} min</span>
+          <div className="sp-section collapsible-section">
+            <div className="collapsible-header" onClick={() => setTransportOpen(o => !o)} style={{marginBottom: transportOpen ? '6px' : 0}}>
+              <span className="collapsible-chevron">{transportOpen ? '▾' : '▸'}</span>
+              <span className="collapsible-title">Transportation Settings</span>
             </div>
-            <input
-              type="range" min={1} max={20} step={1} value={transWalkMin}
-              className="time-budget-slider"
-              style={{width:'100%',marginTop:'4px'}}
-              onChange={e => setTransWalkMin(Number(e.target.value))}
-              onPointerDown={() => {
-                stationCirclesActiveRef.current = true
-                setStationCirclesActive(true)
-                if (map.current) {
-                  try { map.current.setLayoutProperty('station-circles-fill','visibility','visible') } catch {}
-                  try { map.current.setLayoutProperty('station-circles-border','visibility','visible') } catch {}
-                }
-              }}
-              onPointerUp={() => {
-                stationCirclesActiveRef.current = false
-                setStationCirclesActive(false)
-                if (map.current) {
-                  try { map.current.setLayoutProperty('station-circles-fill','visibility','none') } catch {}
-                  try { map.current.setLayoutProperty('station-circles-border','visibility','none') } catch {}
-                }
-              }}
-            />
-            <div style={{marginTop:'10px',fontSize:'12px',color:'#334155'}}>
-              <span style={{fontWeight:600,color: pinsNearStations.length > 0 ? '#16a34a' : '#94a3b8'}}>
-                {pinsNearStations.length}
-              </span>
-              {' '}pin{pinsNearStations.length !== 1 ? 's' : ''} within walk radius
-              {pinsNearStations.length > 0 && (
-                <span style={{marginLeft:'6px',display:'inline-flex',gap:'3px',flexWrap:'wrap'}}>
-                  {Object.entries(pinsNearStationsByColor).map(([colorId, count]) => {
-                    const c = PIN_COLORS.find(x => x.id === colorId)
-                    return c ? (
-                      <span key={colorId} style={{
-                        display:'inline-flex',alignItems:'center',gap:'2px',
-                        background: c.fill + '33', border:`1px solid ${c.fill}`,
-                        borderRadius:'10px', padding:'1px 6px', fontSize:'11px'
-                      }}>
-                        <span style={{width:'6px',height:'6px',borderRadius:'50%',background:c.fill,display:'inline-block'}}/>
-                        {count}
-                      </span>
-                    ) : null
-                  })}
-                </span>
-              )}
+            {transportOpen && <>
+            <div className="sp-label" style={{marginTop:'4px'}}>
+              <span style={{"fontSize":"14px"}}>🚶</span> Walk radius
             </div>
+            <div className="slider-row">
+              <select
+                value={transWalkMin}
+                onChange={e => setTransWalkMin(Number(e.target.value))}
+                onPointerDown={() => {
+                  stationCirclesActiveRef.current = true
+                  setStationCirclesActive(true)
+                  if (map.current) {
+                    try { map.current.setLayoutProperty('station-circles-fill','visibility','visible') } catch {}
+                    try { map.current.setLayoutProperty('station-circles-border','visibility','visible') } catch {}
+                  }
+                }}
+                onPointerUp={() => {
+                  stationCirclesActiveRef.current = false
+                  setStationCirclesActive(false)
+                  if (map.current) {
+                    try { map.current.setLayoutProperty('station-circles-fill','visibility','none') } catch {}
+                    try { map.current.setLayoutProperty('station-circles-border','visibility','none') } catch {}
+                  }
+                }}
+                style={{flex:1,padding:'4px 6px',borderRadius:'6px',border:'1px solid rgba(0,0,0,0.18)',background:'#fff',fontSize:'13px',cursor:'pointer'}}
+              >
+                {[1,2,3,4,5,6,7,8,9,10,12,15,20].map(m => (
+                  <option key={m} value={m}>{m} min</option>
+                ))}
+              </select>
+            </div>
+            <div className="stats-row">
+              <span className="stat-num">{pinsNearStations.length}</span>
+              <span className="stat-lbl"> pins in range</span>
+            </div>
+            {pinsNearStations.length > 0 && (
+              <div className="pins-range-breakdown">
+                {Object.entries(pinsNearStationsByColor).map(([colorId, count]) => {
+                  const c = PIN_COLORS.find(x => x.id === colorId)
+                  return c ? (
+                    <div key={colorId} className="pins-range-row">
+                      <span className="pins-range-dot" style={{background:c.fill}}/>
+                      <span className="pins-range-count">{count}</span>
+                      <span className="pins-range-label">{c.id}</span>
+                    </div>
+                  ) : null
+                })}
+              </div>
+            )}
+            </>}
           </div>
         )}
         {mapMode === 'TRANSMISSION' && (
