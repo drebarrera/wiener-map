@@ -1006,9 +1006,12 @@ export default function App() {
       if (heatmapOn && stopPinCounts) {
         const maxPins = Math.max(1, ...Object.values(stopPinCounts))
         const count = stopPinCounts[clickedStop.osmId] || 0
-        const color = heatmapColor(count / maxPins)
+        const norm = count / maxPins
+        const color = heatmapColor(norm)
+        // White stations (no pins) get a light grey border so the circle is visible
+        const borderColor = norm === 0 ? '#94a3b8' : color
         map.current?.setPaintProperty('clicked-stop-circle-fill', 'fill-color', color)
-        map.current?.setPaintProperty('clicked-stop-circle-border', 'line-color', color)
+        map.current?.setPaintProperty('clicked-stop-circle-border', 'line-color', borderColor)
       } else {
         map.current?.setPaintProperty('clicked-stop-circle-fill', 'fill-color', '#6366f1')
         map.current?.setPaintProperty('clicked-stop-circle-border', 'line-color', '#6366f1')
@@ -1993,6 +1996,8 @@ export default function App() {
         map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-color', '#555')
         map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-width', 1)
         map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-opacity', 0.85)
+        map.current.setPaintProperty('transit-stops-layer', 'circle-radius',
+          ['interpolate',['linear'],['zoom'],10,2,14,5])
       } catch {}
       // Rebuild station-circles without color data
       if (mapReady && rawData?.stopData) {
@@ -2052,6 +2057,9 @@ export default function App() {
         map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-color', 'rgba(0,0,0,0.35)')
         map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-width', 1)
         map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-opacity', 1)
+        // 50% larger nodes in heatmap mode
+        map.current.setPaintProperty('transit-stops-layer', 'circle-radius',
+          ['interpolate',['linear'],['zoom'],10,3,14,7.5])
       } catch {}
     }
   }, [heatmapOn, mapMode, stopPinCounts, rawData, transWalkMin, heatmapOpacity, mapReady, heatmapColor, stopPasses])
