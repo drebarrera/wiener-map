@@ -768,7 +768,6 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; }
 .pin-filter-section { margin: 4px 0 6px; padding: 6px 8px 2px; background: rgba(0,0,0,0.04); border: 1px solid rgba(0,0,0,0.20); border-radius: 6px; }
 .pin-filter-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; user-select: none; }
 .pin-filter-title { display: flex; align-items: center; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #475569; }
-.pin-visibility-row { display: flex; justify-content: flex-end; margin-bottom: 5px; }
 .pin-visibility-btn {
   font-size: 10px; font-family: inherit; cursor: pointer;
   padding: 2px 8px; border-radius: 3px; border: 1px solid;

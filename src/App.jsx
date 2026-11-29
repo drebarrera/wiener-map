@@ -310,24 +310,7 @@ function DistrictPanel({ sentiment, onChange, onSelectAll, onClearAll, savedPins
 
   return (
     <>
-      {(onSelectAll || onClearAll) && (
-        <div className="dp-selectall-row">
-          <span className="dp-selectall-spacer"/>
-          {onSelectAll && (
-            <button
-              className={'dp-selectall-btn dp-selectall-btn--plus' + (allPlus ? ' active' : '')}
-              title={allPlus ? 'Deselect all (+)' : 'Select all (+)'}
-              onClick={handleSelectAll}>+</button>
-          )}
-          <span className="dp-selectall-spacer"/>
-          {onClearAll && (
-            <button
-              className={'dp-selectall-btn dp-selectall-btn--minus' + (allMinus ? ' active' : '')}
-              title={allMinus ? 'Deselect all (-)' : 'Select all (-)'}
-              onClick={handleClearAll}>-</button>
-          )}
-        </div>
-      )}
+
       <div className="dp-grid">
       {Object.entries(DISTRICT_NAMES).map(([num, name]) => {
         const val = sentiment[num] ?? 0
@@ -2127,15 +2110,13 @@ export default function App() {
                 <span className="collapsible-chevron">{savedPinsOpen ? '▾' : '▸'}</span>
                 <span>&#128205; Saved pins</span>
                 <InfoTip text={TOOLTIPS.savedPins} />
-              </div>
-              {savedPinsOpen && <>
-              <div className="pin-visibility-row">
                 <button
                   className={`pin-visibility-btn${pinsVisible ? ' pins-on' : ' pins-off'}`}
-                  onClick={() => setPinsVisible(v => !v)}
+                  onClick={e => { e.stopPropagation(); setPinsVisible(v => !v) }}
                   title={pinsVisible ? 'Hide all pins on the map' : 'Show all pins on the map'}
                 >{pinsVisible ? 'Hide Pins' : 'Show Pins'}</button>
               </div>
+              {savedPinsOpen && <>
               {(() => {
                 const metaKeys = [...new Set(savedPins.flatMap(p => p.metadata ? Object.keys(p.metadata) : []))].sort()
                 const metaValues = key => [...new Set(savedPins.flatMap(p => p.metadata && p.metadata[key] != null && p.metadata[key] !== '' ? [String(p.metadata[key])] : []))].sort()
@@ -2397,6 +2378,17 @@ export default function App() {
             <div className="collapsible-header" onClick={() => setShowDistricts(v => !v)} style={{marginBottom: showDistricts ? '4px' : 0}}>
               <span className="collapsible-chevron">{showDistricts ? '▾' : '▸'}</span>
               <span className="collapsible-title">Districts</span>
+              <span style={{flex:1}}/>
+              <button
+                className={'dp-selectall-btn dp-selectall-btn--plus' + (Object.keys(DISTRICT_NAMES).every(k => (sentiment[k] ?? 0) === 1) ? ' active' : '')}
+                title={Object.keys(DISTRICT_NAMES).every(k => (sentiment[k] ?? 0) === 1) ? 'Deselect all (+)' : 'Select all (+)'}
+                onClick={e => { e.stopPropagation(); const all = Object.keys(DISTRICT_NAMES); if (all.every(k => (sentiment[k] ?? 0) === 1)) setSentiment(Object.fromEntries(all.map(k=>[k,0]))); else setSentiment(Object.fromEntries(all.map(k=>[k,1]))); }}
+              >+</button>
+              <button
+                className={'dp-selectall-btn dp-selectall-btn--minus' + (Object.keys(DISTRICT_NAMES).every(k => (sentiment[k] ?? 0) === -1) ? ' active' : '')}
+                title={Object.keys(DISTRICT_NAMES).every(k => (sentiment[k] ?? 0) === -1) ? 'Deselect all (-)' : 'Select all (-)'}
+                onClick={e => { e.stopPropagation(); const all = Object.keys(DISTRICT_NAMES); if (all.every(k => (sentiment[k] ?? 0) === -1)) setSentiment(Object.fromEntries(all.map(k=>[k,0]))); else setSentiment(Object.fromEntries(all.map(k=>[k,-1]))); }}
+              >-</button>
             </div>
             {showDistricts && (
               <DistrictPanel
