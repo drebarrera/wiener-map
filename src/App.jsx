@@ -853,7 +853,12 @@ export default function App() {
     if (!clickedStop || !mapReady) return
     // In Transportation mode: draw walk circle + show popup with station info
     if (mapMode === 'TRANSPORTATION') {
-      if (popupRef.current) { popupRef.current.remove(); popupRef.current = null }
+      if (popupRef.current) {
+        const old = popupRef.current
+        popupRef.current = null
+        old.off('close')  // prevent close event from clearing clickedStop
+        old.remove()
+      }
       const rawStop = rawData?.stopData?.[clickedStop.osmId]
       const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
       const radiusM = Math.round(radiusKm * 1000)
@@ -923,7 +928,12 @@ export default function App() {
       return
     }
     // Transmission mode: existing popup logic
-    if (popupRef.current) { popupRef.current.remove(); popupRef.current = null }
+    if (popupRef.current) {
+      const old = popupRef.current
+      popupRef.current = null
+      old.off('close')
+      old.remove()
+    }
     const { osmId, stopName, lngLat } = clickedStop
     const result = stopResults?.[osmId]
     const rawStop = rawData?.stopData?.[osmId]
