@@ -1,5 +1,5 @@
 // ── Shared constants ───────────────────────────────────────────────────────────
-// Extracted from App.jsx so components can import without circular deps.
+// Single source for values used by App.jsx and the components.
 
 export const DEFAULT_DEST = { coords: [16.387847, 48.173449], label: 'CEU, Quellenstraße 51, 1100 Wien' }
 export const WALK_SPEED_KMH = 4.5 / 1.2 / 1.2
@@ -21,12 +21,12 @@ export const WIEN_LOGO = (
 )
 
 export const PIN_COLORS = [
-  { id:'yellow', fill:'#eab308', stroke:'#713f12', label:'Yellow' },
-  { id:'red',    fill:'#ef4444', stroke:'#7f1d1d', label:'Red'    },
-  { id:'green',  fill:'#22c55e', stroke:'#14532d', label:'Green'  },
-  { id:'blue',   fill:'#3b82f6', stroke:'#1e3a5f', label:'Blue'   },
-  { id:'purple', fill:'#a855f7', stroke:'#4a1d96', label:'Purple' },
-  { id:'pink',   fill:'#ec4899', stroke:'#831843', label:'Pink'   },
+  { id:'yellow', fill:'#eab308', stroke:'#fcd34d', label:'Yellow' },
+  { id:'red',    fill:'#ef4444', stroke:'#fca5a5', label:'Red'    },
+  { id:'green',  fill:'#22c55e', stroke:'#86efac', label:'Green'  },
+  { id:'blue',   fill:'#3b82f6', stroke:'#93c5fd', label:'Blue'   },
+  { id:'purple', fill:'#a855f7', stroke:'#d8b4fe', label:'Purple' },
+  { id:'pink',   fill:'#ec4899', stroke:'#f9a8d4', label:'Pink'   },
 ]
 
 export const DISTRICT_NAMES = {
@@ -38,6 +38,29 @@ export const DISTRICT_NAMES = {
   '21':'Floridsdorf','22':'Donaustadt','23':'Liesing',
 }
 
+// Map modes shown in the mode selector.
+export const MAP_MODES = {
+  MAP: 'MAP',
+  TRANSPORTATION: 'TRANSPORTATION',
+  TRANSMISSION: 'TRANSMISSION',
+}
+
+// Origin of the MAP-mode heatmap grid: the south-west corner of a box around
+// Vienna. It only anchors the cells; pins outside Vienna are still counted.
+// refLat is the latitude used to convert a cell width in metres to degrees of
+// longitude.
+export const VIENNA_BOUNDS = {
+  lngMin: 16.17,
+  latMin: 48.10,
+  refLat: 48.22,
+}
+
+// Fixed fill opacity for the heatmap-coloured walking circles in Transmission mode.
+export const TRANSMISSION_HEATMAP_OPACITY = 0.30
+
+// Transmission heatmap: fill for reachable walking circles that contain no pins.
+export const EMPTY_CIRCLE_COLOR = '#bdbdbd'
+
 export const DEFAULT_SENTIMENT = {
   '1':0,'2':0,'3':0,'4':0,'5':0,'6':0,'7':0,'8':0,'9':0,
   '10':0,'11':0,'12':0,'13':0,'14':0,'15':0,'16':0,
@@ -48,9 +71,13 @@ export const LINE_COLORS = {
   U1:'#E3000F', U2:'#A862A4', U3:'#EF7C00', U4:'#319F49', U6:'#9D6830', tram:'#C8102E',
 }
 
+// Overpass results are grey until saved as pins.
+export const QUERY_RESULT_COLOR = '#94a3b8'
+
 export const TOOLTIPS = {
-  destination: 'Your origin point. Walking radius circles appear around every transit stop reachable within your time budget from here. Drag the blue pin on the map to reposition.',
-  timeBudget: 'Maximum total commute time (transit + walk from the stop). Stops whose best route fits within this budget show a walking radius circle indicating how far you could go on foot after alighting.',
+  destination: 'Your origin point for transit analysis. Walking-radius circles appear around every reachable stop within your time budget. Drag the indigo pin on the map to reposition.',
+  timeBudget: 'Maximum total travel time (transit ride + walk from the stop to your destination). Stops reachable within this budget show a walking-radius circle.',
   legend: 'District shading reflects your preferences from the Districts panel. Green = preferred, red = avoid, grey = neutral.',
-  savedPins: 'Apartments or locations saved for comparison. Click a pin name to fly to it. Use the chevron to edit name, link, and color.',
+  savedPins: 'Locations saved for comparison. Click a pin name to fly to it. Expand the chevron to rename, add a link, or change color.',
+  mode: 'MAP shows the base map with pins and districts. TRANSPORTATION overlays Wiener Linien U-Bahn and tram lines. TRANSMISSION adds transit-reach analysis — walking-radius circles from a chosen origin within a time budget.',
 }

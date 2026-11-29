@@ -7,6 +7,7 @@
 // lightboxSentiment / setLightboxSentiment: local override state lives in App
 // (needs to persist across lightbox open/close cycles on error)
 
+import { ChevronExpand, ChevronCollapse } from './Chevrons.jsx'
 import { DISTRICT_NAMES } from '../constants.jsx'
 
 export default function OverpassModal({
@@ -27,12 +28,12 @@ export default function OverpassModal({
   return (
     <div
       className="lightbox-overlay"
-      onClick={e => { if (e.target === e.currentTarget && !lightbox.loading) setLightbox(null) }}
+      onClick={e => { if (e.target === e.currentTarget) setLightbox(null) }}
     >
       <div className="lightbox overpass-lightbox">
         <div className="lightbox-header">
           <span>OSM Overpass Query</span>
-          <button className="lightbox-close" onClick={() => !lightbox.loading && setLightbox(null)}>&#10005;</button>
+          <button className="lightbox-close" onClick={() => setLightbox(null)}>&#10005;</button>
         </div>
         <p className="lightbox-desc">
           Enter an Overpass QL query to find OSM points of interest. Paste multiple queries at once by separating them with a{' '}
@@ -50,8 +51,8 @@ export default function OverpassModal({
             </svg>
             <span>District filter applies to this query</span>
             {overpassLegendOpen
-              ? <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor" style={{marginLeft:'auto',flexShrink:0}}><path d="M8.9,20.45L7.05,18.6L12,13.65l4.95,4.95L15.1,20.45L12,17.35l-3.1,3.1ZM12,10.35L7.05,5.4L8.9,3.55L12,6.65l3.1-3.1L16.95,5.4L12,10.35Z"/></svg>
-              : <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor" style={{marginLeft:'auto',flexShrink:0}}><path d="M12,21.45L7.01,16.46l1.9-1.89L12,17.66l3.09-3.09l1.9,1.89L12,21.45ZM8.91,9.49L7.01,7.6L12,2.61L16.99,7.6l-1.9,1.89L12,6.4L8.91,9.49Z"/></svg>
+              ? <ChevronCollapse style={{marginLeft:'auto',flexShrink:0}} />
+              : <ChevronExpand style={{marginLeft:'auto',flexShrink:0}} />
             }
           </button>
 
@@ -113,14 +114,13 @@ export default function OverpassModal({
           placeholder="Enter Overpass QL query here..."
           onChange={e => setLightbox(lb => ({ ...lb, query: e.target.value }))}
           spellCheck={false}
-          disabled={lightbox.loading}
         />
         {lightbox.error && <p style={{color:'#f87171',fontSize:'11px',margin:0}}>Error: {lightbox.error}</p>}
         <div className="lightbox-actions">
-          <button className="lightbox-btn" onClick={() => setLightbox(null)} disabled={lightbox.loading}>Cancel</button>
+          <button className="lightbox-btn" onClick={() => setLightbox(null)}>Cancel</button>
           <button
             className="lightbox-btn primary"
-            disabled={!lightbox.query?.trim() || lightbox.loading}
+            disabled={!lightbox.query?.trim()}
             onClick={() => onSearch(lightbox.query, lightboxSentiment)}
           >
             Search

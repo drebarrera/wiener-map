@@ -1,40 +1,59 @@
-# Vienna Transit Map
+# Vienna Social Data Map
 
 ![Example Map](public/example.webp)
 
-The Wiener Linien Transmission Map visualises transit reach from a fixed origin using Wiener Linien U-Bahn and Tram services: every stop reachable within the assigned time budget is shown with a walking radius circle, indicating the approximate radial distance you could cover on foot after exiting at that stop. The map assumes direct service with no transfers.
+This map visualizes Vienna's urban infrastructure - layering saved locations, district preferences, and OpenStreetMap data over Wiener Linien's U-Bahn and tram network. Switch into Transmission mode to analyze transit reach from any origin: every reachable stop within your time budget shows a walking-radius circle, and the panel counts how many of your saved pins fall within range.
 
-I built this map originally to keep track of available apartments and Wohnheime in proximity to [Central European University](ceu.edu) when searching for a place to live as a Master's student. Select **Import Demo Data** on the **Import Session** lightbox to import the demo data I was working with.
+## Use cases
 
-**Use cases**:
-* Apartment hunting - find every transit stop reachable from your workplace within your commute budget
-* Event dispersal - approximate the zone attendees re-enter as they leave a venue at a given time
-* Transmission spread - trace a plausible dispersal radius from a known patient-zero origin
-* 15-minute city analysis - set any residential address as origin and see which destinations fall within a self-sufficient neighbourhood radius by transit and foot
-* OSM Overpass search - select one or more districts and run an [Overpass QL](https://overpass-turbo.eu) query to plot OpenStreetMap points of interest (restaurants, shops, places of worship, cultural clubs) as markers within those district boundaries
+- **Apartment hunting** - find every neighborhood reachable from your workplace within your commute budget; color-code listings by preference
+- **15-minute city analysis** - set a residential address as origin and map which destinations fall within a self-sufficient radius by transit and foot
+- **Event dispersa**l - approximate the transit corridors attendees use leaving a venue, based on reachable stops at a given time budget
+- **Community planning** - overlay OSM points of interest (shops, places of worship, clinics, parks) across selected districts to identify service gaps or clustering
 
-## Use
+## Modes
 
-📍 Origin & time budget
-Set your origin in the left panel. Drag the blue pin on the map to adjust. The **Time Budget** slider controls maximum total minutes (transit + walk back from the stop). The map assumes no transfers.
+### 🗺 Map Mode
 
-🚏 Click any stop
-Select any stop to see the transit line, transit and walk to boarding station times, and walk range around the destination station.
+The base layer for exploring Vienna. Switch the mode selector to MAP to hide transit overlays and focus on locations and districts.
 
-⭕ Walking circles
-Every transit stop reachable within your budget shows a circle. Its radius is the walking distance you would have left over after riding to the nearest stop to your destination.
+- **Add pins** - search an address in the top bar and click Save. Pins appear in the left panel where you can rename them, add a link, and color-code by preference. Click a pin name to fly to it; expand the chevron to edit or delete.
+- **OSM Overpass** - open the OSM panel from the header, write an Overpass QL query, and results are plotted as markers. Use {{bbox}} for the visible map bounds, or filter by district using the callout. Multiple named queries run in sequence and appear as separate sets in the panel.
+- **Import / Export** - Export saves your pins and district preferences as JSON. Import restores a previous session; add "integration": "update" to merge rather than replace.
 
-🏠 Saving pins
-Search for an address in the top bar and click **Save**. Pins appear in the left panel where you can rename them, add a listing link, and colour-code by preference. Use the chevron to expand a pin's settings, and the trash icon inside to delete it.
+### 🚊 Transportation Mode
 
-🗺 Districts
-Use the **Districts** panel to mark districts as preferred (**+**) or to avoid (**-**). The map shades them green or red. Your preferences export with your session.
+Everything in Map Mode, but with the Wiener Linien U-Bahn and tram network overlaid. Stops appear as markers; clicking one opens a popup with the lines serving that stop and the saved pins within walking range.
 
-💾 Export / Import
-Export saves your pins and district preferences as JSON you can paste back into any future session. Select **Import Demo Data** to import apartment and Wohnheim listing data in proximity to CEU.
+- **Walk radius** - use the slider in the left panel to set how far you're willing to walk from a stop. The popup pin count updates live.
+- **Station popup** - click any stop to see which lines serve it and how many of your saved pins fall within the walk radius.
 
-🔍 OSM Overpass Search
-Select one or more districts in the **Districts** panel (green preferred, red to avoid, or any marked district). Open the **Overpass** panel, paste an [Overpass QL](https://overpass-turbo.eu) query, and run it. The app builds a single HTTP request covering all selected district polygons and plots results as markers on the map. See `osm_queries.md` for curated queries by immigrant community, cuisine type, and region.
+### ⭕ Transmission Mode
+Everything in Transportation Mode, but with transit distance from your origin at a fixed time budget. The network "transmits" outward from the origin point and shows you exactly how far you can get by taking transit and then walking from the exit stop.
+
+- **Set your origin and time budget** - search an address in the top bar; the nearest stop becomes your departure point. Use the slider to control the total transit + walk time.
+- **Reachable circles** - stops within your budget show a walking-radius circle showing how far you can get by transit then walking from the exit stop.
+
+## Using the App
+
+### Legend and Saved Pins
+
+The Legend toggles (Positive / Negative / Neutral) filter which district colorings are visible. The Saved Pins panel has a Filter By control that filters pins by color category or metadata key-value pairs. These two controls work together and affect more than just the display:
+
+- **Pin counts** - district pin tallies, stop popup counts, and the Transmission reachable-pin count all reflect only the pins passing the active Filter By rules.
+- **Heatmap** - the density layer is recalculated from the filtered pin set, so toggling a filter reshapes the heatmap in real time.
+- **Export** - when Filter By rules are active, only the matching pins are included in the exported JSON. The metadata key selector in the Export modal lets you further narrow which fields are written out.
+
+### Heatmap
+
+Toggle the Heatmap button to overlay a density layer derived from your saved pins. Behavior adapts to the active mode:
+
+- **Map Mode** - shows raw pin density across the city; hotter areas have more saved pins.
+- **Transportation Mode** - density is weighted by the pins reachable from each stop within your walk radius, surfacing clusters near well-connected stations.
+- **Transmission Mode** - only pins inside a reachable walking circle contribute, so the heatmap reflects what's actually transit-accessible within your time budget.
+
+### Districts
+Mark districts as preferred (+) or to avoid (-) from the Districts panel. The map shades them green or red. Each district row tracks the number of saved pins located within it. District preferences export with your session and can be used to scope Overpass queries.
 
 
 ## Setup

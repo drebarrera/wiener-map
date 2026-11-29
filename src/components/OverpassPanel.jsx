@@ -4,10 +4,7 @@
 //   - Save-all / clear-all row with color picker
 //   - Per-result list: name, OSM data tooltip, save-to-pin, delete
 
-import { PIN_COLORS } from '../constants.jsx'
-
-// All query markers share the same grey; this palette mirrors the one in handleOverpassSearch.
-const QUERY_COLORS = ['#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8','#94a3b8']
+import { PIN_COLORS, QUERY_RESULT_COLOR } from '../constants.jsx'
 
 export default function OverpassPanel({
   overpassQuerySets,
@@ -31,13 +28,12 @@ export default function OverpassPanel({
   if (overpassQuerySets.length === 0) return null
 
   const activeSet = overpassQuerySets[activeQueryIdx] || overpassQuerySets[0]
-  const dotColor = QUERY_COLORS[activeQueryIdx % QUERY_COLORS.length]
 
   return (
     <div className="sp-section mobile-full">
       <div className="sp-label">
         Query Results
-        <span style={{color:'#475569',fontWeight:400,textTransform:'none',letterSpacing:'normal',fontSize:'10px',marginLeft:'4px'}}>
+        <span style={{color:'#64748b',fontWeight:400,textTransform:'none',letterSpacing:'normal',fontSize:'10px',marginLeft:'4px'}}>
           ({activeSet?.pins?.length ?? 0})
         </span>
       </div>
@@ -81,7 +77,7 @@ export default function OverpassPanel({
             </div>
             <button className="osm-saveall-btn osm-saveall-btn--save" title="Save all results"
               onClick={() => { onSaveAll(activeSet.pins, saveAllColor); setShowSaveAllPicker(false) }}>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="11px" width="11px" fill="#4ade80">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="11px" width="11px" fill="#16a34a">
                 <path d="M9.55,18.45L3.4,12.3l1.89-1.89l4.26,4.26l9.16-9.16L20.6,7.4L9.55,18.45Z"/>
               </svg>
               Save All
@@ -89,7 +85,7 @@ export default function OverpassPanel({
           </div>
           <button className="osm-saveall-btn osm-saveall-btn--clear" title="Clear all results"
             onClick={() => onClearAll(activeSet.pins)}>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="11px" width="11px" fill="#f87171">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="11px" width="11px" fill="#dc4a4a">
               <path d="M6.4,19.45L4.55,17.6l5.6-5.6L4.55,6.4L6.4,4.55l5.6,5.6l5.6-5.6L19.45,6.4L13.85,12l5.6,5.6L17.6,19.45L12,13.85l-5.6,5.6Z"/>
             </svg>
             Clear All
@@ -104,7 +100,7 @@ export default function OverpassPanel({
           return (
             <div key={pin.id} data-pin-id={pin.id} className={`saved-pin-entry${highlightPinId === pin.id ? ' pin-highlight' : ''}`}>
               <div className="saved-pin-row">
-                <span className="saved-pin-dot" style={{color: dotColor}}>&#9679;</span>
+                <span className="saved-pin-dot" style={{color: QUERY_RESULT_COLOR}}>&#9679;</span>
                 <span className="saved-pin-label"
                   onClick={() => onFlyTo(pin.coords)}>
                   {pin.name}
@@ -136,11 +132,11 @@ export default function OverpassPanel({
                       href={`https://www.openstreetmap.org/${pin.osmType}/${pin.osmId}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{color:'#60a5fa',fontSize:'10px'}}
+                      style={{color:'#6366f1',fontSize:'10px'}}
                     >view &#8599;</a>
                   </div>
                   {Object.entries(pin.tags).length === 0
-                    ? <div style={{color:'#475569',fontSize:'10px'}}>No tags</div>
+                    ? <div style={{color:'#64748b',fontSize:'10px'}}>No tags</div>
                     : Object.entries(pin.tags).map(([k, v]) => (
                         <div key={k} className="overpass-tag-row">
                           <span className="overpass-tag-key">{k}</span>
