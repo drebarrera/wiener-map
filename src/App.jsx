@@ -2093,19 +2093,19 @@ export default function App() {
             </div>
             <div className="sp-label" style={{marginTop:'6px'}}>Translation</div>
             <div className="heatmap-trans-row">
-              <div className="heatmap-trans-col">
+              <div className="slider-row" style={{flex:1,minWidth:0}}>
                 <span className="heatmap-trans-lbl">X</span>
                 <input type="range" min={0} max={100} step={1} value={Math.round(heatmapTX * 100)}
                   style={{'--pct':`${heatmapTX * 100}%`}}
                   onChange={e => setHeatmapTX(Number(e.target.value) / 100)}
-                  className="slider heatmap-trans-slider" />
+                  className="slider" />
               </div>
-              <div className="heatmap-trans-col">
+              <div className="slider-row" style={{flex:1,minWidth:0}}>
                 <span className="heatmap-trans-lbl">Y</span>
                 <input type="range" min={0} max={100} step={1} value={Math.round(heatmapTY * 100)}
                   style={{'--pct':`${heatmapTY * 100}%`}}
                   onChange={e => setHeatmapTY(Number(e.target.value) / 100)}
-                  className="slider heatmap-trans-slider" />
+                  className="slider" />
               </div>
             </div>
             {savedPins.length > 0 && (
