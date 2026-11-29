@@ -1039,7 +1039,7 @@ export default function App() {
         const oppRoutes = rawData?.stopData?.[oppId]?.routes || []
         const oppRouteForLine = oppRoutes.find(r => r.line === wd.line)
         const oppDir = oppRouteForLine?.direction || stopResults[oppId]?.best?.direction || oppRoutes[0]?.direction || ''
-        wrongHtml += `<div style="color:#fb923c;font-size:11px;margin-top:3px">Line ${wd.line}: <a href="#" class="opp-link" data-id="${oppId}" data-name="${name}" style="color:#fb923c;text-decoration:none">board opposite platform &#8594; ${oppDir}</a></div>`
+        wrongHtml += `<div class="opp-link" data-id="${oppId}" data-name="${name}" style="color:#fb923c;font-size:11px;margin-top:3px;cursor:pointer">Line ${wd.line}: board opposite platform &#8594; ${oppDir}</div>`
       }
       const radiusKm = b.total < timeBudget ? ((timeBudget - b.total) / 60) * WALK_SPEED_KMH : 0
       html = `<strong style="font-size:13px">${name}</strong>
@@ -1056,7 +1056,7 @@ export default function App() {
       const oppRouteForLine = oppRoutes.find(r => r.line === wd.line)
       const oppDir = oppRouteForLine?.direction || oppResult?.best?.direction || oppRoutes[0]?.direction || ''
       const warnHtml = oppId
-        ? `<div style="color:#fb923c;margin-top:4px">Board from the opposite platform:<br/><a href="#" class="opp-link" data-id="${oppId}" data-name="${name}" style="color:#fb923c;text-decoration:none">Line ${wd.line} &#8594; ${oppDir}</a></div>`
+        ? `<div class="opp-link" data-id="${oppId}" data-name="${name}" style="color:#fb923c;margin-top:4px;cursor:pointer">Board from the opposite platform:<br/>Line ${wd.line} &#8594; ${oppDir}</div>`
         : `<div style="color:#94a3b8;font-size:11px;margin-top:4px">No lines serve this stop within ${MAX_ALIGHT_WALK_MIN} min walk of destination</div>`
       const timeHtml = oppBest ? timeDropdown(oppBest) : ''
       const radiusKm = oppBest && oppBest.total < timeBudget ? ((timeBudget - oppBest.total) / 60) * WALK_SPEED_KMH : 0
@@ -1077,9 +1077,8 @@ export default function App() {
     })
     // Wire up interactive elements
     const el = popupRef.current.getElement()
-    // Opposite platform link
-    const link = el?.querySelector('.opp-link')
-    if (link) {
+    // Opposite platform links
+    el?.querySelectorAll('.opp-link').forEach(link => {
       link.addEventListener('click', e => {
         e.preventDefault()
         const partnerId = link.getAttribute('data-id')
@@ -1089,7 +1088,7 @@ export default function App() {
           setClickedStop({ osmId: partnerId, stopName: partnerName, lngLat: { lng: partnerStop.coords[0], lat: partnerStop.coords[1] } })
         }
       })
-    }
+    })
     // Time breakdown toggle
     const timeToggle = el?.querySelector('.time-toggle')
     const timeBreakdown = el?.querySelector('.time-breakdown')
