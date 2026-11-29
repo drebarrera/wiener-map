@@ -992,12 +992,18 @@ export default function App() {
       <div class="pin-breakdown" style="display:none">${rows}</div>`
     }
 
-    // Line badges row (same style as Transportation popup)
-    const lineBadges = (routes) => routes.map(r => {
+    // Line badges row: bold/full color for lines that can reach destination, dimmed for others
+    const lineBadges = (routes, activeLines) => routes.map(r => {
       const bg = LINE_COLORS[r.line] || (rawData?.lineData?.[r.line]?.route_type === 'subway' ? '#555' : LINE_COLORS.tram) || '#888'
-      return `<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+      const active = !activeLines || activeLines.has(r.line)
+      return active
+        ? `<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
         <span style="background:${bg};color:#fff;border-radius:3px;font-size:10px;padding:1px 5px;font-weight:600;white-space:nowrap">${r.line}</span>
         <span style="color:#475569">&#8594; ${r.direction}</span>
+      </div>`
+        : `<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;opacity:0.35">
+        <span style="background:${bg};color:#fff;border-radius:3px;font-size:10px;padding:1px 5px;font-weight:400;white-space:nowrap">${r.line}</span>
+        <span style="color:#94a3b8">&#8594; ${r.direction}</span>
       </div>`
     }).join('')
 
@@ -1043,7 +1049,7 @@ export default function App() {
       }
       const radiusKm = b.total < timeBudget ? ((timeBudget - b.total) / 60) * WALK_SPEED_KMH : 0
       html = `<strong style="font-size:13px">${name}</strong>
-        <div style="margin-top:6px">${lineBadges(routes)}</div>
+        <div style="margin-top:6px">${lineBadges(routes, validLines)}</div>
         ${wrongHtml}
         ${timeDropdown(b)}
         <div style="margin-top:8px">${pinCountHtml(rawStop?.coords, radiusKm)}</div>`
