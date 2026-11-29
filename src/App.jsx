@@ -614,7 +614,7 @@ export default function App() {
   useEffect(() => {
     if (!mapReady || !map.current?.getSource('heatmap-grid')) return
     // Grid heatmap only for MAP mode; TRANSPORTATION uses per-stop coloring
-    if (!heatmapOn || savedPins.length === 0 || mapMode === 'TRANSPORTATION') {
+    if (!heatmapOn || savedPins.length === 0 || mapMode === 'TRANSPORTATION' || mapMode === 'TRANSMISSION') {
       map.current.getSource('heatmap-grid').setData({ type:'FeatureCollection', features:[] })
       map.current.setLayoutProperty('heatmap-grid-fill', 'visibility', 'none')
       return
