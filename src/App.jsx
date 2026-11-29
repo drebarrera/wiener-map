@@ -892,7 +892,7 @@ export default function App() {
             <div style="display:flex;align-items:center;gap:4px">
               <span style="font-size:16px;font-weight:700;color:#1e293b">${pinTotal}</span>
               <span style="color:#64748b">pins within ${radiusM}m walk</span>
-              ${breakdownRows ? `<span id="trans-pin-toggle" style="cursor:pointer;margin-left:2px;color:#94a3b8;font-size:11px">&#9660;</span>` : ''}
+              ${breakdownRows ? `<span id="trans-pin-toggle" style="cursor:pointer;margin-left:2px;color:#94a3b8;font-size:11px">&#9654;</span>` : ''}
             </div>
             <div id="trans-pin-breakdown" style="display:none">${breakdownRows}</div>
           </div>`
@@ -915,7 +915,7 @@ export default function App() {
         toggle.addEventListener('click', () => {
           const open = breakdown.style.display === 'none'
           breakdown.style.display = open ? 'block' : 'none'
-          toggle.innerHTML = open ? '&#9650;' : '&#9660;'
+          toggle.innerHTML = open ? '&#9660;' : '&#9654;'
         })
       }
       return
