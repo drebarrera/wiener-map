@@ -4,6 +4,18 @@ import * as turf from '@turf/turf'
 import 'mapbox-gl/dist/mapbox-gl.css'
 import './App.css'
 
+// ── Component imports ─────────────────────────────────────────────────────────
+import InfoTip from './components/InfoTip.jsx'
+import GeoSearch from './components/GeoSearch.jsx'
+import DistrictPanel from './components/DistrictPanel.jsx'
+import WelcomeLightbox from './components/WelcomeLightbox.jsx'
+import ImportExportModal from './components/ImportExportModal.jsx'
+import Navbar from './components/Navbar.jsx'
+import OverpassModal from './components/OverpassModal.jsx'
+import Toast from './components/Toast.jsx'
+import OverpassPanel from './components/OverpassPanel.jsx'
+import { ChevronExpand, ChevronCollapse } from './components/Chevrons.jsx'
+
 // ── Constants ─────────────────────────────────────────────────────────────────
 const DEFAULT_DEST = { coords: [16.387847, 48.173449], label: 'CEU, Quellenstraße 51, 1100 Wien' }
 const WALK_SPEED_KMH = 4.5 / 1.2 / 1.2
@@ -150,311 +162,6 @@ function computeAllStopData(stopData, lineData, destCoords) {
     }
   }
   return output
-}
-
-// ── InfoTip ───────────────────────────────────────────────────────────────────
-function InfoTip({ text }) {
-  const [clickOpen, setClickOpen] = useState(false)
-  const [hoverOpen, setHoverOpen] = useState(false)
-  const [pos, setPos] = useState({ top: 0, left: 0 })
-  const btnRef = useRef(null)
-  const wrapRef = useRef(null)
-  const isMobile = () => window.matchMedia('(max-width: 768px)').matches
-  useEffect(() => {
-    if (!clickOpen) return
-    const handler = (e) => { if (!wrapRef.current?.contains(e.target)) setClickOpen(false) }
-    document.addEventListener('mousedown', handler)
-    return () => document.removeEventListener('mousedown', handler)
-  }, [clickOpen])
-  const open = isMobile() ? clickOpen : (hoverOpen || clickOpen)
-  const updatePos = () => {
-    if (!btnRef.current) return
-    const r = btnRef.current.getBoundingClientRect()
-    setPos({ top: r.top + r.height / 2, left: r.right + 6 })
-  }
-  return (
-    <span className="info-tip-wrap" ref={wrapRef}
-      onMouseEnter={() => { if (!isMobile()) { updatePos(); setHoverOpen(true) } }}
-      onMouseLeave={() => setHoverOpen(false)}>
-      <button className="info-tip-btn" ref={btnRef}
-        onClick={() => { updatePos(); setClickOpen(v => !v) }}>?</button>
-      {open && (
-        <div className="info-tip-box" style={isMobile() ? {} : {
-          position: 'fixed', top: pos.top, left: pos.left,
-          transform: 'translateY(-50%)', margin: 0
-        }}>{text}</div>
-      )}
-    </span>
-  )
-}
-
-// ── GeoSearch ─────────────────────────────────────────────────────────────────
-function GeoSearch({ placeholder, icon, iconColor, onSelect, onClear, onRegisterClear, initialLabel, label }) {
-  const [query, setQuery] = useState(initialLabel || '')
-  const [results, setResults] = useState([])
-  const [loading, setLoading] = useState(false)
-  const [open, setOpen] = useState(false)
-  const debounceRef = useRef(null)
-  const inputRef = useRef(null)
-  const wrapRef = useRef(null)
-
-  useEffect(() => { if (label !== undefined) setQuery(label) }, [label])
-  const clear = useCallback(() => {
-    setQuery(''); setResults([]); setOpen(false); onClear?.()
-  }, [onClear])
-  useEffect(() => { onRegisterClear?.(clear) }, [clear, onRegisterClear])
-
-  const handleChange = (e) => {
-    const val = e.target.value
-    setQuery(val); setOpen(false); setResults([])
-    clearTimeout(debounceRef.current)
-    if (!val) { onClear?.(); return }
-    if (val.length < 3) return
-    debounceRef.current = setTimeout(async () => {
-      setLoading(true)
-      try {
-        const url = `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(val)}.json?proximity=16.387847,48.173449&country=AT&access_token=${MAPBOX_TOKEN}&limit=5`
-        setResults((await fetch(url).then(r => r.json())).features || [])
-        setOpen(true)
-      } catch (e) { console.error('Geocoding:', e) }
-      finally { setLoading(false) }
-    }, 700)
-  }
-
-  const handleSelect = (f) => {
-    onSelect({ coords: f.center, label: f.place_name })
-    setQuery(f.place_name); setResults([]); setOpen(false)
-    inputRef.current?.blur()
-  }
-
-  return (
-    <div className="geo-wrap" ref={wrapRef}>
-      <div className="geo-box">
-        <span className="geo-pin" style={{ color: iconColor || '#64748b' }}>{icon || '📍'}</span>
-        <input ref={inputRef} className="geo-input" type="text"
-          placeholder={placeholder || 'Search...'} value={query}
-          onChange={handleChange}
-          onFocus={() => { if (results.length) setOpen(true) }}
-          onBlur={() => setTimeout(() => setOpen(false), 160)} />
-        {loading && <span className="geo-spin">&#8635;</span>}
-      </div>
-      {open && results.length > 0 && (
-        <ul className="geo-results">
-          {results.map(f => (
-            <li key={f.id} onMouseDown={() => handleSelect(f)}>
-              <span className="res-name">{f.address ? `${f.text} ${f.address}` : f.text}</span>
-              <span className="res-sub">{f.place_name.split(',').slice(1).join(',').trim()}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  )
-}
-
-// ── Chevron icon components (expand = arrows-out, collapse = arrows-in) ─────
-const ChevronExpand = ({ size = '13px', style }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height={size} width={size} fill="currentColor" style={style}>
-    <path d="M12,21.45L7.01,16.46l1.9-1.89L12,17.66l3.09-3.09l1.9,1.89L12,21.45ZM8.91,9.49L7.01,7.6L12,2.61L16.99,7.6l-1.9,1.89L12,6.4L8.91,9.49Z"/>
-  </svg>
-)
-const ChevronCollapse = ({ size = '13px', style }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height={size} width={size} fill="currentColor" style={style}>
-    <path d="M8.9,20.45L7.05,18.6L12,13.65l4.95,4.95L15.1,20.45L12,17.35l-3.1,3.1ZM12,10.35L7.05,5.4L8.9,3.55L12,6.65l3.1-3.1L16.95,5.4L12,10.35Z"/>
-  </svg>
-)
-
-// ── District checkboxes ───────────────────────────────────────────────────────
-function DistrictPanel({ sentiment, onChange, onSelectAll, onClearAll, savedPins, districtFeatures, pinFilters, pinPassesFilters }) {
-  const [expandedDistrict, setExpandedDistrict] = useState(null)
-  const keys = Object.keys(DISTRICT_NAMES)
-  const allPlus  = onSelectAll && keys.every(k => (sentiment[k] ?? 0) === 1)
-  const allMinus = onClearAll  && keys.every(k => (sentiment[k] ?? 0) === -1)
-
-  const handleSelectAll = () => {
-    if (allPlus) {
-      onSelectAll && onChange && keys.forEach(k => onChange(k, 0))
-    } else {
-      onSelectAll()
-    }
-  }
-  const handleClearAll = () => {
-    if (allMinus) {
-      onClearAll && onChange && keys.forEach(k => onChange(k, 0))
-    } else {
-      onClearAll()
-    }
-  }
-
-  // compute pins-per-district once per render (pins and features are small)
-  const pinsByDistrict = useMemo(() => {
-    const result = {}
-    const visiblePins = (pinFilters?.length && pinPassesFilters)
-      ? savedPins.filter(p => pinPassesFilters(p, pinFilters))
-      : savedPins
-    if (!visiblePins?.length || !districtFeatures?.length) return result
-    visiblePins.forEach(pin => {
-      try {
-        const pt = turf.point(pin.coords)
-        const feat = districtFeatures.find(f => turf.booleanPointInPolygon(pt, f))
-        const num = feat?.properties?.districtNum
-        if (!num) return
-        if (!result[num]) result[num] = { total: 0, byColor: {} }
-        result[num].total++
-        const colorId = pin.colorId || 'yellow'
-        result[num].byColor[colorId] = (result[num].byColor[colorId] || 0) + 1
-      } catch {}
-    })
-    return result
-  }, [savedPins, districtFeatures, pinFilters, pinPassesFilters])
-
-  return (
-    <>
-
-      <div className="dp-grid">
-      {Object.entries(DISTRICT_NAMES).map(([num, name]) => {
-        const val = sentiment[num] ?? 0
-        const distPins = pinsByDistrict[num]
-        const isOpen = expandedDistrict === num
-        return (
-          <div key={num} className="dp-district-block">
-            <div className="dp-row">
-              <span className="dp-num">{num}</span>
-              <span className="dp-name">{name}</span>
-              {distPins && (
-                <button
-                  className={'dp-pin-count-btn' + (isOpen ? ' open' : '')}
-                  onClick={() => setExpandedDistrict(isOpen ? null : num)}
-                  title={isOpen ? 'Collapse' : `${distPins.total} pin${distPins.total !== 1 ? 's' : ''} in this district`}>
-                  <span className="dp-pin-count-num">{distPins.total}</span>
-                  <span className="dp-pin-count-chevron">{isOpen ? '▾' : '▸'}</span>
-                </button>
-              )}
-              <div className="dp-checks">
-                <input type="checkbox" checked={val === 1} onChange={() => onChange(num, val === 1 ? 0 : 1)} />
-                <span className="dp-plus">+</span>
-                <input type="checkbox" checked={val === -1} onChange={() => onChange(num, val === -1 ? 0 : -1)} />
-                <span className="dp-minus">-</span>
-              </div>
-            </div>
-            {distPins && isOpen && (
-              <div className="dp-pin-breakdown">
-                <div className="dp-pin-breakdown-total">
-                  PINS <span style={{color:'#334155',fontWeight:700}}>{distPins.total}</span>
-                </div>
-                {PIN_COLORS.filter(c => distPins.byColor[c.id]).map(c => (
-                  <div key={c.id} className="dp-pin-breakdown-row">
-                    <span className="dp-pin-breakdown-dot" style={{color: c.fill}}>&#9679;</span>
-                    <span className="dp-pin-breakdown-label">{c.label}</span>
-                    <span className="dp-pin-breakdown-count">{distPins.byColor[c.id]}</span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        )
-      })}
-    </div>
-    </>
-  )
-}
-
-// ── WelcomeLightbox ───────────────────────────────────────────────────────────
-function WelcomeLightbox({ onClose, onStart, helpOnly, initialDest, initialBudget }) {
-  const [dest, setDest] = useState(initialDest || DEFAULT_DEST)
-  const [budget, setBudget] = useState(initialBudget || 30)
-  const [importMode, setImportMode] = useState(false)
-  const [importText, setImportText] = useState('')
-  const pct = ((budget - 5) / 55 * 100).toFixed(1)
-
-  return (
-    <div className="lightbox-overlay" onClick={e => { if (e.target === e.currentTarget) onClose() }}>
-      <div className="lightbox welcome-lightbox">
-        <div className="lightbox-header">
-          <div className="welcome-title-row nav-title-main" style={{display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "center"}}>
-            {WIEN_LOGO}
-            <span>Wien Social Data Map</span>
-          </div>
-          <button className="lightbox-close" onClick={onClose}>&#10005;</button>
-        </div>
-
-        <p className="lightbox-desc welcome-intro">
-          This map visualizes Vienna's urban infrastructure - layering saved locations, district preferences, and OpenStreetMap data over Wiener Linien's U-Bahn and tram network. Switch into Transmission mode to analyze transit reach from any origin: every reachable stop within your time budget shows a walking-radius circle, and the panel counts how many of your saved pins fall within range.
-        </p>
-        <strong style={{color:'#1e293b', fontSize: "14px"}}>Use cases:</strong>
-        <ul className="welcome-usecases">
-          <li><strong style={{color:'#334155'}}>Apartment hunting</strong> - find every neighborhood reachable from your workplace within your commute budget; color-code listings by preference</li>
-          <li><strong style={{color:'#334155'}}>15-minute city analysis</strong> - set a residential address as origin and map which destinations fall within a self-sufficient radius by transit and foot</li>
-          <li><strong style={{color:'#334155'}}>Event dispersal</strong> - approximate the transit corridors attendees use leaving a venue, based on reachable stops at a given time budget</li>
-          <li><strong style={{color:'#334155'}}>Community planning</strong> - overlay OSM points of interest (shops, places of worship, clinics, parks) across selected districts to identify service gaps or clustering</li>
-        </ul>
-
-        {!helpOnly && !importMode && (
-          <>
-            <div className="lightbox-actions welcome-actions">
-              <button className="lightbox-btn" onClick={() => setImportMode(true)}>
-                Import previous session
-              </button>
-              <button className="lightbox-btn primary" onClick={() => onStart({ dest, budget })}>
-                Get started &#8594;
-              </button>
-            </div>
-          </>
-        )}
-
-        {!helpOnly && importMode && (
-          <>
-            <div style={{display:'flex', justifyContent:'space-between', gap:'8px'}}>
-              <button className="lightbox-btn" onClick={() => setImportMode(false)}>&#8592; Back</button>
-              <button className="lightbox-btn" onClick={async () => {
-                const r = await fetch('/demo.json'); const txt = await r.text()
-                setImportText(txt)
-              }}>Load demo data</button>
-            </div>
-            <p className="lightbox-desc">Paste a previously exported JSON to restore your pins and district preferences.</p>
-            <textarea className="lightbox-textarea"
-              style={{minHeight: '52px'}}
-              value={importText}
-              placeholder='{"savedPins": [...], "sentiment": {...}}'
-              onChange={e => setImportText(e.target.value)}
-              spellCheck={false} />
-            <div className="lightbox-actions">
-              <button className="lightbox-btn primary" onClick={() => onStart({ dest, budget, importJson: importText })}>
-                Import &amp; start
-              </button>
-            </div>
-          </>
-        )}
-
-        {helpOnly && (
-          <>
-            <div className="help-sections">
-              <div className="help-section">
-                <p>This map visualizes Vienna's urban infrastructure - layering saved locations, district preferences, and OpenStreetMap data over Wiener Linien's U-Bahn and tram network. Switch into Transmission mode to analyze transit reach from any origin: every reachable stop within your time budget shows a walking-radius circle, and the panel counts how many of your saved pins fall within range.</p>
-                <p style={{marginTop:'6px'}}><strong>Use cases:</strong> Apartment hunting &middot; 15-minute city analysis &middot; Event dispersal &middot; Community planning</p>
-              </div>
-              <div className="help-section">
-                <div className="help-section-title">&#127758; Map Mode</div>
-                <p>The base layer for exploring Vienna. Switch the mode selector to MAP to hide transit overlays and focus on locations and districts.</p>
-                <ul style={{margin:'4px 0 0 14px', fontSize:'12px', lineHeight:'1.7'}}>
-                  <li><strong>Add pins</strong> - search an address in the top bar and click Save. Pins appear in the left panel where you can rename them, add a link, and color-code by preference. Click a pin name to fly to it; expand the chevron to edit or delete.</li>
-                  <li><strong>OSM Overpass</strong> - open the OSM panel from the header, write an <a href="https://overpass-turbo.eu" target="_blank" rel="noopener noreferrer" style={{color:'#6366f1'}}>Overpass QL</a> query, and results are plotted as markers. Use <code style={{fontSize:'10px',background:'rgba(0,0,0,0.06)',padding:'1px 4px',borderRadius:'3px'}}>{'{{bbox}}'}</code> for the visible map bounds, or filter by district using the callout. Multiple named queries run in sequence and appear as separate sets in the panel.</li>
-                  <li><strong>Import / Export</strong> - Export saves your pins and district preferences as JSON. Import restores a previous session; add <code style={{fontSize:'10px',background:'rgba(0,0,0,0.06)',padding:'1px 4px',borderRadius:'3px'}}>"integration": "update"</code> to merge rather than replace.</li>
-                </ul>
-              </div>
-              <div className="help-section">
-                <div className="help-section-title">&#128506; Districts</div>
-                <p>Mark districts as preferred (+) or to avoid (-) from the Districts panel. The map shades them green or red. District preferences export with your session and can be used to scope Overpass queries.</p>
-              </div>
-            </div>
-            <div className="lightbox-actions">
-              <button className="lightbox-btn primary" onClick={onClose}>Close</button>
-            </div>
-          </>
-        )}
-      </div>
-    </div>
-  )
 }
 
 // ── Main App ──────────────────────────────────────────────────────────────────
@@ -2237,46 +1944,27 @@ export default function App() {
 
   return (
     <div className="app">
-      <nav className="navbar">
-        <div className="welcome-title-row nav-title-main" style={{display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "center"}}>
-            {WIEN_LOGO}
-            <span>Wien Social Data Map</span>
-          </div>
-        <div className="poi-search-wrap" ref={poiGeoSearchRef}>
-          <GeoSearch placeholder="Drop a pin anywhere..." icon="&#128205;" iconColor="#6366f1"
-            onSelect={handlePoiSelect} onClear={handlePoiClear}
-            onRegisterClear={fn => { poiGeoSearchRef.current = { _clear: fn } }} />
-          <button className={`save-pin-btn${pendingPoi ? ' active' : ''}`}
-            onClick={handleSavePin} disabled={!pendingPoi} title="Save this pin">Save</button>
-        </div>
-        <div className="nav-actions nav-actions-btns">
-          <button className="nav-btn overpass-btn" title="Overpass Query"
-            onClick={() => {
-              if (overpassSearching) {
-                setOverpassNotif(n => n ? n : { type: 'pending', msg: 'Requesting OSM data…' })
-              } else {
-                setLightboxSentiment(overpassLastRef.current.error && overpassLastRef.current.sentiment ? overpassLastRef.current.sentiment : sentiment)
-                setOverpassLegendOpen(false)
-                setLightbox({ mode:'overpass', query: overpassLastRef.current.query, loading:false, error: overpassLastRef.current.error })
-              }
-            }}>
-            <span style={{fontSize:'11px',fontWeight:600,letterSpacing:'0.03em',color: overpassSearching ? '#334155' : '#64748b',marginRight:'3px'}}>OSM</span>
-            {overpassSearching
-              ? <span className="overpass-spinner" />
-              : <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="16px" width="16px" fill="#94a3b8"><path d="M19.57,21.54l-6.4-6.4q-0.74,0.54-1.7,0.87T9.39,16.33q-2.85,0-4.84-1.99T2.56,9.5T4.55,4.66T9.39,2.67t4.84,1.99T16.21,9.5q0,1.13-0.32,2.08t-0.87,1.68l6.41,6.43l-1.87,1.85ZM9.39,13.67q1.75,0 2.96-1.21T13.56,9.5T12.35,6.54T9.39,5.33T6.43,6.54T5.21,9.5t1.21,2.96t2.96,1.21Z"/></svg>
-            }
-          </button>
-          <button className="nav-btn" onClick={() => setLightbox({ mode:'import', text:'' })}>Import</button>
-          <button className="nav-btn" onClick={handleExport}>Export</button>
-          <button className="nav-btn screenshot-btn" onClick={handleScreenshot} title="Capture">
-            Capture
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="14px" width="14px" fill="currentColor" style={{display:'block'}}><path d="M12,17.61q1.92,0 3.27-1.34T16.61,13T15.27,9.73T12,8.39T8.73,9.73T7.39,13t1.34,3.27T12,17.61Zm0-2.37q-0.95,0-1.6-0.65T9.75,13t0.65-1.6T12,10.75t1.6,0.65T14.25,13T13.6,14.6T12,15.25ZM4.17,21.48q-1.11,0-1.88-0.77T1.52,18.83V7.17q0-1.11 0.77-1.88T4.17,4.52H6.9l2.05-2h6.11l2.05,2h2.73q1.11,0 1.88,0.77t0.77,1.88V18.83q0,1.11-0.77,1.88t-1.88,0.77H4.17Zm0-2.65H19.83V7.17H15.99l-1.98-2H10.03l-2.07,2H4.17V18.83ZM12,13Z"/></svg>
-          </button>
-          <button className="nav-btn help-btn" onClick={() => setLightbox({ mode: 'help' })}>
-            Help <span className="help-btn-icon">?</span>
-          </button>
-        </div>
-      </nav>
+      <Navbar
+        poiGeoSearchRef={poiGeoSearchRef}
+        onPoiSelect={handlePoiSelect}
+        onPoiClear={handlePoiClear}
+        pendingPoi={pendingPoi}
+        onSavePin={handleSavePin}
+        onHelp={() => setLightbox({ mode: 'help' })}
+        onExport={handleExport}
+        onImport={() => setLightbox({ mode: 'import', text: '' })}
+        onOverpass={() => {
+          if (overpassSearching) {
+            setOverpassNotif(n => n ? n : { type: 'pending', msg: 'Requesting OSM data…' })
+          } else {
+            setLightboxSentiment(overpassLastRef.current.error && overpassLastRef.current.sentiment ? overpassLastRef.current.sentiment : sentiment)
+            setOverpassLegendOpen(false)
+            setLightbox({ mode: 'overpass', query: overpassLastRef.current.query, loading: false, error: overpassLastRef.current.error })
+          }
+        }}
+        onScreenshot={handleScreenshot}
+        overpassSearching={overpassSearching}
+      />
 
       <div className="app-body">
         <div className="side-panel">
@@ -2304,7 +1992,7 @@ export default function App() {
                 className={`heatmap-toggle-btn${pinsVisible ? ' heatmap-off' : ' heatmap-on'}`}
                 onClick={() => setPinsVisible(v => !v)}
                 title={pinsVisible ? 'Hide all pins on the map' : 'Show all pins on the map'}
-              >'Hide Pins'</button>
+              >Hide Pins</button>
             </div>
             <div className="sp-label" style={{marginTop:'2px'}}>
               Legend
@@ -2767,143 +2455,41 @@ export default function App() {
             </div>
           )}
 
-          {overpassQuerySets.length > 0 && (() => {
-            const activeSet = overpassQuerySets[activeQueryIdx] || overpassQuerySets[0]
-            return (
-              <div className="sp-section mobile-full">
-                <div className="sp-label">
-                  Query Results
-                  <span style={{color:'#64748b',fontWeight:400,textTransform:'none',letterSpacing:'normal',fontSize:'10px',marginLeft:'4px'}}>
-                    ({activeSet?.pins?.length ?? 0})
-                  </span>
-                </div>
-                {overpassQuerySets.length > 1 && (
-                  <select
-                    className="overpass-query-select"
-                    value={activeQueryIdx}
-                    onChange={e => { setActiveQueryIdx(Number(e.target.value)); setOverpassTooltipId(null); setOverpassColorPickId(null) }}
-                  >
-                    {overpassQuerySets.map((qs, i) => (
-                      <option key={i} value={i}>
-                        {qs.name} ({qs.pins.length})
-                      </option>
-                    ))}
-                  </select>
-                )}
-                {(activeSet?.pins?.length ?? 0) > 0 && (
-                  <div className="osm-saveall-row">
-                    <div className="osm-saveall-left">
-                      <div className="osm-color-swatch-btn-wrap">
-                        <button
-                          className="osm-color-swatch-btn"
-                          style={{ background: (PIN_COLORS.find(c => c.id === saveAllColor) || PIN_COLORS[0]).fill }}
-                          title="Pick color"
-                          onClick={() => setShowSaveAllPicker(v => !v)}
-                        />
-                        {showSaveAllPicker && (
-                          <div className="osm-color-palette-tooltip">
-                            {PIN_COLORS.map(col => (
-                              <button key={col.id}
-                                className={`color-swatch${saveAllColor === col.id ? ' selected' : ''}`}
-                                style={{ background: col.fill, borderColor: saveAllColor === col.id ? '#fff' : col.fill }}
-                                title={col.label}
-                                onClick={() => { setSaveAllColor(col.id); setShowSaveAllPicker(false) }}
-                              />
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                      <button className="osm-saveall-btn osm-saveall-btn--save" title="Save all results"
-                        onClick={() => {
-                          const pins = [...(activeSet?.pins || [])]
-                          pins.forEach(pin => handleOverpassSave(pin, saveAllColor, { expand: false }))
-                          setShowSaveAllPicker(false)
-                          setOverpassQuerySets(prev => {
-                            const next = prev.filter((_, i) => i !== activeQueryIdx)
-                            setActiveQueryIdx(idx => Math.min(idx, Math.max(0, next.length - 1)))
-                            return next
-                          })
-                        }}>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="11px" width="11px" fill="#16a34a"><path d="M9.55,18.45L3.4,12.3l1.89-1.89l4.26,4.26l9.16-9.16L20.6,7.4L9.55,18.45Z"/></svg>
-                        Save All
-                      </button>
-                    </div>
-                    <button className="osm-saveall-btn osm-saveall-btn--clear" title="Clear all results"
-                      onClick={() => {
-                        const pins = [...(activeSet?.pins || [])]
-                        pins.forEach(pin => handleOverpassDelete(pin.id))
-                        setOverpassQuerySets(prev => {
-                          const next = prev.filter((_, i) => i !== activeQueryIdx)
-                          setActiveQueryIdx(idx => Math.min(idx, Math.max(0, next.length - 1)))
-                          return next
-                        })
-                      }}>
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="11px" width="11px" fill="#dc4a4a"><path d="M6.4,19.45L4.55,17.6l5.6-5.6L4.55,6.4L6.4,4.55l5.6,5.6l5.6-5.6L19.45,6.4L13.85,12l5.6,5.6L17.6,19.45L12,13.85l-5.6,5.6Z"/></svg>
-                      Clear All
-                    </button>
-                  </div>
-                )}
-                <div className="saved-pins-list">
-                  {(activeSet?.pins || []).map(pin => {
-                    const isTooltipOpen = overpassTooltipId === pin.id
-                    const isColorOpen = overpassColorPickId === pin.id
-                    const dotColor = QUERY_COLORS[activeQueryIdx % QUERY_COLORS.length]
-                    return (
-                      <div key={pin.id} data-pin-id={pin.id} className={`saved-pin-entry${highlightPinId === pin.id ? ' pin-highlight' : ''}`}>
-                        <div className="saved-pin-row">
-                          <span className="saved-pin-dot" style={{color: dotColor}}>&#9679;</span>
-                          <span className="saved-pin-label"
-                            onClick={() => map.current?.flyTo({ center: pin.coords, zoom: 16, duration: 500 })}>
-                            {pin.name}
-                          </span>
-                          <button className="pin-data-btn" title="View OSM data"
-                            onClick={() => setOverpassTooltipId(isTooltipOpen ? null : pin.id)}>
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M6,13.86h8v-2H6v2Zm0-3H18v-2H6v2Zm0-3H18v-2H6v2Zm6,14.62L9.11,18.21H4.17q-1.11,0-1.88-0.77T1.52,15.56V4.17q0-1.11 0.77-1.88T4.17,1.52H19.83q1.11,0 1.88,0.77t0.77,1.88V15.56q0,1.11-0.77,1.88t-1.88,0.77H14.87L12,22.48Zm0-4.74l1.47-2.16h6.37V4.16H4.16V15.58h6.37L12,17.74Zm0-7.88Z"/></svg>
-                          </button>
-                          <button className="pin-save-op-btn" title="Save pin"
-                            onClick={() => setOverpassColorPickId(isColorOpen ? null : pin.id)}>
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M9.55,18.45L3.4,12.3l1.89-1.89l4.26,4.26l9.16-9.16L20.6,7.4L9.55,18.45Z"/></svg>
-                          </button>
-                          <button className="pin-delete-btn" title="Delete"
-                            onClick={() => handleOverpassDelete(pin.id)}>
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M6.4,19.45L4.55,17.6l5.6-5.6L4.55,6.4L6.4,4.55l5.6,5.6l5.6-5.6L19.45,6.4L13.85,12l5.6,5.6L17.6,19.45L12,13.85l-5.6,5.6Z"/></svg>
-                          </button>
-                        </div>
-                        {isTooltipOpen && (
-                          <div className="overpass-data-box">
-                            <div className="overpass-data-title">OSM {pin.osmType} · <a href={`https://www.openstreetmap.org/${pin.osmType}/${pin.osmId}`} target="_blank" rel="noopener noreferrer" style={{color:'#6366f1',fontSize:'10px'}}>view &#8599;</a></div>
-                            {Object.entries(pin.tags).length === 0
-                              ? <div style={{color:'#64748b',fontSize:'10px'}}>No tags</div>
-                              : Object.entries(pin.tags).map(([k,v]) => (
-                                  <div key={k} className="overpass-tag-row">
-                                    <span className="overpass-tag-key">{k}</span>
-                                    <span className="overpass-tag-val">{v}</span>
-                                  </div>
-                                ))
-                            }
-                          </div>
-                        )}
-                        {isColorOpen && (
-                          <div className="pin-editor" style={{paddingTop:'6px'}}>
-                            <div style={{fontSize:'10px',color:'#64748b',marginBottom:'2px'}}>Pick a color to save:</div>
-                            <div className="pin-color-row">
-                              {PIN_COLORS.map(col => (
-                                <button key={col.id}
-                                  className="color-swatch"
-                                  style={{ background: col.fill, borderColor: col.fill }}
-                                  title={col.label}
-                                  onClick={() => handleOverpassSave(pin, col.id)} />
-                              ))}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    )
-                  })}
-                </div>
-              </div>
-            )
-          })()}
+          {overpassQuerySets.length > 0 && (
+            <OverpassPanel
+              overpassQuerySets={overpassQuerySets}
+              activeQueryIdx={activeQueryIdx}
+              setActiveQueryIdx={setActiveQueryIdx}
+              overpassTooltipId={overpassTooltipId}
+              setOverpassTooltipId={setOverpassTooltipId}
+              overpassColorPickId={overpassColorPickId}
+              setOverpassColorPickId={setOverpassColorPickId}
+              saveAllColor={saveAllColor}
+              setSaveAllColor={setSaveAllColor}
+              showSaveAllPicker={showSaveAllPicker}
+              setShowSaveAllPicker={setShowSaveAllPicker}
+              highlightPinId={highlightPinId}
+              onFlyTo={coords => map.current?.flyTo({ center: coords, zoom: 16, duration: 500 })}
+              onSave={(pin, colorId) => handleOverpassSave(pin, colorId)}
+              onSaveAll={(pins, colorId) => {
+                pins.forEach(pin => handleOverpassSave(pin, colorId, { expand: false }))
+                setOverpassQuerySets(prev => {
+                  const next = prev.filter((_, i) => i !== activeQueryIdx)
+                  setActiveQueryIdx(idx => Math.min(idx, Math.max(0, next.length - 1)))
+                  return next
+                })
+              }}
+              onDelete={id => handleOverpassDelete(id)}
+              onClearAll={pins => {
+                pins.forEach(pin => handleOverpassDelete(pin.id))
+                setOverpassQuerySets(prev => {
+                  const next = prev.filter((_, i) => i !== activeQueryIdx)
+                  setActiveQueryIdx(idx => Math.min(idx, Math.max(0, next.length - 1)))
+                  return next
+                })
+              }}
+            />
+          )}
 
           <div className="sp-section mobile-full collapsible-section">
             <div className="collapsible-header" onClick={() => setShowDistricts(v => !v)} style={{marginBottom: showDistricts ? '4px' : 0}}>
@@ -2997,208 +2583,85 @@ export default function App() {
         </div>
       )}
 
-      {(lightbox?.mode === 'export' || lightbox?.mode === 'import') && (
-        <div className="lightbox-overlay" onClick={e => { if (e.target === e.currentTarget) setLightbox(null) }}>
-          <div className="lightbox">
-            <div className="lightbox-header">
-              <span>{lightbox.mode === 'export' ? 'Export Session' : 'Import Session'}</span>
-              <button className="lightbox-close" onClick={() => setLightbox(null)}>&#10005;</button>
-            </div>
-            <p className="lightbox-desc">
-              {lightbox.mode === 'export'
-                ? 'Copy the JSON below to save your pins and district selections.'
-                : 'Paste a previously exported JSON to restore your session. Add “integration”: “update” to merge with the current map rather than replace it.'}
-            </p>
-            {lightbox.mode === 'export' && (() => {
-              const allMetaKeys = [...new Set(savedPins.flatMap(p => p.metadata ? Object.keys(p.metadata) : []))].sort()
-              if (allMetaKeys.length === 0) return null
-              return (
-                <div className="op-district-callout" style={{marginBottom:'10px'}}>
-                  <button className="op-callout-toggle" onClick={() => setExportMetaCalloutOpen(v => !v)}>
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor" style={{flexShrink:0}}>
-                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
-                    </svg>
-                    <span>Metadata export{exportMetaKeys.filter(k=>k!=='').length > 0 ? ` · ${exportMetaKeys.filter(k=>k!=='').length} key${exportMetaKeys.filter(k=>k!=='').length>1?'s':''}` : ' · all keys'}</span>
-                    {exportMetaCalloutOpen
-                      ? <ChevronCollapse style={{marginLeft:'auto',flexShrink:0}} />
-                      : <ChevronExpand style={{marginLeft:'auto',flexShrink:0}} />
-                    }
-                  </button>
-                  {exportMetaCalloutOpen && (
-                    <div className="op-callout-body">
-                      <div className="op-callout-panel-label" style={{paddingTop:'10px'}}>
-                        {exportMetaKeys.filter(k=>k!=='').length === 0
-                          ? 'All metadata keys will be exported. Add keys below to export a subset.'
-                          : 'Only the selected metadata keys will be exported.'}
-                      </div>
-                      {exportMetaKeys.map((k, i) => (
-                        <div key={i} className="pin-filter-row" style={{marginTop:'6px'}}>
-                          <select
-                            className="pin-filter-select"
-                            value={k}
-                            onChange={e => setExportMetaKeys(prev => prev.map((x, j) => j === i ? e.target.value : x))}
-                          >
-                            <option value="">— select key —</option>
-                            {allMetaKeys.map(mk => <option key={mk} value={mk}>{mk}</option>)}
-                          </select>
-                          <button className="pin-filter-remove" onClick={() => setExportMetaKeys(prev => prev.filter((_, j) => j !== i))}>✕</button>
-                        </div>
-                      ))}
-                      <button className="pin-filter-add" style={{marginTop:'6px'}} onClick={() => setExportMetaKeys(prev => [...prev, ''])}>+ Add metadata key</button>
-                    </div>
-                  )}
-                </div>
-              )
-            })()}
-            {lightbox.mode === 'export' ? (() => {
-              const fMeta = exportMetaKeys.filter(k => k !== '')
-              const pinsToExport = pinFilters.length ? savedPins.filter(p => pinPassesFilters(p, pinFilters)) : savedPins
-              const exportData = {
-                savedPins: pinsToExport.map(({ id, coords, label, name, colorId, link, metadata, osmType, osmId }) => {
-                  let meta = metadata
-                  if (meta && fMeta.length > 0) {
-                    meta = Object.fromEntries(fMeta.filter(k => k in meta).map(k => [k, meta[k]]))
-                    if (Object.keys(meta).length === 0) meta = undefined
-                  }
-                  return { id, coords, label, name, colorId, link: link || '', ...(meta ? { metadata: meta, osmType, osmId } : {}) }
-                }),
-                sentiment,
+      {/* ── Export / Import modal ───────────────────────────────────────────── */}
+      {(lightbox?.mode === 'export' || lightbox?.mode === 'import') && (() => {
+        // Build export JSON and metadata slot here so ImportExportModal stays stateless
+        const allMetaKeys = lightbox.mode === 'export'
+          ? [...new Set(savedPins.flatMap(p => p.metadata ? Object.keys(p.metadata) : []))].sort()
+          : []
+        const fMeta = exportMetaKeys.filter(k => k !== '')
+        const pinsToExport = pinFilters.length ? savedPins.filter(p => pinPassesFilters(p, pinFilters)) : savedPins
+        const exportData = lightbox.mode === 'export' ? {
+          savedPins: pinsToExport.map(({ id, coords, label, name, colorId, link, metadata, osmType, osmId }) => {
+            let meta = metadata
+            if (meta && fMeta.length > 0) {
+              meta = Object.fromEntries(fMeta.filter(k => k in meta).map(k => [k, meta[k]]))
+              if (Object.keys(meta).length === 0) meta = undefined
+            }
+            return { id, coords, label, name, colorId, link: link || '', ...(meta ? { metadata: meta, osmType, osmId } : {}) }
+          }),
+          sentiment,
+        } : null
+        const exportJson = exportData ? JSON.stringify(exportData, null, 2) : ''
+        const exportMetaSlot = (lightbox.mode === 'export' && allMetaKeys.length > 0) ? (
+          <div className="op-district-callout" style={{marginBottom:'10px'}}>
+            <button className="op-callout-toggle" onClick={() => setExportMetaCalloutOpen(v => !v)}>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor" style={{flexShrink:0}}>
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+              </svg>
+              <span>Metadata export{fMeta.length > 0 ? ` · ${fMeta.length} key${fMeta.length > 1 ? 's' : ''}` : ' · all keys'}</span>
+              {exportMetaCalloutOpen
+                ? <ChevronCollapse style={{marginLeft:'auto',flexShrink:0}} />
+                : <ChevronExpand style={{marginLeft:'auto',flexShrink:0}} />
               }
-              const exportText = JSON.stringify(exportData, null, 2)
-              return (
-                <>
-                  <textarea className="lightbox-textarea" value={exportText} readOnly spellCheck={false} onChange={() => {}} />
-                  <div className="lightbox-actions">
-                    <button className="lightbox-btn primary" onClick={() => navigator.clipboard?.writeText(exportText)}>Copy to clipboard</button>
-                    <button className="lightbox-btn" onClick={() => setLightbox(null)}>Close</button>
-                  </div>
-                </>
-              )
-            })() : (
-              <>
-                <textarea className="lightbox-textarea"
-                  value={lightbox.text}
-                  onChange={e => setLightbox(lb => ({ ...lb, text: e.target.value }))}
-                  spellCheck={false} />
-                <div className="lightbox-actions">
-                  <button className="lightbox-btn" onClick={async () => {
-                    const r = await fetch('/demo.json'); const txt = await r.text()
-                    setLightbox(lb => ({ ...lb, text: txt }))
-                  }}>Load demo data</button>
-                  <button className="lightbox-btn primary" onClick={() => handleImport(lightbox.text)}>Import</button>
-                  <button className="lightbox-btn" onClick={() => setLightbox(null)}>Close</button>
+            </button>
+            {exportMetaCalloutOpen && (
+              <div className="op-callout-body">
+                <div className="op-callout-panel-label" style={{paddingTop:'10px'}}>
+                  {fMeta.length === 0
+                    ? 'All metadata keys will be exported. Add keys below to export a subset.'
+                    : 'Only the selected metadata keys will be exported.'}
                 </div>
-              </>
+                {exportMetaKeys.map((k, i) => (
+                  <div key={i} className="pin-filter-row" style={{marginTop:'6px'}}>
+                    <select
+                      className="pin-filter-select"
+                      value={k}
+                      onChange={e => setExportMetaKeys(prev => prev.map((x, j) => j === i ? e.target.value : x))}
+                    >
+                      <option value="">— select key —</option>
+                      {allMetaKeys.map(mk => <option key={mk} value={mk}>{mk}</option>)}
+                    </select>
+                    <button className="pin-filter-remove" onClick={() => setExportMetaKeys(prev => prev.filter((_, j) => j !== i))}>✕</button>
+                  </div>
+                ))}
+                <button className="pin-filter-add" style={{marginTop:'6px'}} onClick={() => setExportMetaKeys(prev => [...prev, ''])}>+ Add metadata key</button>
+              </div>
             )}
           </div>
-        </div>
-      )}
+        ) : null
+        return (
+          <ImportExportModal
+            lightbox={lightbox}
+            setLightbox={setLightbox}
+            onImport={text => handleImport(text)}
+            exportJson={exportJson}
+            exportMetaSlot={exportMetaSlot}
+          />
+        )
+      })()}
 
-      {lightbox?.mode === 'overpass' && (
-        <div className="lightbox-overlay" onClick={e => { if (e.target === e.currentTarget && !lightbox.loading) setLightbox(null) }}>
-          <div className="lightbox overpass-lightbox">
-            <div className="lightbox-header">
-              <span>OSM Overpass Query</span>
-              <button className="lightbox-close" onClick={() => !lightbox.loading && setLightbox(null)}>&#10005;</button>
-            </div>
-            <p className="lightbox-desc">Enter an Overpass QL query to find OSM points of interest. Paste multiple queries at once by separating them with a <code style={{background:'rgba(255,255,255,0.07)',padding:'1px 4px',borderRadius:'3px',fontSize:'10px'}}># Query Name</code> header line - each runs in sequence and the side panel shows results per named set via a dropdown. Use <code style={{background:'rgba(255,255,255,0.07)',padding:'1px 4px',borderRadius:'3px',fontSize:'10px'}}>{'{{bbox}}'}</code> as a placeholder for the visible map bounds.</p>
+      <OverpassModal
+        lightbox={lightbox}
+        setLightbox={setLightbox}
+        lightboxSentiment={lightboxSentiment}
+        setLightboxSentiment={setLightboxSentiment}
+        overpassLegendOpen={overpassLegendOpen}
+        setOverpassLegendOpen={setOverpassLegendOpen}
+        onSearch={(query, sentiment) => handleOverpassSearch(query, sentiment)}
+      />
 
-            {/* ── District Filter Callout ──────────────────────────────────── */}
-            <div className="op-district-callout">
-              <button className="op-callout-toggle" onClick={() => setOverpassLegendOpen(v => !v)}>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor" style={{flexShrink:0}}>
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
-                </svg>
-                <span>District filter applies to this query</span>
-                {overpassLegendOpen
-                  ? <ChevronCollapse style={{marginLeft:'auto',flexShrink:0}} />
-                  : <ChevronExpand style={{marginLeft:'auto',flexShrink:0}} />
-                }
-              </button>
-              {overpassLegendOpen && (
-                <div className="op-callout-body">
-                  <div className="op-legend-rows">
-                    <div className="op-legend-row">
-                      <span className="op-legend-dot op-legend-dot--green"/>
-                      <span><strong>Green districts selected</strong> - only those districts are queried; all others are ignored</span>
-                    </div>
-                    <div className="op-legend-row">
-                      <span className="op-legend-dot op-legend-dot--red"/>
-                      <span><strong>Red districts only</strong> - results from those districts are excluded; everything else is included</span>
-                    </div>
-                    <div className="op-legend-row">
-                      <span className="op-legend-dot op-legend-dot--grey"/>
-                      <span><strong>No districts selected</strong> - query area or full map view is used as-is</span>
-                    </div>
-                  </div>
-                  <div className="op-callout-divider"/>
-                  <div className="op-callout-panel-label">Override districts for this query only:</div>
-                  {(() => {
-                    const lbKeys = Object.keys(DISTRICT_NAMES)
-                    const lbAllPlus  = lbKeys.every(k => (lightboxSentiment[k] ?? 0) === 1)
-                    const lbAllMinus = lbKeys.every(k => (lightboxSentiment[k] ?? 0) === -1)
-                    return (
-                      <div className="dp-selectall-row">
-                        <span className="dp-selectall-spacer"/>
-                        <button
-                          className={'dp-selectall-btn dp-selectall-btn--plus' + (lbAllPlus ? ' active' : '')}
-                          title={lbAllPlus ? 'Deselect all (+)' : 'Select all (+)'}
-                          onClick={() => setLightboxSentiment(Object.fromEntries(lbKeys.map(k => [k, lbAllPlus ? 0 : 1])))}>+</button>
-                        <span className="dp-selectall-spacer"/>
-                        <button
-                          className={'dp-selectall-btn dp-selectall-btn--minus' + (lbAllMinus ? ' active' : '')}
-                          title={lbAllMinus ? 'Deselect all (-)' : 'Select all (-)'}
-                          onClick={() => setLightboxSentiment(Object.fromEntries(lbKeys.map(k => [k, lbAllMinus ? 0 : -1])))}>-</button>
-                      </div>
-                    )
-                  })()}
-                  <div className="op-district-mini">
-                    {Object.entries(DISTRICT_NAMES).map(([num, name]) => {
-                      const val = lightboxSentiment[num] ?? 0
-                      return (
-                        <label key={num} className="dp-row" title={name}>
-                          <span className="dp-num">{num}</span>
-                          <span className="dp-name">{name}</span>
-                          <div className="dp-checks">
-                            <input type="checkbox" checked={val === 1} onChange={() => setLightboxSentiment(p => ({...p,[num]: p[num]===1?0:1}))} />
-                            <span className="dp-plus">+</span>
-                            <input type="checkbox" checked={val === -1} onChange={() => setLightboxSentiment(p => ({...p,[num]: p[num]===-1?0:-1}))} />
-                            <span className="dp-minus">-</span>
-                          </div>
-                        </label>
-                      )
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <textarea className="lightbox-textarea" style={{minHeight:'100px', height:'150px'}}
-              value={lightbox.query}
-              placeholder="Enter Overpass QL query here..."
-              onChange={e => setLightbox(lb => ({ ...lb, query: e.target.value }))}
-              spellCheck={false}
-              disabled={lightbox.loading} />
-            {lightbox.error && <p style={{color:'#f87171',fontSize:'11px',margin:0}}>Error: {lightbox.error}</p>}
-            <div className="lightbox-actions">
-              <button className="lightbox-btn" onClick={() => setLightbox(null)} disabled={lightbox.loading}>Cancel</button>
-              <button className="lightbox-btn primary" disabled={!lightbox.query?.trim() || lightbox.loading}
-                onClick={() => handleOverpassSearch(lightbox.query, lightboxSentiment)}>
-                Search
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {overpassNotif && (
-        <div className={`overpass-toast overpass-toast--${overpassNotif.type}`} role="status">
-          <span className="overpass-toast-msg">{overpassNotif.msg}</span>
-          <button className="overpass-toast-close" onClick={() => setOverpassNotif(null)}>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor"><path d="M6.4,19.45L4.55,17.6l5.6-5.6L4.55,6.4L6.4,4.55l5.6,5.6l5.6-5.6L19.45,6.4L13.85,12l5.6,5.6L17.6,19.45L12,13.85l-5.6,5.6Z"/></svg>
-          </button>
-        </div>
-      )}
+      <Toast notif={overpassNotif} onClose={() => setOverpassNotif(null)} />
     </div>
   )
 }
