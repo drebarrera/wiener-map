@@ -626,14 +626,15 @@ export default function App() {
     // Grid uses ALL filtered pins regardless of pinsVisible toggle
     const gridPins = savedPins.filter(p => pinPassesFilters(p, pinFilters))
     // Apply translation offset (fraction of cell)
-    const offLng = heatmapTX * dLng * 0.5
-    const offLat = heatmapTY * dLat * 0.5
-    // First pass: count per cell
+    const offLng = heatmapTX * dLng
+    const offLat = heatmapTY * dLat
+    // First pass: count per cell (bin assignment uses unshifted grid so offset
+    // only moves the drawn rectangles, never reassigns pins to different cells)
     const cellCounts = new Map()
     for (const pin of gridPins) {
       const [pLng, pLat] = pin.coords
-      const col = Math.floor((pLng - LNG_MIN - offLng) / dLng)
-      const row = Math.floor((pLat - LAT_MIN - offLat) / dLat)
+      const col = Math.floor((pLng - LNG_MIN) / dLng)
+      const row = Math.floor((pLat - LAT_MIN) / dLat)
       const key = `${col},${row}`
       cellCounts.set(key, (cellCounts.get(key) || 0) + 1)
     }
@@ -644,7 +645,7 @@ export default function App() {
     // Find max for normalised color ramp
     let maxCount = 0
     cellCounts.forEach(v => { if (v > maxCount) maxCount = v })
-    // Build features
+    // Build features — polygons drawn at offset position, bins fixed
     const features = []
     cellCounts.forEach((count, key) => {
       const [col, row] = key.split(',').map(Number)
@@ -652,12 +653,12 @@ export default function App() {
       const maxLng2 = minLng + dLng
       const minLat = LAT_MIN + offLat + row * dLat
       const maxLat2 = minLat + dLat
-      // Per-color breakdown
+      // Per-color breakdown (uses same fixed bins)
       const byColor = {}
       for (const pin of gridPins) {
         const [pLng, pLat] = pin.coords
-        const c2 = Math.floor((pLng - LNG_MIN - offLng) / dLng)
-        const r2 = Math.floor((pLat - LAT_MIN - offLat) / dLat)
+        const c2 = Math.floor((pLng - LNG_MIN) / dLng)
+        const r2 = Math.floor((pLat - LAT_MIN) / dLat)
         if (c2 === col && r2 === row) {
           byColor[pin.colorId] = (byColor[pin.colorId] || 0) + 1
         }
