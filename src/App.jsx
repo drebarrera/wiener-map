@@ -2978,6 +2978,47 @@ export default function App() {
                 ? 'Copy the JSON below to save your pins and district selections.'
                 : 'Paste a previously exported JSON to restore your session. Add “integration”: “update” to merge with the current map rather than replace it.'}
             </p>
+            {lightbox.mode === 'export' && (() => {
+              const allMetaKeys = [...new Set(savedPins.flatMap(p => p.metadata ? Object.keys(p.metadata) : []))].sort()
+              if (allMetaKeys.length === 0) return null
+              return (
+                <div className="op-district-callout" style={{marginBottom:'10px'}}>
+                  <button className="op-callout-toggle" onClick={() => setExportMetaCalloutOpen(v => !v)}>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="13px" width="13px" fill="currentColor" style={{flexShrink:0}}>
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                    </svg>
+                    <span>Metadata export{exportMetaKeys.filter(k=>k!=='').length > 0 ? ` · ${exportMetaKeys.filter(k=>k!=='').length} key${exportMetaKeys.filter(k=>k!=='').length>1?'s':''}` : ' · all keys'}</span>
+                    {exportMetaCalloutOpen
+                      ? <ChevronCollapse style={{marginLeft:'auto',flexShrink:0}} />
+                      : <ChevronExpand style={{marginLeft:'auto',flexShrink:0}} />
+                    }
+                  </button>
+                  {exportMetaCalloutOpen && (
+                    <div className="op-callout-body">
+                      <div className="op-callout-panel-label" style={{paddingTop:'10px'}}>
+                        {exportMetaKeys.filter(k=>k!=='').length === 0
+                          ? 'All metadata keys will be exported. Add keys below to export a subset.'
+                          : 'Only the selected metadata keys will be exported.'}
+                      </div>
+                      {exportMetaKeys.map((k, i) => (
+                        <div key={i} className="pin-filter-row" style={{marginTop:'6px'}}>
+                          <select
+                            className="pin-filter-select"
+                            value={k}
+                            onChange={e => setExportMetaKeys(prev => prev.map((x, j) => j === i ? e.target.value : x))}
+                          >
+                            <option value="">— select key —</option>
+                            {allMetaKeys.map(mk => <option key={mk} value={mk}>{mk}</option>)}
+                          </select>
+                          <button className="pin-filter-remove" onClick={() => setExportMetaKeys(prev => prev.filter((_, j) => j !== i))}>✕</button>
+                        </div>
+                      ))}
+                      <button className="pin-filter-add" style={{marginTop:'6px'}} onClick={() => setExportMetaKeys(prev => [...prev, ''])}>+ Add metadata key</button>
+                    </div>
+                  )}
+                </div>
+              )
+            })()}
             <textarea className="lightbox-textarea"
               value={lightbox.text}
               readOnly={lightbox.mode === 'export'}
