@@ -1,7 +1,7 @@
 // ── ImportExportModal ─────────────────────────────────────────────────────────
 // Shared overlay for import and export lightbox modes.
-//   - export: read-only textarea showing pre-built JSON (App computes exportJson
-//             and passes it in; metadata key UI lives in App above this component)
+//   - export: read-only textarea showing pre-built JSON (exportJson is computed by LightboxRouter
+//             and passed in, along with the metadata key selector)
 //   - import: editable textarea, "Load demo data" shortcut, Import button
 //
 // Props:
@@ -10,7 +10,7 @@
 //   onImport(text)   - called with raw import text when user confirms
 //   exportJson       - pre-built JSON string (export mode only)
 //   exportMetaSlot   - optional JSX rendered above the textarea in export mode
-//                      (the metadata-key callout, built and owned by App)
+//                      (the ExportMetaSelector callout, supplied by LightboxRouter)
 
 export default function ImportExportModal({ lightbox, setLightbox, onImport, exportJson, exportMetaSlot }) {
   if (lightbox?.mode !== 'export' && lightbox?.mode !== 'import') return null
