@@ -2304,7 +2304,7 @@ export default function App() {
                 className={`heatmap-toggle-btn${pinsVisible ? ' heatmap-off' : ' heatmap-on'}`}
                 onClick={() => setPinsVisible(v => !v)}
                 title={pinsVisible ? 'Hide all pins on the map' : 'Show all pins on the map'}
-              >{pinsVisible ? 'Hide Pins' : 'Show Pins'}</button>
+              >'Hide Pins'</button>
             </div>
             <div className="sp-label" style={{marginTop:'2px'}}>
               Legend
