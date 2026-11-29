@@ -2218,6 +2218,17 @@ export default function App() {
         map.current.setPaintProperty('transit-stops-layer', 'circle-radius',
           ['interpolate',['linear'],['zoom'],10,3,14,7.5])
       } catch {}
+    } else {
+      // All pins filtered out — reset stop layer to default appearance
+      try {
+        map.current.setPaintProperty('transit-stops-layer', 'circle-color', '#fff')
+        map.current.setPaintProperty('transit-stops-layer', 'circle-opacity', 0.9)
+        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-color', 'rgba(0,0,0,0.5)')
+        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-width', 1)
+        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-opacity', 1)
+        map.current.setPaintProperty('transit-stops-layer', 'circle-radius',
+          ['interpolate',['linear'],['zoom'],10,2,14,5])
+      } catch {}
     }
   }, [heatmapOn, mapMode, stopPinCounts, stopPinCountsTransmission, stopResults,
       rawData, transWalkMin, timeBudget, heatmapOpacity, mapReady, heatmapColor, stopPasses])
