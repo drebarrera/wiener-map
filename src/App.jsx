@@ -953,29 +953,84 @@ export default function App() {
       }) || null
     }
     const validLines = new Set((result?.allOptions || []).map(o => o.line))
-    const transitBlock = (b) => {
-      const total = b.total
-      const remaining = timeBudget - total
-      const withinBudget = remaining > 0
-      const radius = withinBudget ? ((remaining / 60) * WALK_SPEED_KMH * 1000).toFixed(0) : 0
-      const status = withinBudget
-        ? `<span style="color:#6366f1">&#11093; ${radius}m walk radius</span>`
-        : `<span style="color:#f87171">Outside ${timeBudget} min budget</span>`
-      return `&#128647; <strong>${b.transit_min.toFixed(0)}</strong> min transit
-        &#128694; <strong>${b.walk_min.toFixed(0)}</strong> min walk from ${b.line}, ${b.alight_name}<br/>
-        <span style="color:#cbd5e1">Total: <strong>${total.toFixed(0)} min</strong></span><br/>
-        ${status}`
-    }
     const name = result?.name || rawStop?.name || stopName
+
+    // Helper: pin count within a stop's walking-radius circles
+    const pinsForStop = (coords, radiusKm) => {
+      const byColor = {}
+      let total = 0
+      if (!coords || !savedPinsRef.current.length) return { total, byColor }
+      try {
+        const circle = turf.circle(coords, radiusKm, { steps: 32, units: 'kilometers' })
+        for (const pin of savedPinsRef.current) {
+          if (turf.booleanPointInPolygon(turf.point(pin.coords), circle)) {
+            byColor[pin.colorId] = (byColor[pin.colorId] || 0) + 1
+            total++
+          }
+        }
+      } catch {}
+      return { total, byColor }
+    }
+
+    // Build pin count HTML with toggle (shared between cases)
+    const pinCountHtml = (coords, radiusKm) => {
+      const { total, byColor } = pinsForStop(coords, radiusKm)
+      const radiusM = Math.round(radiusKm * 1000)
+      const rows = PIN_COLORS.filter(c => byColor[c.id]).map(c =>
+        `<div style="display:flex;align-items:center;gap:5px;margin-top:3px">
+          <span style="color:${c.fill};font-size:10px">&#9679;</span>
+          <span style="font-weight:600">${byColor[c.id]}</span>
+          <span style="color:#64748b">${c.label}</span>
+        </div>`
+      ).join('')
+      if (total === 0) return `<div style="color:#94a3b8;font-size:11px">No pins within ${radiusM}m walk</div>`
+      return `<div style="display:flex;align-items:center;gap:4px">
+        <span style="font-size:16px;font-weight:700;color:#1e293b">${total}</span>
+        <span style="color:#64748b">pins within ${radiusM}m walk</span>
+        ${rows ? `<span class="pin-toggle" style="cursor:pointer;margin-left:2px;color:#94a3b8;font-size:11px">&#9654;</span>` : ''}
+      </div>
+      <div class="pin-breakdown" style="display:none">${rows}</div>`
+    }
+
+    // Line badges row (same style as Transportation popup)
+    const lineBadges = (routes) => routes.map(r => {
+      const bg = LINE_COLORS[r.line] || (rawData?.lineData?.[r.line]?.route_type === 'subway' ? '#555' : LINE_COLORS.tram) || '#888'
+      return `<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+        <span style="background:${bg};color:#fff;border-radius:3px;font-size:10px;padding:1px 5px;font-weight:600;white-space:nowrap">${r.line}</span>
+        <span style="color:#475569">&#8594; ${r.direction}</span>
+      </div>`
+    }).join('')
+
+    // Time breakdown: walk to alight stop, then transit (note: walk here = alight-side walk to destination)
+    const timeDropdown = (b) => {
+      const remaining = timeBudget - b.total
+      const withinBudget = remaining > 0
+      const radiusM = withinBudget ? Math.round((remaining / 60) * WALK_SPEED_KMH * 1000) : 0
+      const statusLine = withinBudget
+        ? `<div style="color:#6366f1;margin-top:3px">${radiusM}m remaining walk radius</div>`
+        : `<div style="color:#f87171;margin-top:3px">Outside ${timeBudget} min budget</div>`
+      const breakdown = `<div class="time-breakdown" style="display:none;margin-top:4px;padding-left:4px;border-left:2px solid #e2e8f0">
+        <div style="display:flex;align-items:center;gap:5px;margin-bottom:2px">
+          <span style="color:#64748b">Transit (${b.line})</span>
+          <span style="font-weight:600">${b.transit_min.toFixed(0)} min</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px">
+          <span style="color:#64748b">Walk to destination</span>
+          <span style="font-weight:600">${b.walk_min.toFixed(0)} min</span>
+        </div>
+        ${statusLine}
+      </div>`
+      return `<div style="display:flex;align-items:center;gap:4px;margin-top:8px">
+        <span style="font-size:16px;font-weight:700;color:#1e293b">${b.total.toFixed(0)} min</span>
+        <span style="color:#64748b">total</span>
+        <span class="time-toggle" style="cursor:pointer;color:#94a3b8;font-size:11px;margin-left:2px">&#9654;</span>
+      </div>${breakdown}`
+    }
+
     if (result?.best) {
       const b = result.best
-      let linesHtml = `<span style="color:#94a3b8">Line ${b.line} &#8594; ${b.direction}</span>`
-      const others = result.allOptions.slice(1)
-      if (others.length) {
-        linesHtml += `<br/><span style="color:#64748b;font-size:11px">Also: ${
-          others.map(o => `Line ${o.line} &#8594; ${o.direction} (${o.total.toFixed(0)} min)`).join(', ')
-        }</span>`
-      }
+      const routes = rawStop?.routes || []
+      // Show wrong-dir warnings for lines not served usefully here
       let wrongHtml = ''
       for (const wd of (result.wrongDirRoutes || [])) {
         if (validLines.has(wd.line)) continue
@@ -984,39 +1039,46 @@ export default function App() {
         const oppRoutes = rawData?.stopData?.[oppId]?.routes || []
         const oppRouteForLine = oppRoutes.find(r => r.line === wd.line)
         const oppDir = oppRouteForLine?.direction || stopResults[oppId]?.best?.direction || oppRoutes[0]?.direction || ''
-        wrongHtml += `<br/><span style="color:#fb923c;font-size:11px">&#9888; <a href="#" class="opp-link" data-id="${oppId}" data-name="${name}" style="color:#fb923c;text-decoration:none;font-size:11px">Line ${wd.line}: board opposite platform &#8594; ${oppDir}</a></span>`
+        wrongHtml += `<div style="color:#fb923c;font-size:11px;margin-top:3px">Line ${wd.line}: <a href="#" class="opp-link" data-id="${oppId}" data-name="${name}" style="color:#fb923c;text-decoration:none">board opposite platform &#8594; ${oppDir}</a></div>`
       }
-      html = `<strong>${name}</strong><br/>${linesHtml}${wrongHtml}<div style="margin-top:6px">${transitBlock(b)}</div>`
+      const radiusKm = b.total < timeBudget ? ((timeBudget - b.total) / 60) * WALK_SPEED_KMH : 0
+      html = `<strong style="font-size:13px">${name}</strong>
+        <div style="margin-top:6px">${lineBadges(routes)}</div>
+        ${wrongHtml}
+        ${timeDropdown(b)}
+        <div style="margin-top:8px">${pinCountHtml(rawStop?.coords, radiusKm)}</div>`
     } else if (result?.wrongDirRoutes?.length) {
       const wd = result.wrongDirRoutes[0]
       const oppId = findOppId(wd, name)
       const oppResult = oppId ? stopResults[oppId] : null
       const oppBest = oppResult?.best
-      let dataHtml = ''
-      if (oppBest) {
-        dataHtml = `<div style="margin-top:6px;color:#94a3b8;font-size:11px">If boarding correct platform:</div><div style="margin-top:2px">${transitBlock(oppBest)}</div>`
-      }
-      let warnHtml = ''
-      if (oppId && oppBest) {
-        const oppRoutes = rawData?.stopData?.[oppId]?.routes || []
-        const oppRouteForLine = oppRoutes.find(r => r.line === wd.line)
-        const oppDir = oppRouteForLine?.direction || oppResult?.best?.direction || oppRoutes[0]?.direction || ''
-        warnHtml = `<span style="color:#fb923c">&#9888; <a href="#" class="opp-link" data-id="${oppId}" data-name="${name}" style="color:#fb923c;text-decoration:none">Board from the opposite platform &#8594; ${oppDir}</a></span>`
-      } else {
-        warnHtml = `<span style="color:#94a3b8;font-size:11px">No lines serve this stop within ${MAX_ALIGHT_WALK_MIN} min walk of destination</span>`
-      }
-      html = `<strong>${name}</strong><br/>${warnHtml}${dataHtml}`
+      const oppRoutes = oppId ? rawData?.stopData?.[oppId]?.routes || [] : []
+      const oppRouteForLine = oppRoutes.find(r => r.line === wd.line)
+      const oppDir = oppRouteForLine?.direction || oppResult?.best?.direction || oppRoutes[0]?.direction || ''
+      const warnHtml = oppId
+        ? `<div style="color:#fb923c;margin-top:4px">Board from the opposite platform:<br/><a href="#" class="opp-link" data-id="${oppId}" data-name="${name}" style="color:#fb923c;text-decoration:none">Line ${wd.line} &#8594; ${oppDir}</a></div>`
+        : `<div style="color:#94a3b8;font-size:11px;margin-top:4px">No lines serve this stop within ${MAX_ALIGHT_WALK_MIN} min walk of destination</div>`
+      const timeHtml = oppBest ? timeDropdown(oppBest) : ''
+      const radiusKm = oppBest && oppBest.total < timeBudget ? ((timeBudget - oppBest.total) / 60) * WALK_SPEED_KMH : 0
+      const pinHtml = oppBest ? `<div style="margin-top:8px">${pinCountHtml(rawData?.stopData?.[oppId]?.coords, radiusKm)}</div>` : ''
+      html = `<strong style="font-size:13px">${name}</strong>${warnHtml}${timeHtml}${pinHtml}`
     } else if (rawStop) {
-      html = `<strong>${name}</strong><br/><span style="color:#94a3b8;font-size:11px">No lines serve this stop within ${MAX_ALIGHT_WALK_MIN} min walk of destination</span>`
+      html = `<strong style="font-size:13px">${name}</strong><div style="color:#94a3b8;font-size:11px;margin-top:4px">No lines serve this stop within ${MAX_ALIGHT_WALK_MIN} min walk of destination</div>`
     } else {
-      html = `<strong>${stopName || 'Stop'}</strong><br/><span style="color:#94a3b8;font-size:11px">Bus or regional stop - not on a tracked line</span>`
+      html = `<strong style="font-size:13px">${stopName || 'Stop'}</strong><div style="color:#94a3b8;font-size:11px;margin-top:4px">Bus or regional stop - not on a tracked line</div>`
     }
     popupRef.current = new mapboxgl.Popup({ closeButton:true, maxWidth:'260px' })
       .setLngLat(lngLat)
-      .setHTML(`<div style="font-family:sans-serif;font-size:12px;line-height:1.8">${html}</div>`)
+      .setHTML(`<div style="font-family:sans-serif;font-size:12px;line-height:1.6">${html}</div>`)
       .addTo(map.current)
-    popupRef.current.on('close', () => setClickedStop(null))
-    const link = popupRef.current.getElement()?.querySelector('.opp-link')
+    popupRef.current.on('close', () => {
+      if (suppressPopupCloseRef.current) return
+      setClickedStop(null)
+    })
+    // Wire up interactive elements
+    const el = popupRef.current.getElement()
+    // Opposite platform link
+    const link = el?.querySelector('.opp-link')
     if (link) {
       link.addEventListener('click', e => {
         e.preventDefault()
@@ -1026,6 +1088,26 @@ export default function App() {
         if (partnerStop) {
           setClickedStop({ osmId: partnerId, stopName: partnerName, lngLat: { lng: partnerStop.coords[0], lat: partnerStop.coords[1] } })
         }
+      })
+    }
+    // Time breakdown toggle
+    const timeToggle = el?.querySelector('.time-toggle')
+    const timeBreakdown = el?.querySelector('.time-breakdown')
+    if (timeToggle && timeBreakdown) {
+      timeToggle.addEventListener('click', () => {
+        const open = timeBreakdown.style.display === 'none'
+        timeBreakdown.style.display = open ? 'block' : 'none'
+        timeToggle.innerHTML = open ? '&#9660;' : '&#9654;'
+      })
+    }
+    // Pin breakdown toggle
+    const pinToggle = el?.querySelector('.pin-toggle')
+    const pinBreakdown = el?.querySelector('.pin-breakdown')
+    if (pinToggle && pinBreakdown) {
+      pinToggle.addEventListener('click', () => {
+        const open = pinBreakdown.style.display === 'none'
+        pinBreakdown.style.display = open ? 'block' : 'none'
+        pinToggle.innerHTML = open ? '&#9660;' : '&#9654;'
       })
     }
   }, [clickedStop, stopResults, rawData, timeBudget, mapReady, mapMode])
