@@ -527,6 +527,7 @@ export default function App() {
   const [overpassLegendOpen, setOverpassLegendOpen] = useState(false)
   const [pinFilters, setPinFilters] = useState([]) // [{combinator, key, value}]
   const [pinFilterOpen, setPinFilterOpen] = useState(false)
+  const [pinsVisible, setPinsVisible] = useState(true)
   const [mapMode, setMapMode] = useState('MAP') // MAP | TRANSPORTATION | TRANSMISSION
   const [transmissionOpen, setTransmissionOpen] = useState(true)
   const [savedPinsOpen, setSavedPinsOpen] = useState(true)
@@ -605,10 +606,10 @@ export default function App() {
     return true
   }
 
-  // Show/hide saved pin markers based on active pinFilters
+  // Show/hide saved pin markers based on active pinFilters and pinsVisible toggle
   useEffect(() => {
     savedPins.forEach(pin => {
-      const visible = pinPassesFilters(pin, pinFilters)
+      const visible = pinsVisible && pinPassesFilters(pin, pinFilters)
       if (!pin.marker) return
       if (visible) {
         if (map.current) pin.marker.addTo(map.current)
@@ -616,7 +617,7 @@ export default function App() {
         pin.marker.remove()
       }
     })
-  }, [pinFilters, savedPins])
+  }, [pinFilters, savedPins, pinsVisible])
 
   useEffect(() => { setLightbox({ mode: 'welcome' }) }, [])
 
@@ -2128,6 +2129,13 @@ export default function App() {
                 <InfoTip text={TOOLTIPS.savedPins} />
               </div>
               {savedPinsOpen && <>
+              <div className="pin-visibility-row">
+                <button
+                  className={`pin-visibility-btn${pinsVisible ? ' pins-on' : ' pins-off'}`}
+                  onClick={() => setPinsVisible(v => !v)}
+                  title={pinsVisible ? 'Hide all pins on the map' : 'Show all pins on the map'}
+                >{pinsVisible ? 'Hide Pins' : 'Show Pins'}</button>
+              </div>
               {(() => {
                 const metaKeys = [...new Set(savedPins.flatMap(p => p.metadata ? Object.keys(p.metadata) : []))].sort()
                 const metaValues = key => [...new Set(savedPins.flatMap(p => p.metadata && p.metadata[key] != null && p.metadata[key] !== '' ? [String(p.metadata[key])] : []))].sort()
