@@ -517,6 +517,7 @@ export default function App() {
   const [showHeatmapBreakdown, setShowHeatmapBreakdown] = useState(false)
   const [heatmapTX, setHeatmapTX] = useState(0) // 0-1 fraction of cell width
   const [heatmapTY, setHeatmapTY] = useState(0) // 0-1 fraction of cell height
+  const [heatmapOpacity, setHeatmapOpacity] = useState(0.30)
   const [mapMode, setMapMode] = useState('MAP') // MAP | TRANSPORTATION | TRANSMISSION
   const [transmissionOpen, setTransmissionOpen] = useState(true)
   const [savedPinsOpen, setSavedPinsOpen] = useState(true)
@@ -676,7 +677,8 @@ export default function App() {
       })
     })
     map.current.getSource('heatmap-grid').setData({ type:'FeatureCollection', features })
-  }, [heatmapOn, savedPins, pinFilters, heatmapCellM, heatmapTX, heatmapTY, mapReady, pinPassesFilters])
+    map.current.setPaintProperty('heatmap-grid-fill', 'fill-opacity', heatmapOpacity)
+  }, [heatmapOn, savedPins, pinFilters, heatmapCellM, heatmapTX, heatmapTY, heatmapOpacity, mapReady, pinPassesFilters])
 
   useEffect(() => { setLightbox({ mode: 'welcome' }) }, [])
 
@@ -2095,6 +2097,14 @@ export default function App() {
                 onChange={e => setHeatmapCellM(Number(e.target.value))}
                 className="slider" />
               <span className="slider-val">{formatMetricDist(heatmapCellM)}</span>
+            </div>
+            <div className="sp-label" style={{marginTop:'6px'}}>Opacity</div>
+            <div className="slider-row">
+              <input type="range" min={5} max={80} step={1} value={Math.round(heatmapOpacity * 100)}
+                style={{'--pct':`${((heatmapOpacity * 100 - 5) / (80 - 5)) * 100}%`}}
+                onChange={e => setHeatmapOpacity(Number(e.target.value) / 100)}
+                className="slider" />
+              <span className="slider-val">{Math.round(heatmapOpacity * 100)}%</span>
             </div>
             <div className="sp-label" style={{marginTop:'6px'}}>Translation</div>
             <div className="heatmap-trans-row">
