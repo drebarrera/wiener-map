@@ -3029,24 +3029,46 @@ export default function App() {
                 </div>
               )
             })()}
-            <textarea className="lightbox-textarea"
-              value={lightbox.text}
-              readOnly={lightbox.mode === 'export'}
-              onChange={e => setLightbox(lb => ({ ...lb, text: e.target.value }))}
-              spellCheck={false} />
-            <div className="lightbox-actions">
-              {lightbox.mode === 'export'
-                ? <button className="lightbox-btn primary" onClick={() => navigator.clipboard?.writeText(lightbox.text)}>Copy to clipboard</button>
-                : <>
-                    <button className="lightbox-btn" onClick={async () => {
-                      const r = await fetch('/demo.json'); const txt = await r.text()
-                      setLightbox(lb => ({ ...lb, text: txt }))
-                    }}>Load demo data</button>
-                    <button className="lightbox-btn primary" onClick={() => handleImport(lightbox.text)}>Import</button>
-                  </>
+            {lightbox.mode === 'export' ? (() => {
+              const fMeta = exportMetaKeys.filter(k => k !== '')
+              const pinsToExport = pinFilters.length ? savedPins.filter(p => pinPassesFilters(p, pinFilters)) : savedPins
+              const exportData = {
+                savedPins: pinsToExport.map(({ id, coords, label, name, colorId, link, metadata, osmType, osmId }) => {
+                  let meta = metadata
+                  if (meta && fMeta.length > 0) {
+                    meta = Object.fromEntries(fMeta.filter(k => k in meta).map(k => [k, meta[k]]))
+                    if (Object.keys(meta).length === 0) meta = undefined
+                  }
+                  return { id, coords, label, name, colorId, link: link || '', ...(meta ? { metadata: meta, osmType, osmId } : {}) }
+                }),
+                sentiment,
               }
-              <button className="lightbox-btn" onClick={() => setLightbox(null)}>Close</button>
-            </div>
+              const exportText = JSON.stringify(exportData, null, 2)
+              return (
+                <>
+                  <textarea className="lightbox-textarea" value={exportText} readOnly spellCheck={false} onChange={() => {}} />
+                  <div className="lightbox-actions">
+                    <button className="lightbox-btn primary" onClick={() => navigator.clipboard?.writeText(exportText)}>Copy to clipboard</button>
+                    <button className="lightbox-btn" onClick={() => setLightbox(null)}>Close</button>
+                  </div>
+                </>
+              )
+            })() : (
+              <>
+                <textarea className="lightbox-textarea"
+                  value={lightbox.text}
+                  onChange={e => setLightbox(lb => ({ ...lb, text: e.target.value }))}
+                  spellCheck={false} />
+                <div className="lightbox-actions">
+                  <button className="lightbox-btn" onClick={async () => {
+                    const r = await fetch('/demo.json'); const txt = await r.text()
+                    setLightbox(lb => ({ ...lb, text: txt }))
+                  }}>Load demo data</button>
+                  <button className="lightbox-btn primary" onClick={() => handleImport(lightbox.text)}>Import</button>
+                  <button className="lightbox-btn" onClick={() => setLightbox(null)}>Close</button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}
