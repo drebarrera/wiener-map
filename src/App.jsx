@@ -833,13 +833,21 @@ export default function App() {
     try { map.current?.setPaintProperty('transit-lines-layer', 'line-opacity', lineOpacityExpr) } catch {}
   }, [mapReady, disabledLines])
 
-  // Clear clicked-stop circle when stop is deselected or mode changes
+  // Draw or clear the clicked-stop walk circle (Transportation mode)
   useEffect(() => {
     if (!mapReady) return
     if (!clickedStop || mapMode !== 'TRANSPORTATION') {
       map.current?.getSource('clicked-stop-circle')?.setData({ type:'FeatureCollection', features:[] })
+      return
     }
-  }, [clickedStop, mapMode, mapReady])
+    const rawStop = rawData?.stopData?.[clickedStop.osmId]
+    if (!rawStop?.coords) return
+    const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
+    try {
+      const circle = turf.circle(rawStop.coords, radiusKm, { steps: 48, units: 'kilometers' })
+      map.current?.getSource('clicked-stop-circle')?.setData({ type:'FeatureCollection', features:[circle] })
+    } catch {}
+  }, [clickedStop, mapMode, mapReady, rawData, transWalkMin])
 
   useEffect(() => {
     if (!clickedStop || !mapReady) return
@@ -849,12 +857,6 @@ export default function App() {
       const rawStop = rawData?.stopData?.[clickedStop.osmId]
       const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
       const radiusM = Math.round(radiusKm * 1000)
-      if (rawStop?.coords) {
-        try {
-          const circle = turf.circle(rawStop.coords, radiusKm, { steps: 48, units: 'kilometers' })
-          map.current?.getSource('clicked-stop-circle')?.setData({ type:'FeatureCollection', features:[circle] })
-        } catch {}
-      }
       const name = rawStop?.name || clickedStop.stopName || 'Station'
       const routes = rawStop?.routes || []
       // Compute pins in this stop's radius
