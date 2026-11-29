@@ -508,6 +508,7 @@ export default function App() {
   const [transWalkMin, setTransWalkMin] = useState(5)   // Transportation mode walk-radius minutes
   const [stationCirclesActive, setStationCirclesActive] = useState(false)  // show only while dragging slider
   const stationCirclesActiveRef = useRef(false)
+  const suppressPopupCloseRef = useRef(false)
   const [showSaveAllPicker, setShowSaveAllPicker] = useState(false)
   const overpassLastRef = useRef({ query: '', error: null, sentiment: null })  // persists query/error/sentiment across lightbox cycles
   const [lightboxSentiment, setLightboxSentiment] = useState(DEFAULT_SENTIMENT)
@@ -854,10 +855,10 @@ export default function App() {
     // In Transportation mode: draw walk circle + show popup with station info
     if (mapMode === 'TRANSPORTATION') {
       if (popupRef.current) {
-        const old = popupRef.current
+        suppressPopupCloseRef.current = true
+        popupRef.current.remove()
         popupRef.current = null
-        old.off('close')  // prevent close event from clearing clickedStop
-        old.remove()
+        suppressPopupCloseRef.current = false
       }
       const rawStop = rawData?.stopData?.[clickedStop.osmId]
       const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
@@ -912,6 +913,7 @@ export default function App() {
         .setHTML(`<div style="font-family:sans-serif;font-size:12px;line-height:1.6">${html}</div>`)
         .addTo(map.current)
       popupRef.current.on('close', () => {
+        if (suppressPopupCloseRef.current) return
         setClickedStop(null)
         map.current?.getSource('clicked-stop-circle')?.setData({ type:'FeatureCollection', features:[] })
       })
@@ -929,10 +931,10 @@ export default function App() {
     }
     // Transmission mode: existing popup logic
     if (popupRef.current) {
-      const old = popupRef.current
+      suppressPopupCloseRef.current = true
+      popupRef.current.remove()
       popupRef.current = null
-      old.off('close')
-      old.remove()
+      suppressPopupCloseRef.current = false
     }
     const { osmId, stopName, lngLat } = clickedStop
     const result = stopResults?.[osmId]
@@ -1026,7 +1028,7 @@ export default function App() {
         }
       })
     }
-  }, [clickedStop, stopResults, rawData, timeBudget, mapReady, mapMode, transWalkMin])
+  }, [clickedStop, stopResults, rawData, timeBudget, mapReady, mapMode])
 
   const makePinEl = (color, strokeColor, className) => {
     const el = document.createElement('div')
