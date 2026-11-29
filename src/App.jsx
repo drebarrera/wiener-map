@@ -956,8 +956,19 @@ export default function App() {
     try {
       const circle = turf.circle(rawStop.coords, radiusKm, { steps: 48, units: 'kilometers' })
       map.current?.getSource('clicked-stop-circle')?.setData({ type:'FeatureCollection', features:[circle] })
+      // If heatmap is on, color the walk circle to match the stop's heatmap color
+      if (heatmapOn && stopPinCounts) {
+        const maxPins = Math.max(1, ...Object.values(stopPinCounts))
+        const count = stopPinCounts[clickedStop.osmId] || 0
+        const color = heatmapColor(count / maxPins)
+        map.current?.setPaintProperty('clicked-stop-circle-fill', 'fill-color', color)
+        map.current?.setPaintProperty('clicked-stop-circle-border', 'line-color', color)
+      } else {
+        map.current?.setPaintProperty('clicked-stop-circle-fill', 'fill-color', '#6366f1')
+        map.current?.setPaintProperty('clicked-stop-circle-border', 'line-color', '#6366f1')
+      }
     } catch {}
-  }, [clickedStop, mapMode, mapReady, rawData, transWalkMin, disabledLines, pinFilters, pinPassesFilters])
+  }, [clickedStop, mapMode, mapReady, rawData, transWalkMin, disabledLines, pinFilters, pinPassesFilters, heatmapOn, stopPinCounts, heatmapColor])
 
   // Draw bold walk circle for clicked stop in Transmission mode
   useEffect(() => {
@@ -1976,8 +1987,10 @@ export default function App() {
       // Reset to default styling
       try {
         map.current.setPaintProperty('transit-stops-layer', 'circle-color', '#fff')
+        map.current.setPaintProperty('transit-stops-layer', 'circle-opacity', 0.85)
         map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-color', '#555')
         map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-width', 1)
+        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-opacity', 0.85)
       } catch {}
       // Rebuild station-circles without color data
       if (mapReady && rawData?.stopData) {
@@ -2031,9 +2044,12 @@ export default function App() {
     stopColorMatch.push('#fff') // fallback
     if (hasAny) {
       try {
+        // Fill the node with heatmap color, fully opaque; keep a thin dark outline for legibility
         map.current.setPaintProperty('transit-stops-layer', 'circle-color', stopColorMatch)
-        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-color', stopColorMatch)
-        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-width', 2)
+        map.current.setPaintProperty('transit-stops-layer', 'circle-opacity', 1)
+        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-color', 'rgba(0,0,0,0.35)')
+        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-width', 1)
+        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-opacity', 1)
       } catch {}
     }
   }, [heatmapOn, mapMode, stopPinCounts, rawData, transWalkMin, heatmapOpacity, mapReady, heatmapColor, stopPasses])
