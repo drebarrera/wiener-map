@@ -7,6 +7,18 @@ import './App.css'
 // ── Constants ─────────────────────────────────────────────────────────────────
 const DEFAULT_DEST = { coords: [16.387847, 48.173449], label: 'CEU, Quellenstraße 51, 1100 Wien' }
 const WALK_SPEED_KMH = 4.5 / 1.2 / 1.2
+
+/** Format a metric distance (in metres) to the nearest readable unit.
+ *  < 1000 m  → "NNNm"  (integer)
+ *  >= 1000 m → "N.NNkm" (up to 2 decimal places, trailing zeros stripped)
+ */
+function formatMetricDist(metres) {
+  if (metres < 1000) return `${Math.round(metres)}m`
+  const km = metres / 1000
+  // Strip unnecessary trailing zeros: 1.50 → "1.5", 1.00 → "1"
+  return `${parseFloat(km.toFixed(2))}km`
+}
+
 const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN
 const OVERPASS_CH_KEY = import.meta.env.VITE_OVERPASS_CH_TOKEN
 const MAX_ALIGHT_WALK_MIN = 25
@@ -871,7 +883,7 @@ export default function App() {
       const circle = turf.circle(rawStop.coords, radiusKm, { steps: 48, units: 'kilometers' })
       map.current?.getSource('clicked-stop-circle')?.setData({ type:'FeatureCollection', features:[circle] })
     } catch {}
-  }, [clickedStop, mapMode, mapReady, rawData, transWalkMin, disabledLines])
+  }, [clickedStop, mapMode, mapReady, rawData, transWalkMin, disabledLines, pinFilters, pinPassesFilters])
 
   // Draw bold walk circle for clicked stop in Transmission mode
   useEffect(() => {
@@ -925,6 +937,7 @@ export default function App() {
         try {
           const circle = turf.circle(rawStop.coords, radiusKm, { steps: 48, units: 'kilometers' })
           for (const pin of savedPinsRef.current) {
+            if (!pinPassesFilters(pin, pinFilters)) continue
             if (turf.booleanPointInPolygon(turf.point(pin.coords), circle)) {
               pinsByColor[pin.colorId] = (pinsByColor[pin.colorId] || 0) + 1
               pinTotal++
@@ -954,16 +967,17 @@ export default function App() {
           <span style="color:#64748b">${c.label}</span>
         </div>`
       ).join('')
+      const radiusFmt = formatMetricDist(radiusM)
       const pinSummary = pinTotal > 0
         ? `<div style="margin-top:8px">
             <div style="display:flex;align-items:center;gap:4px">
               <span style="font-size:16px;font-weight:700;color:#1e293b">${pinTotal}</span>
-              <span style="color:#64748b">pins within ${radiusM}m walk</span>
+              <span style="color:#64748b">pins within ${radiusFmt} walk</span>
               ${breakdownRows ? `<span id="trans-pin-toggle" style="cursor:pointer;margin-left:2px;color:#94a3b8;font-size:11px">&#9654;</span>` : ''}
             </div>
             <div id="trans-pin-breakdown" style="display:none">${breakdownRows}</div>
           </div>`
-        : `<div style="margin-top:8px;color:#94a3b8;font-size:11px">No pins within ${radiusM}m walk</div>`
+        : `<div style="margin-top:8px;color:#94a3b8;font-size:11px">No pins within ${radiusFmt} walk</div>`
       const html = `<strong style="font-size:13px">${name}</strong>
         <div style="margin-top:6px">${routesHtml}</div>
         ${pinSummary}`
@@ -1026,6 +1040,7 @@ export default function App() {
       try {
         const circle = turf.circle(coords, radiusKm, { steps: 32, units: 'kilometers' })
         for (const pin of savedPinsRef.current) {
+          if (!pinPassesFilters(pin, pinFilters)) continue
           if (turf.booleanPointInPolygon(turf.point(pin.coords), circle)) {
             byColor[pin.colorId] = (byColor[pin.colorId] || 0) + 1
             total++
@@ -1038,7 +1053,7 @@ export default function App() {
     // Build pin count HTML with toggle (shared between cases)
     const pinCountHtml = (coords, radiusKm) => {
       const { total, byColor } = pinsForStop(coords, radiusKm)
-      const radiusM = Math.round(radiusKm * 1000)
+      const radiusFmt = formatMetricDist(radiusKm * 1000)
       const rows = PIN_COLORS.filter(c => byColor[c.id]).map(c =>
         `<div style="display:flex;align-items:center;gap:5px;margin-top:3px">
           <span style="color:${c.fill};font-size:10px">&#9679;</span>
@@ -1046,10 +1061,10 @@ export default function App() {
           <span style="color:#64748b">${c.label}</span>
         </div>`
       ).join('')
-      if (total === 0) return `<div style="color:#94a3b8;font-size:11px">No pins within ${radiusM}m walk</div>`
+      if (total === 0) return `<div style="color:#94a3b8;font-size:11px">No pins within ${radiusFmt} walk</div>`
       return `<div style="display:flex;align-items:center;gap:4px">
         <span style="font-size:16px;font-weight:700;color:#1e293b">${total}</span>
-        <span style="color:#64748b">pins within ${radiusM}m walk</span>
+        <span style="color:#64748b">pins within ${radiusFmt} walk</span>
         ${rows ? `<span class="pin-toggle" style="cursor:pointer;margin-left:2px;color:#94a3b8;font-size:11px">&#9654;</span>` : ''}
       </div>
       <div class="pin-breakdown" style="display:none">${rows}</div>`
@@ -1199,7 +1214,7 @@ export default function App() {
         pinToggle.innerHTML = open ? '&#9660;' : '&#9654;'
       })
     }
-  }, [clickedStop, stopResults, rawData, timeBudget, mapReady, mapMode, disabledLines])
+  }, [clickedStop, stopResults, rawData, timeBudget, mapReady, mapMode, disabledLines, pinFilters, pinPassesFilters])
 
   const makePinEl = (color, strokeColor, className) => {
     const el = document.createElement('div')
