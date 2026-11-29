@@ -626,8 +626,8 @@ export default function App() {
     // Grid uses ALL filtered pins regardless of pinsVisible toggle
     const gridPins = savedPins.filter(p => pinPassesFilters(p, pinFilters))
     // Apply translation offset (fraction of cell)
-    const offLng = heatmapTX * dLng
-    const offLat = heatmapTY * dLat
+    const offLng = heatmapTX * dLng * 0.5
+    const offLat = heatmapTY * dLat * 0.5
     // First pass: count per cell
     const cellCounts = new Map()
     for (const pin of gridPins) {
@@ -2098,14 +2098,14 @@ export default function App() {
                 <input type="range" min={0} max={100} step={1} value={Math.round(heatmapTX * 100)}
                   style={{'--pct':`${heatmapTX * 100}%`}}
                   onChange={e => setHeatmapTX(Number(e.target.value) / 100)}
-                  className="slider" />
+                  className="slider heatmap-trans-slider" />
               </div>
               <div className="heatmap-trans-col">
                 <span className="heatmap-trans-lbl">Y</span>
                 <input type="range" min={0} max={100} step={1} value={Math.round(heatmapTY * 100)}
                   style={{'--pct':`${heatmapTY * 100}%`}}
                   onChange={e => setHeatmapTY(Number(e.target.value) / 100)}
-                  className="slider" />
+                  className="slider heatmap-trans-slider" />
               </div>
             </div>
             {savedPins.length > 0 && (
