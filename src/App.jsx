@@ -1011,12 +1011,12 @@ export default function App() {
         : `<div style="color:#f87171;margin-top:3px">Outside ${timeBudget} min budget</div>`
       const breakdown = `<div class="time-breakdown" style="display:none;margin-top:4px;padding-left:4px;border-left:2px solid #e2e8f0">
         <div style="display:flex;align-items:center;gap:5px;margin-bottom:2px">
-          <span style="color:#64748b">Transit (${b.line})</span>
-          <span style="font-weight:600">${b.transit_min.toFixed(0)} min</span>
+          <span style="color:#64748b">Walk to station</span>
+          <span style="font-weight:600">${b.walk_min.toFixed(0)} min</span>
         </div>
         <div style="display:flex;align-items:center;gap:5px">
-          <span style="color:#64748b">Walk to destination</span>
-          <span style="font-weight:600">${b.walk_min.toFixed(0)} min</span>
+          <span style="color:#64748b">Transit (${b.line})</span>
+          <span style="font-weight:600">${b.transit_min.toFixed(0)} min</span>
         </div>
         ${statusLine}
       </div>`
