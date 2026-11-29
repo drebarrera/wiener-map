@@ -983,6 +983,30 @@ export default function App() {
     return counts
   }, [heatmapOn, mapMode, rawData, savedPins, transWalkMin, pinFilters, pinPassesFilters, stopPasses])
 
+  // Per-stop pin counts for transmission heatmap (variable radii based on transit reach)
+  const stopPinCountsTransmission = useMemo(() => {
+    if (!heatmapOn || mapMode !== 'TRANSMISSION' || !stopResults || savedPins.length === 0) return null
+    const gridPins = savedPins.filter(p => pinPassesFilters(p, pinFilters))
+    const counts = {}
+    for (const [osmId, result] of Object.entries(stopResults)) {
+      if (!result.best) continue
+      const rawStop = rawData?.stopData?.[osmId]
+      if (!rawStop || !stopPasses(rawStop)) continue
+      const remaining = timeBudget - result.best.total
+      if (remaining <= 0) continue
+      const radiusKm = (remaining / 60) * WALK_SPEED_KMH
+      if (radiusKm < 0.05) continue
+      let circle
+      try { circle = turf.circle(result.coords, radiusKm, { steps: 24, units: 'kilometers' }) } catch { continue }
+      let count = 0
+      for (const pin of gridPins) {
+        if (turf.booleanPointInPolygon(turf.point(pin.coords), circle)) count++
+      }
+      counts[osmId] = count
+    }
+    return counts
+  }, [heatmapOn, mapMode, stopResults, rawData, savedPins, timeBudget, pinFilters, pinPassesFilters, stopPasses])
+
   // Draw or clear the clicked-stop walk circle (Transportation mode)
   useEffect(() => {
     if (!mapReady) return
@@ -1945,6 +1969,39 @@ export default function App() {
   const heatmapStats = useMemo(() => {
     if (!heatmapOn || savedPins.length === 0) return { maxCount: 0, byColor: {}, label: 'max pins / cell' }
 
+    // ── TRANSMISSION mode: variable walk-radius counts from stopPinCountsTransmission ──
+    if (mapMode === 'TRANSMISSION' && stopPinCountsTransmission) {
+      let maxCount = 0
+      for (const count of Object.values(stopPinCountsTransmission)) {
+        if (count > maxCount) maxCount = count
+      }
+      if (!rawData?.stopData || !stopResults) return { maxCount, byColor: {}, label: 'max pins / station' }
+      const maxByColor = {}
+      const gridPins2 = savedPins.filter(p => pinPassesFilters(p, pinFilters))
+      for (const [osmId, result] of Object.entries(stopResults)) {
+        if (!result.best) continue
+        const rawStop = rawData.stopData[osmId]
+        if (!rawStop || !stopPasses(rawStop)) continue
+        const remaining = timeBudget - result.best.total
+        if (remaining <= 0) continue
+        const radiusKm = (remaining / 60) * WALK_SPEED_KMH
+        if (radiusKm < 0.05) continue
+        const total = stopPinCountsTransmission[osmId] || 0
+        if (total === 0) continue
+        let circle
+        try { circle = turf.circle(result.coords, radiusKm, { steps: 24, units: 'kilometers' }) } catch { continue }
+        const colorCountsHere = {}
+        for (const pin of gridPins2) {
+          if (!turf.booleanPointInPolygon(turf.point(pin.coords), circle)) continue
+          colorCountsHere[pin.colorId] = (colorCountsHere[pin.colorId] || 0) + 1
+        }
+        for (const [cid, n] of Object.entries(colorCountsHere)) {
+          if (n > (maxByColor[cid] || 0)) maxByColor[cid] = n
+        }
+      }
+      return { maxCount, byColor: maxByColor, label: 'max pins / station' }
+    }
+
     // ── TRANSPORTATION mode: per-stop walk-radius counts ──
     if (mapMode === 'TRANSPORTATION' && stopPinCounts) {
       // Max pins in any single station's walk circle
@@ -2010,7 +2067,7 @@ export default function App() {
     })
     return { maxCount, byColor: maxByColor, label: 'max pins / cell' }
   }, [heatmapOn, mapMode, savedPins, pinFilters, heatmapCellM, heatmapTX, heatmapTY,
-      stopPinCounts, rawData, transWalkMin, pinPassesFilters, stopPasses])
+      stopPinCounts, stopPinCountsTransmission, stopResults, rawData, transWalkMin, timeBudget, pinPassesFilters, stopPasses])
 
   const pinsNearStationsByColor = useMemo(() => {
     const counts = {}
@@ -2025,7 +2082,11 @@ export default function App() {
     if (!mapReady || !rawData?.stopData) return
     const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
 
-    if (!heatmapOn || mapMode !== 'TRANSPORTATION' || !stopPinCounts) {
+    const isTransportHeatmap = heatmapOn && mapMode === 'TRANSPORTATION' && stopPinCounts
+    const isTransmissionHeatmap = heatmapOn && mapMode === 'TRANSMISSION' && stopPinCountsTransmission
+    const activeCounts = isTransportHeatmap ? stopPinCounts : isTransmissionHeatmap ? stopPinCountsTransmission : null
+
+    if (!activeCounts) {
       // Reset to default styling
       try {
         map.current.setPaintProperty('transit-stops-layer', 'circle-color', '#fff')
@@ -2049,37 +2110,75 @@ export default function App() {
           map.current.setPaintProperty('station-circles-border', 'line-color', '#6366f1')
         } catch {}
       }
+      // Reset walking-circles color (TRANSMISSION mode)
+      try {
+        map.current.setPaintProperty('walking-circles-fill', 'fill-color', '#6366f1')
+        map.current.setPaintProperty('walking-circles-fill', 'fill-opacity', 0.06)
+        map.current.setPaintProperty('walking-circles-border', 'line-color', '#6366f1')
+        map.current.setPaintProperty('walking-circles-border', 'line-opacity', 0.3)
+      } catch {}
       return
     }
 
     // Find max count for normalization
-    const maxPins = Math.max(1, ...Object.values(stopPinCounts))
+    const maxPins = Math.max(1, ...Object.values(activeCounts))
 
-    // Build colored station-circles features
-    const circleFeatures = []
-    for (const [osmId, stop] of Object.entries(rawData.stopData)) {
-      if (!stopPasses(stop)) continue
-      const count = stopPinCounts[osmId] || 0
-      const norm = count / maxPins
-      const color = heatmapColor(norm)
+    // Build colored walk-circle features for station-circles layer (TRANSPORTATION fixed radius)
+    if (isTransportHeatmap) {
+      const circleFeatures = []
+      for (const [osmId, stop] of Object.entries(rawData.stopData)) {
+        if (!stopPasses(stop)) continue
+        const count = activeCounts[osmId] || 0
+        const norm = count / maxPins
+        const color = heatmapColor(norm)
+        try {
+          const circle = turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' })
+          circle.properties = { pinCount: count, heatColor: color }
+          circleFeatures.push(circle)
+        } catch {}
+      }
+      map.current?.getSource('station-circles')?.setData({ type:'FeatureCollection', features: circleFeatures })
       try {
-        const circle = turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' })
-        circle.properties = { pinCount: count, heatColor: color }
-        circleFeatures.push(circle)
+        map.current.setPaintProperty('station-circles-fill', 'fill-color', ['get','heatColor'])
+        map.current.setPaintProperty('station-circles-fill', 'fill-opacity', heatmapOpacity)
+        map.current.setPaintProperty('station-circles-border', 'line-color', ['get','heatColor'])
+        map.current.setPaintProperty('station-circles-border', 'line-opacity', Math.min(1, heatmapOpacity * 2.5))
       } catch {}
     }
-    map.current?.getSource('station-circles')?.setData({ type:'FeatureCollection', features: circleFeatures })
-    try {
-      map.current.setPaintProperty('station-circles-fill', 'fill-color', ['get','heatColor'])
-      map.current.setPaintProperty('station-circles-fill', 'fill-opacity', heatmapOpacity)
-      map.current.setPaintProperty('station-circles-border', 'line-color', ['get','heatColor'])
-      map.current.setPaintProperty('station-circles-border', 'line-opacity', Math.min(1, heatmapOpacity * 2.5))
-    } catch {}
+
+    // In TRANSMISSION mode, color the walking-circles layer (variable radii)
+    if (isTransmissionHeatmap && stopResults) {
+      const circleFeatures = []
+      for (const [osmId, result] of Object.entries(stopResults)) {
+        if (!result.best) continue
+        const rawStop = rawData?.stopData?.[osmId]
+        if (!rawStop || !stopPasses(rawStop)) continue
+        const remaining = timeBudget - result.best.total
+        if (remaining <= 0) continue
+        const rKm = (remaining / 60) * WALK_SPEED_KMH
+        if (rKm < 0.05) continue
+        const count = activeCounts[osmId] || 0
+        const norm = count / maxPins
+        const color = heatmapColor(norm)
+        try {
+          const circle = turf.circle(result.coords, rKm, { steps: 32, units: 'kilometers' })
+          circle.properties = { pinCount: count, heatColor: color }
+          circleFeatures.push(circle)
+        } catch {}
+      }
+      map.current?.getSource('walking-circles')?.setData({ type:'FeatureCollection', features: circleFeatures })
+      try {
+        map.current.setPaintProperty('walking-circles-fill', 'fill-color', ['get','heatColor'])
+        map.current.setPaintProperty('walking-circles-fill', 'fill-opacity', heatmapOpacity)
+        map.current.setPaintProperty('walking-circles-border', 'line-color', ['get','heatColor'])
+        map.current.setPaintProperty('walking-circles-border', 'line-opacity', Math.min(1, heatmapOpacity * 2.5))
+      } catch {}
+    }
 
     // Color stop nodes via transit-stops-layer using a match expression on @id
     const stopColorMatch = ['match', ['get', '@id']]
     let hasAny = false
-    for (const [osmId, count] of Object.entries(stopPinCounts)) {
+    for (const [osmId, count] of Object.entries(activeCounts)) {
       if (count === 0) continue
       const norm = count / maxPins
       stopColorMatch.push(osmId, heatmapColor(norm))
@@ -2099,7 +2198,8 @@ export default function App() {
           ['interpolate',['linear'],['zoom'],10,3,14,7.5])
       } catch {}
     }
-  }, [heatmapOn, mapMode, stopPinCounts, rawData, transWalkMin, heatmapOpacity, mapReady, heatmapColor, stopPasses])
+  }, [heatmapOn, mapMode, stopPinCounts, stopPinCountsTransmission, stopResults,
+      rawData, transWalkMin, timeBudget, heatmapOpacity, mapReady, heatmapColor, stopPasses])
 
   const pct = ((timeBudget - 5) / 55 * 100).toFixed(1)
 
