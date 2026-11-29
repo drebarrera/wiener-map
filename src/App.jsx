@@ -515,6 +515,8 @@ export default function App() {
   const [heatmapCellM, setHeatmapCellM] = useState(500)
   const [heatmapOpen, setHeatmapOpen] = useState(true)
   const [showHeatmapBreakdown, setShowHeatmapBreakdown] = useState(false)
+  const [heatmapTX, setHeatmapTX] = useState(0) // 0-1 fraction of cell width
+  const [heatmapTY, setHeatmapTY] = useState(0) // 0-1 fraction of cell height
   const [mapMode, setMapMode] = useState('MAP') // MAP | TRANSPORTATION | TRANSMISSION
   const [transmissionOpen, setTransmissionOpen] = useState(true)
   const [savedPinsOpen, setSavedPinsOpen] = useState(true)
@@ -621,38 +623,55 @@ export default function App() {
     // Approximate degrees per cellKm at Vienna's latitude
     const dLat = cellKm / 111.32
     const dLng = cellKm / (111.32 * Math.cos(48.22 * Math.PI / 180))
-    const visiblePins = pinsVisible
-      ? savedPins.filter(p => pinPassesFilters(p, pinFilters))
-      : []
-    const features = []
-    for (let lat = LAT_MIN; lat < LAT_MAX; lat += dLat) {
-      for (let lng = LNG_MIN; lng < LNG_MAX; lng += dLng) {
-        const minLng = lng, maxLng = lng + dLng, minLat = lat, maxLat = lat + dLat
-        let count = 0
-        for (const pin of visiblePins) {
-          const [pLng, pLat] = pin.coords
-          if (pLng >= minLng && pLng < maxLng && pLat >= minLat && pLat < maxLat) count++
-        }
-        if (count === 0) continue
-        // Count per color for breakdown
-        const byColor = {}
-        for (const pin of visiblePins) {
-          const [pLng, pLat] = pin.coords
-          if (pLng >= minLng && pLng < maxLng && pLat >= minLat && pLat < maxLat) {
-            byColor[pin.colorId] = (byColor[pin.colorId] || 0) + 1
-          }
-        }
-        features.push({
-          type:'Feature',
-          geometry:{ type:'Polygon', coordinates:[[
-            [minLng, minLat],[maxLng, minLat],[maxLng, maxLat],[minLng, maxLat],[minLng, minLat]
-          ]]},
-          properties:{ count, byColor: JSON.stringify(byColor) }
-        })
-      }
+    // Grid uses ALL filtered pins regardless of pinsVisible toggle
+    const gridPins = savedPins.filter(p => pinPassesFilters(p, pinFilters))
+    // Apply translation offset (fraction of cell)
+    const offLng = heatmapTX * dLng
+    const offLat = heatmapTY * dLat
+    // First pass: count per cell
+    const cellCounts = new Map()
+    for (const pin of gridPins) {
+      const [pLng, pLat] = pin.coords
+      const col = Math.floor((pLng - LNG_MIN - offLng) / dLng)
+      const row = Math.floor((pLat - LAT_MIN - offLat) / dLat)
+      const key = `${col},${row}`
+      cellCounts.set(key, (cellCounts.get(key) || 0) + 1)
     }
+    if (cellCounts.size === 0) {
+      map.current.getSource('heatmap-grid').setData({ type:'FeatureCollection', features:[] })
+      return
+    }
+    // Find max for normalised color ramp
+    let maxCount = 0
+    cellCounts.forEach(v => { if (v > maxCount) maxCount = v })
+    // Build features
+    const features = []
+    cellCounts.forEach((count, key) => {
+      const [col, row] = key.split(',').map(Number)
+      const minLng = LNG_MIN + offLng + col * dLng
+      const maxLng2 = minLng + dLng
+      const minLat = LAT_MIN + offLat + row * dLat
+      const maxLat2 = minLat + dLat
+      // Per-color breakdown
+      const byColor = {}
+      for (const pin of gridPins) {
+        const [pLng, pLat] = pin.coords
+        const c2 = Math.floor((pLng - LNG_MIN - offLng) / dLng)
+        const r2 = Math.floor((pLat - LAT_MIN - offLat) / dLat)
+        if (c2 === col && r2 === row) {
+          byColor[pin.colorId] = (byColor[pin.colorId] || 0) + 1
+        }
+      }
+      features.push({
+        type:'Feature',
+        geometry:{ type:'Polygon', coordinates:[[
+          [minLng, minLat],[maxLng2, minLat],[maxLng2, maxLat2],[minLng, maxLat2],[minLng, minLat]
+        ]]},
+        properties:{ count, maxCount, byColor: JSON.stringify(byColor) }
+      })
+    })
     map.current.getSource('heatmap-grid').setData({ type:'FeatureCollection', features })
-  }, [heatmapOn, savedPins, pinFilters, pinsVisible, heatmapCellM, mapReady, pinPassesFilters])
+  }, [heatmapOn, savedPins, pinFilters, heatmapCellM, heatmapTX, heatmapTY, mapReady, pinPassesFilters])
 
   useEffect(() => { setLightbox({ mode: 'welcome' }) }, [])
 
@@ -733,8 +752,9 @@ export default function App() {
       map.current.addSource('heatmap-grid', { type:'geojson', data:{ type:'FeatureCollection', features:[] } })
       map.current.addLayer({ id:'heatmap-grid-fill', type:'fill', source:'heatmap-grid',
         paint:{
-          'fill-color': ['interpolate',['linear'],['get','count'],
-            0,'#fef08a', 1,'#fbbf24', 2,'#f97316', 3,'#ef4444', 5,'#b91c1c'],
+          'fill-color': ['interpolate',['linear'],
+            ['/', ['get','count'], ['max', ['get','maxCount'], 1]],
+            0,'#ffffff', 0.25,'#fef08a', 0.5,'#f97316', 0.75,'#ef4444', 1,'#b91c1c'],
           'fill-opacity': 0.20,
         }
       })
@@ -1857,13 +1877,11 @@ export default function App() {
     const cellKm = heatmapCellM / 1000
     const dLat = cellKm / 111.32
     const dLng = cellKm / (111.32 * Math.cos(48.22 * Math.PI / 180))
-    const visiblePins = pinsVisible
-      ? savedPins.filter(p => pinPassesFilters(p, pinFilters))
-      : []
+    const gridPins2 = savedPins.filter(p => pinPassesFilters(p, pinFilters))
     let maxCount = 0
     const totalByColor = {}
     const cells = new Map()
-    for (const pin of visiblePins) {
+    for (const pin of gridPins2) {
       const [pLng, pLat] = pin.coords
       if (pLng < LNG_MIN || pLng >= LNG_MAX || pLat < LAT_MIN || pLat >= LAT_MAX) continue
       const col = Math.floor((pLng - LNG_MIN) / dLng)
@@ -1874,7 +1892,7 @@ export default function App() {
     }
     cells.forEach(v => { if (v > maxCount) maxCount = v })
     return { maxCount, byColor: totalByColor }
-  }, [heatmapOn, savedPins, pinFilters, pinsVisible, heatmapCellM, pinPassesFilters])
+  }, [heatmapOn, savedPins, pinFilters, heatmapCellM, pinPassesFilters])
 
   const pinsNearStationsByColor = useMemo(() => {
     const counts = {}
@@ -2065,15 +2083,30 @@ export default function App() {
               <span className="collapsible-title">Heatmap Settings</span>
             </div>
             {heatmapOpen && <>
-            <div className="sp-label">
-              <span style={{fontSize:'14px'}}>&#9633;</span> Cell size
-            </div>
+            <div className="sp-label">Cell size</div>
             <div className="slider-row">
               <input type="range" min={250} max={2500} step={50} value={heatmapCellM}
                 style={{'--pct':`${((heatmapCellM - 250) / (2500 - 250)) * 100}%`}}
                 onChange={e => setHeatmapCellM(Number(e.target.value))}
                 className="slider" />
               <span className="slider-val">{formatMetricDist(heatmapCellM)}</span>
+            </div>
+            <div className="sp-label" style={{marginTop:'6px'}}>Translation</div>
+            <div className="heatmap-trans-row">
+              <div className="heatmap-trans-col">
+                <span className="heatmap-trans-lbl">X</span>
+                <input type="range" min={0} max={100} step={1} value={Math.round(heatmapTX * 100)}
+                  style={{'--pct':`${heatmapTX * 100}%`}}
+                  onChange={e => setHeatmapTX(Number(e.target.value) / 100)}
+                  className="slider" />
+              </div>
+              <div className="heatmap-trans-col">
+                <span className="heatmap-trans-lbl">Y</span>
+                <input type="range" min={0} max={100} step={1} value={Math.round(heatmapTY * 100)}
+                  style={{'--pct':`${heatmapTY * 100}%`}}
+                  onChange={e => setHeatmapTY(Number(e.target.value) / 100)}
+                  className="slider" />
+              </div>
             </div>
             {savedPins.length > 0 && (
               <div className="stats-row pins-in-range-row">

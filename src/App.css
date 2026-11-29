@@ -786,19 +786,30 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; }
 /* ── Heatmap toggle button ── */
 .heatmap-toggle-row { display: flex; justify-content: flex-start; margin-top: 6px; }
 .heatmap-toggle-btn {
-  font-size: 10px; font-family: inherit; cursor: pointer;
-  padding: 2px 10px; border-radius: 3px; border: 1px solid;
-  transition: color 0.15s, background 0.15s, border-color 0.15s, opacity 0.15s;
-  font-weight: 600; letter-spacing: 0.04em; line-height: 1.6;
+  padding: 3px 10px; height: 28px;
+  font-size: 12px; font-family: inherit; cursor: pointer;
+  border-radius: 5px; border: 1px solid;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  white-space: nowrap;
 }
-.heatmap-toggle-btn.heatmap-on {
-  color: #fff; background: #7c3aed; border-color: #6d28d9;
-}
-.heatmap-toggle-btn.heatmap-on:hover { background: #6d28d9; border-color: #5b21b6; }
+/* Off state: match .nav-btn */
 .heatmap-toggle-btn.heatmap-off {
-  color: #94a3b8; background: none; border-color: #e2e8f0; opacity: 0.65;
+  background: rgba(0,0,0,0.06);
+  border-color: rgba(0,0,0,0.20);
+  color: #334155;
 }
-.heatmap-toggle-btn.heatmap-off:hover { opacity: 1; color: #475569; border-color: #cbd5e1; }
+.heatmap-toggle-btn.heatmap-off:hover {
+  background: rgba(99,102,241,0.10); color: #6366f1; border-color: rgba(99,102,241,0.4);
+}
+/* On state: hold .nav-btn:hover appearance */
+.heatmap-toggle-btn.heatmap-on {
+  background: rgba(99,102,241,0.10);
+  color: #6366f1;
+  border-color: rgba(99,102,241,0.4);
+}
+.heatmap-toggle-btn.heatmap-on:hover {
+  background: rgba(99,102,241,0.18); color: #6366f1; border-color: rgba(99,102,241,0.6);
+}
 
 .pin-filter-clear-all { font-size: 10px; color: #475569; background: none; border: none; cursor: pointer; padding: 0; text-decoration: underline; }
 .pin-filter-clear-all:hover { color: #334155; }
@@ -868,4 +879,23 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; }
   align-items: center;
   gap: 4px;
   flex-wrap: wrap;
+}
+
+.heatmap-trans-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 2px;
+}
+.heatmap-trans-col {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.heatmap-trans-lbl {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 600;
+  min-width: 12px;
 }
