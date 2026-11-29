@@ -730,6 +730,7 @@ export default function App() {
       container: mapContainer.current,
       style: 'mapbox://styles/mapbox/light-v11',
       center: DEFAULT_DEST.coords, zoom: 12,
+      preserveDrawingBuffer: true,
     })
     map.current.on('error', e => console.error('Mapbox:', e.error))
     map.current.on('load', async () => {
@@ -1434,6 +1435,16 @@ export default function App() {
 
   const handleLinkPin = useCallback((id, link) => {
     setSavedPins(prev => prev.map(p => p.id === id ? { ...p, link } : p))
+  }, [])
+
+  const handleScreenshot = useCallback(() => {
+    if (!map.current) return
+    try {
+      const dataUrl = map.current.getCanvas().toDataURL('image/png')
+      setLightbox({ mode: 'screenshot', dataUrl })
+    } catch (e) {
+      console.error('Screenshot failed:', e)
+    }
   }, [])
 
   const handleExport = useCallback(() => {
@@ -2236,6 +2247,10 @@ export default function App() {
           </button>
           <button className="nav-btn" onClick={() => setLightbox({ mode:'import', text:'' })}>Import</button>
           <button className="nav-btn" onClick={handleExport}>Export</button>
+          <button className="nav-btn screenshot-btn" onClick={handleScreenshot} title="Screenshot">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="14px" width="14px" fill="currentColor" style={{display:'block'}}><path d="M12,17.5q1.88,0 3.19-1.31T16.5,13T15.19,9.81T12,8.5T8.81,9.81T7.5,13t1.31,3.19T12,17.5Zm0-2q-1.05,0-1.77-0.72T9.5,13t0.73-1.78T12,10.5t1.78,0.72T14.5,13t-0.72,1.78T12,15.5ZM4,21q-0.82,0-1.41-0.59T2,19V7Q2,6.18 2.59,5.59T4,5H7.15L9,3h6l1.85,2H20q0.83,0 1.41,0.59Q22,6.18 22,7V19q0,0.82-0.59,1.41T20,21H4Zm0-2H20V7H15.95L14.13,5H9.88L8.05,7H4V19Zm8-6Z"/></svg>
+            Screenshot
+          </button>
           <button className="nav-btn help-btn" onClick={() => setLightbox({ mode: 'help' })}>
             Help <span className="help-btn-icon">?</span>
           </button>
@@ -2927,6 +2942,28 @@ export default function App() {
           onClose={() => setLightbox(null)}
           onStart={handleWelcomeStart}
         />
+      )}
+
+      {lightbox?.mode === 'screenshot' && (
+        <div className="lightbox-overlay" onClick={e => { if (e.target === e.currentTarget) setLightbox(null) }}>
+          <div className="lightbox screenshot-lightbox">
+            <div className="lightbox-header">
+              <span>Screenshot</span>
+              <button className="lightbox-close" onClick={() => setLightbox(null)}>&#10005;</button>
+            </div>
+            <div className="screenshot-preview">
+              <img src={lightbox.dataUrl} alt="Map screenshot" style={{width:'100%',borderRadius:'6px',display:'block'}} />
+            </div>
+            <div className="lightbox-actions">
+              <a
+                className="lightbox-btn primary"
+                href={lightbox.dataUrl}
+                download="wiener-map.png"
+              >Save image</a>
+              <button className="lightbox-btn" onClick={() => setLightbox(null)}>Close</button>
+            </div>
+          </div>
+        </div>
       )}
 
       {(lightbox?.mode === 'export' || lightbox?.mode === 'import') && (
