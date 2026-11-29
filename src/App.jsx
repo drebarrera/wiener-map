@@ -516,6 +516,8 @@ export default function App() {
   const [heatmapOpen, setHeatmapOpen] = useState(true)
   const [showHeatmapBreakdown, setShowHeatmapBreakdown] = useState(false)
   const [showPinsNearBreakdown, setShowPinsNearBreakdown] = useState(false)
+  const [exportMetaKeys, setExportMetaKeys] = useState([])
+  const [exportMetaCalloutOpen, setExportMetaCalloutOpen] = useState(false)
   const [heatmapTX, setHeatmapTX] = useState(0) // 0-1 fraction of cell width
   const [heatmapTY, setHeatmapTY] = useState(0) // 0-1 fraction of cell height
   const [heatmapOpacity, setHeatmapOpacity] = useState(0.30)
@@ -1451,12 +1453,20 @@ export default function App() {
     const pinsToExport = pinFilters.length
       ? savedPins.filter(p => pinPassesFilters(p, pinFilters))
       : savedPins
+    const filterMeta = exportMetaKeys.filter(k => k !== '')
     const data = {
-      savedPins: pinsToExport.map(({ id, coords, label, name, colorId, link, metadata, osmType, osmId }) => ({ id, coords, label, name, colorId, link: link || '', ...(metadata ? { metadata, osmType, osmId } : {}) })),
+      savedPins: pinsToExport.map(({ id, coords, label, name, colorId, link, metadata, osmType, osmId }) => {
+        let meta = metadata
+        if (meta && filterMeta.length > 0) {
+          meta = Object.fromEntries(filterMeta.filter(k => k in meta).map(k => [k, meta[k]]))
+          if (Object.keys(meta).length === 0) meta = undefined
+        }
+        return { id, coords, label, name, colorId, link: link || '', ...(meta ? { metadata: meta, osmType, osmId } : {}) }
+      }),
       sentiment,
     }
     setLightbox({ mode: 'export', text: JSON.stringify(data, null, 2) })
-  }, [savedPins, sentiment, pinFilters, pinPassesFilters])
+  }, [savedPins, sentiment, pinFilters, pinPassesFilters, exportMetaKeys])
 
   /**
    * Build marker+pin objects from a raw JSON pin array and attach them to map.current.
