@@ -843,18 +843,81 @@ export default function App() {
 
   useEffect(() => {
     if (!clickedStop || !mapReady) return
-    // In Transportation mode: draw walk circle, show React panel (no popup)
+    // In Transportation mode: draw walk circle + show popup with station info
     if (mapMode === 'TRANSPORTATION') {
       if (popupRef.current) { popupRef.current.remove(); popupRef.current = null }
       const rawStop = rawData?.stopData?.[clickedStop.osmId]
+      const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
+      const radiusM = Math.round(radiusKm * 1000)
       if (rawStop?.coords) {
-        const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
         try {
           const circle = turf.circle(rawStop.coords, radiusKm, { steps: 48, units: 'kilometers' })
           map.current?.getSource('clicked-stop-circle')?.setData({ type:'FeatureCollection', features:[circle] })
         } catch {}
       }
-      setTransStopBreakdownOpen(false)
+      const name = rawStop?.name || clickedStop.stopName || 'Station'
+      const routes = rawStop?.routes || []
+      // Compute pins in this stop's radius
+      let pinTotal = 0
+      const pinsByColor = {}
+      if (rawStop?.coords && savedPinsRef.current.length > 0) {
+        try {
+          const circle = turf.circle(rawStop.coords, radiusKm, { steps: 48, units: 'kilometers' })
+          for (const pin of savedPinsRef.current) {
+            if (turf.booleanPointInPolygon(turf.point(pin.coords), circle)) {
+              pinsByColor[pin.colorId] = (pinsByColor[pin.colorId] || 0) + 1
+              pinTotal++
+            }
+          }
+        } catch {}
+      }
+      // Build routes HTML - all lines/directions, same font
+      const routesHtml = routes.map(r => {
+        const bg = LINE_COLORS[r.line] || (rawData?.lineData?.[r.line]?.route_type === 'subway' ? '#555' : LINE_COLORS.tram) || '#888'
+        return `<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+          <span style="background:${bg};color:#fff;border-radius:3px;font-size:10px;padding:1px 5px;font-weight:600;white-space:nowrap">${r.line}</span>
+          <span style="color:#475569">&#8594; ${r.direction}</span>
+        </div>`
+      }).join('')
+      // Build breakdown HTML
+      const breakdownRows = PIN_COLORS.filter(c => pinsByColor[c.id]).map(c =>
+        `<div style="display:flex;align-items:center;gap:5px;margin-top:3px">
+          <span style="color:${c.fill};font-size:10px">&#9679;</span>
+          <span style="font-weight:600">${pinsByColor[c.id]}</span>
+          <span style="color:#64748b">${c.label}</span>
+        </div>`
+      ).join('')
+      const pinSummary = pinTotal > 0
+        ? `<div style="margin-top:8px">
+            <div style="display:flex;align-items:center;gap:4px">
+              <span style="font-size:16px;font-weight:700;color:#1e293b">${pinTotal}</span>
+              <span style="color:#64748b">pins within ${radiusM}m walk</span>
+              ${breakdownRows ? `<span id="trans-pin-toggle" style="cursor:pointer;margin-left:2px;color:#94a3b8;font-size:11px">&#9660;</span>` : ''}
+            </div>
+            <div id="trans-pin-breakdown" style="display:none">${breakdownRows}</div>
+          </div>`
+        : `<div style="margin-top:8px;color:#94a3b8;font-size:11px">No pins within ${radiusM}m walk</div>`
+      const html = `<strong style="font-size:13px">${name}</strong>
+        <div style="margin-top:6px">${routesHtml}</div>
+        ${pinSummary}`
+      popupRef.current = new mapboxgl.Popup({ closeButton:true, maxWidth:'260px' })
+        .setLngLat(clickedStop.lngLat)
+        .setHTML(`<div style="font-family:sans-serif;font-size:12px;line-height:1.6">${html}</div>`)
+        .addTo(map.current)
+      popupRef.current.on('close', () => {
+        setClickedStop(null)
+        map.current?.getSource('clicked-stop-circle')?.setData({ type:'FeatureCollection', features:[] })
+      })
+      // Wire up breakdown toggle
+      const toggle = popupRef.current.getElement()?.querySelector('#trans-pin-toggle')
+      const breakdown = popupRef.current.getElement()?.querySelector('#trans-pin-breakdown')
+      if (toggle && breakdown) {
+        toggle.addEventListener('click', () => {
+          const open = breakdown.style.display === 'none'
+          breakdown.style.display = open ? 'block' : 'none'
+          toggle.innerHTML = open ? '&#9650;' : '&#9660;'
+        })
+      }
       return
     }
     // Transmission mode: existing popup logic
@@ -1769,51 +1832,6 @@ export default function App() {
             </>}
           </div>
         )}
-        {mapMode === 'TRANSPORTATION' && clickedStop && rawData?.stopData?.[clickedStop.osmId] && (() => {
-          const rawStop = rawData.stopData[clickedStop.osmId]
-          const name = rawStop.name || clickedStop.stopName || 'Station'
-          const routes = rawStop.routes || []
-          const { total, byColor, radiusM } = clickedStopPins
-          return (
-            <div className="sp-section stop-info-card">
-              <div className="stop-info-header">
-                <span className="stop-info-name">{name}</span>
-                <button className="stop-info-close" onClick={() => { setClickedStop(null) }} title="Close">&#x2715;</button>
-              </div>
-              <div className="stop-info-routes">
-                {routes.map((r, i) => (
-                  <div key={i} className="stop-info-route">
-                    <span className="lbadge" style={{
-                      background: LINE_COLORS[r.line] || (rawData?.lineData?.[r.line]?.route_type === 'subway' ? '#555' : LINE_COLORS.tram) || '#888',
-                      fontSize: '10px', padding: '1px 5px'
-                    }}>{r.line}</span>
-                    <span className="stop-info-dir">&#8594; {r.direction}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="stop-info-pins-row">
-                <span className="stat-num">{total}</span>
-                <span className="stat-lbl"> pins within {radiusM}m walk</span>
-                {total > 0 && (
-                  <button className="pins-range-toggle" onClick={() => setTransStopBreakdownOpen(v => !v)} title={transStopBreakdownOpen ? 'Collapse' : 'Expand'}>
-                    {transStopBreakdownOpen ? <ChevronCollapse /> : <ChevronExpand />}
-                  </button>
-                )}
-              </div>
-              {transStopBreakdownOpen && total > 0 && (
-                <div className="pins-range-breakdown">
-                  {PIN_COLORS.filter(c => byColor[c.id]).map(c => (
-                    <div key={c.id} className="pins-range-item">
-                      <span className="pins-range-dot" style={{color: c.fill}}>&#9679;</span>
-                      <span className="pins-range-count">{byColor[c.id]}</span>
-                      <span className="pins-range-label">{c.label}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          )
-        })()}
         {mapMode === 'TRANSMISSION' && (
           <div className="sp-section collapsible-section">
             <div className="collapsible-header" onClick={() => setTransmissionOpen(o => !o)} style={{marginBottom: transmissionOpen ? '6px' : 0}}>
