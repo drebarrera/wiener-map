@@ -2289,6 +2289,11 @@ export default function App() {
                 onClick={() => setHeatmapOn(v => !v)}
                 title={heatmapOn ? 'Turn off heatmap' : 'Show pin density heatmap'}
               >Heatmap</button>
+              <button
+                className={`heatmap-toggle-btn${pinsVisible ? ' heatmap-off' : ' heatmap-on'}`}
+                onClick={() => setPinsVisible(v => !v)}
+                title={pinsVisible ? 'Hide all pins on the map' : 'Show all pins on the map'}
+              >{pinsVisible ? 'Hide Pins' : 'Show Pins'}</button>
             </div>
             <div className="sp-label" style={{marginTop:'2px'}}>
               Legend
@@ -2621,10 +2626,15 @@ export default function App() {
                 <span>&#128205; Saved pins</span>
                 <InfoTip text={TOOLTIPS.savedPins} />
                 <button
-                  className={`pin-visibility-btn${pinsVisible ? ' pins-on' : ' pins-off'}`}
-                  onClick={e => { e.stopPropagation(); setPinsVisible(v => !v) }}
-                  title={pinsVisible ? 'Hide all pins on the map' : 'Show all pins on the map'}
-                >{pinsVisible ? 'Hide Pins' : 'Show Pins'}</button>
+                  className="pin-visibility-btn pin-clear-all-btn"
+                  onClick={e => {
+                    e.stopPropagation()
+                    if (savedPins.length === 0) return
+                    savedPins.forEach(p => p.marker?.remove())
+                    setSavedPins([])
+                  }}
+                  title="Delete all saved pins"
+                >Clear All</button>
               </div>
               {savedPinsOpen && <>
               {(() => {
