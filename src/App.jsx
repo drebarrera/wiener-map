@@ -628,13 +628,17 @@ export default function App() {
     // Apply translation offset (fraction of cell)
     const offLng = heatmapTX * dLng
     const offLat = heatmapTY * dLat
-    // First pass: count per cell (bin assignment uses unshifted grid so offset
-    // only moves the drawn rectangles, never reassigns pins to different cells)
+    // Helper: floor-mod that returns non-negative remainder
+    const fmod = (a, b) => ((a % b) + b) % b
+    // First pass: assign each pin to an offset bin.
+    // Shift the coordinate space by -offset before flooring so the grid cells
+    // move with the offset; fmod keeps the index non-negative when offset > 0
+    // causes a negative intermediate value.
     const cellCounts = new Map()
     for (const pin of gridPins) {
       const [pLng, pLat] = pin.coords
-      const col = Math.floor((pLng - LNG_MIN) / dLng)
-      const row = Math.floor((pLat - LAT_MIN) / dLat)
+      const col = Math.floor(fmod(pLng - LNG_MIN - offLng, (LNG_MAX - LNG_MIN)) / dLng)
+      const row = Math.floor(fmod(pLat - LAT_MIN - offLat, (LAT_MAX - LAT_MIN)) / dLat)
       const key = `${col},${row}`
       cellCounts.set(key, (cellCounts.get(key) || 0) + 1)
     }
@@ -645,7 +649,7 @@ export default function App() {
     // Find max for normalised color ramp
     let maxCount = 0
     cellCounts.forEach(v => { if (v > maxCount) maxCount = v })
-    // Build features — polygons drawn at offset position, bins fixed
+    // Build features — polygon origin = offset grid origin + col/row
     const features = []
     cellCounts.forEach((count, key) => {
       const [col, row] = key.split(',').map(Number)
@@ -653,12 +657,12 @@ export default function App() {
       const maxLng2 = minLng + dLng
       const minLat = LAT_MIN + offLat + row * dLat
       const maxLat2 = minLat + dLat
-      // Per-color breakdown (uses same fixed bins)
+      // Per-color breakdown using same offset bins
       const byColor = {}
       for (const pin of gridPins) {
         const [pLng, pLat] = pin.coords
-        const c2 = Math.floor((pLng - LNG_MIN) / dLng)
-        const r2 = Math.floor((pLat - LAT_MIN) / dLat)
+        const c2 = Math.floor(fmod(pLng - LNG_MIN - offLng, (LNG_MAX - LNG_MIN)) / dLng)
+        const r2 = Math.floor(fmod(pLat - LAT_MIN - offLat, (LAT_MAX - LAT_MIN)) / dLat)
         if (c2 === col && r2 === row) {
           byColor[pin.colorId] = (byColor[pin.colorId] || 0) + 1
         }
