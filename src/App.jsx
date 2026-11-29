@@ -1941,29 +1941,65 @@ export default function App() {
 
 
 
-  // Heatmap stats: max count in a single cell, breakdown by color
+  // Heatmap stats: mode-aware max count + per-color breakdown
   const heatmapStats = useMemo(() => {
-    if (!heatmapOn || savedPins.length === 0) return { maxCount: 0, byColor: {} }
+    if (!heatmapOn || savedPins.length === 0) return { maxCount: 0, byColor: {}, label: 'max pins / cell' }
+
+    // ── TRANSPORTATION mode: per-stop walk-radius counts ──
+    if (mapMode === 'TRANSPORTATION' && stopPinCounts) {
+      // Max pins in any single station's walk circle
+      let maxCount = 0
+      for (const count of Object.values(stopPinCounts)) {
+        if (count > maxCount) maxCount = count
+      }
+      // byColor: max pins of that color across all stations' walk circles
+      // We need per-stop per-color counts; recompute them here
+      if (!rawData?.stopData) return { maxCount, byColor: {}, label: 'max pins / station' }
+      const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
+      const maxByColor = {}
+      const gridPins2 = savedPins.filter(p => pinPassesFilters(p, pinFilters))
+      for (const [osmId, stop] of Object.entries(rawData.stopData)) {
+        if (!stopPasses(stop)) continue
+        const total = stopPinCounts[osmId] || 0
+        if (total === 0) continue
+        let circle
+        try { circle = turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' }) } catch { continue }
+        for (const pin of gridPins2) {
+          if (!turf.booleanPointInPolygon(turf.point(pin.coords), circle)) continue
+          if ((maxByColor[pin.colorId] || 0) < total) {
+            // Per-color count for this stop
+            const colorCount = gridPins2.filter(p =>
+              p.colorId === pin.colorId &&
+              turf.booleanPointInPolygon(turf.point(p.coords), circle)
+            ).length
+            if (colorCount > (maxByColor[pin.colorId] || 0)) maxByColor[pin.colorId] = colorCount
+          }
+        }
+      }
+      return { maxCount, byColor: maxByColor, label: 'max pins / station' }
+    }
+
+    // ── MAP mode: per-grid-cell counts, using the same offset as the drawn grid ──
     const LNG_MIN = 16.17, LNG_MAX = 16.60, LAT_MIN = 48.10, LAT_MAX = 48.34
     const cellKm = heatmapCellM / 1000
     const dLat = cellKm / 111.32
     const dLng = cellKm / (111.32 * Math.cos(48.22 * Math.PI / 180))
+    const offLng = heatmapTX * dLng
+    const offLat = heatmapTY * dLat
+    const fmod = (a, b) => ((a % b) + b) % b
     const gridPins2 = savedPins.filter(p => pinPassesFilters(p, pinFilters))
     let maxCount = 0
-    // Track per-cell counts split by color: cellColorCounts[key][colorId] = n
     const cellColorCounts = new Map()
     for (const pin of gridPins2) {
       const [pLng, pLat] = pin.coords
       if (pLng < LNG_MIN || pLng >= LNG_MAX || pLat < LAT_MIN || pLat >= LAT_MAX) continue
-      const col = Math.floor((pLng - LNG_MIN) / dLng)
-      const row = Math.floor((pLat - LAT_MIN) / dLat)
+      const col = Math.floor(fmod(pLng - LNG_MIN - offLng, LNG_MAX - LNG_MIN) / dLng)
+      const row = Math.floor(fmod(pLat - LAT_MIN - offLat, LAT_MAX - LAT_MIN) / dLat)
       const key = `${col},${row}`
       if (!cellColorCounts.has(key)) cellColorCounts.set(key, {})
       const cc = cellColorCounts.get(key)
       cc[pin.colorId] = (cc[pin.colorId] || 0) + 1
     }
-    // maxCount = max total pins in any single cell
-    // byColor = max pins of that color in any single cell
     const maxByColor = {}
     cellColorCounts.forEach(cc => {
       const cellTotal = Object.values(cc).reduce((a, b) => a + b, 0)
@@ -1972,8 +2008,9 @@ export default function App() {
         if (n > (maxByColor[cid] || 0)) maxByColor[cid] = n
       }
     })
-    return { maxCount, byColor: maxByColor }
-  }, [heatmapOn, savedPins, pinFilters, heatmapCellM, pinPassesFilters])
+    return { maxCount, byColor: maxByColor, label: 'max pins / cell' }
+  }, [heatmapOn, mapMode, savedPins, pinFilters, heatmapCellM, heatmapTX, heatmapTY,
+      stopPinCounts, rawData, transWalkMin, pinPassesFilters, stopPasses])
 
   const pinsNearStationsByColor = useMemo(() => {
     const counts = {}
@@ -2284,7 +2321,7 @@ export default function App() {
             {savedPins.length > 0 && (
               <div className="stats-row pins-in-range-row">
                 <span className="stat-num">{heatmapStats.maxCount}</span>
-                <span className="stat-lbl"> max pins / cell</span>
+                <span className="stat-lbl"> {heatmapStats.label}</span>
                 {heatmapStats.maxCount > 0 && (
                   <button className="pins-range-toggle" onClick={() => setShowHeatmapBreakdown(v => !v)} title={showHeatmapBreakdown ? 'Collapse' : 'Expand'}>
                     {showHeatmapBreakdown ? <ChevronCollapse /> : <ChevronExpand />}
