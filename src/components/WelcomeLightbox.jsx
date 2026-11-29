@@ -73,11 +73,7 @@ export default function WelcomeLightbox({ onClose, onStart, helpOnly, initialDes
           <>
             <div className="help-sections">
               <div className="help-section">
-                <p>This map visualizes Vienna's urban infrastructure - layering saved locations, district preferences, and OpenStreetMap data over Wiener Linien's U-Bahn and tram network. Switch into Transmission mode to analyze transit reach from any origin: every reachable stop within your time budget shows a walking-radius circle, and the panel counts how many of your saved pins fall within range.</p>
-                <p style={{marginTop:'6px'}}><strong>Use cases:</strong> Apartment hunting &middot; 15-minute city analysis &middot; Event dispersal &middot; Community planning</p>
-              </div>
-              <div className="help-section">
-                <div className="help-section-title">&#127758; Map Mode</div>
+                <div className="help-section-title">&#128506; Map Mode</div>
                 <p>The base layer for exploring Vienna. Switch the mode selector to MAP to hide transit overlays and focus on locations and districts.</p>
                 <ul style={{margin:'4px 0 0 14px', fontSize:'12px', lineHeight:'1.7'}}>
                   <li><strong>Add pins</strong> - search an address in the top bar and click Save. Pins appear in the left panel where you can rename them, add a link, and color-code by preference. Click a pin name to fly to it; expand the chevron to edit or delete.</li>
@@ -86,8 +82,42 @@ export default function WelcomeLightbox({ onClose, onStart, helpOnly, initialDes
                 </ul>
               </div>
               <div className="help-section">
-                <div className="help-section-title">&#128506; Districts</div>
-                <p>Mark districts as preferred (+) or to avoid (-) from the Districts panel. The map shades them green or red. District preferences export with your session and can be used to scope Overpass queries.</p>
+                <div className="help-section-title">&#128650; Transportation Mode</div>
+                <p>Everything in Map Mode, but with the Wiener Linien U-Bahn and tram network overlaid. Stops appear as markers; clicking one opens a popup with the lines serving that stop and the saved pins within walking range.</p>
+                <ul style={{margin:'4px 0 0 14px', fontSize:'12px', lineHeight:'1.7'}}>
+                  <li><strong>Walk radius</strong> - use the slider in the left panel to set how far you're willing to walk from a stop. The popup pin count updates live.</li>
+                  <li><strong>Station popup</strong> - click any stop to see which lines serve it and how many of your saved pins fall within the walk radius.</li>
+                </ul>
+              </div>
+              <div className="help-section">
+                <div className="help-section-title">&#128308; Transmission Mode</div>
+                <p>Everything in Transportation Mode, but with transit distance from your origin at a fixed time budget. The network "transmits" outward from your chosen station and shows you exactly how far you can get by taking transit and then walking from the exit stop.</p>
+                <ul style={{margin:'4px 0 0 14px', fontSize:'12px', lineHeight:'1.7'}}>
+                  <li><strong>Set your origin and time budget</strong> - search an address in the top bar; the nearest stop becomes your departure point. Use the slider to control the total transit + walk time.</li>
+                  <li><strong>Reachable circles</strong> - stops within your budget show a walking-radius circle showing how far you can get by transit then walking from the exit stop.</li>
+                </ul>
+              </div>
+              <div className="help-section">
+                <div className="help-section-title">Districts</div>
+                <p>Mark districts as preferred (+) or to avoid (-) from the Districts panel. The map shades them green or red. Each district row tracks the number of saved pins located within it. District preferences export with your session and can be used to scope Overpass queries.</p>
+              </div>
+              <div className="help-section">
+                <div className="help-section-title">Heatmap</div>
+                <p>Toggle the Heatmap button to overlay a density layer derived from your saved pins. Behavior adapts to the active mode:</p>
+                <ul style={{margin:'4px 0 0 14px', fontSize:'12px', lineHeight:'1.7'}}>
+                  <li><strong>Map Mode</strong> - shows raw pin density across the city; hotter areas have more saved pins.</li>
+                  <li><strong>Transportation Mode</strong> - density is weighted by the pins reachable from each stop within your walk radius, surfacing clusters near well-connected stations.</li>
+                  <li><strong>Transmission Mode</strong> - only pins inside a reachable walking circle contribute, so the heatmap reflects what's actually transit-accessible within your time budget.</li>
+                </ul>
+              </div>
+              <div className="help-section">
+                <div className="help-section-title">Legend and Saved Pins</div>
+                <p>The Legend toggles (Positive / Negative / Neutral) filter which district colorings are visible. The Saved Pins panel has a <strong>Filter By</strong> control that filters pins by color category or metadata key-value pairs. These two controls work together and affect more than just the display:</p>
+                <ul style={{margin:'4px 0 0 14px', fontSize:'12px', lineHeight:'1.7'}}>
+                  <li><strong>Pin counts</strong> - district pin tallies, stop popup counts, and the Transmission reachable-pin count all reflect only the pins passing the active Filter By rules.</li>
+                  <li><strong>Heatmap</strong> - the density layer is recalculated from the filtered pin set, so toggling a filter reshapes the heatmap in real time.</li>
+                  <li><strong>Export</strong> - when Filter By rules are active, only the matching pins are included in the exported JSON. The metadata key selector in the Export modal lets you further narrow which fields are written out.</li>
+                </ul>
               </div>
             </div>
             <div className="lightbox-actions">
