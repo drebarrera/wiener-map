@@ -501,7 +501,8 @@ export default function App() {
   const [overpassColorPickId, setOverpassColorPickId] = useState(null)
   const [saveAllColor, setSaveAllColor] = useState(PIN_COLORS[0].id)
   const [transportOpen, setTransportOpen] = useState(true)  // Transportation Settings collapsible
-  const [tramExpanded, setTramExpanded] = useState(false)  // Tram lines callout in legend
+  const [tramExpanded, setTramExpanded] = useState(false)
+  const [transStopBreakdownOpen, setTransStopBreakdownOpen] = useState(false)  // Tram lines callout in legend
   const [legendFilter, setLegendFilter] = useState({ pos: true, neg: true, neu: true })
   const [disabledLines, setDisabledLines] = useState(new Set())  // line refs that are toggled OFF
   const [transWalkMin, setTransWalkMin] = useState(5)   // Transportation mode walk-radius minutes
@@ -673,6 +674,12 @@ export default function App() {
       map.current.addLayer({ id:'station-circles-border', type:'line', source:'station-circles',
         layout:{ visibility:'none' },
         paint:{ 'line-color':'#6366f1', 'line-width':1, 'line-opacity':0.3 } })
+      // Single-stop click circle for Transportation mode
+      map.current.addSource('clicked-stop-circle', { type:'geojson', data:{ type:'FeatureCollection', features:[] } })
+      map.current.addLayer({ id:'clicked-stop-circle-fill', type:'fill', source:'clicked-stop-circle',
+        paint:{ 'fill-color':'#6366f1', 'fill-opacity':0.12 } })
+      map.current.addLayer({ id:'clicked-stop-circle-border', type:'line', source:'clicked-stop-circle',
+        paint:{ 'line-color':'#6366f1', 'line-width':1.5, 'line-opacity':0.6 } })
       if (districts) {
         const sp = districts.features[0]?.properties || {}
         const numKey = ['ref','BEZNR','BEZ','district'].find(k => sp[k] !== undefined && /^\d+$/.test(String(sp[k])))
@@ -826,8 +833,31 @@ export default function App() {
     try { map.current?.setPaintProperty('transit-lines-layer', 'line-opacity', lineOpacityExpr) } catch {}
   }, [mapReady, disabledLines])
 
+  // Clear clicked-stop circle when stop is deselected or mode changes
+  useEffect(() => {
+    if (!mapReady) return
+    if (!clickedStop || mapMode !== 'TRANSPORTATION') {
+      map.current?.getSource('clicked-stop-circle')?.setData({ type:'FeatureCollection', features:[] })
+    }
+  }, [clickedStop, mapMode, mapReady])
+
   useEffect(() => {
     if (!clickedStop || !mapReady) return
+    // In Transportation mode: draw walk circle, show React panel (no popup)
+    if (mapMode === 'TRANSPORTATION') {
+      if (popupRef.current) { popupRef.current.remove(); popupRef.current = null }
+      const rawStop = rawData?.stopData?.[clickedStop.osmId]
+      if (rawStop?.coords) {
+        const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
+        try {
+          const circle = turf.circle(rawStop.coords, radiusKm, { steps: 48, units: 'kilometers' })
+          map.current?.getSource('clicked-stop-circle')?.setData({ type:'FeatureCollection', features:[circle] })
+        } catch {}
+      }
+      setTransStopBreakdownOpen(false)
+      return
+    }
+    // Transmission mode: existing popup logic
     if (popupRef.current) { popupRef.current.remove(); popupRef.current = null }
     const { osmId, stopName, lngLat } = clickedStop
     const result = stopResults?.[osmId]
@@ -921,7 +951,7 @@ export default function App() {
         }
       })
     }
-  }, [clickedStop, stopResults, rawData, timeBudget, mapReady])
+  }, [clickedStop, stopResults, rawData, timeBudget, mapReady, mapMode, transWalkMin])
 
   const makePinEl = (color, strokeColor, className) => {
     const el = document.createElement('div')
@@ -1491,6 +1521,27 @@ export default function App() {
     return savedPins.filter(p => covered.has(p.id))
   }, [rawData, savedPins, transWalkMin, pinFilters, pinPassesFilters, stopPasses])
 
+  // Pins within the specific clicked stop's walk radius (Transportation mode)
+  const clickedStopPins = useMemo(() => {
+    if (mapMode !== 'TRANSPORTATION' || !clickedStop || !rawData?.stopData) return { total: 0, byColor: {}, radiusM: 0 }
+    const rawStop = rawData.stopData[clickedStop.osmId]
+    if (!rawStop?.coords) return { total: 0, byColor: {}, radiusM: 0 }
+    const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
+    const radiusM = Math.round(radiusKm * 1000)
+    let circle
+    try { circle = turf.circle(rawStop.coords, radiusKm, { steps: 48, units: 'kilometers' }) } catch { return { total: 0, byColor: {}, radiusM } }
+    const byColor = {}
+    let total = 0
+    for (const pin of savedPins) {
+      if (!pinPassesFilters(pin, pinFilters)) continue
+      if (turf.booleanPointInPolygon(turf.point(pin.coords), circle)) {
+        byColor[pin.colorId] = (byColor[pin.colorId] || 0) + 1
+        total++
+      }
+    }
+    return { total, byColor, radiusM }
+  }, [mapMode, clickedStop, rawData, transWalkMin, savedPins, pinFilters, pinPassesFilters])
+
   const pinsNearStationsByColor = useMemo(() => {
     const counts = {}
     for (const pin of pinsNearStations) {
@@ -1718,6 +1769,51 @@ export default function App() {
             </>}
           </div>
         )}
+        {mapMode === 'TRANSPORTATION' && clickedStop && rawData?.stopData?.[clickedStop.osmId] && (() => {
+          const rawStop = rawData.stopData[clickedStop.osmId]
+          const name = rawStop.name || clickedStop.stopName || 'Station'
+          const routes = rawStop.routes || []
+          const { total, byColor, radiusM } = clickedStopPins
+          return (
+            <div className="sp-section stop-info-card">
+              <div className="stop-info-header">
+                <span className="stop-info-name">{name}</span>
+                <button className="stop-info-close" onClick={() => { setClickedStop(null) }} title="Close">&#x2715;</button>
+              </div>
+              <div className="stop-info-routes">
+                {routes.map((r, i) => (
+                  <div key={i} className="stop-info-route">
+                    <span className="lbadge" style={{
+                      background: LINE_COLORS[r.line] || (rawData?.lineData?.[r.line]?.route_type === 'subway' ? '#555' : LINE_COLORS.tram) || '#888',
+                      fontSize: '10px', padding: '1px 5px'
+                    }}>{r.line}</span>
+                    <span className="stop-info-dir">&#8594; {r.direction}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="stop-info-pins-row">
+                <span className="stat-num">{total}</span>
+                <span className="stat-lbl"> pins within {radiusM}m walk</span>
+                {total > 0 && (
+                  <button className="pins-range-toggle" onClick={() => setTransStopBreakdownOpen(v => !v)} title={transStopBreakdownOpen ? 'Collapse' : 'Expand'}>
+                    {transStopBreakdownOpen ? <ChevronCollapse /> : <ChevronExpand />}
+                  </button>
+                )}
+              </div>
+              {transStopBreakdownOpen && total > 0 && (
+                <div className="pins-range-breakdown">
+                  {PIN_COLORS.filter(c => byColor[c.id]).map(c => (
+                    <div key={c.id} className="pins-range-item">
+                      <span className="pins-range-dot" style={{color: c.fill}}>&#9679;</span>
+                      <span className="pins-range-count">{byColor[c.id]}</span>
+                      <span className="pins-range-label">{c.label}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )
+        })()}
         {mapMode === 'TRANSMISSION' && (
           <div className="sp-section collapsible-section">
             <div className="collapsible-header" onClick={() => setTransmissionOpen(o => !o)} style={{marginBottom: transmissionOpen ? '6px' : 0}}>
