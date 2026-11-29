@@ -3,6 +3,7 @@ import mapboxgl from 'mapbox-gl'
 import * as turf from '@turf/turf'
 import 'mapbox-gl/dist/mapbox-gl.css'
 import './App.css'
+import html2canvas from 'html2canvas'
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 const DEFAULT_DEST = { coords: [16.387847, 48.173449], label: 'CEU, Quellenstraße 51, 1100 Wien' }
@@ -1437,13 +1438,20 @@ export default function App() {
     setSavedPins(prev => prev.map(p => p.id === id ? { ...p, link } : p))
   }, [])
 
-  const handleScreenshot = useCallback(() => {
-    if (!map.current) return
+  const handleScreenshot = useCallback(async () => {
+    if (!mapContainer.current) return
+    setLightbox({ mode: 'screenshot', dataUrl: null })
     try {
-      const dataUrl = map.current.getCanvas().toDataURL('image/png')
-      setLightbox({ mode: 'screenshot', dataUrl })
+      const canvas = await html2canvas(mapContainer.current, {
+        useCORS: true,
+        allowTaint: true,
+        logging: false,
+        scale: window.devicePixelRatio || 1,
+      })
+      setLightbox({ mode: 'screenshot', dataUrl: canvas.toDataURL('image/png') })
     } catch (e) {
       console.error('Screenshot failed:', e)
+      setLightbox(null)
     }
   }, [])
 
@@ -2951,17 +2959,19 @@ export default function App() {
               <span>Screenshot</span>
               <button className="lightbox-close" onClick={() => setLightbox(null)}>&#10005;</button>
             </div>
-            <div className="screenshot-preview">
-              <img src={lightbox.dataUrl} alt="Map screenshot" style={{width:'100%',borderRadius:'6px',display:'block'}} />
-            </div>
-            <div className="lightbox-actions">
-              <a
-                className="lightbox-btn primary"
-                href={lightbox.dataUrl}
-                download="wiener-map.png"
-              >Save image</a>
-              <button className="lightbox-btn" onClick={() => setLightbox(null)}>Close</button>
-            </div>
+            {lightbox.dataUrl ? (
+              <>
+                <div className="screenshot-preview">
+                  <img src={lightbox.dataUrl} alt="Map capture" style={{width:'100%',borderRadius:'6px',display:'block'}} />
+                </div>
+                <div className="lightbox-actions">
+                  <a className="lightbox-btn primary" href={lightbox.dataUrl} download="wiener-map.png">Save image</a>
+                  <button className="lightbox-btn" onClick={() => setLightbox(null)}>Close</button>
+                </div>
+              </>
+            ) : (
+              <div className="screenshot-loading">Capturing&hellip;</div>
+            )}
           </div>
         </div>
       )}
