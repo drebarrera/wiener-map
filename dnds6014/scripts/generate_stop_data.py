@@ -102,7 +102,7 @@ for ref, feats in sorted(line_feats.items()):
         # while not affecting regular tram routes (ratio typically < 1.8 for
         # stops on the forward leg).
         #
-        # NOTE: Do NOT use circular path detection (start≈end) — all tram
+        # NOTE: Do NOT use circular path detection (start≈end) - all tram
         # lines have loop termini with near-zero start-to-end distance, so
         # that approach incorrectly cuts valid second-half stops.
 

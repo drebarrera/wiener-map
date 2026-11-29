@@ -1,0 +1,766 @@
+{
+  "savedPins": [
+    {
+      "id": 1795962834688.142,
+      "coords": [
+        16.3681365,
+        48.2033914
+      ],
+      "label": "Österreichisches Volksliedwerk",
+      "name": "Österreichisches Volksliedwerk",
+      "colorId": "pink",
+      "link": "https://volksliedwerk.at/",
+      "metadata": {
+        "amenity": "arts_centre",
+        "name": "Österreichisches Volksliedwerk",
+        "website": "https://volksliedwerk.at/",
+        "country": "AUT",
+        "region": "Local",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 567053586
+    },
+    {
+      "id": 1795962834689.8335,
+      "coords": [
+        16.3826299,
+        48.1630023
+      ],
+      "label": "Kayseri Erciyes",
+      "name": "Kayseri Erciyes",
+      "colorId": "red",
+      "link": "",
+      "metadata": {
+        "club": "ethnic",
+        "name": "Kayseri Erciyes",
+        "country": "TUR",
+        "region": "Western Asia",
+        "international": false,
+        "basis": "tag and name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 1314636918
+    },
+    {
+      "id": 1795962834692.806,
+      "coords": [
+        16.3693274,
+        48.2131923
+      ],
+      "label": "Polnisches Institut Wien",
+      "name": "Polnisches Institut Wien",
+      "colorId": "green",
+      "link": "https://instytutpolski.pl/wien/",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:housenumber": "7",
+        "addr:postcode": "1010",
+        "addr:street": "Am Gestade",
+        "amenity": "arts_centre",
+        "email": "sekretariat.wien@instytutpolski.pl",
+        "fax": "+43 1 5324591",
+        "name": "Polnisches Institut Wien",
+        "name:pl": "Instytut Polski w Wiedniu",
+        "opening_hours": "Mo-Th 09:00-16:00; Fr 09:00-15:00",
+        "phone": "+43 1 5338961",
+        "website": "https://instytutpolski.pl/wien/",
+        "wheelchair": "yes",
+        "wikidata": "Q81104245",
+        "country": "POL",
+        "region": "Eastern Europe",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 2187527903
+    },
+    {
+      "id": 1795962834695.9666,
+      "coords": [
+        16.3321978,
+        48.187179
+      ],
+      "label": "Kultur und Sportverein Tomislavgrad Wien",
+      "name": "Kultur und Sportverein Tomislavgrad Wien",
+      "colorId": "green",
+      "link": "",
+      "metadata": {
+        "check_date": "2024-10-06",
+        "club": "ethnic",
+        "name": "Kultur und Sportverein Tomislavgrad Wien",
+        "country": "BIH",
+        "region": "Southern Europe",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 3759222639
+    },
+    {
+      "id": 1795962834696.3748,
+      "coords": [
+        16.3393353,
+        48.1860444
+      ],
+      "label": "T.C. ATIB Türkisch Islamischer Verein",
+      "name": "T.C. ATIB Türkisch Islamischer Verein",
+      "colorId": "red",
+      "link": "",
+      "metadata": {
+        "check_date": "2026-04-29",
+        "club": "ethnic",
+        "name": "T.C. ATIB Türkisch Islamischer Verein",
+        "country": "TUR",
+        "region": "Western Asia",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 3792919400
+    },
+    {
+      "id": 1795962834702.2231,
+      "coords": [
+        16.3259263,
+        48.1853632
+      ],
+      "label": "Islamische Förderation in Wien IFW",
+      "name": "Islamische Förderation in Wien IFW",
+      "colorId": "red",
+      "link": "https://www.ifwien.at",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "addr:housenumber": "36",
+        "addr:postcode": "1150",
+        "addr:street": "Rauchfangkehrergasse",
+        "email": "office@ifwien.at",
+        "name": "Islamische Förderation in Wien IFW",
+        "office": "association",
+        "website": "https://www.ifwien.at",
+        "country": "TUR",
+        "region": "Western Asia",
+        "international": false,
+        "basis": "web search",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 7233511891
+    },
+    {
+      "id": 1795962834703.21,
+      "coords": [
+        16.3874843,
+        48.2017298
+      ],
+      "label": "Österreichich Somalischer Kultur- und Sportverein",
+      "name": "Österreichich Somalischer Kultur- und Sportverein",
+      "colorId": "blue",
+      "link": "",
+      "metadata": {
+        "check_date:opening_hours": "2023-09-18",
+        "name": "Österreichich Somalischer Kultur- und Sportverein",
+        "office": "association",
+        "opening_hours:signed": "no",
+        "country": "SOM",
+        "region": "Sub-Saharan Africa",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 7947199790
+    },
+    {
+      "id": 1795962834704.3745,
+      "coords": [
+        16.3221212,
+        48.1965744
+      ],
+      "label": "Österreichisch-Somalischer Kultur- und Sportverein",
+      "name": "Österreichisch-Somalischer Kultur- und Sportverein",
+      "colorId": "blue",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:housenumber": "74",
+        "addr:postcode": "1150",
+        "addr:street": "Märzstraße",
+        "check_date": "2025-08-10",
+        "club": "ethnic",
+        "name": "Österreichisch-Somalischer Kultur- und Sportverein",
+        "country": "SOM",
+        "region": "Sub-Saharan Africa",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 8399946632
+    },
+    {
+      "id": 1795962834705.991,
+      "coords": [
+        16.4122393,
+        48.21895
+      ],
+      "label": "Das marrokanische Haus",
+      "name": "Das marrokanische Haus",
+      "colorId": "red",
+      "link": "",
+      "metadata": {
+        "club": "yes",
+        "name": "Das marrokanische Haus",
+        "country": "MAR",
+        "region": "Northern Africa",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 9107158161
+    },
+    {
+      "id": 1795962834706.3481,
+      "coords": [
+        16.364204,
+        48.2143783
+      ],
+      "label": "Japanisches Informations- und Kulturzentrum",
+      "name": "Japanisches Informations- und Kulturzentrum",
+      "colorId": "yellow",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:housenumber": "8",
+        "addr:postcode": "1010",
+        "addr:street": "Schottenring",
+        "amenity": "arts_centre",
+        "check_date": "2022-09-10",
+        "name": "Japanisches Informations- und Kulturzentrum",
+        "country": "JPN",
+        "region": "Eastern Asia",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 10013199532
+    },
+    {
+      "id": 1795962834710.6196,
+      "coords": [
+        16.3969327,
+        48.1946589
+      ],
+      "label": "Youkraine",
+      "name": "Youkraine",
+      "colorId": "green",
+      "link": "https://youkraine.at/",
+      "metadata": {
+        "addr:housenumber": "138",
+        "addr:street": "Landstraßer Hauptstraße",
+        "check_date": "2023-04-17",
+        "name": "Youkraine",
+        "office": "charity",
+        "website": "https://youkraine.at/",
+        "country": "UKR",
+        "region": "Eastern Europe",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 10819836561
+    },
+    {
+      "id": 1795962834711.9434,
+      "coords": [
+        16.3802732,
+        48.1724854
+      ],
+      "label": "Iliria",
+      "name": "Iliria",
+      "colorId": "green",
+      "link": "",
+      "metadata": {
+        "check_date": "2023-06-27",
+        "full_name:de": "Iliria verein zur förderung von sport und kultur",
+        "name": "Iliria",
+        "office": "association",
+        "country": "",
+        "region": "Southern Europe",
+        "international": false,
+        "basis": "web search",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 11012060802
+    },
+    {
+      "id": 1795962834714.7297,
+      "coords": [
+        16.3505081,
+        48.1891351
+      ],
+      "label": "Bab Tooma Vienna",
+      "name": "Bab Tooma Vienna",
+      "colorId": "red",
+      "link": "",
+      "metadata": {
+        "addr:housenumber": "86",
+        "addr:street": "Schönbrunner Straße",
+        "check_date": "2024-02-21",
+        "club": "yes",
+        "name": "Bab Tooma Vienna",
+        "origin": "syrian",
+        "phone": "+43 699 15455367",
+        "wheelchair": "yes",
+        "country": "SYR",
+        "region": "Western Asia",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 11650296422
+    },
+    {
+      "id": 1795962834714.4304,
+      "coords": [
+        16.3469654,
+        48.1845197
+      ],
+      "label": "Nizam-i Alem Camii",
+      "name": "Nizam-i Alem Camii",
+      "colorId": "red",
+      "link": "",
+      "metadata": {
+        "addr:housenumber": "48",
+        "addr:street": "Arbeitergasse",
+        "check_date": "2026-10-10",
+        "club": "religion",
+        "description": "Verein zur Unterstützung der Türken in Österreich",
+        "name": "Nizam-i Alem Camii",
+        "start_date": "1998",
+        "wheelchair": "limited",
+        "country": "TUR",
+        "region": "Western Asia",
+        "international": false,
+        "basis": "description",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 11682582603
+    },
+    {
+      "id": 1795962834714.1606,
+      "coords": [
+        16.3358484,
+        48.2077526
+      ],
+      "label": "Österreichisch-Türkischer Kulturverein",
+      "name": "Österreichisch-Türkischer Kulturverein",
+      "colorId": "red",
+      "link": "",
+      "metadata": {
+        "addr:housenumber": "10",
+        "addr:street": "Hasnerstraße",
+        "check_date": "2024-03-12",
+        "club": "culture",
+        "name": "Österreichisch-Türkischer Kulturverein",
+        "country": "TUR",
+        "region": "Western Asia",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 11725394932
+    },
+    {
+      "id": 1795962834714.2078,
+      "coords": [
+        16.3011508,
+        48.2140361
+      ],
+      "label": "Arbeitsgemeinschaft Volkstanz Wien",
+      "name": "Arbeitsgemeinschaft Volkstanz Wien",
+      "colorId": "pink",
+      "link": "https://www.volkstanzwien.at",
+      "metadata": {
+        "addr:housenumber": "1",
+        "addr:street": "Gallitzinstraße",
+        "check_date": "2024-04-03",
+        "club": "music",
+        "name": "Arbeitsgemeinschaft Volkstanz Wien",
+        "website": "https://www.volkstanzwien.at",
+        "country": "AUT",
+        "region": "Local",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 11784504404
+    },
+    {
+      "id": 1795962834715.57,
+      "coords": [
+        16.3010738,
+        48.2140485
+      ],
+      "label": "Bundesarbeitsgemeinschaft Österreichischer Volkstanz",
+      "name": "Bundesarbeitsgemeinschaft Österreichischer Volkstanz",
+      "colorId": "pink",
+      "link": "https://volkstanz.at",
+      "metadata": {
+        "addr:housenumber": "1",
+        "addr:street": "Gallitzinstraße",
+        "check_date": "2024-04-03",
+        "club": "music",
+        "name": "Bundesarbeitsgemeinschaft Österreichischer Volkstanz",
+        "website": "https://volkstanz.at",
+        "country": "AUT",
+        "region": "Local",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 11784504405
+    },
+    {
+      "id": 1795962834715.0376,
+      "coords": [
+        16.3509056,
+        48.2086299
+      ],
+      "label": "Österreich-Portugiesische Gesellschaft",
+      "name": "Österreich-Portugiesische Gesellschaft",
+      "colorId": "green",
+      "link": "",
+      "metadata": {
+        "addr:housenumber": "34",
+        "addr:street": "Piaristengasse",
+        "check_date": "2024-05-20",
+        "club": "culture",
+        "name": "Österreich-Portugiesische Gesellschaft",
+        "name:pt": "Sociedade Austro-Portuguesa",
+        "country": "PRT",
+        "region": "Southern Europe",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 11919997054
+    },
+    {
+      "id": 1795962834718.8994,
+      "coords": [
+        16.364876,
+        48.1981372
+      ],
+      "label": "Bulgarische orthodoxe Kirche Wien",
+      "name": "Bulgarische orthodoxe Kirche Wien",
+      "colorId": "green",
+      "link": "https://www.bok.at",
+      "metadata": {
+        "name": "Bulgarische orthodoxe Kirche Wien",
+        "office": "association",
+        "opening_hours": "Mo-Fr 09:00-18:00; Sa 09:00-14:00",
+        "website": "https://www.bok.at",
+        "country": "BGR",
+        "region": "Eastern Europe",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 12491950863
+    },
+    {
+      "id": 1795962834718.5867,
+      "coords": [
+        16.3597497,
+        48.1437151
+      ],
+      "label": "Kösk Eventhalle",
+      "name": "Kösk Eventhalle",
+      "colorId": "red",
+      "link": "https://www.instagram.com/kosk_royal/",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:housenumber": "7",
+        "addr:postcode": "1230",
+        "addr:street": "Deutschstraße",
+        "amenity": "events_venue",
+        "name": "Kösk Eventhalle",
+        "operator": "Royal&Kosk",
+        "website": "https://www.instagram.com/kosk_royal/",
+        "country": "TUR",
+        "region": "Western Asia",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 12505531733
+    },
+    {
+      "id": 1795962834718.712,
+      "coords": [
+        16.3577717,
+        48.1434641
+      ],
+      "label": "Royal Eventhalle (Düğün Salonu)",
+      "name": "Royal Eventhalle (Düğün Salonu)",
+      "colorId": "red",
+      "link": "https://www.instagram.com/kosk_royal/",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:housenumber": "7",
+        "addr:postcode": "1230",
+        "addr:street": "Deutschstraße",
+        "amenity": "events_venue",
+        "name": "Royal Eventhalle (Düğün Salonu)",
+        "operator": "Royal&Kosk",
+        "website": "https://www.instagram.com/kosk_royal/",
+        "country": "TUR",
+        "region": "Western Asia",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 12505531734
+    },
+    {
+      "id": 1795962834719.3706,
+      "coords": [
+        16.3627035,
+        48.244838
+      ],
+      "label": "Al-Taqwa",
+      "name": "Al-Taqwa",
+      "colorId": "red",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "addr:housenumber": "3",
+        "addr:postcode": "1190",
+        "addr:street": "Korntheuergasse",
+        "check_date": "2025-03-23",
+        "club": "culture",
+        "description": "Großer afghanischer Kulturverein Wien 2014",
+        "name": "Al-Taqwa",
+        "wheelchair": "no",
+        "country": "AFG",
+        "region": "Southern Asia",
+        "international": false,
+        "basis": "description and web search",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 12694678696
+    },
+    {
+      "id": 1795962834721.823,
+      "coords": [
+        16.3287551,
+        48.2071494
+      ],
+      "label": "Ihsan Verein",
+      "name": "Ihsan Verein",
+      "colorId": "red",
+      "link": "",
+      "metadata": {
+        "addr:housenumber": "37",
+        "addr:street": "Koppstraße",
+        "check_date": "2025-06-14",
+        "club": "religion",
+        "description": "Wiener Integrationsverein für Religion, Kultur und Bildung",
+        "name": "Ihsan Verein",
+        "wheelchair": "no",
+        "country": "TUR",
+        "region": "Western Asia",
+        "international": false,
+        "basis": "web search",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 12914286981
+    },
+    {
+      "id": 1795962834721.5305,
+      "coords": [
+        16.3520246,
+        48.1843439
+      ],
+      "label": "El-Mahrousa",
+      "name": "El-Mahrousa",
+      "colorId": "red",
+      "link": "",
+      "metadata": {
+        "addr:housenumber": "64",
+        "addr:street": "Siebenbrunnengasse",
+        "check_date": "2025-08-19",
+        "club": "yes",
+        "name": "El-Mahrousa",
+        "country": "EGY",
+        "region": "Northern Africa",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 13082437994
+    },
+    {
+      "id": 1795962834723.2964,
+      "coords": [
+        16.3590342,
+        48.2293374
+      ],
+      "label": "Ankunftszentrum Unkraine - ÖRK",
+      "name": "Ankunftszentrum Unkraine - ÖRK",
+      "colorId": "green",
+      "link": "",
+      "metadata": {
+        "amenity": "social_facility",
+        "name": "Ankunftszentrum Unkraine - ÖRK",
+        "country": "UKR",
+        "region": "Eastern Europe",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 13294322828
+    },
+    {
+      "id": 1795962834729.2546,
+      "coords": [
+        16.3400447,
+        48.1982005
+      ],
+      "label": "Mezekere",
+      "name": "Mezekere",
+      "colorId": "pink",
+      "link": "https://www.mezekere.com/",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:housenumber": "21/5",
+        "addr:postcode": "1070",
+        "addr:street": "Apollogasse",
+        "amenity": "arts_centre",
+        "country": "",
+        "name": "Mezekere",
+        "official_name": "MEZEKƎRƎ",
+        "operator": "oca:",
+        "website": "https://www.mezekere.com/",
+        "region": "",
+        "international": true,
+        "basis": "website",
+        "series": "community_centers"
+      },
+      "osmType": "node",
+      "osmId": 14341937753
+    },
+    {
+      "id": 1795962834731.2886,
+      "coords": [
+        16.3364643,
+        48.2136208
+      ],
+      "label": "Brunnenpassage",
+      "name": "Brunnenpassage",
+      "colorId": "pink",
+      "link": "https://www.brunnenpassage.at/",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "addr:housenumber": "71",
+        "addr:postcode": "1160",
+        "addr:street": "Brunnengasse",
+        "amenity": "arts_centre",
+        "building": "yes",
+        "building:levels": "1",
+        "check_date": "2026-10-30",
+        "name": "Brunnenpassage",
+        "roof:levels": "0",
+        "website": "https://www.brunnenpassage.at/",
+        "country": "",
+        "region": "",
+        "international": true,
+        "basis": "background knowledge",
+        "series": "community_centers"
+      },
+      "osmType": "way",
+      "osmId": 28538646
+    },
+    {
+      "id": 1795962834733.098,
+      "coords": [
+        16.2578702,
+        48.1922609
+      ],
+      "label": "Museum of Finest Cuban Arts",
+      "name": "Museum of Finest Cuban Arts",
+      "colorId": "purple",
+      "link": "http://www.cubanarts.org/",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "addr:housenumber": "40A-C",
+        "addr:postcode": "1130",
+        "addr:street": "Himmelhofgasse",
+        "amenity": "arts_centre",
+        "building": "yes",
+        "name": "Museum of Finest Cuban Arts",
+        "website": "http://www.cubanarts.org/",
+        "country": "CUB",
+        "region": "Latin America and the Caribbean",
+        "international": false,
+        "basis": "name",
+        "series": "community_centers"
+      },
+      "osmType": "way",
+      "osmId": 161292171
+    }
+  ],
+  "sentiment": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 0,
+    "16": 0,
+    "17": 0,
+    "18": 0,
+    "19": 0,
+    "20": 0,
+    "21": 0,
+    "22": 0,
+    "23": 0
+  }
+}
