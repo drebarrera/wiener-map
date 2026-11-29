@@ -681,6 +681,12 @@ export default function App() {
         paint:{ 'fill-color':'#6366f1', 'fill-opacity':0.12 } })
       map.current.addLayer({ id:'clicked-stop-circle-border', type:'line', source:'clicked-stop-circle',
         paint:{ 'line-color':'#6366f1', 'line-width':3, 'line-opacity':0.85 } })
+      // Bold walking-circle for the selected Transmission-mode stop
+      map.current.addSource('selected-walking-circle', { type:'geojson', data:{ type:'FeatureCollection', features:[] } })
+      map.current.addLayer({ id:'selected-walking-circle-fill', type:'fill', source:'selected-walking-circle',
+        paint:{ 'fill-color':'#6366f1', 'fill-opacity':0.18 } })
+      map.current.addLayer({ id:'selected-walking-circle-border', type:'line', source:'selected-walking-circle',
+        paint:{ 'line-color':'#6366f1', 'line-width':3, 'line-opacity':0.9 } })
       if (districts) {
         const sp = districts.features[0]?.properties || {}
         const numKey = ['ref','BEZNR','BEZ','district'].find(k => sp[k] !== undefined && /^\d+$/.test(String(sp[k])))
@@ -867,6 +873,36 @@ export default function App() {
     } catch {}
   }, [clickedStop, mapMode, mapReady, rawData, transWalkMin, disabledLines])
 
+  // Draw bold walk circle for clicked stop in Transmission mode
+  useEffect(() => {
+    if (!mapReady) return
+    if (!clickedStop || mapMode !== 'TRANSMISSION') {
+      map.current?.getSource('selected-walking-circle')?.setData({ type:'FeatureCollection', features:[] })
+      return
+    }
+    const result = stopResults?.[clickedStop.osmId]
+    if (!result) {
+      map.current?.getSource('selected-walking-circle')?.setData({ type:'FeatureCollection', features:[] })
+      return
+    }
+    // Best active option (respects disabledLines)
+    const activeBest = !disabledLines.size
+      ? result.best
+      : (result.allOptions || []).filter(o => !disabledLines.has(o.line)).sort((a,b) => a.total - b.total)[0]
+    if (!activeBest || activeBest.total >= timeBudget) {
+      map.current?.getSource('selected-walking-circle')?.setData({ type:'FeatureCollection', features:[] })
+      return
+    }
+    const coords = result.coords || rawData?.stopData?.[clickedStop.osmId]?.coords
+    if (!coords) return
+    const radiusKm = ((timeBudget - activeBest.total) / 60) * WALK_SPEED_KMH
+    if (radiusKm < 0.05) return
+    try {
+      const circle = turf.circle(coords, radiusKm, { steps: 48, units: 'kilometers' })
+      map.current?.getSource('selected-walking-circle')?.setData({ type:'FeatureCollection', features:[circle] })
+    } catch {}
+  }, [clickedStop, mapMode, mapReady, stopResults, rawData, timeBudget, disabledLines])
+
   useEffect(() => {
     if (!clickedStop || !mapReady) return
     // In Transportation mode: draw walk circle + show popup with station info
@@ -975,7 +1011,11 @@ export default function App() {
                oppResult?.allOptions?.some(o => o.line === wd.line)
       }) || null
     }
-    const validLines = new Set((result?.allOptions || []).map(o => o.line))
+    // Active options: valid routes whose line is not toggled off
+    const activeOptions = (result?.allOptions || []).filter(o => !disabledLines.has(o.line))
+    const activeBest = activeOptions.sort((a,b) => a.total - b.total)[0] || null
+    // validLines: lines that are both reachable AND not disabled (for badge coloring)
+    const validLines = new Set(activeOptions.map(o => o.line))
     const name = result?.name || rawStop?.name || stopName
 
     // Helper: pin count within a stop's walking-radius circles
@@ -1056,8 +1096,7 @@ export default function App() {
       </div>${breakdown}`
     }
 
-    if (result?.best) {
-      const b = result.best
+    if (result?.allOptions?.length || result?.wrongDirRoutes?.length) {
       const routes = rawStop?.routes || []
       // Show wrong-dir warnings for lines not served usefully here
       let wrongHtml = ''
@@ -1070,12 +1109,34 @@ export default function App() {
         const oppDir = oppRouteForLine?.direction || stopResults[oppId]?.best?.direction || oppRoutes[0]?.direction || ''
         wrongHtml += `<div class="opp-link" data-id="${oppId}" data-name="${name}" style="color:#fb923c;font-size:11px;margin-top:3px;cursor:pointer">Line ${wd.line}: board opposite platform &#8594; ${oppDir}</div>`
       }
-      const radiusKm = b.total < timeBudget ? ((timeBudget - b.total) / 60) * WALK_SPEED_KMH : 0
-      html = `<strong style="font-size:13px">${name}</strong>
-        <div style="margin-top:6px">${lineBadges(routes, validLines)}</div>
-        ${wrongHtml}
-        ${timeDropdown(b)}
-        <div style="margin-top:8px">${pinCountHtml(rawStop?.coords, radiusKm)}</div>`
+
+      if (activeBest && activeBest.total < timeBudget) {
+        // Normal case: active best option within budget
+        const radiusKm = ((timeBudget - activeBest.total) / 60) * WALK_SPEED_KMH
+        html = `<strong style="font-size:13px">${name}</strong>
+          <div style="margin-top:6px">${lineBadges(routes, validLines)}</div>
+          ${wrongHtml}
+          ${timeDropdown(activeBest)}
+          <div style="margin-top:8px">${pinCountHtml(rawStop?.coords, radiusKm)}</div>`
+      } else if (activeBest) {
+        // Active lines exist but over budget
+        html = `<strong style="font-size:13px">${name}</strong>
+          <div style="margin-top:6px">${lineBadges(routes, validLines)}</div>
+          ${wrongHtml}
+          ${timeDropdown(activeBest)}
+          <div style="margin-top:8px;color:#94a3b8;font-size:11px">Outside ${timeBudget} min budget</div>`
+      } else if (disabledLines.size && result.allOptions?.length) {
+        // All valid lines are toggled off
+        const disabledUsed = [...new Set(result.allOptions.map(o => o.line))].filter(l => disabledLines.has(l))
+        const lineList = disabledUsed.map(l => `<span style="background:${LINE_COLORS[l] || '#888'};color:#fff;border-radius:3px;font-size:10px;padding:1px 5px;font-weight:600">${l}</span>`).join(' ')
+        html = `<strong style="font-size:13px">${name}</strong>
+          <div style="margin-top:6px">${lineBadges(routes, validLines)}</div>
+          <div style="margin-top:6px;color:#94a3b8;font-size:11px">Lines toggled off: ${lineList}</div>`
+      } else {
+        // No valid options at all (wrong direction only)
+        html = `<strong style="font-size:13px">${name}</strong>
+          ${wrongHtml || '<div style="color:#94a3b8;font-size:11px;margin-top:4px">No lines serve this stop within ' + MAX_ALIGHT_WALK_MIN + ' min walk of destination</div>'}`
+      }
     } else if (result?.wrongDirRoutes?.length) {
       const wd = result.wrongDirRoutes[0]
       const oppId = findOppId(wd, name)
