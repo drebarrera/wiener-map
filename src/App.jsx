@@ -680,7 +680,7 @@ export default function App() {
       map.current.addLayer({ id:'clicked-stop-circle-fill', type:'fill', source:'clicked-stop-circle',
         paint:{ 'fill-color':'#6366f1', 'fill-opacity':0.12 } })
       map.current.addLayer({ id:'clicked-stop-circle-border', type:'line', source:'clicked-stop-circle',
-        paint:{ 'line-color':'#6366f1', 'line-width':1.5, 'line-opacity':0.6 } })
+        paint:{ 'line-color':'#6366f1', 'line-width':3, 'line-opacity':0.85 } })
       if (districts) {
         const sp = districts.features[0]?.properties || {}
         const numKey = ['ref','BEZNR','BEZ','district'].find(k => sp[k] !== undefined && /^\d+$/.test(String(sp[k])))
@@ -774,8 +774,19 @@ export default function App() {
     for (const [osmId, result] of Object.entries(stopResults)) {
       if (!result.best) continue
       const rawStop = rawData?.stopData?.[osmId]
-      if (!rawStop || !stopPasses(rawStop)) continue
-      const remaining = timeBudget - result.best.total
+      if (!rawStop) continue
+      // Skip if legend/district filter removes this stop
+      if (!stopPassesLegendFilter(rawStop.coords)) continue
+      // Keep circle only if at least one valid option uses a non-disabled line
+      const hasActiveOption = !disabledLines.size ||
+        (result.allOptions || []).some(o => !disabledLines.has(o.line))
+      if (!hasActiveOption) continue
+      // Use best option from active lines to determine radius
+      const activeBest = !disabledLines.size
+        ? result.best
+        : (result.allOptions || []).filter(o => !disabledLines.has(o.line)).sort((a,b) => a.total - b.total)[0]
+      if (!activeBest) continue
+      const remaining = timeBudget - activeBest.total
       if (remaining <= 0) continue
       const radiusKm = (remaining / 60) * WALK_SPEED_KMH
       if (radiusKm < 0.05) continue
@@ -785,7 +796,7 @@ export default function App() {
       } catch {}
     }
     map.current?.getSource('walking-circles')?.setData({ type:'FeatureCollection', features:circles })
-  }, [mapReady, stopResults, rawData, timeBudget, stopPasses])
+  }, [mapReady, stopResults, rawData, timeBudget, stopPassesLegendFilter, disabledLines])
 
   // Update station-circles source whenever walk budget, rawData, or legendFilter changes
   useEffect(() => {
@@ -843,12 +854,18 @@ export default function App() {
     }
     const rawStop = rawData?.stopData?.[clickedStop.osmId]
     if (!rawStop?.coords) return
+    // Hide circle if all lines at this stop are toggled off
+    const hasActiveLine = !disabledLines.size || rawStop.routes?.some(r => !disabledLines.has(r.line))
+    if (!hasActiveLine) {
+      map.current?.getSource('clicked-stop-circle')?.setData({ type:'FeatureCollection', features:[] })
+      return
+    }
     const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
     try {
       const circle = turf.circle(rawStop.coords, radiusKm, { steps: 48, units: 'kilometers' })
       map.current?.getSource('clicked-stop-circle')?.setData({ type:'FeatureCollection', features:[circle] })
     } catch {}
-  }, [clickedStop, mapMode, mapReady, rawData, transWalkMin])
+  }, [clickedStop, mapMode, mapReady, rawData, transWalkMin, disabledLines])
 
   useEffect(() => {
     if (!clickedStop || !mapReady) return
@@ -879,12 +896,18 @@ export default function App() {
           }
         } catch {}
       }
-      // Build routes HTML - all lines/directions, same font
+      // Build routes HTML - dim lines toggled off in legend
       const routesHtml = routes.map(r => {
         const bg = LINE_COLORS[r.line] || (rawData?.lineData?.[r.line]?.route_type === 'subway' ? '#555' : LINE_COLORS.tram) || '#888'
-        return `<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+        const active = !disabledLines.has(r.line)
+        return active
+          ? `<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
           <span style="background:${bg};color:#fff;border-radius:3px;font-size:10px;padding:1px 5px;font-weight:600;white-space:nowrap">${r.line}</span>
           <span style="color:#475569">&#8594; ${r.direction}</span>
+        </div>`
+          : `<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;opacity:0.35">
+          <span style="background:${bg};color:#fff;border-radius:3px;font-size:10px;padding:1px 5px;font-weight:400;white-space:nowrap">${r.line}</span>
+          <span style="color:#94a3b8">&#8594; ${r.direction}</span>
         </div>`
       }).join('')
       // Build breakdown HTML
@@ -992,10 +1015,10 @@ export default function App() {
       <div class="pin-breakdown" style="display:none">${rows}</div>`
     }
 
-    // Line badges row: bold/full color for lines that can reach destination, dimmed for others
+    // Line badges row: bold/full color for lines that can reach destination AND are not toggled off
     const lineBadges = (routes, activeLines) => routes.map(r => {
       const bg = LINE_COLORS[r.line] || (rawData?.lineData?.[r.line]?.route_type === 'subway' ? '#555' : LINE_COLORS.tram) || '#888'
-      const active = !activeLines || activeLines.has(r.line)
+      const active = (!activeLines || activeLines.has(r.line)) && !disabledLines.has(r.line)
       return active
         ? `<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
         <span style="background:${bg};color:#fff;border-radius:3px;font-size:10px;padding:1px 5px;font-weight:600;white-space:nowrap">${r.line}</span>
@@ -1115,7 +1138,7 @@ export default function App() {
         pinToggle.innerHTML = open ? '&#9660;' : '&#9654;'
       })
     }
-  }, [clickedStop, stopResults, rawData, timeBudget, mapReady, mapMode])
+  }, [clickedStop, stopResults, rawData, timeBudget, mapReady, mapMode, disabledLines])
 
   const makePinEl = (color, strokeColor, className) => {
     const el = document.createElement('div')
