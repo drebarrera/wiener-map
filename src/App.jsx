@@ -511,6 +511,10 @@ export default function App() {
   const [pinFilters, setPinFilters] = useState([]) // [{combinator, key, value}]
   const [pinFilterOpen, setPinFilterOpen] = useState(false)
   const [pinsVisible, setPinsVisible] = useState(true)
+  const [heatmapOn, setHeatmapOn] = useState(false)
+  const [heatmapCellM, setHeatmapCellM] = useState(500)
+  const [heatmapOpen, setHeatmapOpen] = useState(true)
+  const [showHeatmapBreakdown, setShowHeatmapBreakdown] = useState(false)
   const [mapMode, setMapMode] = useState('MAP') // MAP | TRANSPORTATION | TRANSMISSION
   const [transmissionOpen, setTransmissionOpen] = useState(true)
   const [savedPinsOpen, setSavedPinsOpen] = useState(true)
@@ -602,6 +606,54 @@ export default function App() {
     })
   }, [pinFilters, savedPins, pinsVisible])
 
+  // Heatmap grid: build & update when relevant state changes
+  useEffect(() => {
+    if (!mapReady || !map.current?.getSource('heatmap-grid')) return
+    if (!heatmapOn || savedPins.length === 0) {
+      map.current.getSource('heatmap-grid').setData({ type:'FeatureCollection', features:[] })
+      map.current.setLayoutProperty('heatmap-grid-fill', 'visibility', 'none')
+      return
+    }
+    map.current.setLayoutProperty('heatmap-grid-fill', 'visibility', 'visible')
+    // Vienna bounding box (generous)
+    const LNG_MIN = 16.17, LNG_MAX = 16.60, LAT_MIN = 48.10, LAT_MAX = 48.34
+    const cellKm = heatmapCellM / 1000
+    // Approximate degrees per cellKm at Vienna's latitude
+    const dLat = cellKm / 111.32
+    const dLng = cellKm / (111.32 * Math.cos(48.22 * Math.PI / 180))
+    const visiblePins = pinsVisible
+      ? savedPins.filter(p => pinPassesFilters(p, pinFilters))
+      : []
+    const features = []
+    for (let lat = LAT_MIN; lat < LAT_MAX; lat += dLat) {
+      for (let lng = LNG_MIN; lng < LNG_MAX; lng += dLng) {
+        const minLng = lng, maxLng = lng + dLng, minLat = lat, maxLat = lat + dLat
+        let count = 0
+        for (const pin of visiblePins) {
+          const [pLng, pLat] = pin.coords
+          if (pLng >= minLng && pLng < maxLng && pLat >= minLat && pLat < maxLat) count++
+        }
+        if (count === 0) continue
+        // Count per color for breakdown
+        const byColor = {}
+        for (const pin of visiblePins) {
+          const [pLng, pLat] = pin.coords
+          if (pLng >= minLng && pLng < maxLng && pLat >= minLat && pLat < maxLat) {
+            byColor[pin.colorId] = (byColor[pin.colorId] || 0) + 1
+          }
+        }
+        features.push({
+          type:'Feature',
+          geometry:{ type:'Polygon', coordinates:[[
+            [minLng, minLat],[maxLng, minLat],[maxLng, maxLat],[minLng, maxLat],[minLng, minLat]
+          ]]},
+          properties:{ count, byColor: JSON.stringify(byColor) }
+        })
+      }
+    }
+    map.current.getSource('heatmap-grid').setData({ type:'FeatureCollection', features })
+  }, [heatmapOn, savedPins, pinFilters, pinsVisible, heatmapCellM, mapReady, pinPassesFilters])
+
   useEffect(() => { setLightbox({ mode: 'welcome' }) }, [])
 
   // When the overpass lightbox opens with a saved sentiment (after error), restore it
@@ -677,6 +729,15 @@ export default function App() {
         paint:{ 'fill-color':'#6366f1', 'fill-opacity':0.12 } })
       map.current.addLayer({ id:'clicked-stop-circle-border', type:'line', source:'clicked-stop-circle',
         paint:{ 'line-color':'#6366f1', 'line-width':3, 'line-opacity':0.85 } })
+      // Heatmap grid layer (pin density)
+      map.current.addSource('heatmap-grid', { type:'geojson', data:{ type:'FeatureCollection', features:[] } })
+      map.current.addLayer({ id:'heatmap-grid-fill', type:'fill', source:'heatmap-grid',
+        paint:{
+          'fill-color': ['interpolate',['linear'],['get','count'],
+            0,'#fef08a', 1,'#fbbf24', 2,'#f97316', 3,'#ef4444', 5,'#b91c1c'],
+          'fill-opacity': 0.20,
+        }
+      })
       // Bold walking-circle for the selected Transmission-mode stop
       map.current.addSource('selected-walking-circle', { type:'geojson', data:{ type:'FeatureCollection', features:[] } })
       map.current.addLayer({ id:'selected-walking-circle-fill', type:'fill', source:'selected-walking-circle',
@@ -1789,6 +1850,32 @@ export default function App() {
     return { total, byColor, radiusM }
   }, [mapMode, clickedStop, rawData, transWalkMin, savedPins, pinFilters, pinPassesFilters])
 
+  // Heatmap stats: max count in a single cell, breakdown by color
+  const heatmapStats = useMemo(() => {
+    if (!heatmapOn || savedPins.length === 0) return { maxCount: 0, byColor: {} }
+    const LNG_MIN = 16.17, LNG_MAX = 16.60, LAT_MIN = 48.10, LAT_MAX = 48.34
+    const cellKm = heatmapCellM / 1000
+    const dLat = cellKm / 111.32
+    const dLng = cellKm / (111.32 * Math.cos(48.22 * Math.PI / 180))
+    const visiblePins = pinsVisible
+      ? savedPins.filter(p => pinPassesFilters(p, pinFilters))
+      : []
+    let maxCount = 0
+    const totalByColor = {}
+    const cells = new Map()
+    for (const pin of visiblePins) {
+      const [pLng, pLat] = pin.coords
+      if (pLng < LNG_MIN || pLng >= LNG_MAX || pLat < LAT_MIN || pLat >= LAT_MAX) continue
+      const col = Math.floor((pLng - LNG_MIN) / dLng)
+      const row = Math.floor((pLat - LAT_MIN) / dLat)
+      const key = `${col},${row}`
+      cells.set(key, (cells.get(key) || 0) + 1)
+      totalByColor[pin.colorId] = (totalByColor[pin.colorId] || 0) + 1
+    }
+    cells.forEach(v => { if (v > maxCount) maxCount = v })
+    return { maxCount, byColor: totalByColor }
+  }, [heatmapOn, savedPins, pinFilters, pinsVisible, heatmapCellM, pinPassesFilters])
+
   const pinsNearStationsByColor = useMemo(() => {
     const counts = {}
     for (const pin of pinsNearStations) {
@@ -1874,6 +1961,13 @@ export default function App() {
                   <span style={{opacity: legendFilter[key] ? 1 : 0.4}}>{label}</span>
                 </span>
               ))}
+            </div>
+            <div className="heatmap-toggle-row">
+              <button
+                className={`heatmap-toggle-btn${heatmapOn ? ' heatmap-on' : ' heatmap-off'}`}
+                onClick={() => setHeatmapOn(v => !v)}
+                title={heatmapOn ? 'Turn off heatmap' : 'Show pin density heatmap'}
+              >Heatmap</button>
             </div>
             {mapMode !== 'MAP' && (
             <>
@@ -1963,6 +2057,49 @@ export default function App() {
             </>
             )}
           </div>
+
+          {heatmapOn && (
+          <div className="sp-section collapsible-section">
+            <div className="collapsible-header" onClick={() => setHeatmapOpen(o => !o)} style={{marginBottom: heatmapOpen ? '6px' : 0}}>
+              <span className="collapsible-chevron">{heatmapOpen ? '▾' : '▸'}</span>
+              <span className="collapsible-title">Heatmap Settings</span>
+            </div>
+            {heatmapOpen && <>
+            <div className="sp-label">
+              <span style={{fontSize:'14px'}}>&#9633;</span> Cell size
+            </div>
+            <div className="slider-row">
+              <input type="range" min={250} max={2500} step={50} value={heatmapCellM}
+                style={{'--pct':`${((heatmapCellM - 250) / (2500 - 250)) * 100}%`}}
+                onChange={e => setHeatmapCellM(Number(e.target.value))}
+                className="slider" />
+              <span className="slider-val">{formatMetricDist(heatmapCellM)}</span>
+            </div>
+            {savedPins.length > 0 && (
+              <div className="stats-row pins-in-range-row">
+                <span className="stat-num">{heatmapStats.maxCount}</span>
+                <span className="stat-lbl"> max pins / cell</span>
+                {heatmapStats.maxCount > 0 && (
+                  <button className="pins-range-toggle" onClick={() => setShowHeatmapBreakdown(v => !v)} title={showHeatmapBreakdown ? 'Collapse' : 'Expand'}>
+                    {showHeatmapBreakdown ? <ChevronCollapse /> : <ChevronExpand />}
+                  </button>
+                )}
+              </div>
+            )}
+            {showHeatmapBreakdown && heatmapStats.maxCount > 0 && (
+              <div className="pins-range-breakdown">
+                {PIN_COLORS.filter(c => heatmapStats.byColor[c.id]).map(c => (
+                  <div key={c.id} className="pins-range-item">
+                    <span className="pins-range-dot" style={{color: c.fill}}>&#9679;</span>
+                    <span className="pins-range-count">{heatmapStats.byColor[c.id]}</span>
+                    <span className="pins-range-label">{c.label}</span>
+                  </div>
+                ))}
+              </div>
+            )}
+            </>}
+          </div>
+          )}
 
           {mapMode === 'TRANSPORTATION' && (
           <div className="sp-section collapsible-section">
@@ -2106,7 +2243,7 @@ export default function App() {
 
           {savedPins.length > 0 && (
             <div className="sp-section mobile-full">
-              <div className="collapsible-header sp-label" onClick={() => setSavedPinsOpen(o => !o)} style={{cursor:'pointer',marginBottom:'4px'}}>
+              <div className="collapsible-header sp-label" onClick={() => setSavedPinsOpen(o => !o)} style={{cursor:'pointer',marginBottom:'4px',justifyContent:'space-between'}}>
                 <span className="collapsible-chevron">{savedPinsOpen ? '▾' : '▸'}</span>
                 <span>&#128205; Saved pins</span>
                 <InfoTip text={TOOLTIPS.savedPins} />
