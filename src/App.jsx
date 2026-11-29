@@ -937,6 +937,52 @@ export default function App() {
     try { map.current?.setPaintProperty('transit-lines-layer', 'line-opacity', lineOpacityExpr) } catch {}
   }, [mapReady, disabledLines])
 
+  // Helper: map a 0-1 normalized value to the heatmap color ramp (white→yellow→orange→red)
+  const heatmapColor = useCallback((norm) => {
+    if (norm <= 0) return '#ffffff'
+    if (norm <= 0.33) {
+      const t = norm / 0.33
+      // white (#fff) → yellow (#fef08a)
+      const r = Math.round(255)
+      const g = Math.round(255)
+      const b = Math.round(255 - t * (255 - 138))
+      return `rgb(${r},${g},${b})`
+    }
+    if (norm <= 0.66) {
+      const t = (norm - 0.33) / 0.33
+      // yellow (#fef08a) → orange (#f97316)
+      const r = Math.round(254 + t * (249 - 254))
+      const g = Math.round(240 - t * (240 - 115))
+      const b = Math.round(138 - t * (138 - 22))
+      return `rgb(${r},${g},${b})`
+    }
+    const t = (norm - 0.66) / 0.34
+    // orange (#f97316) → red (#b91c1c)
+    const r = Math.round(249 - t * (249 - 185))
+    const g = Math.round(115 - t * (115 - 28))
+    const b = Math.round(22 - t * (22 - 28))
+    return `rgb(${r},${g},${b})`
+  }, [])
+
+  // Per-stop pin counts for transportation heatmap
+  const stopPinCounts = useMemo(() => {
+    if (!heatmapOn || mapMode !== 'TRANSPORTATION' || !rawData?.stopData || savedPins.length === 0) return null
+    const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
+    const counts = {}
+    for (const [osmId, stop] of Object.entries(rawData.stopData)) {
+      if (!stopPasses(stop)) continue
+      let circle
+      try { circle = turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' }) } catch { continue }
+      let count = 0
+      for (const pin of savedPins) {
+        if (!pinPassesFilters(pin, pinFilters)) continue
+        if (turf.booleanPointInPolygon(turf.point(pin.coords), circle)) count++
+      }
+      counts[osmId] = count
+    }
+    return counts
+  }, [heatmapOn, mapMode, rawData, savedPins, transWalkMin, pinFilters, pinPassesFilters, stopPasses])
+
   // Draw or clear the clicked-stop walk circle (Transportation mode)
   useEffect(() => {
     if (!mapReady) return
@@ -1890,51 +1936,7 @@ export default function App() {
     return { total, byColor, radiusM }
   }, [mapMode, clickedStop, rawData, transWalkMin, savedPins, pinFilters, pinPassesFilters])
 
-  // Helper: map a 0-1 normalized value to the heatmap color ramp (white→yellow→orange→red)
-  const heatmapColor = useCallback((norm) => {
-    if (norm <= 0) return '#ffffff'
-    if (norm <= 0.33) {
-      const t = norm / 0.33
-      // white (#fff) → yellow (#fef08a)
-      const r = Math.round(255)
-      const g = Math.round(255)
-      const b = Math.round(255 - t * (255 - 138))
-      return `rgb(${r},${g},${b})`
-    }
-    if (norm <= 0.66) {
-      const t = (norm - 0.33) / 0.33
-      // yellow (#fef08a) → orange (#f97316)
-      const r = Math.round(254 + t * (249 - 254))
-      const g = Math.round(240 - t * (240 - 115))
-      const b = Math.round(138 - t * (138 - 22))
-      return `rgb(${r},${g},${b})`
-    }
-    const t = (norm - 0.66) / 0.34
-    // orange (#f97316) → red (#b91c1c)
-    const r = Math.round(249 - t * (249 - 185))
-    const g = Math.round(115 - t * (115 - 28))
-    const b = Math.round(22 - t * (22 - 28))
-    return `rgb(${r},${g},${b})`
-  }, [])
 
-  // Per-stop pin counts for transportation heatmap
-  const stopPinCounts = useMemo(() => {
-    if (!heatmapOn || mapMode !== 'TRANSPORTATION' || !rawData?.stopData || savedPins.length === 0) return null
-    const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
-    const counts = {}
-    for (const [osmId, stop] of Object.entries(rawData.stopData)) {
-      if (!stopPasses(stop)) continue
-      let circle
-      try { circle = turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' }) } catch { continue }
-      let count = 0
-      for (const pin of savedPins) {
-        if (!pinPassesFilters(pin, pinFilters)) continue
-        if (turf.booleanPointInPolygon(turf.point(pin.coords), circle)) count++
-      }
-      counts[osmId] = count
-    }
-    return counts
-  }, [heatmapOn, mapMode, rawData, savedPins, transWalkMin, pinFilters, pinPassesFilters, stopPasses])
 
   // Heatmap stats: max count in a single cell, breakdown by color
   const heatmapStats = useMemo(() => {
