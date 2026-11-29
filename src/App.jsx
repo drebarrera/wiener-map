@@ -515,6 +515,7 @@ export default function App() {
   const [heatmapCellM, setHeatmapCellM] = useState(500)
   const [heatmapOpen, setHeatmapOpen] = useState(true)
   const [showHeatmapBreakdown, setShowHeatmapBreakdown] = useState(false)
+  const [showPinsNearBreakdown, setShowPinsNearBreakdown] = useState(false)
   const [heatmapTX, setHeatmapTX] = useState(0) // 0-1 fraction of cell width
   const [heatmapTY, setHeatmapTY] = useState(0) // 0-1 fraction of cell height
   const [heatmapOpacity, setHeatmapOpacity] = useState(0.30)
@@ -612,7 +613,8 @@ export default function App() {
   // Heatmap grid: build & update when relevant state changes
   useEffect(() => {
     if (!mapReady || !map.current?.getSource('heatmap-grid')) return
-    if (!heatmapOn || savedPins.length === 0) {
+    // Grid heatmap only for MAP mode; TRANSPORTATION uses per-stop coloring
+    if (!heatmapOn || savedPins.length === 0 || mapMode === 'TRANSPORTATION') {
       map.current.getSource('heatmap-grid').setData({ type:'FeatureCollection', features:[] })
       map.current.setLayoutProperty('heatmap-grid-fill', 'visibility', 'none')
       return
@@ -678,7 +680,7 @@ export default function App() {
     })
     map.current.getSource('heatmap-grid').setData({ type:'FeatureCollection', features })
     map.current.setPaintProperty('heatmap-grid-fill', 'fill-opacity', heatmapOpacity)
-  }, [heatmapOn, savedPins, pinFilters, heatmapCellM, heatmapTX, heatmapTY, heatmapOpacity, mapReady, pinPassesFilters])
+  }, [heatmapOn, mapMode, savedPins, pinFilters, heatmapCellM, heatmapTX, heatmapTY, heatmapOpacity, mapReady, pinPassesFilters])
 
   useEffect(() => { setLightbox({ mode: 'welcome' }) }, [])
 
@@ -1877,6 +1879,52 @@ export default function App() {
     return { total, byColor, radiusM }
   }, [mapMode, clickedStop, rawData, transWalkMin, savedPins, pinFilters, pinPassesFilters])
 
+  // Helper: map a 0-1 normalized value to the heatmap color ramp (white→yellow→orange→red)
+  const heatmapColor = useCallback((norm) => {
+    if (norm <= 0) return '#ffffff'
+    if (norm <= 0.33) {
+      const t = norm / 0.33
+      // white (#fff) → yellow (#fef08a)
+      const r = Math.round(255)
+      const g = Math.round(255)
+      const b = Math.round(255 - t * (255 - 138))
+      return `rgb(${r},${g},${b})`
+    }
+    if (norm <= 0.66) {
+      const t = (norm - 0.33) / 0.33
+      // yellow (#fef08a) → orange (#f97316)
+      const r = Math.round(254 + t * (249 - 254))
+      const g = Math.round(240 - t * (240 - 115))
+      const b = Math.round(138 - t * (138 - 22))
+      return `rgb(${r},${g},${b})`
+    }
+    const t = (norm - 0.66) / 0.34
+    // orange (#f97316) → red (#b91c1c)
+    const r = Math.round(249 - t * (249 - 185))
+    const g = Math.round(115 - t * (115 - 28))
+    const b = Math.round(22 - t * (22 - 28))
+    return `rgb(${r},${g},${b})`
+  }, [])
+
+  // Per-stop pin counts for transportation heatmap
+  const stopPinCounts = useMemo(() => {
+    if (!heatmapOn || mapMode !== 'TRANSPORTATION' || !rawData?.stopData || savedPins.length === 0) return null
+    const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
+    const counts = {}
+    for (const [osmId, stop] of Object.entries(rawData.stopData)) {
+      if (!stopPasses(stop)) continue
+      let circle
+      try { circle = turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' }) } catch { continue }
+      let count = 0
+      for (const pin of savedPins) {
+        if (!pinPassesFilters(pin, pinFilters)) continue
+        if (turf.booleanPointInPolygon(turf.point(pin.coords), circle)) count++
+      }
+      counts[osmId] = count
+    }
+    return counts
+  }, [heatmapOn, mapMode, rawData, savedPins, transWalkMin, pinFilters, pinPassesFilters, stopPasses])
+
   // Heatmap stats: max count in a single cell, breakdown by color
   const heatmapStats = useMemo(() => {
     if (!heatmapOn || savedPins.length === 0) return { maxCount: 0, byColor: {} }
@@ -1886,19 +1934,29 @@ export default function App() {
     const dLng = cellKm / (111.32 * Math.cos(48.22 * Math.PI / 180))
     const gridPins2 = savedPins.filter(p => pinPassesFilters(p, pinFilters))
     let maxCount = 0
-    const totalByColor = {}
-    const cells = new Map()
+    // Track per-cell counts split by color: cellColorCounts[key][colorId] = n
+    const cellColorCounts = new Map()
     for (const pin of gridPins2) {
       const [pLng, pLat] = pin.coords
       if (pLng < LNG_MIN || pLng >= LNG_MAX || pLat < LAT_MIN || pLat >= LAT_MAX) continue
       const col = Math.floor((pLng - LNG_MIN) / dLng)
       const row = Math.floor((pLat - LAT_MIN) / dLat)
       const key = `${col},${row}`
-      cells.set(key, (cells.get(key) || 0) + 1)
-      totalByColor[pin.colorId] = (totalByColor[pin.colorId] || 0) + 1
+      if (!cellColorCounts.has(key)) cellColorCounts.set(key, {})
+      const cc = cellColorCounts.get(key)
+      cc[pin.colorId] = (cc[pin.colorId] || 0) + 1
     }
-    cells.forEach(v => { if (v > maxCount) maxCount = v })
-    return { maxCount, byColor: totalByColor }
+    // maxCount = max total pins in any single cell
+    // byColor = max pins of that color in any single cell
+    const maxByColor = {}
+    cellColorCounts.forEach(cc => {
+      const cellTotal = Object.values(cc).reduce((a, b) => a + b, 0)
+      if (cellTotal > maxCount) maxCount = cellTotal
+      for (const [cid, n] of Object.entries(cc)) {
+        if (n > (maxByColor[cid] || 0)) maxByColor[cid] = n
+      }
+    })
+    return { maxCount, byColor: maxByColor }
   }, [heatmapOn, savedPins, pinFilters, heatmapCellM, pinPassesFilters])
 
   const pinsNearStationsByColor = useMemo(() => {
@@ -1908,6 +1966,77 @@ export default function App() {
     }
     return counts
   }, [pinsNearStations])
+
+  // Transportation heatmap: color station circles and stop nodes by pin count
+  useEffect(() => {
+    if (!mapReady || !rawData?.stopData) return
+    const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
+
+    if (!heatmapOn || mapMode !== 'TRANSPORTATION' || !stopPinCounts) {
+      // Reset to default styling
+      try {
+        map.current.setPaintProperty('transit-stops-layer', 'circle-color', '#fff')
+        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-color', '#555')
+        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-width', 1)
+      } catch {}
+      // Rebuild station-circles without color data
+      if (mapReady && rawData?.stopData) {
+        const features = []
+        for (const stop of Object.values(rawData.stopData)) {
+          if (!stopPasses(stop)) continue
+          try { features.push(turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' })) } catch {}
+        }
+        map.current?.getSource('station-circles')?.setData({ type:'FeatureCollection', features })
+        try {
+          map.current.setPaintProperty('station-circles-fill', 'fill-color', '#6366f1')
+          map.current.setPaintProperty('station-circles-border', 'line-color', '#6366f1')
+        } catch {}
+      }
+      return
+    }
+
+    // Find max count for normalization
+    const maxPins = Math.max(1, ...Object.values(stopPinCounts))
+
+    // Build colored station-circles features
+    const circleFeatures = []
+    for (const [osmId, stop] of Object.entries(rawData.stopData)) {
+      if (!stopPasses(stop)) continue
+      const count = stopPinCounts[osmId] || 0
+      const norm = count / maxPins
+      const color = heatmapColor(norm)
+      try {
+        const circle = turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' })
+        circle.properties = { pinCount: count, heatColor: color }
+        circleFeatures.push(circle)
+      } catch {}
+    }
+    map.current?.getSource('station-circles')?.setData({ type:'FeatureCollection', features: circleFeatures })
+    try {
+      map.current.setPaintProperty('station-circles-fill', 'fill-color', ['get','heatColor'])
+      map.current.setPaintProperty('station-circles-fill', 'fill-opacity', heatmapOpacity)
+      map.current.setPaintProperty('station-circles-border', 'line-color', ['get','heatColor'])
+      map.current.setPaintProperty('station-circles-border', 'line-opacity', Math.min(1, heatmapOpacity * 2.5))
+    } catch {}
+
+    // Color stop nodes via transit-stops-layer using a match expression on @id
+    const stopColorMatch = ['match', ['get', '@id']]
+    let hasAny = false
+    for (const [osmId, count] of Object.entries(stopPinCounts)) {
+      if (count === 0) continue
+      const norm = count / maxPins
+      stopColorMatch.push(osmId, heatmapColor(norm))
+      hasAny = true
+    }
+    stopColorMatch.push('#fff') // fallback
+    if (hasAny) {
+      try {
+        map.current.setPaintProperty('transit-stops-layer', 'circle-color', stopColorMatch)
+        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-color', stopColorMatch)
+        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-width', 2)
+      } catch {}
+    }
+  }, [heatmapOn, mapMode, stopPinCounts, rawData, transWalkMin, heatmapOpacity, mapReady, heatmapColor, stopPasses])
 
   const pct = ((timeBudget - 5) / 55 * 100).toFixed(1)
 
@@ -1966,6 +2095,13 @@ export default function App() {
               <option value="TRANSPORTATION">TRANSPORTATION</option>
               <option value="TRANSMISSION">TRANSMISSION</option>
             </select>
+            <div className="heatmap-toggle-row">
+              <button
+                className={`heatmap-toggle-btn${heatmapOn ? ' heatmap-on' : ' heatmap-off'}`}
+                onClick={() => setHeatmapOn(v => !v)}
+                title={heatmapOn ? 'Turn off heatmap' : 'Show pin density heatmap'}
+              >Heatmap</button>
+            </div>
             <div className="sp-label" style={{marginTop:'2px'}}>
               Legend
               <InfoTip text={TOOLTIPS.legend} />
@@ -1987,13 +2123,7 @@ export default function App() {
                 </span>
               ))}
             </div>
-            <div className="heatmap-toggle-row">
-              <button
-                className={`heatmap-toggle-btn${heatmapOn ? ' heatmap-on' : ' heatmap-off'}`}
-                onClick={() => setHeatmapOn(v => !v)}
-                title={heatmapOn ? 'Turn off heatmap' : 'Show pin density heatmap'}
-              >Heatmap</button>
-            </div>
+
             {mapMode !== 'MAP' && (
             <>
             <div className="lines-row">
@@ -2090,6 +2220,7 @@ export default function App() {
               <span className="collapsible-title">Heatmap Settings</span>
             </div>
             {heatmapOpen && <>
+            {mapMode !== 'TRANSPORTATION' && <>
             <div className="sp-label">Cell size</div>
             <div className="slider-row">
               <input type="range" min={250} max={2500} step={50} value={heatmapCellM}
@@ -2123,6 +2254,7 @@ export default function App() {
                   className="slider" />
               </div>
             </div>
+            </>}
             {savedPins.length > 0 && (
               <div className="stats-row pins-in-range-row">
                 <span className="stat-num">{heatmapStats.maxCount}</span>
@@ -2183,11 +2315,16 @@ export default function App() {
               />
               <span className="slider-val">{transWalkMin}m</span>
             </div>
-            <div className="stats-row">
+            <div className="stats-row pins-in-range-row">
               <span className="stat-num">{pinsNearStations.length}</span>
               <span className="stat-lbl"> pins in range</span>
+              {pinsNearStations.length > 0 && (
+                <button className="pins-range-toggle" onClick={() => setShowPinsNearBreakdown(v => !v)} title={showPinsNearBreakdown ? 'Collapse' : 'Expand'}>
+                  {showPinsNearBreakdown ? <ChevronCollapse /> : <ChevronExpand />}
+                </button>
+              )}
             </div>
-            {pinsNearStations.length > 0 && (
+            {showPinsNearBreakdown && pinsNearStations.length > 0 && (
               <div className="pins-range-breakdown">
                 {PIN_COLORS.filter(c => pinsNearStationsByColor[c.id]).map(c => (
                   <div key={c.id} className="pins-range-item">
