@@ -1,0 +1,41 @@
+# Major Chain Markets
+[out:json];
+(
+  node["shop"~"^supermarket$|^grocery$|^convenience$|^greengrocer$|^health_food$|^deli$|^general$"]["name"~"billa|spar|eurospar|interspar|penny|lidl|hofer|aldi|merkur|unimarkt|nah.frisch|adeg|maximarkt|mpreis|etsan|denn.*biomarkt",i]({{bbox}});
+  node["shop"~"^supermarket$|^grocery$|^convenience$|^greengrocer$|^health_food$|^deli$|^general$"]["brand"~"billa|spar|eurospar|interspar|penny|lidl|hofer|aldi|merkur|unimarkt|mpreis|denn.*biomarkt",i]({{bbox}});
+  way["shop"~"^supermarket$|^grocery$|^convenience$"]["name"~"billa|spar|eurospar|interspar|penny|lidl|hofer|aldi|merkur|unimarkt|nah.frisch|adeg|maximarkt|mpreis|etsan|denn.*biomarkt",i]({{bbox}});
+);
+out center;
+
+# Non-Chain Markets
+[out:json];
+(
+  node["shop"~"^supermarket$|^grocery$|^convenience$|^greengrocer$|^health_food$|^deli$|^general$"]["name"!~"billa|spar|eurospar|interspar|penny|lidl|hofer|aldi|merkur|unimarkt|nah.frisch|adeg|maximarkt|mpreis|etsan|denn.*biomarkt",i]["brand"!~"billa|spar|eurospar|interspar|penny|lidl|hofer|aldi|merkur|unimarkt|mpreis|denn.*biomarkt",i];
+  way["shop"~"^supermarket$|^grocery$|^convenience$"]["name"!~"billa|spar|eurospar|interspar|penny|lidl|hofer|aldi|merkur|unimarkt|nah.frisch|adeg|maximarkt|mpreis|etsan|denn.*biomarkt",i];
+);
+out body;
+
+# Restaurants
+[out:json][timeout:90];
+nwr["amenity"="restaurant"]({{bbox}});
+out center;
+
+# Religious Institutions
+[out:json][timeout:90];
+(
+  nwr["amenity"~"^(place_of_worship|monastery)$"]({{bbox}});
+  nwr["office"="religion"]({{bbox}});
+  nwr["landuse"="religious"]({{bbox}});
+  nwr["building"~"^(cathedral|church|chapel|mosque|synagogue|temple|shrine|monastery)$"]({{bbox}});
+  nwr["amenity"="community_centre"]["religion"]({{bbox}});
+);
+out center tags;
+
+# Community Centres
+[out:json][timeout:90];
+(
+  nwr["club"]["name"]({{bbox}});
+  nwr["office"~"^(association|ngo|charity|foundation)$"]["name"]({{bbox}});
+  nwr["amenity"~"^(social_centre|social_facility|arts_centre|events_venue)$"]["name"]({{bbox}});
+);
+out center tags;
