@@ -47,6 +47,7 @@ export default function LightboxRouter({
       return (
         <WelcomeLightbox
           helpOnly={lightbox.mode === 'help'}
+          mobile={lightbox.mobile}
           initialDest={dest}
           initialBudget={timeBudget}
           onClose={close}

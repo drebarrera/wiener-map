@@ -2,23 +2,30 @@
 // Serves dual purpose:
 //   - helpOnly=false : onboarding screen (optional import)
 //   - helpOnly=true  : help reference (shown when user clicks Help button)
+//   - mobile=true    : intro with a "not available on mobile" notice; it cannot
+//                      be dismissed and offers no way into the app
 
 import { useState } from 'react'
 import { WIEN_LOGO, DEFAULT_DEST } from '../constants.jsx'
 
-export default function WelcomeLightbox({ onClose, onStart, helpOnly, initialDest, initialBudget }) {
+export default function WelcomeLightbox({ onClose, onStart, helpOnly, mobile, initialDest, initialBudget }) {
   const [importMode, setImportMode] = useState(false)
   const [importText, setImportText] = useState('')
 
   return (
-    <div className="lightbox-overlay" onClick={e => { if (e.target === e.currentTarget) onClose() }}>
+    <div className="lightbox-overlay" onClick={e => { if (!mobile && e.target === e.currentTarget) onClose() }}>
       <div className="lightbox welcome-lightbox">
+        {mobile && (
+          <div className="mobile-callout" role="alert">
+            <strong>Not available on mobile.</strong> Please open this app on a desktop or laptop computer.
+          </div>
+        )}
         <div className="lightbox-header">
           <div className="welcome-title-row nav-title-main" style={{display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "center"}}>
             {WIEN_LOGO}
             <span>Wien Social Data Map</span>
           </div>
-          <button className="lightbox-close" onClick={onClose}>&#10005;</button>
+          {!mobile && <button className="lightbox-close" onClick={onClose}>&#10005;</button>}
         </div>
 
         <p className="lightbox-desc welcome-intro">
@@ -32,7 +39,7 @@ export default function WelcomeLightbox({ onClose, onStart, helpOnly, initialDes
           <li><strong style={{color:'#334155'}}>Community planning</strong> - overlay OSM points of interest (shops, places of worship, clinics, parks) across selected districts to identify service gaps or clustering</li>
         </ul>
 
-        {!helpOnly && !importMode && (
+        {!helpOnly && !mobile && !importMode && (
           <>
             <div className="lightbox-actions welcome-actions">
               <button className="lightbox-btn" onClick={() => setImportMode(true)}>
@@ -45,7 +52,7 @@ export default function WelcomeLightbox({ onClose, onStart, helpOnly, initialDes
           </>
         )}
 
-        {!helpOnly && importMode && (
+        {!helpOnly && !mobile && importMode && (
           <>
             <div style={{display:'flex', justifyContent:'space-between', gap:'8px'}}>
               <button className="lightbox-btn" onClick={() => setImportMode(false)}>&#8592; Back</button>
