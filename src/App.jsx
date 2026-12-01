@@ -17,6 +17,9 @@ import { ChevronExpand, ChevronCollapse } from './components/Chevrons.jsx'
 import SavedPinList from './components/SavedPinList.jsx'
 import { formatMetricDist } from './utils/format.js'
 import { pinPassesFilters } from './utils/pinFilters.js'
+import { getStopLines } from './utils/stopLines.js'
+import { loadJson } from './utils/loadJson.js'
+import { useIsMobile } from './utils/useIsMobile.js'
 import {
   DEFAULT_DEST, WALK_SPEED_KMH, MAX_ALIGHT_WALK_MIN, HOME_SNAP_M,
   WIEN_LOGO, PIN_COLORS, DISTRICT_NAMES, DEFAULT_SENTIMENT,
@@ -27,6 +30,8 @@ import {
 // ── Environment ───────────────────────────────────────────────────────────────
 const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN
 const OVERPASS_CH_KEY = import.meta.env.VITE_OVERPASS_CH_TOKEN
+
+const MOBILE_LIGHTBOX = { mode: 'welcome', mobile: true }
 
 function getLineColor(ref, routeType) {
   if (LINE_COLORS[ref]) return LINE_COLORS[ref]
@@ -122,9 +127,11 @@ export default function App() {
 
   // ── Transit data ──────────────────────────────────────────────────────────
   const [rawData, setRawData] = useState(null)           // { stopData, lineData } fetched from /public
+  const [stopLines, setStopLines] = useState(null)             // { stopId: [line refs] }
   const [stopResults, setStopResults] = useState(null)   // per-stop routes to `dest`, recomputed when dest changes
 
   // ── View mode and map visibility ──────────────────────────────────────────
+  const isMobile = useIsMobile()
   const [mapMode, setMapMode] = useState(MAP_MODES.MAP)
   const [legendFilter, setLegendFilter] = useState({ pos: true, neg: true, neu: true })  // district sentiments whose stops are shown
   const [pinsVisible, setPinsVisible] = useState(true)
@@ -285,9 +292,18 @@ export default function App() {
   // Helper: does a stop serve at least one enabled line?
   const stopPassesLineFilter = useCallback((stop) => {
     if (!disabledLines.size) return true          // fast path: nothing disabled
-    if (!stop.routes?.length) return true         // stop has no route info — keep it
-    return stop.routes.some(r => !disabledLines.has(r.line))
-  }, [disabledLines])
+    // Until stopLines has loaded, fall back to the lines listed on the stop
+    const refs = stopLines?.[stop.id] || stop.routes?.map(r => r.line)
+    if (!refs?.length) return true                // no known lines — keep it
+    return refs.some(ref => !disabledLines.has(ref))
+  }, [disabledLines, stopLines])
+
+  // Stop nodes to hide: every line serving them is toggled off
+  const hiddenStopIds = useMemo(() => new Set(
+    Object.entries(stopLines || {})
+      .filter(([, refs]) => refs.length > 0 && refs.every(ref => disabledLines.has(ref)))
+      .map(([id]) => id)
+  ), [stopLines, disabledLines])
 
   // Combined gate: stop must pass both district and line filters
   const stopPasses = useCallback((stop) => {
@@ -404,8 +420,21 @@ export default function App() {
     Promise.all([
       fetch('/stop_data.json').then(r => r.json()),
       fetch('/line_data.json').then(r => r.json()),
-    ]).then(([stopData, lineData]) => setRawData({ stopData, lineData }))
+    ]).then(([stopData, lineData]) => {
+      for (const [id, stop] of Object.entries(stopData)) stop.id = id
+      setRawData({ stopData, lineData })
+    })
   }, [])
+
+  // Lines per stop node. Loaded separately so stop data does not wait for the
+  // large line file, which the map shares.
+  useEffect(() => {
+    if (!rawData) return
+    Promise.all([
+      loadJson('/wiener_linien_stops.geojson'),
+      loadJson('/wiener_linien_lines.geojson'),
+    ]).then(([stopsGeo, linesGeo]) => setStopLines(getStopLines(rawData.stopData, stopsGeo, linesGeo)))
+  }, [rawData])
 
   useEffect(() => {
     if (!rawData) return
@@ -448,8 +477,8 @@ export default function App() {
     map.current.on('error', e => console.error('Mapbox:', e.error))
     map.current.on('load', async () => {
       const [stops, lines, districts] = await Promise.all([
-        fetch('/wiener_linien_stops.geojson').then(r => r.json()),
-        fetch('/wiener_linien_lines.geojson').then(r => r.json()),
+        loadJson('/wiener_linien_stops.geojson'),
+        loadJson('/wiener_linien_lines.geojson'),
         fetch('/vienna_districts.geojson').then(r => r.json()).catch(() => null),
       ])
       map.current.addSource('walking-circles', { type:'geojson', data:{ type:'FeatureCollection', features:[] } })
@@ -616,6 +645,15 @@ export default function App() {
     try { map.current?.setPaintProperty('transit-lines-layer', 'line-opacity', lineOpacityExpr) } catch {}
   }, [mapReady, disabledLines])
 
+  // Hide stop nodes whose lines are all toggled off. A filtered stop is not clickable.
+  useEffect(() => {
+    if (!mapReady || !map.current) return
+    const filter = hiddenStopIds.size
+      ? ['!', ['in', ['get', '@id'], ['literal', [...hiddenStopIds]]]]
+      : null
+    map.current.setFilter('transit-stops-layer', filter)
+  }, [mapReady, hiddenStopIds])
+
   // Helper: map a 0-1 normalized value to the heatmap color ramp (white→yellow→orange→red)
   const heatmapColor = useCallback((norm) => {
     if (norm <= 0) return '#ffffff'
@@ -689,8 +727,7 @@ export default function App() {
     const rawStop = rawData?.stopData?.[clickedStop.osmId]
     if (!rawStop?.coords) return
     // Hide circle if all lines at this stop are toggled off
-    const hasActiveLine = !disabledLines.size || rawStop.routes?.some(r => !disabledLines.has(r.line))
-    if (!hasActiveLine) {
+    if (!stopPassesLineFilter(rawStop)) {
       map.current?.getSource('clicked-stop-circle')?.setData({ type:'FeatureCollection', features:[] })
       return
     }
@@ -713,7 +750,7 @@ export default function App() {
         map.current?.setPaintProperty('clicked-stop-circle-border', 'line-color', '#6366f1')
       }
     } catch {}
-  }, [clickedStop, mapMode, mapReady, rawData, transWalkMin, disabledLines, pinFilters, heatmapOn, stopPinCounts, heatmapColor])
+  }, [clickedStop, mapMode, mapReady, rawData, transWalkMin, stopPassesLineFilter, pinFilters, heatmapOn, stopPinCounts, heatmapColor])
 
   // Draw bold walk circle for clicked stop in Transmission mode
   useEffect(() => {
@@ -1986,7 +2023,7 @@ export default function App() {
         </div>
       </div>
 
-      {mapReady && clickedStop && (
+      {mapReady && clickedStop && !hiddenStopIds.has(clickedStop.osmId) && (
         <StopPopup
           map={map}
           clickedStop={clickedStop}
@@ -2004,8 +2041,9 @@ export default function App() {
         />
       )}
 
+      {/* Mobile screens only ever get the welcome screen with its notice */}
       <LightboxRouter
-        lightbox={lightbox}
+        lightbox={isMobile ? MOBILE_LIGHTBOX : lightbox}
         setLightbox={setLightbox}
         dest={dest}
         timeBudget={timeBudget}
