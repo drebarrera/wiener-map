@@ -336,6 +336,10 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; }
 .welcome-title-row { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #1e293b; font-family: -apple-system, sans-serif; }
 .welcome-intro { font-size: 13px; color: #475569; line-height: 1.6; font-family: -apple-system, sans-serif; }
 .welcome-actions { justify-content: space-between !important; align-items: center; }
+.mobile-callout {
+  background: #eef2ff; border: 1px solid #a5b4fc; border-radius: 8px;
+  color: #3730a3; font-size: 13px; line-height: 1.5; padding: 10px 12px; text-align: center;
+}
 
 /* ── Mobile layout ── */
 .mobile-legend { display: none; }

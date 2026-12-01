@@ -525,7 +525,7 @@
         "name": "Posavac Delikatessen Shop & Imbiss",
         "opening_hours": "Mo-Sa 07:00-17:00",
         "shop": "deli",
-        "country": "",
+        "country": "HRV",
         "region": "Southern Europe",
         "international": false,
         "series": "culture_markets"
@@ -12754,7 +12754,7 @@
         "name": "Ssam",
         "opening_hours": "Sa 08:00-12:00; Tu-Fr 11:00-18:00; Mo off",
         "shop": "convenience",
-        "country": "",
+        "country": "KOR",
         "region": "Eastern Asia",
         "international": false,
         "series": "culture_markets"
