@@ -1,27 +1,30 @@
-// Returns true if pin passes the combined filter ruleset.
-// Filters are grouped by key. Within each key:
-//   == rows union (pin must match at least one, if any == rows exist)
-//   != rows intersect as exclusions (pin must not match any)
-// Across different keys the groups are ANDed together.
-export function pinPassesFilters(pin, filters) {
-  // combinators: & = AND include, | = OR include, &! = AND exclude, |! = OR exclude
+// The "Filter by" rules.
+//
+// A row matches on the whole value, ignoring capitals ("turkish" does not match
+// "turkish;kebab"). An empty row value means "the key has any value"; NO_VALUE
+// means "the key is missing or empty".
+//
+// Combinators: &  must match        &!  must not match
+//              |  at least one of the | rows must match
+//              |! none of the |! rows may match
+
+export const NO_VALUE = '__no_value__'
+
+// fields: { lowercased key: non-empty string }, as built by metrics/places.js
+export function passesFilters(fields, filters) {
   const active = filters.filter(f => f.key)
   if (active.length === 0) return true
-  const val = key => {
-    const raw = pin.metadata ? pin.metadata[key] : undefined
-    return raw != null ? String(raw).toLowerCase() : null
+  const matches = ({ key, value }) => {
+    const k = key.toLowerCase()
+    const actual = Object.hasOwn(fields, k) ? fields[k] : null
+    if (value === NO_VALUE) return actual === null
+    if (actual === null) return false
+    return value === '' || actual.toLowerCase() === value.trim().toLowerCase()
   }
-  const matches = (key, v) => { const s = val(key); return s != null && (v === '' || s.includes(v.toLowerCase())) }
-  // Process & and &! first (they can veto outright)
-  for (const f of active) {
-    if (f.combinator === '&' && !matches(f.key, f.value)) return false
-    if (f.combinator === '&!' && matches(f.key, f.value)) return false
-  }
-  // Then | and |!: if any | rows exist, at least one must match
-  const orInc = active.filter(f => f.combinator === '|')
-  if (orInc.length > 0 && !orInc.some(f => matches(f.key, f.value))) return false
-  // |! : if any match, exclude
-  const orExc = active.filter(f => f.combinator === '|!')
-  if (orExc.some(f => matches(f.key, f.value))) return false
-  return true
+  const rows = combinator => active.filter(f => (f.combinator || '&') === combinator)
+  if (!rows('&').every(matches)) return false
+  if (rows('&!').some(matches)) return false
+  const anyOf = rows('|')
+  if (anyOf.length > 0 && !anyOf.some(matches)) return false
+  return !rows('|!').some(matches)
 }

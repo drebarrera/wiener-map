@@ -1,53 +1,34 @@
 // ── DistrictPanel ─────────────────────────────────────────────────────────────
 // Grid of 23 Vienna districts with +/- checkboxes.
-// Shows a per-district pin count badge (expandable) when savedPins are present.
+// Shows a per-district pin count badge (expandable) where there are visible pins.
+//
+// districtPins: { districtNum: [indices into places] } from the metrics engine
 
-import { useState, useMemo } from 'react'
-import * as turf from '@turf/turf'
-import { DISTRICT_NAMES, PIN_COLORS } from '../constants.jsx'
+import { useState } from 'react'
+import { DISTRICT_NAMES } from '../constants.jsx'
+import { BreakdownRows } from './Breakdown.jsx'
+import { breakdownRows } from '../metrics/breakdown.js'
 
-export default function DistrictPanel({ sentiment, onChange, savedPins, districtFeatures, pinFilters, pinPassesFilters }) {
+export default function DistrictPanel({ sentiment, onChange, districtPins, places, metric }) {
   const [expandedDistrict, setExpandedDistrict] = useState(null)
-
-  // compute pins-per-district once per render (pins and features are small)
-  const pinsByDistrict = useMemo(() => {
-    const result = {}
-    const visiblePins = (pinFilters?.length && pinPassesFilters)
-      ? savedPins.filter(p => pinPassesFilters(p, pinFilters))
-      : savedPins
-    if (!visiblePins?.length || !districtFeatures?.length) return result
-    visiblePins.forEach(pin => {
-      try {
-        const pt = turf.point(pin.coords)
-        const feat = districtFeatures.find(f => turf.booleanPointInPolygon(pt, f))
-        const num = feat?.properties?.districtNum
-        if (!num) return
-        if (!result[num]) result[num] = { total: 0, byColor: {} }
-        result[num].total++
-        const colorId = pin.colorId || 'yellow'
-        result[num].byColor[colorId] = (result[num].byColor[colorId] || 0) + 1
-      } catch {}
-    })
-    return result
-  }, [savedPins, districtFeatures, pinFilters, pinPassesFilters])
 
   return (
     <div className="dp-grid">
       {Object.entries(DISTRICT_NAMES).map(([num, name]) => {
         const val = sentiment[num] ?? 0
-        const distPins = pinsByDistrict[num]
+        const pins = districtPins[num]
         const isOpen = expandedDistrict === num
         return (
           <div key={num} className="dp-district-block">
             <div className="dp-row">
               <span className="dp-num">{num}</span>
               <span className="dp-name">{name}</span>
-              {distPins && (
+              {pins && (
                 <button
                   className={'dp-pin-count-btn' + (isOpen ? ' open' : '')}
                   onClick={() => setExpandedDistrict(isOpen ? null : num)}
-                  title={isOpen ? 'Collapse' : `${distPins.total} pin${distPins.total !== 1 ? 's' : ''} in this district`}>
-                  <span className="dp-pin-count-num">{distPins.total}</span>
+                  title={isOpen ? 'Collapse' : `${pins.length} pin${pins.length !== 1 ? 's' : ''} in this district`}>
+                  <span className="dp-pin-count-num">{pins.length}</span>
                   <span className="dp-pin-count-chevron">{isOpen ? '▾' : '▸'}</span>
                 </button>
               )}
@@ -58,18 +39,12 @@ export default function DistrictPanel({ sentiment, onChange, savedPins, district
                 <span className="dp-minus">-</span>
               </div>
             </div>
-            {distPins && isOpen && (
+            {pins && isOpen && (
               <div className="dp-pin-breakdown">
                 <div className="dp-pin-breakdown-total">
-                  PINS <span style={{color:'#334155',fontWeight:700}}>{distPins.total}</span>
+                  PINS <span style={{color:'#334155',fontWeight:700}}>{pins.length}</span>
                 </div>
-                {PIN_COLORS.filter(c => distPins.byColor[c.id]).map(c => (
-                  <div key={c.id} className="dp-pin-breakdown-row">
-                    <span className="dp-pin-breakdown-dot" style={{color: c.fill}}>&#9679;</span>
-                    <span className="dp-pin-breakdown-label">{c.label}</span>
-                    <span className="dp-pin-breakdown-count">{distPins.byColor[c.id]}</span>
-                  </div>
-                ))}
+                <BreakdownRows key={metric} variant="panel" rows={breakdownRows(places, pins, metric)} />
               </div>
             )}
           </div>

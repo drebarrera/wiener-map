@@ -2,7 +2,7 @@
 // Single source for values used by App.jsx and the components.
 
 export const DEFAULT_DEST = { coords: [16.387847, 48.173449], label: 'CEU, Quellenstraße 51, 1100 Wien' }
-export const WALK_SPEED_KMH = 4.5 / 1.2 / 1.2
+export { WALK_SPEED_KMH, MAX_RANGE_MIN, walkMetres } from './metrics/units.js'
 export const MAX_ALIGHT_WALK_MIN = 25
 export const HOME_SNAP_M = 20
 
@@ -45,16 +45,6 @@ export const MAP_MODES = {
   TRANSMISSION: 'TRANSMISSION',
 }
 
-// Origin of the MAP-mode heatmap grid: the south-west corner of a box around
-// Vienna. It only anchors the cells; pins outside Vienna are still counted.
-// refLat is the latitude used to convert a cell width in metres to degrees of
-// longitude.
-export const VIENNA_BOUNDS = {
-  lngMin: 16.17,
-  latMin: 48.10,
-  refLat: 48.22,
-}
-
 // Fixed fill opacity for the heatmap-coloured walking circles in Transmission mode.
 export const TRANSMISSION_HEATMAP_OPACITY = 0.30
 
@@ -77,7 +67,7 @@ export const QUERY_RESULT_COLOR = '#94a3b8'
 export const TOOLTIPS = {
   destination: 'Your origin point for transit analysis. Walking-radius circles appear around every reachable stop within your time budget. Drag the indigo pin on the map to reposition.',
   timeBudget: 'Maximum total travel time (transit ride + walk from the stop to your destination). Stops reachable within this budget show a walking-radius circle.',
-  legend: 'District shading reflects your preferences from the Districts panel. Green = preferred, red = avoid, grey = neutral.',
+  legend: 'District shading reflects your preferences from the Districts panel. Green = preferred, red = avoid, grey = neutral. Click a legend entry to filter out the pins in those districts.',
   savedPins: 'Locations saved for comparison. Click a pin name to fly to it. Expand the chevron to rename, add a link, or change color.',
   mode: 'MAP shows the base map with pins and districts. TRANSPORTATION overlays Wiener Linien U-Bahn and tram lines. TRANSMISSION adds transit-reach analysis — walking-radius circles from a chosen origin within a time budget.',
 }

@@ -17,6 +17,7 @@ export default function Navbar({
   onOverpass,
   onScreenshot,
   overpassSearching,
+  importing,
 }) {
   return (
     <nav className="navbar">
@@ -54,7 +55,10 @@ export default function Navbar({
               </svg>
           }
         </button>
-        <button className="nav-btn" onClick={onImport}>Import</button>
+        <button className="nav-btn import-btn" onClick={onImport} disabled={importing}>
+          Import
+          {importing && <span className="overpass-spinner" />}
+        </button>
         <button className="nav-btn" onClick={onExport}>Export</button>
         <button className="nav-btn screenshot-btn" onClick={onScreenshot} title="Capture">
           Capture
