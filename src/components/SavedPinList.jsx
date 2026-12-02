@@ -8,16 +8,22 @@
 // Stateless: all state lives in App. Scroll-to and highlight are driven by the
 // effect in App that watches scrollToPinId; pinListRef is attached here so that
 // effect can querySelector into this list.
-// App renders this only when there is at least one saved pin.
+//
+//   listedPins : the saved pins that pass the Legend and "Filter by"
+//   places     : every saved pin as a metrics "place", for the filter options
 
 import InfoTip from './InfoTip.jsx'
 import { ChevronExpand, ChevronCollapse } from './Chevrons.jsx'
 import { PIN_COLORS, TOOLTIPS } from '../constants.jsx'
+import { listKeys, listValues } from '../metrics/places.js'
+import { NO_VALUE } from '../utils/pinFilters.js'
 
-function PinFilters({ savedPins, pinFilters, setPinFilters, open, setOpen }) {
-  const metaKeys = [...new Set(savedPins.flatMap(p => p.metadata ? Object.keys(p.metadata) : []))].sort()
-  const metaValues = key => [...new Set(savedPins.flatMap(p => p.metadata && p.metadata[key] != null && p.metadata[key] !== '' ? [String(p.metadata[key])] : []))].sort()
-  if (metaKeys.length === 0) return null
+// Always shown, so a filter can be changed even when it hides every pin
+function PinFilters({ places, pinFilters, setPinFilters, open, setOpen }) {
+  const metaKeys = listKeys(places)
+  // A selected key or value stays listed after its last pin is gone
+  const withSelected = (options, selected) =>
+    selected && selected !== NO_VALUE && !options.includes(selected) ? [...options, selected] : options
 
   const updateFilter = (index, next) => setPinFilters(prev => prev.map((x, i) => i === index ? next(x) : x))
 
@@ -44,13 +50,14 @@ function PinFilters({ savedPins, pinFilters, setPinFilters, open, setOpen }) {
             <select className="pin-filter-select" value={f.key}
               onChange={e => updateFilter(fi, x => ({ combinator: x.combinator || '&', key: e.target.value, value: '' }))}>
               <option value="">— key —</option>
-              {metaKeys.map(k => <option key={k} value={k}>{k}</option>)}
+              {withSelected(metaKeys, f.key).map(k => <option key={k} value={k}>{k}</option>)}
             </select>
             {f.key && (
               <select className="pin-filter-select" value={f.value}
                 onChange={e => updateFilter(fi, x => ({ ...x, value: e.target.value }))}>
                 <option value="">— any —</option>
-                {metaValues(f.key).map(v => <option key={v} value={v}>{v}</option>)}
+                {withSelected(listValues(places, f.key), f.value).map(v => <option key={v} value={v}>{v}</option>)}
+                <option value={NO_VALUE}>No Value</option>
               </select>
             )}
             <button className="pin-filter-remove" onClick={() => setPinFilters(prev => prev.filter((_, i) => i !== fi))}>✕</button>
@@ -140,12 +147,12 @@ function SavedPinEntry({
 }
 
 export default function SavedPinList({
-  savedPins,
+  listedPins,
+  places,
   pinFilters,
   setPinFilters,
   pinFilterOpen,
   setPinFilterOpen,
-  pinPassesFilters,
   pinListRef,
   highlightPinId,
   expandedPinId,
@@ -169,21 +176,22 @@ export default function SavedPinList({
         <InfoTip text={TOOLTIPS.savedPins} />
         <button
           className="pin-visibility-btn pin-clear-all-btn"
-          onClick={e => { e.stopPropagation(); onClearAll() }}
-          title="Delete all saved pins"
+          onClick={e => { e.stopPropagation(); onClearAll(listedPins.map(pin => pin.id)) }}
+          disabled={listedPins.length === 0}
+          title="Delete the saved pins listed below"
         >Clear All</button>
       </div>
 
       {savedPinsOpen && <>
         <PinFilters
-          savedPins={savedPins}
+          places={places}
           pinFilters={pinFilters}
           setPinFilters={setPinFilters}
           open={pinFilterOpen}
           setOpen={setPinFilterOpen}
         />
         <div className="saved-pins-list" ref={pinListRef}>
-          {savedPins.filter(pin => pinPassesFilters(pin, pinFilters)).map(pin => (
+          {listedPins.map(pin => (
             <SavedPinEntry
               key={pin.id}
               pin={pin}

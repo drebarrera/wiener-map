@@ -1,14 +1,13 @@
 /**
  * Build the session object that the Export modal serialises to JSON.
  *
- * - Only pins passing the active "Filter by" rules are included.
+ * - Only visible pins are included (Legend + District and "Filter by").
+ *   Importing the file later cannot bring back the ones left out.
  * - If any metadata keys are selected, each pin's metadata is narrowed to them.
  *   osmType / osmId are written only for pins that still carry metadata.
  */
-export function buildSessionExport({ savedPins, sentiment, pinFilters, pinPassesFilters, metaKeys }) {
-  const pins = pinFilters.length
-    ? savedPins.filter(p => pinPassesFilters(p, pinFilters))
-    : savedPins
+export function buildSessionExport({ savedPins, sentiment, isPinVisible, metaKeys }) {
+  const pins = savedPins.filter(isPinVisible)
   const keep = metaKeys.filter(k => k !== '')
 
   return {
