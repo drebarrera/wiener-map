@@ -8,7 +8,7 @@
       ],
       "label": "Nakwon",
       "name": "Nakwon",
-      "colorId": "yellow",
+      "colorId": "blue",
       "link": "http://nakwon.at",
       "metadata": {
         "check_date:opening_hours": "2026-10-26",
@@ -22,7 +22,9 @@
         "country": "KOR",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 61274400
@@ -35,7 +37,7 @@
       ],
       "label": "Ünsal",
       "name": "Ünsal",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "check_date": "2025-12-17",
@@ -48,7 +50,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 252549226
@@ -124,15 +128,17 @@
       ],
       "label": "SE-PAS",
       "name": "SE-PAS",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "SE-PAS",
         "shop": "supermarket",
-        "country": "",
+        "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 301429347
@@ -162,7 +168,9 @@
         "country": "POL",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 311821008
@@ -188,9 +196,11 @@
         "shop": "convenience",
         "website": "https://tingting.at/",
         "country": "",
-        "region": "Eastern Asia",
+        "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 333359280
@@ -203,7 +213,7 @@
       ],
       "label": "Hedef",
       "name": "Hedef",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -219,7 +229,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 335865373
@@ -232,7 +244,7 @@
       ],
       "label": "Konbini Shop & Eat",
       "name": "Konbini Shop & Eat",
-      "colorId": "yellow",
+      "colorId": "blue",
       "link": "https://www.konbini.at/",
       "metadata": {
         "addr:city": "Wien",
@@ -247,7 +259,9 @@
         "country": "JPN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 344925813
@@ -289,7 +303,7 @@
       ],
       "label": "Ekim Supermarkt",
       "name": "Ekim Supermarkt",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "http://www.aycansupermarkt.at/",
       "metadata": {
         "addr:city": "Wien",
@@ -304,7 +318,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 349134238
@@ -339,7 +355,7 @@
       ],
       "label": "Aycan",
       "name": "Aycan",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "name": "Aycan",
@@ -349,7 +365,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 349274551
@@ -362,7 +380,7 @@
       ],
       "label": "Tehran Market",
       "name": "Tehran Market",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "name": "Tehran Market",
@@ -372,7 +390,9 @@
         "country": "IRN",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PersianAfghan",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 356304861
@@ -385,7 +405,7 @@
       ],
       "label": "Al Kair Markt",
       "name": "Al Kair Markt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Al Kair Markt",
@@ -393,7 +413,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 367997498
@@ -406,7 +428,7 @@
       ],
       "label": "Pașam",
       "name": "Pașam",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Pașam",
@@ -414,7 +436,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 368309642
@@ -450,7 +474,7 @@
       ],
       "label": "Faradis Alsham",
       "name": "Faradis Alsham",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Faradis Alsham",
@@ -459,7 +483,9 @@
         "country": "SYR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 380764286
@@ -482,7 +508,9 @@
         "country": "ROU",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 380765442
@@ -506,7 +534,9 @@
         "country": "",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Unidentified",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 380765886
@@ -519,7 +549,7 @@
       ],
       "label": "Posavac Delikatessen Shop & Imbiss",
       "name": "Posavac Delikatessen Shop & Imbiss",
-      "colorId": "green",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Posavac Delikatessen Shop & Imbiss",
@@ -528,7 +558,9 @@
         "country": "HRV",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 441246850
@@ -541,7 +573,7 @@
       ],
       "label": "Durra Markets",
       "name": "Durra Markets",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -556,7 +588,9 @@
         "country": "SYR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 442630742
@@ -605,7 +639,7 @@
       ],
       "label": "Bobby's Foodstore",
       "name": "Bobby's Foodstore",
-      "colorId": "green",
+      "colorId": "pink",
       "link": "http://bobbys.at/",
       "metadata": {
         "check_date": "2025-03-11",
@@ -635,7 +669,7 @@
       ],
       "label": "Se&Pas",
       "name": "Se&Pas",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "https://se-pas.at/",
       "metadata": {
         "addr:city": "Wien",
@@ -650,10 +684,12 @@
         "shop": "supermarket",
         "website": "https://se-pas.at/",
         "wheelchair": "yes",
-        "country": "",
+        "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 541581268
@@ -685,7 +721,9 @@
         "country": "RUS",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 566660786
@@ -708,7 +746,9 @@
         "country": "POL",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 604702501
@@ -721,7 +761,7 @@
       ],
       "label": "Lili Market",
       "name": "Lili Market",
-      "colorId": "yellow",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -745,7 +785,9 @@
         "country": "CHN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 645743183
@@ -791,7 +833,7 @@
       ],
       "label": "Nasib",
       "name": "Nasib",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "name": "Nasib",
@@ -800,7 +842,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 679652112
@@ -850,7 +894,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 710536925
@@ -880,10 +926,12 @@
         "shop": "convenience",
         "website": "https://lasalvia.at/",
         "wheelchair": "yes",
-        "country": "",
+        "country": "ITA",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 768480198
@@ -896,7 +944,7 @@
       ],
       "label": "Al arabiye minimarket",
       "name": "Al arabiye minimarket",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -909,7 +957,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 797725374
@@ -922,7 +972,7 @@
       ],
       "label": "Güvenli",
       "name": "Güvenli",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "name": "Güvenli",
@@ -932,7 +982,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 802397691
@@ -945,7 +997,7 @@
       ],
       "label": "Pamukkale",
       "name": "Pamukkale",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date": "2024-03-07",
@@ -955,7 +1007,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 821350677
@@ -968,7 +1022,7 @@
       ],
       "label": "Sharri Markt",
       "name": "Sharri Markt",
-      "colorId": "green",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Sharri Markt",
@@ -977,7 +1031,9 @@
         "country": "",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 835284256
@@ -990,7 +1046,7 @@
       ],
       "label": "Besin",
       "name": "Besin",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -1006,7 +1062,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 837168598
@@ -1019,7 +1077,7 @@
       ],
       "label": "Aycan",
       "name": "Aycan",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "https://www.aycansupermarkt.at",
       "metadata": {
         "name": "Aycan",
@@ -1029,7 +1087,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 848000086
@@ -1042,15 +1102,17 @@
       ],
       "label": "Lider",
       "name": "Lider",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Lider",
         "shop": "supermarket",
-        "country": "",
+        "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 848109567
@@ -1063,7 +1125,7 @@
       ],
       "label": "Yedigün",
       "name": "Yedigün",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date": "2026-10-12",
@@ -1075,7 +1137,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 872404433
@@ -1123,7 +1187,7 @@
       ],
       "label": "Özirmak",
       "name": "Özirmak",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Özirmak",
@@ -1132,7 +1196,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 929252910
@@ -1167,7 +1233,7 @@
       ],
       "label": "Yunus Emre",
       "name": "Yunus Emre",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Yunus Emre",
@@ -1176,7 +1242,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 945128055
@@ -1248,7 +1316,7 @@
       ],
       "label": "Mix Markt",
       "name": "Mix Markt",
-      "colorId": "green",
+      "colorId": "yellow",
       "link": "https://www.mixmarkt.eu/de/austria/maerkte/8447/",
       "metadata": {
         "addr:city": "Wien",
@@ -1272,7 +1340,9 @@
         "country": "",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 1002957012
@@ -1285,7 +1355,7 @@
       ],
       "label": "Supermarkt Gezer",
       "name": "Supermarkt Gezer",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -1298,7 +1368,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 1005403711
@@ -1323,7 +1395,7 @@
         "shop": "supermarket",
         "country": "",
         "region": "",
-        "international": false,
+        "international": true,
         "series": "culture_markets"
       },
       "osmType": "node",
@@ -1393,7 +1465,7 @@
       ],
       "label": "Vural Supermarkt",
       "name": "Vural Supermarkt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -1406,7 +1478,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 1066649098
@@ -1495,7 +1569,9 @@
         "country": "ROU",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 1134036870
@@ -1508,15 +1584,17 @@
       ],
       "label": "Addis Shop",
       "name": "Addis Shop",
-      "colorId": "blue",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Addis Shop",
         "shop": "convenience",
-        "country": "",
+        "country": "ETH",
         "region": "Sub-Saharan Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "African",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 1134036881
@@ -1558,7 +1636,7 @@
       ],
       "label": "Andis Bauernschmankerl",
       "name": "Andis Bauernschmankerl",
-      "colorId": "green",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -1574,7 +1652,9 @@
         "country": "AUT",
         "region": "Western Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Exclude",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 1166326894
@@ -1587,7 +1667,7 @@
       ],
       "label": "Yanik",
       "name": "Yanik",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -1605,7 +1685,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 1166347477
@@ -1618,7 +1700,7 @@
       ],
       "label": "Käspeck",
       "name": "Käspeck",
-      "colorId": "green",
+      "colorId": "red",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -1636,7 +1718,9 @@
         "country": "AUT",
         "region": "Western Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Exclude",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 1166348324
@@ -1649,7 +1733,7 @@
       ],
       "label": "Mian Super Store",
       "name": "Mian Super Store",
-      "colorId": "yellow",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -1664,7 +1748,9 @@
         "country": "",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthAsian",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 1166599407
@@ -1708,7 +1794,7 @@
       ],
       "label": "Grosik",
       "name": "Grosik",
-      "colorId": "green",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -1721,10 +1807,12 @@
         "opening_hours": "Mo-Fr 08:00-20:00; Sa 08:00-18:00",
         "shop": "supermarket",
         "wheelchair": "yes",
-        "country": "",
+        "country": "POL",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 1379797857
@@ -1797,7 +1885,9 @@
         "country": "FRA",
         "region": "Western Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Exclude",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 1439059575
@@ -1810,7 +1900,7 @@
       ],
       "label": "Asiashop",
       "name": "Asiashop",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "addr:housenumber": "47",
@@ -1824,7 +1914,9 @@
         "country": "CHN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 1439063858
@@ -1837,7 +1929,7 @@
       ],
       "label": "Die Perlen Asiens",
       "name": "Die Perlen Asiens",
-      "colorId": "yellow",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -1855,7 +1947,9 @@
         "country": "CHN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 1439072537
@@ -1868,7 +1962,7 @@
       ],
       "label": "NAKWoN Asia",
       "name": "NAKWoN Asia",
-      "colorId": "yellow",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "check_date:opening_hours": "2026-08-18",
@@ -1879,7 +1973,9 @@
         "country": "KOR",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 1460984741
@@ -1936,7 +2032,9 @@
         "country": "GRC",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 1466987121
@@ -1970,7 +2068,7 @@
       ],
       "label": "Asia Supermarkt",
       "name": "Asia Supermarkt",
-      "colorId": "yellow",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date:opening_hours": "2026-10-12",
@@ -1980,7 +2078,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 1467020992
@@ -1993,7 +2093,7 @@
       ],
       "label": "Hewad Royal Market",
       "name": "Hewad Royal Market",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:housenumber": "151",
@@ -2004,7 +2104,9 @@
         "country": "AFG",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PersianAfghan",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 1467021108
@@ -2017,7 +2119,7 @@
       ],
       "label": "Balci",
       "name": "Balci",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:housenumber": "211",
@@ -2028,7 +2130,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 1467082764
@@ -2062,7 +2166,7 @@
       ],
       "label": "Ni-Met",
       "name": "Ni-Met",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "diet:halal": "yes",
@@ -2071,10 +2175,12 @@
         "opening_hours": "Mo-Fr 07:00-20:00; Sa 07:00-18:00; PH,Su off",
         "shop": "convenience",
         "wheelchair": "limited",
-        "country": "",
+        "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 1467109645
@@ -2100,10 +2206,12 @@
         "opening_hours": "Mo-Th 11:00-12:30, Fr 10:00-12:30, Sa 10:00-12:30, Mo-Th 13:00-18:30, Fr 13:00-18:30, Sa 13:00-17:00",
         "shop": "general",
         "wheelchair": "yes",
-        "country": "",
-        "region": "Sub-Saharan Africa",
+        "country": "JPN",
+        "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 1467189856
@@ -2208,7 +2316,7 @@
       ],
       "label": "Singh",
       "name": "Singh",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -2222,7 +2330,9 @@
         "country": "IND",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 1467267780
@@ -2235,7 +2345,7 @@
       ],
       "label": "Zohor Al-Sham",
       "name": "Zohor Al-Sham",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Zohor Al-Sham",
@@ -2246,7 +2356,9 @@
         "country": "SYR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 1467894783
@@ -2281,7 +2393,7 @@
       ],
       "label": "Bizim",
       "name": "Bizim",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Bizim",
@@ -2291,7 +2403,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 1539762553
@@ -2304,7 +2418,7 @@
       ],
       "label": "AYCAN Supermarkt",
       "name": "AYCAN Supermarkt",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "http://www.aycansupermarkt.at/",
       "metadata": {
         "addr:city": "Wien",
@@ -2320,7 +2434,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 1543435226
@@ -2333,7 +2449,7 @@
       ],
       "label": "Schile Imbiss",
       "name": "Schile Imbiss",
-      "colorId": "red",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "amenity": "fast_food",
@@ -2351,7 +2467,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 1548218676
@@ -2426,7 +2544,7 @@
       ],
       "label": "Mollard Kebap & Minimarkt",
       "name": "Mollard Kebap & Minimarkt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -2443,10 +2561,12 @@
         "outdoor_seating": "no",
         "shop": "convenience",
         "source": "local knowledge",
-        "country": "",
+        "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 1635300032
@@ -2485,7 +2605,7 @@
       ],
       "label": "Güler Supermarkt",
       "name": "Güler Supermarkt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date": "2025-10-12",
@@ -2497,7 +2617,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 1800626805
@@ -2559,7 +2681,7 @@
       ],
       "label": "Dragan Vukojevic",
       "name": "Dragan Vukojevic",
-      "colorId": "green",
+      "colorId": "red",
       "link": "",
       "metadata": {
         "name": "Dragan Vukojevic",
@@ -2568,7 +2690,9 @@
         "country": "",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 1881666777
@@ -2581,7 +2705,7 @@
       ],
       "label": "Zeytin",
       "name": "Zeytin",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Zeytin",
@@ -2591,7 +2715,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 1881666786
@@ -2604,7 +2730,7 @@
       ],
       "label": "Milosevic",
       "name": "Milosevic",
-      "colorId": "green",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Milosevic",
@@ -2613,7 +2739,9 @@
         "country": "",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 1881666804
@@ -2649,7 +2777,7 @@
       ],
       "label": "Cvetic Dejan",
       "name": "Cvetic Dejan",
-      "colorId": "green",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Cvetic Dejan",
@@ -2658,7 +2786,9 @@
         "country": "",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 1881666810
@@ -2671,7 +2801,7 @@
       ],
       "label": "Obst und Gemüsehandel Cvetic Dejan",
       "name": "Obst und Gemüsehandel Cvetic Dejan",
-      "colorId": "green",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Obst und Gemüsehandel Cvetic Dejan",
@@ -2680,7 +2810,9 @@
         "country": "",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 1881666814
@@ -2925,7 +3057,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 2162244567
@@ -2938,7 +3072,7 @@
       ],
       "label": "Nippon-Ya 日本屋",
       "name": "Nippon-Ya 日本屋",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "https://www.nipponya.at/",
       "metadata": {
         "addr:floor": "0",
@@ -2968,7 +3102,9 @@
         "country": "JPN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 2172115774
@@ -2997,7 +3133,9 @@
         "country": "BGR",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 2176779948
@@ -3010,7 +3148,7 @@
       ],
       "label": "Hindukush",
       "name": "Hindukush",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Hindukush",
@@ -3019,7 +3157,9 @@
         "country": "AFG",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PersianAfghan",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 2231397338
@@ -3059,7 +3199,7 @@
       ],
       "label": "Krishna",
       "name": "Krishna",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -3077,7 +3217,9 @@
         "country": "IRN",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PersianAfghan",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 2326205070
@@ -3090,7 +3232,7 @@
       ],
       "label": "BLVB",
       "name": "BLVB",
-      "colorId": "yellow",
+      "colorId": "blue",
       "link": "https://blvb.at",
       "metadata": {
         "addr:city": "Wien",
@@ -3106,7 +3248,9 @@
         "country": "KOR",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 2341000749
@@ -3176,7 +3320,7 @@
       ],
       "label": "Şanli",
       "name": "Şanli",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -3188,7 +3332,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 2416612539
@@ -3215,7 +3361,7 @@
         "shop": "convenience",
         "country": "",
         "region": "",
-        "international": false,
+        "international": true,
         "series": "culture_markets"
       },
       "osmType": "node",
@@ -3268,7 +3414,7 @@
       ],
       "label": "Polli Bangla Supermarkt",
       "name": "Polli Bangla Supermarkt",
-      "colorId": "yellow",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -3285,7 +3431,9 @@
         "country": "BGD",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthAsian",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 2488238833
@@ -3298,7 +3446,7 @@
       ],
       "label": "Hür-Paş",
       "name": "Hür-Paş",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -3314,7 +3462,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 2488238851
@@ -3342,7 +3492,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 2489033780
@@ -3408,7 +3560,7 @@
       ],
       "label": "Bazaar Gourmet Market",
       "name": "Bazaar Gourmet Market",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "https://www.bazaargm.com",
       "metadata": {
         "addr:city": "Wien",
@@ -3423,10 +3575,12 @@
         "phone": "+43664 2089999",
         "shop": "supermarket",
         "website": "https://www.bazaargm.com",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
+        "country": "TUR",
+        "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 2502503708
@@ -3439,7 +3593,7 @@
       ],
       "label": "Preet Asia Shop",
       "name": "Preet Asia Shop",
-      "colorId": "yellow",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -3451,10 +3605,12 @@
         "payment:debit_cards": "yes",
         "shop": "convenience",
         "wheelchair": "no",
-        "country": "",
+        "country": "IND",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthAsian",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 2506291209
@@ -3513,7 +3669,7 @@
         "wheelchair": "no",
         "country": "",
         "region": "",
-        "international": false,
+        "international": true,
         "series": "culture_markets"
       },
       "osmType": "node",
@@ -3554,7 +3710,7 @@
       ],
       "label": "Alonka",
       "name": "Alonka",
-      "colorId": "green",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -3571,7 +3727,9 @@
         "country": "RUS",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 2526139391
@@ -3665,7 +3823,7 @@
       ],
       "label": "Günesim Market",
       "name": "Günesim Market",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -3679,7 +3837,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 2537091451
@@ -3692,7 +3852,7 @@
       ],
       "label": "Sürmeli",
       "name": "Sürmeli",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -3707,7 +3867,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 2570344706
@@ -3720,7 +3882,7 @@
       ],
       "label": "Asiana",
       "name": "Asiana",
-      "colorId": "yellow",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "check_date": "2025-06-02",
@@ -3728,10 +3890,12 @@
         "opening_hours": "Mo-Fr 10:00-18:00; Sa 09:30-17:00",
         "origin": "asian",
         "shop": "convenience",
-        "country": "",
-        "region": "Asia",
+        "country": "KOR",
+        "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 2617117224
@@ -3855,7 +4019,7 @@
       ],
       "label": "JPNese Food Stores",
       "name": "JPNese Food Stores",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "name": "JPNese Food Stores",
@@ -3865,7 +4029,9 @@
         "country": "JPN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 2731309302
@@ -3878,7 +4044,7 @@
       ],
       "label": "Akid Market",
       "name": "Akid Market",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "http://www.ozcanmarkt.at/",
       "metadata": {
         "check_date:opening_hours": "2025-09-10",
@@ -3888,10 +4054,12 @@
         "shop": "supermarket",
         "website": "http://www.ozcanmarkt.at/",
         "wheelchair": "no",
-        "country": "TUR",
-        "region": "Western Asia",
+        "country": "",
+        "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 2760152677
@@ -3937,7 +4105,7 @@
       ],
       "label": "Inci Market",
       "name": "Inci Market",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -3954,7 +4122,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 2830986254
@@ -3985,7 +4155,9 @@
         "country": "AUT",
         "region": "Western Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Exclude",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 2883033900
@@ -3998,7 +4170,7 @@
       ],
       "label": "Eylül Supermarkt",
       "name": "Eylül Supermarkt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -4012,7 +4184,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 2918228505
@@ -4025,7 +4199,7 @@
       ],
       "label": "Thalad Thai Shop",
       "name": "Thalad Thai Shop",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -4039,7 +4213,9 @@
         "country": "THA",
         "region": "South-eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SEAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 2961843956
@@ -4101,7 +4277,9 @@
         "country": "RUS",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 3016752735
@@ -4114,7 +4292,7 @@
       ],
       "label": "Grosik",
       "name": "Grosik",
-      "colorId": "green",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -4126,10 +4304,12 @@
         "opening_hours": "Mo-Fr 08:00-20:00; Sa 08:00-18:00",
         "shop": "supermarket",
         "wheelchair": "yes",
-        "country": "",
+        "country": "POL",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 3018707523
@@ -4175,7 +4355,7 @@
       ],
       "label": "Huan Yu Asia Markt",
       "name": "Huan Yu Asia Markt",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -4197,7 +4377,9 @@
         "country": "CHN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 3142417613
@@ -4210,7 +4392,7 @@
       ],
       "label": "Beim Babic",
       "name": "Beim Babic",
-      "colorId": "green",
+      "colorId": "red",
       "link": "",
       "metadata": {
         "name": "Beim Babic",
@@ -4219,7 +4401,9 @@
         "country": "",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 3157985262
@@ -4270,7 +4454,9 @@
         "country": "RUS",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 3186428101
@@ -4313,7 +4499,7 @@
       ],
       "label": "Ambar",
       "name": "Ambar",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -4327,10 +4513,12 @@
         "opening_hours": "Mo-Fr 08:30-19:00; Sa 08:30-18:00",
         "phone": "+436765064180",
         "shop": "supermarket",
-        "country": "",
+        "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 3400094464
@@ -4343,7 +4531,7 @@
       ],
       "label": "Gümüs Market",
       "name": "Gümüs Market",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date:opening_hours": "2026-06-12",
@@ -4353,7 +4541,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 3471640693
@@ -4393,7 +4583,7 @@
       ],
       "label": "Babayığıt Supermarkt",
       "name": "Babayığıt Supermarkt",
-      "colorId": "red",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -4412,7 +4602,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 3496011044
@@ -4425,7 +4617,7 @@
       ],
       "label": "Alimentari",
       "name": "Alimentari",
-      "colorId": "green",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date:opening_hours": "2026-11-16",
@@ -4434,10 +4626,12 @@
         "opening_hours": "Mo-Sa 11:00-19:00",
         "shop": "deli",
         "wheelchair": "yes",
-        "country": "",
+        "country": "ITA",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 3513154214
@@ -4450,7 +4644,7 @@
       ],
       "label": "Meze Sliva",
       "name": "Meze Sliva",
-      "colorId": "green",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "name": "Meze Sliva",
@@ -4459,7 +4653,9 @@
         "country": "",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 3513154215
@@ -4506,10 +4702,12 @@
         "name": "Waldeck",
         "origin": "east_european",
         "shop": "supermarket",
-        "country": "",
+        "country": "RUS",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 3558154010
@@ -4522,7 +4720,7 @@
       ],
       "label": "Oba",
       "name": "Oba",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Oba",
@@ -4530,7 +4728,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 3558154011
@@ -4543,7 +4743,7 @@
       ],
       "label": "AYCAN",
       "name": "AYCAN",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "check_date": "2025-07-05",
@@ -4555,7 +4755,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 3571258109
@@ -4568,7 +4770,7 @@
       ],
       "label": "Teyba Supermarkt",
       "name": "Teyba Supermarkt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -4583,7 +4785,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 3636472625
@@ -4596,7 +4800,7 @@
       ],
       "label": "Mutlu Markt & Imbiss",
       "name": "Mutlu Markt & Imbiss",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "amenity": "fast_food",
@@ -4615,7 +4819,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 3646171076
@@ -4628,7 +4834,7 @@
       ],
       "label": "УголОК",
       "name": "УголОК",
-      "colorId": "green",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "name": "УголОК",
@@ -4636,10 +4842,12 @@
         "opening_hours": "Mo-Fr 09:30-19:30; Sa 09:30-18:00",
         "shop": "convenience",
         "wheelchair": "no",
-        "country": "",
+        "country": "RUS",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 3660968631
@@ -4718,7 +4926,9 @@
         "country": "AUT",
         "region": "Western Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Exclude",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 3715281137
@@ -4887,7 +5097,9 @@
         "country": "ITA",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 3750773325
@@ -4913,7 +5125,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 3754664960
@@ -4926,7 +5140,7 @@
       ],
       "label": "Bab Tooma Supermarkt",
       "name": "Bab Tooma Supermarkt",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "name": "Bab Tooma Supermarkt",
@@ -4935,7 +5149,9 @@
         "country": "SYR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 3754711326
@@ -4957,7 +5173,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 3759191412
@@ -5022,7 +5240,7 @@
       ],
       "label": "Birlik Supermarkt / Bäckerei",
       "name": "Birlik Supermarkt / Bäckerei",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -5037,7 +5255,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 3804053669
@@ -5081,7 +5301,7 @@
       ],
       "label": "Akşam market",
       "name": "Akşam market",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -5100,7 +5320,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 3934006698
@@ -5125,7 +5347,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 3946140050
@@ -5138,7 +5362,7 @@
       ],
       "label": "Weinviertlerie",
       "name": "Weinviertlerie",
-      "colorId": "green",
+      "colorId": "purple",
       "link": "http://www.weinviertlerie.at",
       "metadata": {
         "addr:city": "Wien",
@@ -5159,7 +5383,9 @@
         "country": "AUT",
         "region": "Western Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Exclude",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 4029570989
@@ -5193,7 +5419,7 @@
       ],
       "label": "Aycan Supermarkt",
       "name": "Aycan Supermarkt",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "check_date:opening_hours": "2026-03-07",
@@ -5206,7 +5432,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 4034815243
@@ -5271,7 +5499,7 @@
       ],
       "label": "Casa Caria",
       "name": "Casa Caria",
-      "colorId": "green",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -5291,7 +5519,9 @@
         "country": "ITA",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 4088773973
@@ -5315,7 +5545,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 4089569565
@@ -5350,7 +5582,7 @@
       ],
       "label": "Wilder Osten",
       "name": "Wilder Osten",
-      "colorId": "green",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -5367,7 +5599,9 @@
         "country": "POL",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 4090486681
@@ -5380,7 +5614,7 @@
       ],
       "label": "Obst & Gemüse Nucic",
       "name": "Obst & Gemüse Nucic",
-      "colorId": "green",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Obst & Gemüse Nucic",
@@ -5390,7 +5624,9 @@
         "country": "",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 4090488093
@@ -5403,7 +5639,7 @@
       ],
       "label": "Casa México",
       "name": "Casa México",
-      "colorId": "purple",
+      "colorId": "green",
       "link": "https://www.casamexico.at/",
       "metadata": {
         "addr:city": "Wien",
@@ -5424,7 +5660,9 @@
         "country": "MEX",
         "region": "Latin America and the Caribbean",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Latin",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 4092329963
@@ -5437,7 +5675,7 @@
       ],
       "label": "Asia Shop",
       "name": "Asia Shop",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -5454,7 +5692,9 @@
         "country": "JPN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 4096953622
@@ -5502,7 +5742,7 @@
       ],
       "label": "Abu Mahmoud Market",
       "name": "Abu Mahmoud Market",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "addr:housenumber": "30",
@@ -5516,7 +5756,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 4099979134
@@ -5529,7 +5771,7 @@
       ],
       "label": "Orientalische ATCO Spezialitäten",
       "name": "Orientalische ATCO Spezialitäten",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "check_date:opening_hours": "2023-10-11",
@@ -5537,10 +5779,12 @@
         "opening_hours": "Mo-Fr 09:30-19:00; Sa 09:00-19:00",
         "shop": "convenience",
         "wheelchair": "limited",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
+        "country": "IND",
+        "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthAsian",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 4100575578
@@ -5566,7 +5810,9 @@
         "country": "ROU",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 4116262223
@@ -5600,7 +5846,7 @@
       ],
       "label": "Max Market",
       "name": "Max Market",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Max Market",
@@ -5610,7 +5856,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 4227675696
@@ -5653,7 +5901,7 @@
       ],
       "label": "Arkoç",
       "name": "Arkoç",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "facebook": "https://m.facebook.com/people/ARKO%C3%87-Supermarkt/100092332667751/",
@@ -5662,7 +5910,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 4307253055
@@ -5687,7 +5937,9 @@
         "country": "GRC",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 4318290122
@@ -5700,16 +5952,18 @@
       ],
       "label": "Besa",
       "name": "Besa",
-      "colorId": "green",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Besa",
         "opening_hours": "Mo-Fr 07:30-19:00; Sa 07:30-18:00; Su,PH off",
         "shop": "supermarket",
-        "country": "",
-        "region": "Southern Europe",
+        "country": "TUR",
+        "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 4318570462
@@ -5731,7 +5985,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 4326990593
@@ -5744,7 +6000,7 @@
       ],
       "label": "Güler Markt",
       "name": "Güler Markt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -5758,7 +6014,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 4331512217
@@ -5801,7 +6059,7 @@
       ],
       "label": "Anatolien",
       "name": "Anatolien",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Anatolien",
@@ -5810,7 +6068,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 4351432270
@@ -5867,7 +6127,9 @@
         "country": "PRT",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 4358767216
@@ -5890,7 +6152,9 @@
         "country": "",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 4389342793
@@ -5938,7 +6202,7 @@
       ],
       "label": "Aycan",
       "name": "Aycan",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "diet:halal": "yes",
@@ -5950,7 +6214,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 4408687595
@@ -5963,7 +6229,7 @@
       ],
       "label": "miso",
       "name": "miso",
-      "colorId": "yellow",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -5992,10 +6258,12 @@
         "payment:visa_debit": "yes",
         "payment:wechat": "no",
         "shop": "supermarket",
-        "country": "",
+        "country": "KOR",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 4457552363
@@ -6008,7 +6276,7 @@
       ],
       "label": "Namaste Asian Store",
       "name": "Namaste Asian Store",
-      "colorId": "yellow",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date": "2024-02-16",
@@ -6021,7 +6289,9 @@
         "country": "",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthAsian",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 4515155524
@@ -6034,17 +6304,19 @@
       ],
       "label": "Se&Paş",
       "name": "Se&Paş",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Se&Paş",
         "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
         "shop": "supermarket",
         "wheelchair": "yes",
-        "country": "",
+        "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 4532931619
@@ -6075,7 +6347,9 @@
         "country": "ESP",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 4567243016
@@ -6100,7 +6374,9 @@
         "country": "RUS",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 4568334127
@@ -6161,7 +6437,9 @@
         "country": "AUT",
         "region": "Western Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Exclude",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 4679536989
@@ -6227,7 +6505,9 @@
         "country": "ITA",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 4827814025
@@ -6306,7 +6586,7 @@
       ],
       "label": "S.A.R.A.Y",
       "name": "S.A.R.A.Y",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -6320,7 +6600,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 4898099439
@@ -6333,7 +6615,7 @@
       ],
       "label": "SE&PAŞ",
       "name": "SE&PAŞ",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "https://se-pas.at/",
       "metadata": {
         "addr:city": "Wien",
@@ -6346,10 +6628,12 @@
         "opening_hours": "Mo-Fr 08:00-19:00; PH off; Sa 08:00-18:00",
         "shop": "supermarket",
         "website": "https://se-pas.at/",
-        "country": "",
+        "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 4925171769
@@ -6362,7 +6646,7 @@
       ],
       "label": "Ranastore",
       "name": "Ranastore",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "https://www.ranastore.at",
       "metadata": {
         "check_date:opening_hours": "2025-04-04",
@@ -6373,10 +6657,12 @@
         "payment:debit_cards": "yes",
         "shop": "deli",
         "wheelchair": "yes",
-        "country": "",
-        "region": "Asia",
+        "country": "IND",
+        "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 4932958224
@@ -6398,7 +6684,9 @@
         "country": "",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 4956654455
@@ -6411,7 +6699,7 @@
       ],
       "label": "Lords Exotic Supermarket",
       "name": "Lords Exotic Supermarket",
-      "colorId": "blue",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "check_date": "2025-06-21",
@@ -6422,7 +6710,9 @@
         "country": "",
         "region": "Sub-Saharan Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "African",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 4956692351
@@ -6435,16 +6725,18 @@
       ],
       "label": "Doina",
       "name": "Doina",
-      "colorId": "green",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "name": "Doina",
         "opening_hours": "Mo-Sa 09:00-19:00",
         "shop": "greengrocer",
-        "country": "",
+        "country": "ROU",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 4961691046
@@ -6540,7 +6832,7 @@
       ],
       "label": "Ototo",
       "name": "Ototo",
-      "colorId": "yellow",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "amenity": "cafe",
@@ -6552,10 +6844,12 @@
         "payment:debit_cards": "yes",
         "shop": "grocery",
         "wheelchair": "yes",
-        "country": "",
+        "country": "JPN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 5088959436
@@ -6593,7 +6887,7 @@
       ],
       "label": "Polpetti",
       "name": "Polpetti",
-      "colorId": "green",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "addr:housenumber": "158",
@@ -6605,7 +6899,9 @@
         "country": "ITA",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 5138480777
@@ -6618,7 +6914,7 @@
       ],
       "label": "Aret's feine Ecke",
       "name": "Aret's feine Ecke",
-      "colorId": "yellow",
+      "colorId": "red",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -6633,7 +6929,9 @@
         "country": "",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Unidentified",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 5143238780
@@ -6664,7 +6962,9 @@
         "country": "BGR",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 5143238783
@@ -6753,7 +7053,9 @@
         "country": "IRN",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PersianAfghan",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 5153063453
@@ -6766,7 +7068,7 @@
       ],
       "label": "Masa Lebensmittel",
       "name": "Masa Lebensmittel",
-      "colorId": "red",
+      "colorId": "green",
       "link": "https://www.masalebensmittel.at/",
       "metadata": {
         "addr:city": "Wien",
@@ -6781,7 +7083,9 @@
         "country": "IRN",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PersianAfghan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 5153074669
@@ -6828,7 +7132,7 @@
       ],
       "label": "Orhan Yigiter",
       "name": "Orhan Yigiter",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date": "2025-06-18",
@@ -6841,7 +7145,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 5221128666
@@ -6865,7 +7171,9 @@
         "country": "FRA",
         "region": "Western Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Exclude",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 5230565171
@@ -6902,7 +7210,7 @@
       ],
       "label": "SE&PAS",
       "name": "SE&PAS",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "http://www.se-pas.at",
       "metadata": {
         "check_date": "2025-08-29",
@@ -6915,7 +7223,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 5249463283
@@ -6936,7 +7246,9 @@
         "country": "GRC",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 5299907622
@@ -7001,7 +7313,9 @@
         "country": "PRT",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 5322393185
@@ -7047,7 +7361,7 @@
       ],
       "label": "Tudo Bem",
       "name": "Tudo Bem",
-      "colorId": "green",
+      "colorId": "blue",
       "link": "https://www.tudo-bem.at/",
       "metadata": {
         "addr:city": "Wien",
@@ -7068,7 +7382,9 @@
         "country": "PRT",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 5322393198
@@ -7241,7 +7557,7 @@
       ],
       "label": "Pamukkale Supermarkt",
       "name": "Pamukkale Supermarkt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Pamukkale Supermarkt",
@@ -7249,7 +7565,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 5536093215
@@ -7262,7 +7580,7 @@
       ],
       "label": "Gencer",
       "name": "Gencer",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Gencer",
@@ -7271,7 +7589,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 5607700770
@@ -7362,7 +7682,7 @@
       ],
       "label": "Güler Markt",
       "name": "Güler Markt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Güler Markt",
@@ -7370,7 +7690,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 5758883205
@@ -7383,7 +7705,7 @@
       ],
       "label": "Asia Food Center Mekong",
       "name": "Asia Food Center Mekong",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "check_date": "2026-08-21",
@@ -7396,7 +7718,9 @@
         "country": "CHN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 5789753456
@@ -7422,7 +7746,7 @@
         "shop": "convenience",
         "country": "",
         "region": "",
-        "international": false,
+        "international": true,
         "series": "culture_markets"
       },
       "osmType": "node",
@@ -7466,7 +7790,7 @@
       ],
       "label": "Aycan",
       "name": "Aycan",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -7483,7 +7807,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 5914166732
@@ -7496,7 +7822,7 @@
       ],
       "label": "Barbarella",
       "name": "Barbarella",
-      "colorId": "green",
+      "colorId": "blue",
       "link": "https://www.facebook.com/barbarellasizilien/",
       "metadata": {
         "addr:city": "Wien",
@@ -7514,7 +7840,9 @@
         "country": "ITA",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 5969538902
@@ -7547,7 +7875,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 6016353378
@@ -7568,7 +7898,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 6017293779
@@ -7581,7 +7913,7 @@
       ],
       "label": "Pamukkale Supermarkt",
       "name": "Pamukkale Supermarkt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -7595,7 +7927,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 6037330162
@@ -7631,7 +7965,7 @@
       ],
       "label": "Khatak Shop",
       "name": "Khatak Shop",
-      "colorId": "yellow",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -7646,7 +7980,9 @@
         "country": "",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthAsian",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 6056294398
@@ -7710,7 +8046,7 @@
       ],
       "label": "Casa Delizia",
       "name": "Casa Delizia",
-      "colorId": "green",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "name": "Casa Delizia",
@@ -7719,7 +8055,9 @@
         "country": "ITA",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 6143770211
@@ -7749,7 +8087,9 @@
         "country": "RUS",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 6184950863
@@ -7838,7 +8178,9 @@
         "country": "PRT",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 6399474190
@@ -7887,7 +8229,7 @@
       ],
       "label": "SE&PAŞ",
       "name": "SE&PAŞ",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -7902,7 +8244,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 6482322705
@@ -7966,7 +8310,7 @@
       ],
       "label": "Mani",
       "name": "Mani",
-      "colorId": "green",
+      "colorId": "purple",
       "link": "https://www.mani.bio",
       "metadata": {
         "addr:city": "Wien",
@@ -7981,10 +8325,12 @@
         "phone": "+43 1 522 08 24",
         "shop": "deli",
         "website": "https://www.mani.bio",
-        "country": "",
+        "country": "GRC",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 6546873258
@@ -8021,7 +8367,7 @@
       ],
       "label": "Niki Markt",
       "name": "Niki Markt",
-      "colorId": "red",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "name": "Niki Markt",
@@ -8032,7 +8378,9 @@
         "country": "IRN",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PersianAfghan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 6557472374
@@ -8054,7 +8402,9 @@
         "country": "",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Unidentified",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 6579797526
@@ -8168,7 +8518,9 @@
         "country": "ROU",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 7188608840
@@ -8247,7 +8599,7 @@
       ],
       "label": "Ruposhi Bangla Supermarkt",
       "name": "Ruposhi Bangla Supermarkt",
-      "colorId": "yellow",
+      "colorId": "blue",
       "link": "https://www.ruposhibangla.at/",
       "metadata": {
         "addr:city": "Wien",
@@ -8265,7 +8617,9 @@
         "country": "BGD",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthAsian",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 7501764334
@@ -8278,7 +8632,7 @@
       ],
       "label": "Adam Markt آدم ماركت Orientalische Lebensmittel ماركت للمواد الغذائية الشرقية والسورية",
       "name": "Adam Markt آدم ماركت Orientalische Lebensmittel ماركت للمواد الغذائية الشرقية والسورية",
-      "colorId": "red",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -8290,7 +8644,9 @@
         "country": "SYR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 7515403552
@@ -8377,7 +8733,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 7746801439
@@ -8436,7 +8794,7 @@
       ],
       "label": "Miso",
       "name": "Miso",
-      "colorId": "yellow",
+      "colorId": "blue",
       "link": "https://www.misosupermarkt.com/",
       "metadata": {
         "addr:city": "Wien",
@@ -8451,7 +8809,9 @@
         "country": "KOR",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 7797436485
@@ -8514,7 +8874,7 @@
       ],
       "label": "Aycan",
       "name": "Aycan",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "http://aycansupermarkt.at/",
       "metadata": {
         "addr:city": "Wien",
@@ -8530,7 +8890,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 7832417072
@@ -8581,7 +8943,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 7838815536
@@ -8594,7 +8958,7 @@
       ],
       "label": "Bahay Kubo",
       "name": "Bahay Kubo",
-      "colorId": "yellow",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "name": "Bahay Kubo",
@@ -8602,7 +8966,9 @@
         "country": "PHL",
         "region": "South-eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SEAsian",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 7838815539
@@ -8646,7 +9012,7 @@
       ],
       "label": "Zohor Al-Sham",
       "name": "Zohor Al-Sham",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "check_date:opening_hours": "2022-03-22",
@@ -8658,7 +9024,9 @@
         "country": "SYR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 7857106222
@@ -8671,7 +9039,7 @@
       ],
       "label": "Orienthouse",
       "name": "Orienthouse",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date:opening_hours": "2026-05-12",
@@ -8683,7 +9051,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 7875619017
@@ -8731,7 +9101,7 @@
       ],
       "label": "Joudi",
       "name": "Joudi",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "check_date": "2026-02-23",
@@ -8742,7 +9112,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 7922033355
@@ -8764,7 +9136,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Unidentified",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 7922565078
@@ -8882,7 +9256,9 @@
         "country": "BGR",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 7972944485
@@ -8971,7 +9347,9 @@
         "country": "HRV",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 8121226870
@@ -9008,16 +9386,18 @@
       ],
       "label": "Sultan Supermarkt",
       "name": "Sultan Supermarkt",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "name": "Sultan Supermarkt",
         "opening_hours": "Mo-Fr 07:00-19:30;Sa 07:00-18:30",
         "shop": "supermarket",
         "country": "",
-        "region": "Western Asia",
+        "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 8151067474
@@ -9030,7 +9410,7 @@
       ],
       "label": "Almer",
       "name": "Almer",
-      "colorId": "red",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "addr:housenumber": "69",
@@ -9045,7 +9425,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 8193950910
@@ -9144,7 +9526,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Unidentified",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 8396077816
@@ -9157,7 +9541,7 @@
       ],
       "label": "Miray",
       "name": "Miray",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date:opening_hours": "2024-10-09",
@@ -9167,7 +9551,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 8396755214
@@ -9180,7 +9566,7 @@
       ],
       "label": "Hürpaş Supermarkt",
       "name": "Hürpaş Supermarkt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -9192,7 +9578,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 8400007829
@@ -9217,7 +9605,9 @@
         "country": "",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PersianAfghan",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 8419015587
@@ -9230,7 +9620,7 @@
       ],
       "label": "yama Orient SUPERMARKT",
       "name": "yama Orient SUPERMARKT",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:postcode": "1100",
@@ -9243,7 +9633,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 8421141800
@@ -9256,7 +9648,7 @@
       ],
       "label": "Sidana",
       "name": "Sidana",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "name": "Sidana",
@@ -9266,7 +9658,9 @@
         "country": "IND",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 8432772171
@@ -9371,7 +9765,7 @@
       ],
       "label": "Orient Minimarkt",
       "name": "Orient Minimarkt",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "name": "Orient Minimarkt",
@@ -9382,7 +9776,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 8482999257
@@ -9395,7 +9791,7 @@
       ],
       "label": "Toko Sederhana",
       "name": "Toko Sederhana",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "https://www.tokosederhana.com/",
       "metadata": {
         "addr:city": "Wien",
@@ -9410,7 +9806,9 @@
         "country": "IDN",
         "region": "South-eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SEAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 8503761140
@@ -9449,7 +9847,7 @@
       ],
       "label": "Mr Zeng Asian Shop",
       "name": "Mr Zeng Asian Shop",
-      "colorId": "yellow",
+      "colorId": "red",
       "link": "",
       "metadata": {
         "name": "Mr Zeng Asian Shop",
@@ -9458,7 +9856,9 @@
         "country": "CHN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 8549650411
@@ -9471,7 +9871,7 @@
       ],
       "label": "Ankara Markt",
       "name": "Ankara Markt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Ankara Markt",
@@ -9480,7 +9880,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 8557313814
@@ -9510,7 +9912,9 @@
         "country": "ITA",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 8567570382
@@ -9576,7 +9980,7 @@
       ],
       "label": "Yildiz Supermarkt",
       "name": "Yildiz Supermarkt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -9591,7 +9995,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 8756023941
@@ -9633,7 +10039,7 @@
       ],
       "label": "Enoteca Amici Miei",
       "name": "Enoteca Amici Miei",
-      "colorId": "green",
+      "colorId": "blue",
       "link": "https://amicimiei.at/",
       "metadata": {
         "addr:city": "Wien",
@@ -9654,7 +10060,9 @@
         "country": "ITA",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 8789083517
@@ -9675,7 +10083,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 8848616916
@@ -9688,7 +10098,7 @@
       ],
       "label": "Almer",
       "name": "Almer",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Almer",
@@ -9698,7 +10108,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 8982984466
@@ -9824,7 +10236,7 @@
       ],
       "label": "Asia Shop",
       "name": "Asia Shop",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "addr:housenumber": "121",
@@ -9839,7 +10251,9 @@
         "country": "CHN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 9073497194
@@ -9868,7 +10282,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 9107254117
@@ -9904,7 +10320,7 @@
       ],
       "label": "Aycan",
       "name": "Aycan",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "name": "Aycan",
@@ -9913,7 +10329,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 9118480164
@@ -9936,7 +10354,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 9139655027
@@ -9971,7 +10391,7 @@
       ],
       "label": "Aleppo",
       "name": "Aleppo",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Aleppo",
@@ -9980,7 +10400,9 @@
         "country": "SYR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 9176063836
@@ -10007,7 +10429,9 @@
         "country": "",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 9203746511
@@ -10047,7 +10471,7 @@
       ],
       "label": "Saigon Market",
       "name": "Saigon Market",
-      "colorId": "yellow",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -10064,7 +10488,9 @@
         "country": "VNM",
         "region": "South-eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SEAsian",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 9213321406
@@ -10351,7 +10777,7 @@
       ],
       "label": "Kim's",
       "name": "Kim's",
-      "colorId": "yellow",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -10362,10 +10788,12 @@
         "name": "Kim's",
         "opening_hours": "Mo-Fr 09:30-19:00; Sa 09:30-18:00",
         "shop": "supermarket",
-        "country": "",
+        "country": "KOR",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 9507790502
@@ -10392,7 +10820,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 9511178487
@@ -10405,7 +10835,7 @@
       ],
       "label": "Nanum Supermarkt",
       "name": "Nanum Supermarkt",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -10432,7 +10862,9 @@
         "country": "KOR",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 9515798016
@@ -10486,7 +10918,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 9631745964
@@ -10499,7 +10933,7 @@
       ],
       "label": "Can",
       "name": "Can",
-      "colorId": "red",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "name": "Can",
@@ -10508,7 +10942,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 9654181296
@@ -10530,7 +10966,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 9657715882
@@ -10581,7 +11019,9 @@
         "country": "POL",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 9666950388
@@ -10629,7 +11069,9 @@
         "country": "RUS",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 9707708487
@@ -10715,7 +11157,7 @@
       ],
       "label": "Al Saadi",
       "name": "Al Saadi",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "check_date": "2024-10-10",
@@ -10725,7 +11167,9 @@
         "country": "",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 9811085862
@@ -10766,7 +11210,7 @@
       ],
       "label": "Indian Supermarket",
       "name": "Indian Supermarket",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "addr:floor": "0",
@@ -10785,7 +11229,9 @@
         "country": "IND",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 9869039008
@@ -10918,7 +11364,7 @@
       ],
       "label": "Warung Salam",
       "name": "Warung Salam",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "https://warungsalam.at/",
       "metadata": {
         "contact:email": "info@warungsalam.at",
@@ -10945,7 +11391,9 @@
         "country": "IDN",
         "region": "South-eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SEAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 9993461160
@@ -10992,7 +11440,9 @@
         "country": "",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 10010646336
@@ -11031,7 +11481,7 @@
       ],
       "label": "M&S Simply Food",
       "name": "M&S Simply Food",
-      "colorId": "green",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "branch": "Home Center",
@@ -11045,7 +11495,9 @@
         "country": "GBR",
         "region": "Northern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Exclude",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 10118500903
@@ -11224,7 +11676,7 @@
       ],
       "label": "Nuri",
       "name": "Nuri",
-      "colorId": "green",
+      "colorId": "blue",
       "link": "https://glatz.co.at/nuri-shop/",
       "metadata": {
         "brand": "Nuri",
@@ -11240,7 +11692,9 @@
         "country": "PRT",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 10633915243
@@ -11300,7 +11754,7 @@
       ],
       "label": "Himalaya",
       "name": "Himalaya",
-      "colorId": "yellow",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date:opening_hours": "2026-04-21",
@@ -11310,7 +11764,9 @@
         "country": "",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthAsian",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 10735248344
@@ -11323,7 +11779,7 @@
       ],
       "label": "Irak Haus Markt",
       "name": "Irak Haus Markt",
-      "colorId": "red",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "check_date": "2023-03-16",
@@ -11332,7 +11788,9 @@
         "country": "IRQ",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 10738878849
@@ -11345,7 +11803,7 @@
       ],
       "label": "Alraafidayn Markt",
       "name": "Alraafidayn Markt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date": "2023-03-16",
@@ -11354,7 +11812,9 @@
         "country": "IRQ",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 10738878852
@@ -11376,7 +11836,9 @@
         "country": "RUS",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 10738878853
@@ -11444,7 +11906,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 10752690142
@@ -11466,7 +11930,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 10752690144
@@ -11488,7 +11954,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 10752690145
@@ -11566,7 +12034,7 @@
       ],
       "label": "Shopno",
       "name": "Shopno",
-      "colorId": "yellow",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date": "2026-11-11",
@@ -11574,10 +12042,12 @@
         "name": "Shopno",
         "opening_hours:signed": "no",
         "shop": "convenience",
-        "country": "",
+        "country": "BGD",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthAsian",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 10816744247
@@ -11590,7 +12060,7 @@
       ],
       "label": "Mix Markt",
       "name": "Mix Markt",
-      "colorId": "green",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "brand": "Mix Markt",
@@ -11603,7 +12073,9 @@
         "country": "",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 10819836572
@@ -11639,17 +12111,19 @@
       ],
       "label": "Fadak",
       "name": "Fadak",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "check_date": "2023-04-23",
         "name": "Fadak",
         "opening_hours": "Mo-Sa 08:00-19:00",
         "shop": "convenience",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
+        "country": "IRN",
+        "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PersianAfghan",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 10833679154
@@ -11695,7 +12169,9 @@
         "country": "",
         "region": "Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 10833680435
@@ -11725,7 +12201,9 @@
         "country": "ESP",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 10834158471
@@ -11760,16 +12238,18 @@
       ],
       "label": "Elsherbeny Lebensmittel",
       "name": "Elsherbeny Lebensmittel",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "check_date": "2023-05-07",
         "name": "Elsherbeny Lebensmittel",
         "shop": "convenience",
         "country": "",
-        "region": "Northern Africa",
+        "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PersianAfghan",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 10875526516
@@ -11791,7 +12271,9 @@
         "country": "",
         "region": "Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 10875526517
@@ -11822,7 +12304,9 @@
         "country": "ITA",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 10880156653
@@ -11846,7 +12330,9 @@
         "country": "GRC",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 10893216490
@@ -11955,7 +12441,7 @@
       ],
       "label": "Efendi's",
       "name": "Efendi's",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date": "2026-01-01",
@@ -11964,10 +12450,12 @@
         "opening_hours": "Mo-Sa 07:00-19:00; Su 07:00-18:00",
         "shop": "supermarket",
         "wheelchair": "no",
-        "country": "",
+        "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 10918295955
@@ -11980,16 +12468,18 @@
       ],
       "label": "Ay-Bek Supermarkt",
       "name": "Ay-Bek Supermarkt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Ay-Bek Supermarkt",
         "opening_hours": "Mo-Su 07:00-19:00",
         "shop": "supermarket",
-        "country": "",
+        "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 10925091930
@@ -12002,7 +12492,7 @@
       ],
       "label": "Apricot field Japan Trend Shop",
       "name": "Apricot field Japan Trend Shop",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "https://www.apricotfield.store/",
       "metadata": {
         "addr:housenumber": "33",
@@ -12017,7 +12507,9 @@
         "country": "JPN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 10965553991
@@ -12056,7 +12548,7 @@
       ],
       "label": "Alsaied Markt",
       "name": "Alsaied Markt",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "addr:housenumber": "25",
@@ -12071,7 +12563,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 10998260517
@@ -12084,7 +12578,7 @@
       ],
       "label": "hamshahri martk",
       "name": "hamshahri martk",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date": "2023-06-26",
@@ -12093,7 +12587,9 @@
         "country": "IRN",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PersianAfghan",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 11010243771
@@ -12106,7 +12602,7 @@
       ],
       "label": "al salam",
       "name": "al salam",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "check_date": "2026-04-20",
@@ -12118,7 +12614,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 11010243776
@@ -12153,7 +12651,7 @@
       ],
       "label": "Oba",
       "name": "Oba",
-      "colorId": "red",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "addr:housenumber": "14",
@@ -12167,7 +12665,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11012060772
@@ -12193,7 +12693,9 @@
         "country": "BGR",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11012060773
@@ -12216,7 +12718,9 @@
         "country": "BGR",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11012060785
@@ -12241,7 +12745,9 @@
         "country": "BGR",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11034268462
@@ -12254,7 +12760,7 @@
       ],
       "label": "Panjab Markt & Imbiss",
       "name": "Panjab Markt & Imbiss",
-      "colorId": "yellow",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:street": "Märzstraße",
@@ -12263,7 +12769,9 @@
         "country": "",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthAsian",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 11048954856
@@ -12276,7 +12784,7 @@
       ],
       "label": "Arwin markt",
       "name": "Arwin markt",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "addr:housenumber": "25",
@@ -12289,7 +12797,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 11132231220
@@ -12302,7 +12812,7 @@
       ],
       "label": "Damas Wien",
       "name": "Damas Wien",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -12317,7 +12827,9 @@
         "country": "SYR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 11132231224
@@ -12378,7 +12890,9 @@
         "country": "CHN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 11149631705
@@ -12391,7 +12905,7 @@
       ],
       "label": "Logiev Markt",
       "name": "Logiev Markt",
-      "colorId": "green",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "check_date": "2024-08-31",
@@ -12401,7 +12915,9 @@
         "country": "",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 11165581588
@@ -12414,7 +12930,7 @@
       ],
       "label": "Gust-Ro",
       "name": "Gust-Ro",
-      "colorId": "green",
+      "colorId": "blue",
       "link": "https://gust-ro.at/",
       "metadata": {
         "name": "Gust-Ro",
@@ -12424,7 +12940,9 @@
         "country": "ROU",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 11185795554
@@ -12437,15 +12955,17 @@
       ],
       "label": "Khatab",
       "name": "Khatab",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "name": "Khatab",
         "shop": "supermarket",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
+        "country": "SYR",
+        "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 11195751923
@@ -12468,10 +12988,12 @@
         "phone": "+43 1 2409123",
         "shop": "supermarket",
         "wheelchair": "yes",
-        "country": "",
+        "country": "RUS",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11195755849
@@ -12492,7 +13014,9 @@
         "country": "",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Unidentified",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 11195768402
@@ -12505,7 +13029,7 @@
       ],
       "label": "Irak Haus Markt",
       "name": "Irak Haus Markt",
-      "colorId": "red",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "name": "Irak Haus Markt",
@@ -12514,7 +13038,9 @@
         "country": "IRQ",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11195770534
@@ -12624,7 +13150,7 @@
       ],
       "label": "Gharnata",
       "name": "Gharnata",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -12641,7 +13167,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 11326698747
@@ -12654,7 +13182,7 @@
       ],
       "label": "Al Arabi Markt",
       "name": "Al Arabi Markt",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -12670,7 +13198,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 11326698749
@@ -12699,7 +13229,9 @@
         "country": "",
         "region": "Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 11326698751
@@ -12712,7 +13244,7 @@
       ],
       "label": "Abo Abdalla",
       "name": "Abo Abdalla",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -12728,7 +13260,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 11326698753
@@ -12741,7 +13275,7 @@
       ],
       "label": "Ssam",
       "name": "Ssam",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -12757,7 +13291,9 @@
         "country": "KOR",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11326698756
@@ -12787,7 +13323,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 11326698757
@@ -12817,7 +13355,9 @@
         "country": "BGR",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11326698760
@@ -12843,7 +13383,9 @@
         "country": "RUS",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11327602769
@@ -12856,15 +13398,17 @@
       ],
       "label": "Azawi",
       "name": "Azawi",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "name": "Azawi",
         "shop": "convenience",
         "country": "",
-        "region": "Western Asia",
+        "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 11327603582
@@ -12877,19 +13421,21 @@
       ],
       "label": "Zetoun",
       "name": "Zetoun",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "check_date": "2026-04-20",
         "check_date:opening_hours": "2026-04-20",
         "name": "Zetoun",
         "opening_hours": "Mo-Sa 08:00-18:00",
-        "origin": "arabic",
+        "origin": "Arab",
         "shop": "convenience",
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 11331309564
@@ -12963,7 +13509,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 11377288287
@@ -12976,7 +13524,7 @@
       ],
       "label": "omar markt",
       "name": "omar markt",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "check_date": "2026-04-21",
@@ -12987,7 +13535,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 11377288288
@@ -13035,7 +13585,9 @@
         "country": "BGR",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11383557162
@@ -13048,7 +13600,7 @@
       ],
       "label": "Balkan Market Nada & Sascha",
       "name": "Balkan Market Nada & Sascha",
-      "colorId": "green",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "check_date": "2026-04-20",
@@ -13059,7 +13611,9 @@
         "country": "",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 11383557163
@@ -13083,7 +13637,9 @@
         "country": "",
         "region": "Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 11383557166
@@ -13155,7 +13711,7 @@
       ],
       "label": "Sumer Markt",
       "name": "Sumer Markt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "description": "Orientalische Lebensmittel",
@@ -13166,7 +13722,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 11404640203
@@ -13179,7 +13737,7 @@
       ],
       "label": "Baba",
       "name": "Baba",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date:opening_hours": "2026-08-16",
@@ -13190,7 +13748,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 11404710580
@@ -13232,7 +13792,7 @@
       ],
       "label": "Sino Asia Supermarket",
       "name": "Sino Asia Supermarket",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "addr:housenumber": "37",
@@ -13248,7 +13808,9 @@
         "country": "CHN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11573604617
@@ -13261,7 +13823,7 @@
       ],
       "label": "Di Vô",
       "name": "Di Vô",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "addr:floor": "0",
@@ -13278,7 +13840,9 @@
         "country": "CHN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11573604629
@@ -13291,7 +13855,7 @@
       ],
       "label": "Asia Center Supermarkt",
       "name": "Asia Center Supermarkt",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "addr:housenumber": "39",
@@ -13307,7 +13871,9 @@
         "country": "CHN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11573604634
@@ -13333,7 +13899,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 11577267824
@@ -13346,17 +13914,19 @@
       ],
       "label": "Mjölka",
       "name": "Mjölka",
-      "colorId": "green",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date": "2024-02-01",
         "name": "Mjölka",
         "opening_hours": "Mo-Sa 09:00-18:00",
         "shop": "deli",
-        "country": "",
+        "country": "SWE",
         "region": "Northern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Unidentified",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 11577267845
@@ -13418,7 +13988,9 @@
         "country": "ESP",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11650296435
@@ -13469,7 +14041,9 @@
         "country": "",
         "region": "Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 11663014826
@@ -13482,7 +14056,7 @@
       ],
       "label": "Özyürek KEG",
       "name": "Özyürek KEG",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date": "2026-04-07",
@@ -13493,7 +14067,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 11663014828
@@ -13531,7 +14107,7 @@
       ],
       "label": "Aycan Supermarkt",
       "name": "Aycan Supermarkt",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "check_date": "2026-04-07",
@@ -13546,7 +14122,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 11663014835
@@ -13688,7 +14266,7 @@
       ],
       "label": "Kalami Delikatessen",
       "name": "Kalami Delikatessen",
-      "colorId": "green",
+      "colorId": "purple",
       "link": "https://www.kalami.at",
       "metadata": {
         "addr:housenumber": "654",
@@ -13697,10 +14275,12 @@
         "name": "Kalami Delikatessen",
         "shop": "deli",
         "website": "https://www.kalami.at",
-        "country": "",
+        "country": "GRC",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 11663095847
@@ -13713,7 +14293,7 @@
       ],
       "label": "Fishtail Supermarket and Handicraft",
       "name": "Fishtail Supermarket and Handicraft",
-      "colorId": "yellow",
+      "colorId": "pink",
       "link": "",
       "metadata": {
         "addr:housenumber": "11-13",
@@ -13743,7 +14323,7 @@
       ],
       "label": "Omp Indischer Supermarkt",
       "name": "Omp Indischer Supermarkt",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "addr:housenumber": "4-6",
@@ -13758,7 +14338,9 @@
         "country": "IND",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11682582599
@@ -13771,7 +14353,7 @@
       ],
       "label": "Raman Markt",
       "name": "Raman Markt",
-      "colorId": "red",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "addr:housenumber": "131-133",
@@ -13784,7 +14366,9 @@
         "country": "IRN",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PersianAfghan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11687746641
@@ -13797,7 +14381,7 @@
       ],
       "label": "Dosti Market",
       "name": "Dosti Market",
-      "colorId": "yellow",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Dosti Market",
@@ -13806,7 +14390,9 @@
         "country": "",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthAsian",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 11701417573
@@ -13830,7 +14416,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 11725294256
@@ -13843,7 +14431,7 @@
       ],
       "label": "Pinoy City",
       "name": "Pinoy City",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "addr:housenumber": "9",
@@ -13861,7 +14449,9 @@
         "country": "PHL",
         "region": "South-eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SEAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11725394929
@@ -13874,7 +14464,7 @@
       ],
       "label": "Ariana Market",
       "name": "Ariana Market",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "addr:housenumber": "25",
@@ -13886,7 +14476,9 @@
         "country": "",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PersianAfghan",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 11742251703
@@ -13913,9 +14505,11 @@
         "shop": "convenience",
         "wheelchair": "yes",
         "country": "",
-        "region": "Eastern Asia",
+        "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 11748477107
@@ -13939,7 +14533,9 @@
         "country": "POL",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11772304142
@@ -13962,7 +14558,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 11920317165
@@ -13975,7 +14573,7 @@
       ],
       "label": "Kim Shop",
       "name": "Kim Shop",
-      "colorId": "yellow",
+      "colorId": "blue",
       "link": "https://kimkocht.at/shop/",
       "metadata": {
         "addr:city": "Wien",
@@ -13996,7 +14594,9 @@
         "country": "KOR",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 11922940272
@@ -14018,7 +14618,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 11964434953
@@ -14047,7 +14649,9 @@
         "country": "POL",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 12042456983
@@ -14081,7 +14685,7 @@
       ],
       "label": "Mix Markt",
       "name": "Mix Markt",
-      "colorId": "green",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -14097,7 +14701,9 @@
         "country": "",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 12123734944
@@ -14165,7 +14771,9 @@
         "country": "",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 12153850855
@@ -14191,7 +14799,9 @@
         "country": "ITA",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 12155858676
@@ -14258,16 +14868,18 @@
       ],
       "label": "Bedr Et",
       "name": "Bedr Et",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Bedr Et",
         "opening_hours": "Mo-Fr 09:00-19:30; Sa 08:00-18:00",
         "shop": "supermarket",
-        "country": "",
+        "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 12239510654
@@ -14348,7 +14960,7 @@
       ],
       "label": "Zetoun",
       "name": "Zetoun",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Zetoun",
@@ -14357,7 +14969,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 12306887794
@@ -14370,7 +14984,7 @@
       ],
       "label": "Bedronka",
       "name": "Bedronka",
-      "colorId": "green",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -14390,7 +15004,9 @@
         "country": "POL",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 12307404873
@@ -14403,7 +15019,7 @@
       ],
       "label": "Parwan Supermarkt",
       "name": "Parwan Supermarkt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date:opening_hours": "2024-11-17",
@@ -14413,7 +15029,9 @@
         "country": "AFG",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PersianAfghan",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 12348196735
@@ -14426,7 +15044,7 @@
       ],
       "label": "Al Hallo",
       "name": "Al Hallo",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Al Hallo",
@@ -14435,7 +15053,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 12348283854
@@ -14469,7 +15089,7 @@
       ],
       "label": "BLVB",
       "name": "BLVB",
-      "colorId": "yellow",
+      "colorId": "blue",
       "link": "https://blvb.at/",
       "metadata": {
         "addr:housenumber": "12/T1",
@@ -14482,7 +15102,9 @@
         "country": "KOR",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 12432095658
@@ -14522,7 +15144,7 @@
       ],
       "label": "Yama Asia Markt",
       "name": "Yama Asia Markt",
-      "colorId": "yellow",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -14539,7 +15161,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 12484141506
@@ -14602,7 +15226,7 @@
       ],
       "label": "Mix Markt",
       "name": "Mix Markt",
-      "colorId": "green",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "brand": "Mix Markt",
@@ -14614,7 +15238,9 @@
         "country": "",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 12531963917
@@ -14639,7 +15265,9 @@
         "country": "CHN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 12531963932
@@ -14661,7 +15289,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 12551496543
@@ -14674,7 +15304,7 @@
       ],
       "label": "Darwish Lebensmittel",
       "name": "Darwish Lebensmittel",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "addr:housenumber": "8",
@@ -14688,7 +15318,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 12601612965
@@ -14765,7 +15397,7 @@
       ],
       "label": "Gel-GÖR SUPERMARKT",
       "name": "Gel-GÖR SUPERMARKT",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:housenumber": "3",
@@ -14781,7 +15413,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 12649855201
@@ -14794,7 +15428,7 @@
       ],
       "label": "Blvb",
       "name": "Blvb",
-      "colorId": "yellow",
+      "colorId": "blue",
       "link": "https://www.blvb.at/",
       "metadata": {
         "addr:housenumber": "12/1",
@@ -14806,7 +15440,9 @@
         "country": "KOR",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 12670255224
@@ -14819,7 +15455,7 @@
       ],
       "label": "Ensar Supermarkt",
       "name": "Ensar Supermarkt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:housenumber": "3",
@@ -14833,7 +15469,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 12677378019
@@ -14846,7 +15484,7 @@
       ],
       "label": "Dogan Supermarkt",
       "name": "Dogan Supermarkt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -14861,7 +15499,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 12702146216
@@ -14883,7 +15523,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Unidentified",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 12769955831
@@ -14923,7 +15565,7 @@
       ],
       "label": "Miky's Afro Supermarket",
       "name": "Miky's Afro Supermarket",
-      "colorId": "blue",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "name": "Miky's Afro Supermarket",
@@ -14931,7 +15573,9 @@
         "country": "",
         "region": "Sub-Saharan Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "African",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 12790360155
@@ -14973,7 +15617,7 @@
       ],
       "label": "Se & Pas",
       "name": "Se & Pas",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "https://se-pas.at/",
       "metadata": {
         "addr:city": "Wien",
@@ -14984,10 +15628,12 @@
         "phone": "+43 1 2807145",
         "shop": "supermarket",
         "website": "https://se-pas.at/",
-        "country": "",
+        "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 12805911668
@@ -15035,7 +15681,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 12917329598
@@ -15048,7 +15696,7 @@
       ],
       "label": "Lamberg",
       "name": "Lamberg",
-      "colorId": "green",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -15061,7 +15709,9 @@
         "country": "",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 12981873280
@@ -15113,7 +15763,9 @@
         "country": "",
         "region": "Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 13011252248
@@ -15148,7 +15800,7 @@
       ],
       "label": "Haretna Markt",
       "name": "Haretna Markt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Haretna Markt",
@@ -15156,7 +15808,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 13049785630
@@ -15190,7 +15844,7 @@
       ],
       "label": "Desim Supermarkt",
       "name": "Desim Supermarkt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "http://www.desimsupermarkt.at/",
       "metadata": {
         "addr:city": "Wien",
@@ -15204,10 +15858,12 @@
         "phone": "+436603849553",
         "shop": "supermarket",
         "website": "http://www.desimsupermarkt.at/",
-        "country": "",
+        "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 13070546816
@@ -15303,7 +15959,9 @@
         "country": "",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 13289236217
@@ -15316,7 +15974,7 @@
       ],
       "label": "Khorasan Markt",
       "name": "Khorasan Markt",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "name": "Khorasan Markt",
@@ -15324,7 +15982,9 @@
         "country": "",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PersianAfghan",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 13300068959
@@ -15359,16 +16019,18 @@
       ],
       "label": "Buhara",
       "name": "Buhara",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "check_date": "2025-11-15",
         "name": "Buhara",
         "shop": "supermarket",
-        "country": "",
+        "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 13306433276
@@ -15436,7 +16098,9 @@
         "country": "ITA",
         "region": "Southern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "SouthEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 13335580743
@@ -15449,7 +16113,7 @@
       ],
       "label": "Han/s",
       "name": "Han/s",
-      "colorId": "yellow",
+      "colorId": "green",
       "link": "https://www.hans-korean-greissler.at",
       "metadata": {
         "addr:floor": "0",
@@ -15467,7 +16131,9 @@
         "country": "KOR",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 13342707832
@@ -15508,17 +16174,19 @@
       ],
       "label": "Ototo",
       "name": "Ototo",
-      "colorId": "yellow",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "amenity": "cafe",
         "name": "Ototo",
         "opening_hours": "Mo-Fr 08:00-19:00; Sa 09:00-18:00",
         "shop": "grocery",
-        "country": "",
+        "country": "JPN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 13371756924
@@ -15582,15 +16250,17 @@
       ],
       "label": "Se&Pas",
       "name": "Se&Pas",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Se&Pas",
         "shop": "supermarket",
-        "country": "",
+        "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 13428363702
@@ -15642,7 +16312,9 @@
         "country": "TUR",
         "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 13527423901
@@ -15655,7 +16327,7 @@
       ],
       "label": "Safran Markt",
       "name": "Safran Markt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Safran Markt",
@@ -15664,7 +16336,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 13569610211
@@ -15685,7 +16359,7 @@
         "shop": "convenience",
         "country": "",
         "region": "",
-        "international": false,
+        "international": true,
         "series": "culture_markets"
       },
       "osmType": "node",
@@ -15707,7 +16381,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 13569812307
@@ -15728,7 +16404,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 13569858080
@@ -15741,7 +16419,7 @@
       ],
       "label": "Toranj Market",
       "name": "Toranj Market",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Toranj Market",
@@ -15750,7 +16428,9 @@
         "country": "IRN",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PersianAfghan",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 13598461759
@@ -15763,7 +16443,7 @@
       ],
       "label": "Afghan Supermarket",
       "name": "Afghan Supermarket",
-      "colorId": "red",
+      "colorId": "green",
       "link": "",
       "metadata": {
         "name": "Afghan Supermarket",
@@ -15771,7 +16451,9 @@
         "country": "AFG",
         "region": "Southern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PersianAfghan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 13617791759
@@ -15859,7 +16541,7 @@
       ],
       "label": "Miso Plus",
       "name": "Miso Plus",
-      "colorId": "yellow",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Miso Plus",
@@ -15867,7 +16549,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 13707692517
@@ -15889,7 +16573,9 @@
         "country": "BGR",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 13716212688
@@ -15902,7 +16588,7 @@
       ],
       "label": "k.u.k Delikatessen",
       "name": "k.u.k Delikatessen",
-      "colorId": "green",
+      "colorId": "purple",
       "link": "https://www.kukdelikatessen.at",
       "metadata": {
         "addr:city": "Wien",
@@ -15919,7 +16605,9 @@
         "country": "AUT",
         "region": "Western Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Exclude",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 13722823546
@@ -15969,7 +16657,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 13825702801
@@ -16009,7 +16699,7 @@
       ],
       "label": "Mr. Chen's Asia Market",
       "name": "Mr. Chen's Asia Market",
-      "colorId": "yellow",
+      "colorId": "red",
       "link": "",
       "metadata": {
         "addr:housenumber": "16",
@@ -16024,7 +16714,9 @@
         "country": "CHN",
         "region": "Eastern Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastAsian",
+        "group:confidence": "E"
       },
       "osmType": "node",
       "osmId": 13914613501
@@ -16037,15 +16729,17 @@
       ],
       "label": "Arabisches Haus",
       "name": "Arabisches Haus",
-      "colorId": "red",
+      "colorId": "blue",
       "link": "",
       "metadata": {
         "name": "Arabisches Haus",
         "shop": "convenience",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
+        "country": "SYR",
+        "region": "Western Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "B"
       },
       "osmType": "node",
       "osmId": 13929219956
@@ -16109,7 +16803,7 @@
       ],
       "label": "Malakal",
       "name": "Malakal",
-      "colorId": "blue",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "name": "Malakal",
@@ -16117,7 +16811,9 @@
         "country": "",
         "region": "Sub-Saharan Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "African",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 13985460795
@@ -16178,7 +16874,7 @@
       ],
       "label": "Al-Ali Markt",
       "name": "Al-Ali Markt",
-      "colorId": "red",
+      "colorId": "yellow",
       "link": "",
       "metadata": {
         "addr:city": "Wien",
@@ -16194,7 +16890,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 14032182134
@@ -16253,7 +16951,7 @@
       ],
       "label": "Samra Supermarkt",
       "name": "Samra Supermarkt",
-      "colorId": "red",
+      "colorId": "purple",
       "link": "",
       "metadata": {
         "addr:housenumber": "84",
@@ -16265,7 +16963,9 @@
         "country": "",
         "region": "Western Asia and Northern Africa",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Arab",
+        "group:confidence": "D"
       },
       "osmType": "node",
       "osmId": 14067593601
@@ -16308,7 +17008,9 @@
         "country": "BGR",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "Balkan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 14120246974
@@ -16330,7 +17032,9 @@
         "country": "RUS",
         "region": "Eastern Europe",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 14123250000
@@ -16414,7 +17118,9 @@
         "country": "",
         "region": "Asia",
         "international": false,
-        "series": "culture_markets"
+        "series": "culture_markets",
+        "group": "PanAsian",
+        "group:confidence": "C"
       },
       "osmType": "node",
       "osmId": 14177825861

@@ -11,8 +11,10 @@
 import { useState, useEffect, useEffectEvent } from 'react'
 import { createPortal } from 'react-dom'
 import mapboxgl from 'mapbox-gl'
-import * as turf from '@turf/turf'
-import { PIN_COLORS, LINE_COLORS, WALK_SPEED_KMH, MAX_ALIGHT_WALK_MIN, MAP_MODES } from '../constants.jsx'
+import { LINE_COLORS, WALK_SPEED_KMH, MAX_ALIGHT_WALK_MIN, MAP_MODES } from '../constants.jsx'
+import { BreakdownRows } from './Breakdown.jsx'
+import { breakdownRows } from '../metrics/breakdown.js'
+import { placesAtStop } from '../metrics/engine.js'
 import { formatMetricDist } from '../utils/format.js'
 
 const mutedStyle = { color: '#94a3b8', fontSize: '11px' }
@@ -22,24 +24,6 @@ const badgeStyle = (bg, weight) => ({
   background: bg, color: '#fff', borderRadius: '3px', fontSize: '10px',
   padding: '1px 5px', fontWeight: weight, whiteSpace: 'nowrap',
 })
-
-// Count saved pins (passing the active filters) inside a walk circle, by colour
-function countPinsInRadius(coords, radiusKm, steps, { savedPins, pinFilters, pinPassesFilters }) {
-  const byColor = {}
-  let total = 0
-  if (!coords || !savedPins.length) return { total, byColor }
-  try {
-    const circle = turf.circle(coords, radiusKm, { steps, units: 'kilometers' })
-    for (const pin of savedPins) {
-      if (!pinPassesFilters(pin, pinFilters)) continue
-      if (turf.booleanPointInPolygon(turf.point(pin.coords), circle)) {
-        byColor[pin.colorId] = (byColor[pin.colorId] || 0) + 1
-        total++
-      }
-    }
-  } catch { /* degenerate radius or coords: report whatever was counted */ }
-  return { total, byColor }
-}
 
 function StopName({ children }) {
   return <strong style={{ fontSize: '13px' }}>{children}</strong>
@@ -68,29 +52,19 @@ function LineBadges({ routes, lineData, isActive }) {
   )
 }
 
-function PinCount({ total, byColor, radiusM }) {
+// Saved pins within the stop's walk radius, split by the Breakdown Metric
+function PinCount({ pins, places, metric, radiusM }) {
   const [open, setOpen] = useState(false)
   const radius = formatMetricDist(radiusM)
-  if (total === 0) return <div style={mutedStyle}>No pins within {radius} walk</div>
-  const rows = PIN_COLORS.filter(c => byColor[c.id])
+  if (pins.length === 0) return <div style={mutedStyle}>No pins within {radius} walk</div>
   return (
     <>
       <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-        <span style={bigNumberStyle}>{total}</span>
+        <span style={bigNumberStyle}>{pins.length}</span>
         <span style={{ color: '#64748b' }}>pins within {radius} walk</span>
-        {rows.length > 0 && (
-          <span style={toggleStyle} onClick={() => setOpen(v => !v)}>{open ? '▼' : '▶'}</span>
-        )}
+        <span style={toggleStyle} onClick={() => setOpen(v => !v)}>{open ? '▼' : '▶'}</span>
       </div>
-      <div style={{ display: open ? 'block' : 'none' }}>
-        {rows.map(c => (
-          <div key={c.id} style={{ display: 'flex', alignItems: 'center', gap: '5px', marginTop: '3px' }}>
-            <span style={{ color: c.fill, fontSize: '10px' }}>&#9679;</span>
-            <span style={{ fontWeight: 600 }}>{byColor[c.id]}</span>
-            <span style={{ color: '#64748b' }}>{c.label}</span>
-          </div>
-        ))}
-      </div>
+      {open && <BreakdownRows key={metric} variant="popup" rows={breakdownRows(places, pins, metric)} />}
     </>
   )
 }
@@ -110,7 +84,7 @@ function TravelTime({ option, timeBudget }) {
       </div>
       <div style={{ display: open ? 'block' : 'none', marginTop: '4px', paddingLeft: '4px', borderLeft: '2px solid #e2e8f0' }}>
         <div style={{ ...legStyle, marginBottom: '2px' }}>
-          <span style={{ color: '#64748b' }}>Walk to station</span>
+          <span style={{ color: '#64748b' }}>Walk to stop</span>
           <span style={{ fontWeight: 600 }}>{option.walk_min.toFixed(0)} min</span>
         </div>
         <div style={legStyle}>
@@ -128,10 +102,10 @@ function TravelTime({ option, timeBudget }) {
 function TransportationContent({ clickedStop, rawData, transWalkMin, disabledLines, pinData }) {
   const rawStop = rawData?.stopData?.[clickedStop.osmId]
   const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
-  const pins = countPinsInRadius(rawStop?.coords, radiusKm, 48, pinData)
+  const pins = pinData.at('transportation', clickedStop.osmId, rawStop?.coords)
   return (
     <>
-      <StopName>{rawStop?.name || clickedStop.stopName || 'Station'}</StopName>
+      <StopName>{rawStop?.name || clickedStop.stopName || 'Stop'}</StopName>
       <LineBadges routes={rawStop?.routes || []} lineData={rawData?.lineData}
         isActive={line => !disabledLines.has(line)} />
       <div style={{ marginTop: '8px' }}>
@@ -199,7 +173,7 @@ function TransmissionContent({ clickedStop, stopResults, rawData, timeBudget, di
   // Within budget
   if (activeBest && activeBest.total < timeBudget) {
     const radiusKm = ((timeBudget - activeBest.total) / 60) * WALK_SPEED_KMH
-    const pins = countPinsInRadius(rawStop?.coords, radiusKm, 32, pinData)
+    const pins = pinData.at('transmission', osmId, rawStop?.coords)
     return (
       <>
         <StopName>{name}</StopName>
@@ -261,9 +235,8 @@ export default function StopPopup({
   timeBudget,
   transWalkMin,
   disabledLines,
-  savedPins,
-  pinFilters,
-  pinPassesFilters,
+  snapshot,
+  metric,
   onSelectStop,
   onClose,
 }) {
@@ -287,7 +260,14 @@ export default function StopPopup({
     }
   }, [map, clickedStop, container])
 
-  const pinData = { savedPins, pinFilters, pinPassesFilters }
+  // Reads the same calculation as the sidebar, so popup and panel agree
+  const pinData = {
+    at(mode, stopId, coords) {
+      const places = snapshot?.inputs.places || []
+      const pins = snapshot ? placesAtStop(snapshot.result, mode, places, stopId, coords) : []
+      return { pins, places, metric }
+    },
+  }
   const Content = mapMode === MAP_MODES.TRANSPORTATION ? TransportationContent : TransmissionContent
 
   return createPortal(

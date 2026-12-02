@@ -5,6 +5,7 @@
 //   screenshot       → ScreenshotModal
 //   import | export  → ImportExportModal
 //   overpass         → OverpassModal
+//   chart            → ChartModal
 //
 // All state is owned by App; this component only routes and passes props.
 
@@ -13,6 +14,7 @@ import ScreenshotModal from './ScreenshotModal.jsx'
 import ImportExportModal from './ImportExportModal.jsx'
 import ExportMetaSelector from './ExportMetaSelector.jsx'
 import OverpassModal from './OverpassModal.jsx'
+import ChartModal from './ChartModal.jsx'
 import { buildSessionExport } from '../utils/buildSessionExport.js'
 
 export default function LightboxRouter({
@@ -26,8 +28,7 @@ export default function LightboxRouter({
   onImport,
   savedPins,
   sentiment,
-  pinFilters,
-  pinPassesFilters,
+  isPinVisible,
   exportMetaKeys,
   setExportMetaKeys,
   exportMetaCalloutOpen,
@@ -38,6 +39,9 @@ export default function LightboxRouter({
   overpassLegendOpen,
   setOverpassLegendOpen,
   onOverpassSearch,
+  // charts
+  chart,
+  metricLabel,
 }) {
   const close = () => setLightbox(null)
 
@@ -62,9 +66,11 @@ export default function LightboxRouter({
     case 'export': {
       const isExport = lightbox.mode === 'export'
       // Rebuilt on each render so the JSON tracks the metadata key selection live
-      const exportJson = isExport
-        ? JSON.stringify(buildSessionExport({ savedPins, sentiment, pinFilters, pinPassesFilters, metaKeys: exportMetaKeys }), null, 2)
-        : ''
+      const session = isExport
+        ? buildSessionExport({ savedPins, sentiment, isPinVisible, metaKeys: exportMetaKeys })
+        : null
+      const exportJson = session ? JSON.stringify(session, null, 2) : ''
+      const filteredOut = session ? savedPins.length - session.savedPins.length : 0
       const allMetaKeys = isExport
         ? [...new Set(savedPins.flatMap(p => p.metadata ? Object.keys(p.metadata) : []))].sort()
         : []
@@ -74,6 +80,7 @@ export default function LightboxRouter({
           setLightbox={setLightbox}
           onImport={onImport}
           exportJson={exportJson}
+          filteredOut={filteredOut}
           exportMetaSlot={isExport && (
             <ExportMetaSelector
               allKeys={allMetaKeys}
@@ -99,6 +106,10 @@ export default function LightboxRouter({
           onSearch={onOverpassSearch}
         />
       )
+
+    case 'chart':
+      return <ChartModal key={chart?.filename} data={chart} metricLabel={metricLabel}
+        histogramOnly={Boolean(lightbox.histogramOnly)} onClose={close} />
 
     default:
       return null

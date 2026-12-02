@@ -94,7 +94,7 @@ export default function WelcomeLightbox({ onClose, onStart, helpOnly, mobile, in
                 <p>Everything in Map Mode, but with the Wiener Linien U-Bahn and tram network overlaid. Stops appear as markers; clicking one opens a popup with the lines serving that stop and the saved pins within walking range.</p>
                 <ul style={{margin:'4px 0 0 14px', fontSize:'12px', lineHeight:'1.7'}}>
                   <li><strong>Walk radius</strong> - use the slider in the left panel to set how far you're willing to walk from a stop. The popup pin count updates live.</li>
-                  <li><strong>Station popup</strong> - click any stop to see which lines serve it and how many of your saved pins fall within the walk radius.</li>
+                  <li><strong>Stop popup</strong> - click any stop to see which lines serve it and how many of your saved pins fall within the walk radius.</li>
                 </ul>
               </div>
               <div className="help-section">
@@ -108,11 +108,12 @@ export default function WelcomeLightbox({ onClose, onStart, helpOnly, mobile, in
               <strong style={{color:'#1e293b', fontSize: "14px", marginTop: "8px"}}>Using the App</strong>
               <div className="help-section">
                 <div className="help-section-title">Legend and Saved Pins</div>
-                <p>The Legend toggles (Positive / Negative / Neutral) filter which district colorings are visible. The Saved Pins panel has a <strong>Filter By</strong> control that filters pins by color category or metadata key-value pairs. These two controls work together and affect more than just the display:</p>
+                <p>The Legend (Positive / Negative / Neutral) hides saved pins in districts of that kind. The Saved Pins panel has a <strong>Filter by</strong> control that matches whole metadata values, ignoring capitals; <strong>No Value</strong> finds pins without the key. A saved pin has to pass both to be shown:</p>
                 <ul style={{margin:'4px 0 0 14px', fontSize:'12px', lineHeight:'1.7'}}>
-                  <li><strong>Pin counts</strong> - district pin tallies, stop popup counts, and the Transmission reachable-pin count all reflect only the pins passing the active Filter By rules.</li>
-                  <li><strong>Heatmap</strong> - the density layer is recalculated from the filtered pin set, so toggling a filter reshapes the heatmap in real time.</li>
-                  <li><strong>Export</strong> - when Filter By rules are active, only the matching pins are included in the exported JSON. The metadata key selector in the Export modal lets you further narrow which fields are written out.</li>
+                  <li><strong>Map, list and counts</strong> - filtered-out pins leave the map, the pin list, the heatmap and every count. Clear All deletes only the pins listed.</li>
+                  <li><strong>OSM results</strong> - results always stay on the map and in their list. The Legend leaves them out of the in-range counts only. Save All saves every result.</li>
+                  <li><strong>Export</strong> - filtered-out pins are not exported, and importing the file will not bring them back. The metadata key selector narrows which fields are written out.</li>
+                  <li><strong>Breakdown Metric</strong> - choose Color or a metadata key to split the counts, including Districts, Lines and stop popups.</li>
                 </ul>
               </div>
               <div className="help-section">
@@ -120,7 +121,7 @@ export default function WelcomeLightbox({ onClose, onStart, helpOnly, mobile, in
                 <p>Toggle the Heatmap button to overlay a density layer derived from your saved pins. Behavior adapts to the active mode:</p>
                 <ul style={{margin:'4px 0 0 14px', fontSize:'12px', lineHeight:'1.7'}}>
                   <li><strong>Map Mode</strong> - shows raw pin density across the city; hotter areas have more saved pins.</li>
-                  <li><strong>Transportation Mode</strong> - density is weighted by the pins reachable from each stop within your walk radius, surfacing clusters near well-connected stations.</li>
+                  <li><strong>Transportation Mode</strong> - each stop is coloured by the pins within your walk radius of it, surfacing the stops with the most pins nearby.</li>
                   <li><strong>Transmission Mode</strong> - only pins inside a reachable walking circle contribute, so the heatmap reflects what's actually transit-accessible within your time budget.</li>
                 </ul>
               </div>

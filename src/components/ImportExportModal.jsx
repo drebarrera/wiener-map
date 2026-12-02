@@ -12,7 +12,7 @@
 //   exportMetaSlot   - optional JSX rendered above the textarea in export mode
 //                      (the ExportMetaSelector callout, supplied by LightboxRouter)
 
-export default function ImportExportModal({ lightbox, setLightbox, onImport, exportJson, exportMetaSlot }) {
+export default function ImportExportModal({ lightbox, setLightbox, onImport, exportJson, exportMetaSlot, filteredOut }) {
   if (lightbox?.mode !== 'export' && lightbox?.mode !== 'import') return null
   const isExport = lightbox.mode === 'export'
 
@@ -37,6 +37,11 @@ export default function ImportExportModal({ lightbox, setLightbox, onImport, exp
               <button className="lightbox-btn primary" onClick={() => navigator.clipboard?.writeText(exportJson)}>Copy to clipboard</button>
               <button className="lightbox-btn" onClick={() => setLightbox(null)}>Close</button>
             </div>
+            {filteredOut > 0 && (
+              <div className="export-warning" role="status">
+                {filteredOut} pin{filteredOut !== 1 ? 's' : ''} filtered out
+              </div>
+            )}
           </>
         ) : (
           <>
