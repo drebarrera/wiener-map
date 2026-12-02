@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
+import { useState, useEffect, useEffectEvent, useRef, useCallback, useMemo } from 'react'
 import mapboxgl from 'mapbox-gl'
 import * as turf from '@turf/turf'
 import 'mapbox-gl/dist/mapbox-gl.css'
@@ -8,23 +8,33 @@ import './App.css'
 import InfoTip from './components/InfoTip.jsx'
 import GeoSearch from './components/GeoSearch.jsx'
 import DistrictPanel from './components/DistrictPanel.jsx'
+import LinePanel from './components/LinePanel.jsx'
 import Navbar from './components/Navbar.jsx'
 import LightboxRouter from './components/LightboxRouter.jsx'
 import StopPopup from './components/StopPopup.jsx'
 import Toast from './components/Toast.jsx'
 import OverpassPanel from './components/OverpassPanel.jsx'
-import { ChevronExpand, ChevronCollapse } from './components/Chevrons.jsx'
 import SavedPinList from './components/SavedPinList.jsx'
 import { formatMetricDist } from './utils/format.js'
-import { pinPassesFilters } from './utils/pinFilters.js'
+import { CountStat } from './components/Breakdown.jsx'
+import DistributionIcon from './components/DistributionIcon.jsx'
+import { useMetrics, useMetricPins } from './metrics/useMetrics.js'
+import { buildPlaces, savedPlace, listKeys } from './metrics/places.js'
+import { buildStops } from './metrics/reach.js'
+import { isVisible } from './metrics/visibility.js'
+import { createDistrictLookup } from './metrics/geo.js'
+import { createGrid } from './metrics/grid.js'
+import { EMPTY_RESULT } from './metrics/engine.js'
+import { breakdownRows } from './metrics/breakdown.js'
+import { lineChartData, districtChartData, linesChartData, stopTotalsChartData, cellTotalsChartData } from './metrics/lineChart.js'
 import { getStopLines } from './utils/stopLines.js'
 import { loadJson } from './utils/loadJson.js'
 import { useIsMobile } from './utils/useIsMobile.js'
 import {
-  DEFAULT_DEST, WALK_SPEED_KMH, MAX_ALIGHT_WALK_MIN, HOME_SNAP_M,
+  DEFAULT_DEST, WALK_SPEED_KMH, MAX_ALIGHT_WALK_MIN, HOME_SNAP_M, MAX_RANGE_MIN, walkMetres,
   WIEN_LOGO, PIN_COLORS, DISTRICT_NAMES, DEFAULT_SENTIMENT,
   LINE_COLORS, QUERY_RESULT_COLOR, TOOLTIPS, TRANSMISSION_HEATMAP_OPACITY,
-  EMPTY_CIRCLE_COLOR, MAP_MODES, VIENNA_BOUNDS,
+  EMPTY_CIRCLE_COLOR, MAP_MODES,
 } from './constants.jsx'
 
 // ── Environment ───────────────────────────────────────────────────────────────
@@ -32,6 +42,23 @@ const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN
 const OVERPASS_CH_KEY = import.meta.env.VITE_OVERPASS_CH_TOKEN
 
 const MOBILE_LIGHTBOX = { mode: 'welcome', mobile: true }
+
+const SLOW_MS = 300           // updates slower than this are announced
+const NOTICE_MS = 4000        // how long a finished-update notice stays up
+const IMPORT_BATCH = 250      // pins built between pauses that let the page repaint
+const CIRCLE_STEPS = 32       // smoothness of drawn circles; counts use true distances
+const WALK_COLOR = '#6366f1'
+
+// Resolves once the browser has had a chance to paint (also in a background tab)
+const nextPaint = () => new Promise(resolve => {
+  const timeout = setTimeout(resolve, 100)
+  requestAnimationFrame(() => setTimeout(() => { clearTimeout(timeout); resolve() }))
+})
+
+const circleAt = (coords, radiusM, properties) => ({
+  ...turf.circle(coords, radiusM / 1000, { steps: CIRCLE_STEPS, units: 'kilometers' }),
+  properties,
+})
 
 function getLineColor(ref, routeType) {
   if (LINE_COLORS[ref]) return LINE_COLORS[ref]
@@ -102,10 +129,31 @@ function computeAllStopData(stopData, lineData, destCoords) {
   return output
 }
 
-// The fastest option from a stop that uses an enabled line, or null if there is none.
-// `allOptions` is already sorted by total travel time.
-function getActiveBest(result, disabledLines) {
-  return result.allOptions.find(o => !disabledLines.has(o.line)) || null
+// Helper: map a 0-1 normalized value to the heatmap color ramp (white→yellow→orange→red)
+function heatmapColor(norm) {
+  if (norm <= 0) return '#ffffff'
+  if (norm <= 0.33) {
+    const t = norm / 0.33
+    // white (#fff) → yellow (#fef08a)
+    const r = Math.round(255)
+    const g = Math.round(255)
+    const b = Math.round(255 - t * (255 - 138))
+    return `rgb(${r},${g},${b})`
+  }
+  if (norm <= 0.66) {
+    const t = (norm - 0.33) / 0.33
+    // yellow (#fef08a) → orange (#f97316)
+    const r = Math.round(254 + t * (249 - 254))
+    const g = Math.round(240 - t * (240 - 115))
+    const b = Math.round(138 - t * (138 - 22))
+    return `rgb(${r},${g},${b})`
+  }
+  const t = (norm - 0.66) / 0.34
+  // orange (#f97316) → red (#b91c1c)
+  const r = Math.round(249 - t * (249 - 185))
+  const g = Math.round(115 - t * (115 - 28))
+  const b = Math.round(22 - t * (22 - 28))
+  return `rgb(${r},${g},${b})`
 }
 
 // ── Main App ──────────────────────────────────────────────────────────────────
@@ -117,7 +165,8 @@ export default function App() {
   //   useState  - drives rendering
   //   useRef    - map objects, DOM nodes, and values that Mapbox callbacks must
   //               read synchronously; changing a ref does not re-render
-  // Counts and heatmap figures are not stored: they are derived further down.
+  // Counts and heatmap figures are not state of their own: they come from the
+  // metrics engine (see METRICS below).
   // ════════════════════════════════════════════════════════════════════════════
 
   // ── Map instance ──────────────────────────────────────────────────────────
@@ -133,7 +182,7 @@ export default function App() {
   // ── View mode and map visibility ──────────────────────────────────────────
   const isMobile = useIsMobile()
   const [mapMode, setMapMode] = useState(MAP_MODES.MAP)
-  const [legendFilter, setLegendFilter] = useState({ pos: true, neg: true, neu: true })  // district sentiments whose stops are shown
+  const [legendFilter, setLegendFilter] = useState({ pos: true, neg: true, neu: true })  // district sentiments whose pins are shown
   const [pinsVisible, setPinsVisible] = useState(true)
 
   // ── Transit lines and stop selection ──────────────────────────────────────
@@ -144,15 +193,13 @@ export default function App() {
   // ── Transportation mode ───────────────────────────────────────────────────
   const [transportOpen, setTransportOpen] = useState(true)       // settings section collapsed/expanded
   const [transWalkMin, setTransWalkMin] = useState(5)            // walk-radius minutes
-  const [showPinsNearBreakdown, setShowPinsNearBreakdown] = useState(false)
+  const [showLines, setShowLines] = useState(true)
 
   // ── Transmission mode ─────────────────────────────────────────────────────
   const [dest, setDest] = useState(DEFAULT_DEST)                 // origin of the reach analysis
   const destMarkerRef = useRef(null)                             // draggable map marker for `dest`
   const [timeBudget, setTimeBudget] = useState(30)               // minutes: transit + walk
   const [transmissionOpen, setTransmissionOpen] = useState(true)
-  const [showPinsInRange, setShowPinsInRange] = useState(false)
-  const [showOsmInRange, setShowOsmInRange] = useState(false)
 
   // ── Districts ─────────────────────────────────────────────────────────────
   const [sentiment, setSentiment] = useState(DEFAULT_SENTIMENT)  // districtNum -> 1 | 0 | -1
@@ -178,7 +225,7 @@ export default function App() {
   const [savedOsmTooltipId, setSavedOsmTooltipId] = useState(null)
 
   // ── Pin metadata filters ──────────────────────────────────────────────────
-  // Applies to the list, markers, counts, heatmap and export.
+  // "Filter by". With the legend, applies to saved pins' list, markers, counts and export.
   const [pinFilters, setPinFilters] = useState([])               // [{ combinator, key, value }]
   const [pinFilterOpen, setPinFilterOpen] = useState(false)
 
@@ -194,7 +241,6 @@ export default function App() {
   const [heatmapOpacity, setHeatmapOpacity] = useState(0.30)
   const [heatmapTX, setHeatmapTX] = useState(0)                  // grid offset, 0-1 fraction of cell width
   const [heatmapTY, setHeatmapTY] = useState(0)                  // grid offset, 0-1 fraction of cell height
-  const [showHeatmapBreakdown, setShowHeatmapBreakdown] = useState(false)
 
   // ── Overpass: query results ───────────────────────────────────────────────
   const [overpassQuerySets, setOverpassQuerySets] = useState([]) // [{ name, pins: [] }]
@@ -211,6 +257,15 @@ export default function App() {
   const overpassLastRef = useRef({ query: '', error: null, sentiment: null })    // restores the modal after an error
   const [overpassSearching, setOverpassSearching] = useState(false)
   const [overpassNotif, setOverpassNotif] = useState(null)       // Toast: { type: 'pending'|'success'|'error', msg }
+
+  // ── Metrics and notices ───────────────────────────────────────────────────
+  const [breakdownKey, setBreakdownKey] = useState(null)         // Breakdown Metric: null = pin color
+  const [metricsNotif, setMetricsNotif] = useState(null)         // slow or failed recalculation
+  const [saveNotif, setSaveNotif] = useState(null)               // saved pins that are filtered out
+  const [importNotif, setImportNotif] = useState(null)
+  const [importing, setImporting] = useState(false)
+  const importRef = useRef(null)                                 // the import in progress, if any
+  const shownMarkersRef = useRef(new Set())                      // saved pin markers now on the map
 
   // ── Modals ────────────────────────────────────────────────────────────────
   const [lightbox, setLightbox] = useState(null)                 // { mode, ... }; see LightboxRouter
@@ -246,58 +301,12 @@ export default function App() {
     })
   }, [overpassQuerySets, activeQueryIdx])
 
-  // Backfill markers for pins imported before map was ready (marker === null)
-  useEffect(() => {
-    if (!mapReady) return
-    const markerless = savedPinsRef.current.filter(p => !p.marker)
-    if (markerless.length === 0) return
-    setSavedPins(prev => prev.map(pin => {
-      if (pin.marker) return pin
-      const c = PIN_COLORS.find(x => x.id === pin.colorId) || PIN_COLORS[0]
-      const el = makePinEl(c.fill, c.stroke, 'saved-pin')
-      const id = pin.id
-      el.addEventListener('click', () => {
-        setScrollToPinId(id)
-      })
-      const marker = new mapboxgl.Marker({ element: el, anchor: 'bottom' }).setLngLat(pin.coords).addTo(map.current)
-      return { ...pin, marker }
-    }))
-  }, [mapReady])
-
   // ════════════════════════════════════════════════════════════════════════════
-  // PIN FILTERING
+  // METRICS
+  //
+  // Every count, the saved pin markers and the pin list come from one calculation
+  // (metrics/engine.js), run in the background. Add new figures there, not here.
   // ════════════════════════════════════════════════════════════════════════════
-  // ════════════════════════════════════════════════════════════════════════════
-  // FILTERS: district legend + line toggles
-  // ════════════════════════════════════════════════════════════════════════════
-  // Helper: district sentiment (1=pos, -1=neg, 0=neu) at a [lng, lat] point
-  const getDistrictSentiment = useCallback((coords) => {
-    const pt = turf.point(coords)
-    const feat = districtFeaturesRef.current.find(f => {
-      try { return turf.booleanPointInPolygon(pt, f) } catch { return false }
-    })
-    if (!feat) return 0
-    return sentiment[feat.properties.districtNum] ?? 0
-  }, [sentiment])
-
-  // Helper: does the district at this point pass the current legend filter? (stops and pins)
-  const passesLegendFilter = useCallback((coords) => {
-    const val = getDistrictSentiment(coords)
-    if (val === 1  && !legendFilter.pos) return false
-    if (val === -1 && !legendFilter.neg) return false
-    if (val === 0  && !legendFilter.neu) return false
-    return true
-  }, [getDistrictSentiment, legendFilter])
-
-  // Helper: does a stop serve at least one enabled line?
-  const stopPassesLineFilter = useCallback((stop) => {
-    if (!disabledLines.size) return true          // fast path: nothing disabled
-    // Until stopLines has loaded, fall back to the lines listed on the stop
-    const refs = stopLines?.[stop.id] || stop.routes?.map(r => r.line)
-    if (!refs?.length) return true                // no known lines — keep it
-    return refs.some(ref => !disabledLines.has(ref))
-  }, [disabledLines, stopLines])
-
   // Stop nodes to hide: every line serving them is toggled off
   const hiddenStopIds = useMemo(() => new Set(
     Object.entries(stopLines || {})
@@ -305,104 +314,130 @@ export default function App() {
       .map(([id]) => id)
   ), [stopLines, disabledLines])
 
-  // Combined gate: stop must pass both district and line filters
-  const stopPasses = useCallback((stop) => {
-    if (!stop.coords) return false
-    return passesLegendFilter(stop.coords) && stopPassesLineFilter(stop)
-  }, [passesLegendFilter, stopPassesLineFilter])
+  const metricPins = useMetricPins(savedPins)
+  const places = useMemo(() => buildPlaces(metricPins, overpassQuerySets), [metricPins, overpassQuerySets])
+  const savedPlaces = useMemo(() => places.filter(p => p.source === 'saved'), [places])
+  const stops = useMemo(() => buildStops(rawData?.stopData, stopLines), [rawData, stopLines])
 
-  // MAP-mode heatmap: pins passing both the metadata filters and the district legend.
-  // The drawn grid and "max pins / cell" read this same list.
-  // mapReady is a dependency because district shapes load with the map.
-  const mapHeatmapPins = useMemo(() => {
-    if (!heatmapOn || mapMode !== MAP_MODES.MAP || !mapReady) return []
-    return savedPins.filter(p => pinPassesFilters(p, pinFilters) && passesLegendFilter(p.coords))
-  }, [heatmapOn, mapMode, mapReady, savedPins, pinFilters, passesLegendFilter])
+  const settings = useMemo(() => ({
+    sentiment, legend: legendFilter, filters: pinFilters, disabledLines,
+    walkMin: transWalkMin, timeBudget, cellM: heatmapCellM, tx: heatmapTX, ty: heatmapTY,
+  }), [sentiment, legendFilter, pinFilters, disabledLines, transWalkMin, timeBudget, heatmapCellM, heatmapTX, heatmapTY])
 
-  // ════════════════════════════════════════════════════════════════════════════
-  // EFFECTS: marker visibility and MAP-mode heatmap grid
-  // ════════════════════════════════════════════════════════════════════════════
-  // Show/hide saved pin markers based on active pinFilters and pinsVisible toggle
+  // District shapes load with the map, so nothing is calculated before mapReady
+  const metricInputs = useMemo(
+    () => (mapReady ? { places, districts: districtFeatures, stops, stopResults, settings } : null),
+    [mapReady, places, districtFeatures, stops, stopResults, settings]
+  )
+
+  const finishImport = (notice) => {
+    const job = importRef.current
+    if (!job) return
+    importRef.current = null
+    clearTimeout(job.timer)
+    setImporting(false)
+    setImportNotif(notice || (job.slow ? { type: 'success', msg: 'Import complete - counts are up to date' } : null))
+  }
+
+  const snapshot = useMetrics(metricInputs, {
+    // An import has its own notices; start-up with no pins needs none
+    onSlow: latest => {
+      if (!importRef.current && latest.places.length) setMetricsNotif({ type: 'pending', msg: 'Updating counts…' })
+    },
+    onSettled: () => setMetricsNotif(n => n && { type: 'success', msg: 'Counts are up to date' }),
+    onError: error => {
+      console.error('Metrics:', error)
+      const msg = 'Could not update the counts. The previous figures are still shown.'
+      setMetricsNotif({ type: 'error', msg })
+      finishImport({ type: 'error', msg })
+    },
+  })
+  const result = snapshot?.result || EMPTY_RESULT
+  const resultPlaces = useMemo(() => snapshot?.inputs.places || [], [snapshot])
+  const rowsFor = indices => () => breakdownRows(resultPlaces, indices, breakdownKey)
+
+  // Saved pins that passed the Legend and "Filter by" in the latest calculation.
+  // A new pin therefore appears only once the counts include it. Matching on the
+  // coords array as well as the id keeps a re-imported pin waiting too.
+  const listedPins = useMemo(() => {
+    const visible = new Map(result.visibleSaved.map(i => [resultPlaces[i].id, resultPlaces[i].coords]))
+    return savedPins.filter(p => visible.get(p.id) === p.coords)
+  }, [savedPins, result, resultPlaces])
+
+  const breakdownKeys = useMemo(() => {
+    const keys = listKeys(places)
+    return breakdownKey !== null && !keys.includes(breakdownKey) ? [...keys, breakdownKey] : keys
+  }, [places, breakdownKey])
+
+  // The same visibility rule for single pins, for use at the moment of saving or exporting
+  const districtOf = useMemo(() => createDistrictLookup(districtFeatures), [districtFeatures])
+  const isPinVisible = useCallback(
+    pin => isVisible(savedPlace(pin), districtOf(pin.coords), settings),
+    [districtOf, settings]
+  )
+
+  // Finished-update and save notices clear themselves
   useEffect(() => {
-    savedPins.forEach(pin => {
-      const visible = pinsVisible && pinPassesFilters(pin, pinFilters)
-      if (!pin.marker) return
-      if (visible) {
-        if (map.current) pin.marker.addTo(map.current)
-      } else {
-        pin.marker.remove()
-      }
-    })
-  }, [pinFilters, savedPins, pinsVisible])
+    if (metricsNotif?.type !== 'success') return
+    const t = setTimeout(() => setMetricsNotif(null), NOTICE_MS)
+    return () => clearTimeout(t)
+  }, [metricsNotif])
+  useEffect(() => {
+    if (importNotif?.type !== 'success') return
+    const t = setTimeout(() => setImportNotif(null), NOTICE_MS)
+    return () => clearTimeout(t)
+  }, [importNotif])
+  useEffect(() => {
+    if (!saveNotif) return
+    const t = setTimeout(() => setSaveNotif(null), 2 * NOTICE_MS)
+    return () => clearTimeout(t)
+  }, [saveNotif])
 
-  // Heatmap grid: build & update when relevant state changes
+  // ════════════════════════════════════════════════════════════════════════════
+  // EFFECTS: saved pin markers and MAP-mode heatmap grid
+  // ════════════════════════════════════════════════════════════════════════════
+  // The only place saved pin markers are added to or removed from the map
+  useEffect(() => {
+    if (!mapReady) return
+    const wanted = new Set(pinsVisible ? listedPins.map(p => p.marker) : [])
+    for (const marker of shownMarkersRef.current) if (!wanted.has(marker)) marker.remove()
+    for (const marker of wanted) if (!shownMarkersRef.current.has(marker)) marker.addTo(map.current)
+    shownMarkersRef.current = wanted
+  }, [mapReady, listedPins, pinsVisible])
+
+  // An import is finished once the counts include its pins
+  const finishImportWhenCounted = useEffectEvent(() => {
+    const ids = importRef.current?.ids
+    if (!ids) return
+    const counted = new Map(resultPlaces.map(p => [p.id, p.coords]))
+    if (savedPins.every(p => !ids.has(p.id) || counted.get(p.id) === p.coords)) finishImport()
+  })
+  useEffect(() => { finishImportWhenCounted() }, [snapshot, importing, savedPins])
+
+  // Heatmap grid. The pinsVisible toggle hides markers only; it does not change the grid.
   useEffect(() => {
     if (!mapReady || !map.current?.getSource('heatmap-grid')) return
-    // Grid heatmap only for MAP mode; TRANSPORTATION uses per-stop coloring
-    if (!heatmapOn || savedPins.length === 0 || mapMode === MAP_MODES.TRANSPORTATION || mapMode === MAP_MODES.TRANSMISSION) {
-      map.current.getSource('heatmap-grid').setData({ type:'FeatureCollection', features:[] })
-      map.current.setLayoutProperty('heatmap-grid-fill', 'visibility', 'none')
-      return
-    }
-    map.current.setLayoutProperty('heatmap-grid-fill', 'visibility', 'visible')
-    const { lngMin: LNG_MIN, latMin: LAT_MIN, refLat } = VIENNA_BOUNDS
-    const cellKm = heatmapCellM / 1000
-    // Approximate degrees per cellKm at Vienna's latitude
-    const dLat = cellKm / 111.32
-    const dLng = cellKm / (111.32 * Math.cos(refLat * Math.PI / 180))
-    // The pinsVisible toggle hides markers only; it does not change the grid
-    const gridPins = mapHeatmapPins
-    // Apply translation offset (fraction of cell)
-    const offLng = heatmapTX * dLng
-    const offLat = heatmapTY * dLat
-    // First pass: assign each pin to an offset bin.
-    // Shift the coordinate space by -offset before flooring so the grid cells
-    // move with the offset. Pins west or south of the grid origin get negative
-    // indices, so every pin is drawn in the cell where it actually sits.
-    const cellCounts = new Map()
-    for (const pin of gridPins) {
-      const [pLng, pLat] = pin.coords
-      const col = Math.floor((pLng - LNG_MIN - offLng) / dLng)
-      const row = Math.floor((pLat - LAT_MIN - offLat) / dLat)
-      const key = `${col},${row}`
-      cellCounts.set(key, (cellCounts.get(key) || 0) + 1)
-    }
-    if (cellCounts.size === 0) {
-      map.current.getSource('heatmap-grid').setData({ type:'FeatureCollection', features:[] })
-      return
-    }
-    // Find max for normalised color ramp
-    let maxCount = 0
-    cellCounts.forEach(v => { if (v > maxCount) maxCount = v })
-    // Build features — polygon origin = offset grid origin + col/row
+    const show = heatmapOn && mapMode === MAP_MODES.MAP && snapshot !== null
+    map.current.setLayoutProperty('heatmap-grid-fill', 'visibility', show ? 'visible' : 'none')
     const features = []
-    cellCounts.forEach((count, key) => {
-      const [col, row] = key.split(',').map(Number)
-      const minLng = LNG_MIN + offLng + col * dLng
-      const maxLng2 = minLng + dLng
-      const minLat = LAT_MIN + offLat + row * dLat
-      const maxLat2 = minLat + dLat
-      // Per-color breakdown using same offset bins
-      const byColor = {}
-      for (const pin of gridPins) {
-        const [pLng, pLat] = pin.coords
-        const c2 = Math.floor((pLng - LNG_MIN - offLng) / dLng)
-        const r2 = Math.floor((pLat - LAT_MIN - offLat) / dLat)
-        if (c2 === col && r2 === row) {
-          byColor[pin.colorId] = (byColor[pin.colorId] || 0) + 1
-        }
+    if (show) {
+      const grid = createGrid(snapshot.inputs.settings)
+      const { cells, max } = snapshot.result.grid
+      for (const [col, row, count] of cells) {
+        features.push({
+          type: 'Feature',
+          geometry: { type: 'Polygon', coordinates: [grid.ring(col, row)] },
+          properties: { count, maxCount: max },
+        })
       }
-      features.push({
-        type:'Feature',
-        geometry:{ type:'Polygon', coordinates:[[
-          [minLng, minLat],[maxLng2, minLat],[maxLng2, maxLat2],[minLng, maxLat2],[minLng, minLat]
-        ]]},
-        properties:{ count, maxCount, byColor: JSON.stringify(byColor) }
-      })
-    })
+    }
     map.current.getSource('heatmap-grid').setData({ type:'FeatureCollection', features })
+  }, [mapReady, heatmapOn, mapMode, snapshot])
+
+  useEffect(() => {
+    if (!mapReady || !map.current?.getLayer?.('heatmap-grid-fill')) return
     map.current.setPaintProperty('heatmap-grid-fill', 'fill-opacity', heatmapOpacity)
-  }, [heatmapOn, mapMode, savedPins, mapHeatmapPins, heatmapCellM, heatmapTX, heatmapTY, heatmapOpacity, mapReady])
+  }, [mapReady, heatmapOpacity])
 
   // ════════════════════════════════════════════════════════════════════════════
   // EFFECTS: startup, data loading and map initialisation
@@ -486,12 +521,12 @@ export default function App() {
         paint:{ 'fill-color':'#6366f1', 'fill-opacity':0.06 } })
       map.current.addLayer({ id:'walking-circles-border', type:'line', source:'walking-circles',
         paint:{ 'line-color':'#6366f1', 'line-width':1, 'line-opacity':0.3 } })
-      // Per-station walking circles for Transportation mode
-      map.current.addSource('station-circles', { type:'geojson', data:{ type:'FeatureCollection', features:[] } })
-      map.current.addLayer({ id:'station-circles-fill', type:'fill', source:'station-circles',
+      // Per-stop walking circles for Transportation mode
+      map.current.addSource('stop-circles', { type:'geojson', data:{ type:'FeatureCollection', features:[] } })
+      map.current.addLayer({ id:'stop-circles-fill', type:'fill', source:'stop-circles',
         layout:{ visibility:'none' },
         paint:{ 'fill-color':'#6366f1', 'fill-opacity':0.06 } })
-      map.current.addLayer({ id:'station-circles-border', type:'line', source:'station-circles',
+      map.current.addLayer({ id:'stop-circles-border', type:'line', source:'stop-circles',
         layout:{ visibility:'none' },
         paint:{ 'line-color':'#6366f1', 'line-width':1, 'line-opacity':0.3 } })
       // Single-stop click circle for Transportation mode
@@ -574,43 +609,56 @@ export default function App() {
   // ════════════════════════════════════════════════════════════════════════════
   // EFFECTS: transit map layers
   // ════════════════════════════════════════════════════════════════════════════
-  // Transmission mode: the walking circles reachable within the time budget, after the
-  // district legend and line toggles. The map layer, heatmap and counts all read this list.
-  const reachableStops = useMemo(() => {
-    if (!stopResults) return []
-    const reachable = []
-    for (const [osmId, result] of Object.entries(stopResults)) {
-      const rawStop = rawData?.stopData?.[osmId]
-      if (!rawStop || !passesLegendFilter(rawStop.coords)) continue
-      const activeBest = getActiveBest(result, disabledLines)
-      if (!activeBest) continue
-      const radiusKm = ((timeBudget - activeBest.total) / 60) * WALK_SPEED_KMH
-      if (radiusKm < 0.05) continue
-      reachable.push({ osmId, coords: result.coords, radiusKm })
-    }
-    return reachable
-  }, [stopResults, rawData, timeBudget, passesLegendFilter, disabledLines])
+  // Walking circles and stop nodes. The reach and the pin counts behind them come
+  // from the same calculation as the sidebar figures.
+  const isStopHeat = heatmapOn && savedPins.length > 0
+  const transportHeat = isStopHeat && mapMode === MAP_MODES.TRANSPORTATION
+  const transmissionHeat = isStopHeat && mapMode === MAP_MODES.TRANSMISSION
+
+  // Transportation: one circle per stop, shown while the walk slider is dragged
+  useEffect(() => {
+    if (!mapReady || !rawData?.stopData) return
+    const { stopRadius, stopCounts, maxPerStop } = result.transportation
+    const features = Object.entries(stopRadius).map(([id, radiusM]) => circleAt(rawData.stopData[id].coords, radiusM, {
+      color: transportHeat ? heatmapColor(stopCounts[id] / Math.max(1, maxPerStop)) : WALK_COLOR,
+    }))
+    map.current.getSource('stop-circles')?.setData({ type:'FeatureCollection', features })
+  }, [mapReady, rawData, result, transportHeat])
 
   useEffect(() => {
     if (!mapReady) return
-    const circles = []
-    for (const { coords, radiusKm } of reachableStops) {
-      try { circles.push(turf.circle(coords, radiusKm, { steps:32, units:'kilometers' })) } catch {}
-    }
-    map.current?.getSource('walking-circles')?.setData({ type:'FeatureCollection', features:circles })
-  }, [mapReady, reachableStops])
+    try {
+      map.current.setPaintProperty('stop-circles-fill', 'fill-color', ['get', 'color'])
+      map.current.setPaintProperty('stop-circles-border', 'line-color', ['get', 'color'])
+      map.current.setPaintProperty('stop-circles-fill', 'fill-opacity', transportHeat ? heatmapOpacity : 0.06)
+      map.current.setPaintProperty('stop-circles-border', 'line-opacity', transportHeat ? Math.min(1, heatmapOpacity * 2.5) : 0.3)
+    } catch { /* layers not added yet */ }
+  }, [mapReady, transportHeat, heatmapOpacity])
 
-  // Update station-circles source whenever walk budget, rawData, or legendFilter changes
+  // Transmission: one circle per reachable stop, sized by the walking time left
   useEffect(() => {
     if (!mapReady || !rawData?.stopData) return
-    const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
-    const features = []
-    for (const stop of Object.values(rawData.stopData)) {
-      if (!stopPasses(stop)) continue
-      try { features.push(turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' })) } catch {}
-    }
-    map.current?.getSource('station-circles')?.setData({ type:'FeatureCollection', features })
-  }, [mapReady, rawData, transWalkMin, stopPasses])
+    const { stopRadius, stopCounts, maxPerStop } = result.transmission
+    const features = Object.entries(stopRadius).map(([id, radiusM]) => {
+      const count = stopCounts[id]
+      const heat = count === 0 ? EMPTY_CIRCLE_COLOR : heatmapColor(count / Math.max(1, maxPerStop))
+      return circleAt(rawData.stopData[id].coords, radiusM, { count, color: transmissionHeat ? heat : WALK_COLOR })
+    })
+    // Later features draw on top: ascending order layers the highest pin counts highest
+    if (transmissionHeat) features.sort((a, b) => a.properties.count - b.properties.count)
+    map.current.getSource('walking-circles')?.setData({ type:'FeatureCollection', features })
+  }, [mapReady, rawData, result, transmissionHeat])
+
+  useEffect(() => {
+    if (!mapReady) return
+    const opacity = transmissionHeat ? TRANSMISSION_HEATMAP_OPACITY : 0.06
+    try {
+      map.current.setPaintProperty('walking-circles-fill', 'fill-color', ['get', 'color'])
+      map.current.setPaintProperty('walking-circles-border', 'line-color', ['get', 'color'])
+      map.current.setPaintProperty('walking-circles-fill', 'fill-opacity', opacity)
+      map.current.setPaintProperty('walking-circles-border', 'line-opacity', transmissionHeat ? Math.min(1, opacity * 2.5) : 0.3)
+    } catch { /* layers not added yet */ }
+  }, [mapReady, transmissionHeat])
 
   // Show/hide transit lines and walking circles based on mapMode
   useEffect(() => {
@@ -622,10 +670,10 @@ export default function App() {
     setVis('transit-stops-layer', showTransit)
     setVis('walking-circles-fill', showCircles)
     setVis('walking-circles-border', showCircles)
-    // Station circles only shown on slider drag in TRANSPORTATION mode; hide on mode change
+    // Stop circles only shown on slider drag in TRANSPORTATION mode; hide on mode change
     if (!showTransit || mapMode !== MAP_MODES.TRANSPORTATION) {
-      setVis('station-circles-fill', false)
-      setVis('station-circles-border', false)
+      setVis('stop-circles-fill', false)
+      setVis('stop-circles-border', false)
     }
     // Hide origin pin in plain map mode
     if (destMarkerRef.current) {
@@ -654,130 +702,32 @@ export default function App() {
     map.current.setFilter('transit-stops-layer', filter)
   }, [mapReady, hiddenStopIds])
 
-  // Helper: map a 0-1 normalized value to the heatmap color ramp (white→yellow→orange→red)
-  const heatmapColor = useCallback((norm) => {
-    if (norm <= 0) return '#ffffff'
-    if (norm <= 0.33) {
-      const t = norm / 0.33
-      // white (#fff) → yellow (#fef08a)
-      const r = Math.round(255)
-      const g = Math.round(255)
-      const b = Math.round(255 - t * (255 - 138))
-      return `rgb(${r},${g},${b})`
-    }
-    if (norm <= 0.66) {
-      const t = (norm - 0.33) / 0.33
-      // yellow (#fef08a) → orange (#f97316)
-      const r = Math.round(254 + t * (249 - 254))
-      const g = Math.round(240 - t * (240 - 115))
-      const b = Math.round(138 - t * (138 - 22))
-      return `rgb(${r},${g},${b})`
-    }
-    const t = (norm - 0.66) / 0.34
-    // orange (#f97316) → red (#b91c1c)
-    const r = Math.round(249 - t * (249 - 185))
-    const g = Math.round(115 - t * (115 - 28))
-    const b = Math.round(22 - t * (22 - 28))
-    return `rgb(${r},${g},${b})`
-  }, [])
-
-  // Per-stop pin counts for transportation heatmap
-  const stopPinCounts = useMemo(() => {
-    if (!heatmapOn || mapMode !== MAP_MODES.TRANSPORTATION || !rawData?.stopData || savedPins.length === 0) return null
-    const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
-    const counts = {}
-    for (const [osmId, stop] of Object.entries(rawData.stopData)) {
-      if (!stopPasses(stop)) continue
-      let circle
-      try { circle = turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' }) } catch { continue }
-      let count = 0
-      for (const pin of savedPins) {
-        if (!pinPassesFilters(pin, pinFilters)) continue
-        if (turf.booleanPointInPolygon(turf.point(pin.coords), circle)) count++
-      }
-      counts[osmId] = count
-    }
-    return counts
-  }, [heatmapOn, mapMode, rawData, savedPins, transWalkMin, pinFilters, stopPasses])
-
-  // Per-stop pin counts for transmission heatmap (variable radii based on transit reach)
-  const stopPinCountsTransmission = useMemo(() => {
-    if (!heatmapOn || mapMode !== MAP_MODES.TRANSMISSION || !stopResults || savedPins.length === 0) return null
-    const gridPins = savedPins.filter(p => pinPassesFilters(p, pinFilters))
-    const counts = {}
-    for (const { osmId, coords, radiusKm } of reachableStops) {
-      let circle
-      try { circle = turf.circle(coords, radiusKm, { steps: 24, units: 'kilometers' }) } catch { continue }
-      let count = 0
-      for (const pin of gridPins) {
-        if (turf.booleanPointInPolygon(turf.point(pin.coords), circle)) count++
-      }
-      counts[osmId] = count
-    }
-    return counts
-  }, [heatmapOn, mapMode, stopResults, reachableStops, savedPins, pinFilters])
-
-  // Draw or clear the clicked-stop walk circle (Transportation mode)
+  // Highlight the clicked stop's walk circle (either transit mode)
   useEffect(() => {
     if (!mapReady) return
-    if (!clickedStop || mapMode !== MAP_MODES.TRANSPORTATION) {
-      map.current?.getSource('clicked-stop-circle')?.setData({ type:'FeatureCollection', features:[] })
-      return
+    const setCircle = (source, feature) => map.current.getSource(source)?.setData(
+      { type:'FeatureCollection', features: feature ? [feature] : [] })
+    const stop = clickedStop && rawData?.stopData?.[clickedStop.osmId]
+    const circleFor = mode => {
+      const radiusM = stop && mapMode === mode &&
+        result[mode === MAP_MODES.TRANSPORTATION ? 'transportation' : 'transmission'].stopRadius[clickedStop.osmId]
+      return radiusM ? circleAt(stop.coords, radiusM, {}) : null
     }
-    const rawStop = rawData?.stopData?.[clickedStop.osmId]
-    if (!rawStop?.coords) return
-    // Hide circle if all lines at this stop are toggled off
-    if (!stopPassesLineFilter(rawStop)) {
-      map.current?.getSource('clicked-stop-circle')?.setData({ type:'FeatureCollection', features:[] })
-      return
+    const transport = circleFor(MAP_MODES.TRANSPORTATION)
+    setCircle('clicked-stop-circle', transport)
+    setCircle('selected-walking-circle', circleFor(MAP_MODES.TRANSMISSION))
+    if (!transport) return
+    // With the heatmap on, the circle takes the stop's heatmap color
+    let color = WALK_COLOR, border = WALK_COLOR
+    if (transportHeat) {
+      const { stopCounts, maxPerStop } = result.transportation
+      const norm = stopCounts[clickedStop.osmId] / Math.max(1, maxPerStop)
+      color = heatmapColor(norm)
+      border = norm === 0 ? '#94a3b8' : color   // keep empty circles visible
     }
-    const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
-    try {
-      const circle = turf.circle(rawStop.coords, radiusKm, { steps: 48, units: 'kilometers' })
-      map.current?.getSource('clicked-stop-circle')?.setData({ type:'FeatureCollection', features:[circle] })
-      // If heatmap is on, color the walk circle to match the stop's heatmap color
-      if (heatmapOn && stopPinCounts) {
-        const maxPins = Math.max(1, ...Object.values(stopPinCounts))
-        const count = stopPinCounts[clickedStop.osmId] || 0
-        const norm = count / maxPins
-        const color = heatmapColor(norm)
-        // White stations (no pins) get a light grey border so the circle is visible
-        const borderColor = norm === 0 ? '#94a3b8' : color
-        map.current?.setPaintProperty('clicked-stop-circle-fill', 'fill-color', color)
-        map.current?.setPaintProperty('clicked-stop-circle-border', 'line-color', borderColor)
-      } else {
-        map.current?.setPaintProperty('clicked-stop-circle-fill', 'fill-color', '#6366f1')
-        map.current?.setPaintProperty('clicked-stop-circle-border', 'line-color', '#6366f1')
-      }
-    } catch {}
-  }, [clickedStop, mapMode, mapReady, rawData, transWalkMin, stopPassesLineFilter, pinFilters, heatmapOn, stopPinCounts, heatmapColor])
-
-  // Draw bold walk circle for clicked stop in Transmission mode
-  useEffect(() => {
-    if (!mapReady) return
-    if (!clickedStop || mapMode !== MAP_MODES.TRANSMISSION) {
-      map.current?.getSource('selected-walking-circle')?.setData({ type:'FeatureCollection', features:[] })
-      return
-    }
-    const result = stopResults?.[clickedStop.osmId]
-    if (!result) {
-      map.current?.getSource('selected-walking-circle')?.setData({ type:'FeatureCollection', features:[] })
-      return
-    }
-    const activeBest = getActiveBest(result, disabledLines)
-    if (!activeBest || activeBest.total >= timeBudget) {
-      map.current?.getSource('selected-walking-circle')?.setData({ type:'FeatureCollection', features:[] })
-      return
-    }
-    const coords = result.coords || rawData?.stopData?.[clickedStop.osmId]?.coords
-    if (!coords) return
-    const radiusKm = ((timeBudget - activeBest.total) / 60) * WALK_SPEED_KMH
-    if (radiusKm < 0.05) return
-    try {
-      const circle = turf.circle(coords, radiusKm, { steps: 48, units: 'kilometers' })
-      map.current?.getSource('selected-walking-circle')?.setData({ type:'FeatureCollection', features:[circle] })
-    } catch {}
-  }, [clickedStop, mapMode, mapReady, stopResults, rawData, timeBudget, disabledLines])
+    map.current.setPaintProperty('clicked-stop-circle-fill', 'fill-color', color)
+    map.current.setPaintProperty('clicked-stop-circle-border', 'line-color', border)
+  }, [mapReady, clickedStop, mapMode, rawData, result, transportHeat])
 
   // ════════════════════════════════════════════════════════════════════════════
   // HANDLERS: address search and saved pins
@@ -805,21 +755,38 @@ export default function App() {
     setPendingPoi(null)
   }, [])
 
-  const handleSavePin = useCallback(() => {
+  // A saved pin's marker. It is not added to the map here: the marker effect does
+  // that once the pin has been counted.
+  const createPinMarker = (colorId, id, coords) => {
+    const c = PIN_COLORS.find(x => x.id === colorId) || PIN_COLORS[0]
+    const el = makePinEl(c.fill, c.stroke, 'saved-pin')
+    el.addEventListener('click', () => setScrollToPinId(id))
+    return new mapboxgl.Marker({ element: el, anchor: 'bottom' }).setLngLat(coords)
+  }
+
+  // Say so when newly saved pins are hidden by the current filters
+  const noticeFilteredOut = (saved) => {
+    const hidden = saved.filter(pin => !isPinVisible(pin)).length
+    if (!hidden) { setSaveNotif(null); return }
+    setSaveNotif({ type: 'pending', msg: saved.length === 1
+      ? 'Pin saved. It is filtered out by your Legend or Filter by settings.'
+      : `Saved ${saved.length} pins. ${hidden} filtered out by your Legend or Filter by settings.` })
+  }
+
+  const handleSavePin = () => {
     if (!pendingPoi || !map.current) return
     const { coords, label } = pendingPoi
-    const c = PIN_COLORS[0]
-    const el = makePinEl(c.fill, c.stroke, 'saved-pin')
     const id = Date.now()
-    const marker = new mapboxgl.Marker({ element:el, anchor:'bottom' }).setLngLat(coords).addTo(map.current)
-    el.addEventListener('click', () => setScrollToPinId(id))
-    setSavedPins(prev => [...prev, { id, coords, label, name: label.split(',')[0], colorId:'yellow', link:'', marker }])
+    const pin = { id, coords, label, name: label.split(',')[0], colorId:'yellow', link:'',
+      marker: createPinMarker('yellow', id, coords) }
+    setSavedPins(prev => [...prev, pin])
     setExpandedPinId(id)
     poiMarkerRef.current?.remove()
     poiMarkerRef.current = null
     setPendingPoi(null)
     if (poiGeoSearchRef.current) poiGeoSearchRef.current._clear()
-  }, [pendingPoi])
+    noticeFilteredOut([pin])
+  }
 
   const handleRenamePin = useCallback((id, name) => {
     setSavedPins(prev => prev.map(p => p.id === id ? { ...p, name } : p))
@@ -835,14 +802,17 @@ export default function App() {
     }))
   }, [])
 
+  // Their markers are removed by the marker effect
   const handleDeletePin = useCallback((id) => {
-    setSavedPins(prev => { const pin = prev.find(p => p.id === id); pin?.marker?.remove(); return prev.filter(p => p.id !== id) })
+    setSavedPins(prev => prev.filter(p => p.id !== id))
     setExpandedPinId(prev => prev === id ? null : prev)
   }, [])
 
-  const handleClearAllPins = useCallback(() => {
-    savedPinsRef.current.forEach(p => p.marker?.remove())
-    setSavedPins([])
+  // Clear All: the pins listed in the panel, not the filtered-out ones
+  const handleClearListedPins = useCallback((ids) => {
+    const listed = new Set(ids)
+    setSavedPins(prev => prev.filter(p => !listed.has(p.id)))
+    setExpandedPinId(prev => listed.has(prev) ? null : prev)
   }, [])
 
   const handleLinkPin = useCallback((id, link) => {
@@ -863,81 +833,99 @@ export default function App() {
   // HANDLERS: session import
   // ════════════════════════════════════════════════════════════════════════════
   /**
-   * Build marker+pin objects from a raw JSON pin array and attach them to map.current.
-   * @param {object[]} rawPins    - Raw pin data (from export JSON or Overpass save).
-   * @param {Set<string>} existingIds - IDs already in savedPins; collisions get a new UUID.
-   * @returns {object[]} Pin objects with { ...rawPin, id, marker, metadata }.
-   * Side effect: each marker is added to map.current (if the map is ready).
-   * Call it outside setSavedPins updater functions: updaters must be free of side
-   * effects, and this one adds markers to the map.
+   * Build pin objects, each with its marker, from raw JSON pins.
+   * Pauses between batches so a large import does not freeze the page.
+   * @param {object[]} rawPins     - Pins from an export file.
+   * @param {Set} existingIds      - Ids already in use; collisions get a new UUID.
    */
-  const buildPins = useCallback((rawPins, existingIds = new Set()) => {
+  const buildPins = async (rawPins, existingIds = new Set()) => {
     const seenIds = new Set(existingIds)
-    return rawPins.map(p => {
-      const c = PIN_COLORS.find(x => x.id === p.colorId) || PIN_COLORS[0]
-      const el = makePinEl(c.fill, c.stroke, 'saved-pin')
+    const built = []
+    for (let i = 0; i < rawPins.length; i++) {
+      if (i > 0 && i % IMPORT_BATCH === 0) await nextPaint()
+      const p = rawPins[i]
       let id = p.id
       if (!id || seenIds.has(id)) id = crypto.randomUUID()
       seenIds.add(id)
-      el.addEventListener('click', () => {
-        setScrollToPinId(id)
-      })
-      const marker = map.current
-        ? new mapboxgl.Marker({ element: el, anchor: 'bottom' }).setLngLat(p.coords).addTo(map.current)
-        : null
       const metadata = p.metadata
         ? Object.fromEntries(Object.entries(p.metadata).map(([k, v]) => [k.toLowerCase(), v]))
         : p.metadata
-      return { ...p, id, marker, metadata }
-    })
-  }, [])
+      built.push({ ...p, id, marker: createPinMarker(p.colorId, id, p.coords), metadata })
+    }
+    return built
+  }
 
-  // Apply an exported session (pins and/or district sentiment). `integration` in the JSON
-  // is 'set' (default, replace) or 'update' (merge). Throws if the text is not valid JSON.
-  const importSession = useCallback((jsonText) => {
+  // Parse an exported session. Throws before anything changes if it is unusable.
+  const parseSession = (jsonText) => {
     const data = JSON.parse(jsonText)
-    const merge = data.integration === 'update'
-    if (Array.isArray(data.savedPins)) {
-      if (merge) {
-        // Build pins outside the setSavedPins updater: buildPins adds markers to the map,
-        // and updaters must be free of side effects.
-        // savedPinsRef gives the current pins without needing the updater's prev.
-        const existingCoords = new Set(savedPinsRef.current.map(p => p.coords?.join(',')))
-        const added = buildPins(data.savedPins.filter(p => !existingCoords.has(p.coords?.join(','))))
-        setSavedPins(prev => [...prev, ...added])
-      } else {
-        setSavedPins(prev => { prev.forEach(p => p.marker?.remove()); return [] })
-        setSavedPins(buildPins(data.savedPins))
+    const validCoords = pin => Array.isArray(pin?.coords) && pin.coords.length >= 2 &&
+      Number.isFinite(pin.coords[0]) && Number.isFinite(pin.coords[1]) && Math.abs(pin.coords[1]) <= 90
+    if (Array.isArray(data.savedPins) && !data.savedPins.every(validCoords)) throw new Error('A pin has no valid coords')
+    return data
+  }
+
+  // Apply a parsed session (pins and/or district sentiment). `integration` in the
+  // JSON is 'set' (default, replace) or 'update' (merge). Pins and sentiment are
+  // set together, and the import ends once the counts include the new pins.
+  const applySession = async (data) => {
+    if (importRef.current) return
+    const job = { ids: null, slow: false }
+    job.timer = setTimeout(() => {
+      job.slow = true
+      setImportNotif({ type: 'pending', msg: 'Importing pins and updating counts…' })
+    }, SLOW_MS)
+    importRef.current = job
+    setImporting(true)
+    setImportNotif(null)
+    try {
+      await nextPaint()   // let the spinner appear first
+      const merge = data.integration === 'update'
+      let added = null
+      if (Array.isArray(data.savedPins)) {
+        const current = merge ? savedPinsRef.current : []
+        const existingCoords = new Set(current.map(p => p.coords?.join(',')))
+        added = await buildPins(
+          data.savedPins.filter(p => !existingCoords.has(p.coords.join(','))),
+          new Set(current.map(p => p.id)))
+        setSavedPins(prev => merge ? [...prev, ...added] : added)
       }
+      if (data.sentiment) {
+        setSentiment(prev => merge ? { ...prev, ...data.sentiment } : data.sentiment)
+      }
+      if (added?.length) job.ids = new Set(added.map(p => p.id))
+      else finishImport()
+    } catch (e) {
+      console.error('Import:', e)
+      finishImport({ type: 'error', msg: 'The import failed. Your pins were not changed.' })
     }
-    if (data.sentiment) {
-      setSentiment(prev => merge ? { ...prev, ...data.sentiment } : data.sentiment)
-    }
-  }, [buildPins])
+  }
 
   // Import modal: stays open if the text is invalid
-  const handleImport = useCallback((jsonText) => {
+  const handleImport = (jsonText) => {
+    let data
     try {
-      importSession(jsonText)
-      setLightbox(null)
+      data = parseSession(jsonText)
     } catch {
       alert('Invalid JSON - please check the data and try again.')
+      return
     }
-  }, [importSession])
+    setLightbox(null)
+    applySession(data)
+  }
 
   // Welcome modal: applies origin and budget, then closes even if the import fails
-  const handleWelcomeStart = useCallback(({ dest: newDest, budget, importJson }) => {
+  const handleWelcomeStart = ({ dest: newDest, budget, importJson }) => {
     if (newDest) setDest(newDest)
     if (budget) setTimeBudget(budget)
     if (importJson) {
       try {
-        importSession(importJson)
+        applySession(parseSession(importJson))
       } catch {
         alert('Invalid JSON in import - pins were not restored.')
       }
     }
     setLightbox(null)
-  }, [importSession])
+  }
 
   // ════════════════════════════════════════════════════════════════════════════
   // HANDLERS: Overpass query
@@ -1196,22 +1184,25 @@ export default function App() {
   }, [sentiment])
 
 
-  const handleOverpassSave = useCallback((opPin, colorId, { expand = true } = {}) => {
-    const c = PIN_COLORS.find(x => x.id === colorId) || PIN_COLORS[0]
-    const el = makePinEl(c.fill, c.stroke, 'saved-pin')
-    const id = Date.now() + Math.random()
-    el.addEventListener('click', () => setScrollToPinId(id))
-    overpassMarkerRefs.current[opPin.id]?.remove()
-    delete overpassMarkerRefs.current[opPin.id]
-    const marker = new mapboxgl.Marker({ element: el, anchor: 'bottom' })
-      .setLngLat(opPin.coords)
-      .addTo(map.current)
-    setSavedPins(prev => [...prev, { id, coords: opPin.coords, label: opPin.name, name: opPin.name, colorId, link: '', marker, metadata: opPin.tags, osmType: opPin.osmType, osmId: opPin.osmId }])
+  // Save OSM results as pins. Every result passed in is saved; the filters then
+  // decide which of them are shown.
+  const saveOverpassPins = (opPins, colorId, { expand = false } = {}) => {
+    const saved = opPins.map(opPin => {
+      const id = Date.now() + Math.random()
+      overpassMarkerRefs.current[opPin.id]?.remove()
+      delete overpassMarkerRefs.current[opPin.id]
+      return { id, coords: opPin.coords, label: opPin.name, name: opPin.name, colorId, link: '',
+        marker: createPinMarker(colorId, id, opPin.coords), metadata: opPin.tags,
+        osmType: opPin.osmType, osmId: opPin.osmId }
+    })
+    const savedIds = new Set(opPins.map(p => p.id))
+    setSavedPins(prev => [...prev, ...saved])
     // Pin ids are unique across query sets, so no dependency on which set is showing
-    setOverpassQuerySets(prev => prev.map(qs => ({ ...qs, pins: qs.pins.filter(p => p.id !== opPin.id) })))
+    setOverpassQuerySets(prev => prev.map(qs => ({ ...qs, pins: qs.pins.filter(p => !savedIds.has(p.id)) })))
     setOverpassColorPickId(null)
-    if (expand) setExpandedPinId(id)
-  }, [])
+    if (expand && saved.length === 1) setExpandedPinId(saved[0].id)
+    noticeFilteredOut(saved)
+  }
 
   const handleOverpassDelete = useCallback((id) => {
     overpassMarkerRefs.current[id]?.remove()
@@ -1222,314 +1213,67 @@ export default function App() {
   }, [])
 
   // ════════════════════════════════════════════════════════════════════════════
-  // DERIVED VALUES: computed from state, never stored
+  // EFFECTS: per-stop heatmap colouring of the stop nodes
   // ════════════════════════════════════════════════════════════════════════════
-  const activeStops = Object.entries(stopResults || {}).filter(([id, r]) => {
-    const rawStop = rawData?.stopData?.[id]
-    const activeBest = getActiveBest(r, disabledLines)
-    return rawStop && passesLegendFilter(rawStop.coords) && activeBest && activeBest.total < timeBudget
-  }).length
-
-  // Pins within any walking circle
-  const pinsInRange = useMemo(() => {
-    if (!stopResults || savedPins.length === 0) return []
-    const circles = []
-    for (const { coords, radiusKm } of reachableStops) {
-      try { circles.push(turf.circle(coords, radiusKm, { steps: 32, units: 'kilometers' })) } catch {}
-    }
-    if (circles.length === 0) return []
-    return savedPins.filter(pin => {
-      // Apply active metadata filters
-      const passesFilter = pinPassesFilters(pin, pinFilters)
-      if (!passesFilter) return false
-      const pt = turf.point(pin.coords)
-      return circles.some(c => turf.booleanPointInPolygon(pt, c))
-    })
-  }, [stopResults, reachableStops, savedPins, pinFilters])
-
-  const pinsInRangeByColor = useMemo(() => {
-    const counts = {}
-    for (const pin of pinsInRange) {
-      counts[pin.colorId] = (counts[pin.colorId] || 0) + 1
-    }
-    return counts
-  }, [pinsInRange])
-
-  // OSM query results in range (all sets combined, then per-set breakdown)
-  const osmInRange = useMemo(() => {
-    if (!stopResults || overpassQuerySets.length === 0) return []
-    const circles = []
-    for (const { coords, radiusKm } of reachableStops) {
-      try { circles.push(turf.circle(coords, radiusKm, { steps: 32, units: 'kilometers' })) } catch {}
-    }
-    if (circles.length === 0) return []
-    return overpassQuerySets.map(qs => ({
-      name: qs.name,
-      count: qs.pins.filter(pin => {
-        const pt = turf.point(pin.coords)
-        return circles.some(c => turf.booleanPointInPolygon(pt, c))
-      }).length
-    }))
-  }, [stopResults, reachableStops, overpassQuerySets])
-
-  const osmInRangeTotal = useMemo(() => osmInRange.reduce((s, r) => s + r.count, 0), [osmInRange])
-
-  // Pins within walking radius of ANY station (Transportation mode)
-  const pinsNearStations = useMemo(() => {
-    if (!rawData?.stopData || savedPins.length === 0) return []
-    const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
-    const covered = new Set()
-    for (const stop of Object.values(rawData.stopData)) {
-      if (!stopPasses(stop)) continue
-      let circle
-      try { circle = turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' }) } catch { continue }
-      for (const pin of savedPins) {
-        if (covered.has(pin.id)) continue
-        if (!pinPassesFilters(pin, pinFilters)) continue
-        if (turf.booleanPointInPolygon(turf.point(pin.coords), circle)) covered.add(pin.id)
-      }
-    }
-    return savedPins.filter(p => covered.has(p.id))
-  }, [rawData, savedPins, transWalkMin, pinFilters, stopPasses])
-
-
-
-  // Heatmap stats: mode-aware max count + per-color breakdown
-  const heatmapStats = useMemo(() => {
-    if (!heatmapOn || savedPins.length === 0) return { maxCount: 0, byColor: {}, label: 'max pins / cell' }
-
-    // ── TRANSMISSION mode: variable walk-radius counts from stopPinCountsTransmission ──
-    if (mapMode === MAP_MODES.TRANSMISSION && stopPinCountsTransmission) {
-      let maxCount = 0
-      for (const count of Object.values(stopPinCountsTransmission)) {
-        if (count > maxCount) maxCount = count
-      }
-      const maxByColor = {}
-      const gridPins2 = savedPins.filter(p => pinPassesFilters(p, pinFilters))
-      for (const { osmId, coords, radiusKm } of reachableStops) {
-        const total = stopPinCountsTransmission[osmId] || 0
-        if (total === 0) continue
-        let circle
-        try { circle = turf.circle(coords, radiusKm, { steps: 24, units: 'kilometers' }) } catch { continue }
-        const colorCountsHere = {}
-        for (const pin of gridPins2) {
-          if (!turf.booleanPointInPolygon(turf.point(pin.coords), circle)) continue
-          colorCountsHere[pin.colorId] = (colorCountsHere[pin.colorId] || 0) + 1
-        }
-        for (const [cid, n] of Object.entries(colorCountsHere)) {
-          if (n > (maxByColor[cid] || 0)) maxByColor[cid] = n
-        }
-      }
-      return { maxCount, byColor: maxByColor, label: 'max pins / station' }
-    }
-
-    // ── TRANSPORTATION mode: per-stop walk-radius counts ──
-    if (mapMode === MAP_MODES.TRANSPORTATION && stopPinCounts) {
-      // Max pins in any single station's walk circle
-      let maxCount = 0
-      for (const count of Object.values(stopPinCounts)) {
-        if (count > maxCount) maxCount = count
-      }
-      // byColor: max pins of that color across all stations' walk circles
-      // We need per-stop per-color counts; recompute them here
-      if (!rawData?.stopData) return { maxCount, byColor: {}, label: 'max pins / station' }
-      const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
-      const maxByColor = {}
-      const gridPins2 = savedPins.filter(p => pinPassesFilters(p, pinFilters))
-      for (const [osmId, stop] of Object.entries(rawData.stopData)) {
-        if (!stopPasses(stop)) continue
-        const total = stopPinCounts[osmId] || 0
-        if (total === 0) continue
-        let circle
-        try { circle = turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' }) } catch { continue }
-        for (const pin of gridPins2) {
-          if (!turf.booleanPointInPolygon(turf.point(pin.coords), circle)) continue
-          if ((maxByColor[pin.colorId] || 0) < total) {
-            // Per-color count for this stop
-            const colorCount = gridPins2.filter(p =>
-              p.colorId === pin.colorId &&
-              turf.booleanPointInPolygon(turf.point(p.coords), circle)
-            ).length
-            if (colorCount > (maxByColor[pin.colorId] || 0)) maxByColor[pin.colorId] = colorCount
-          }
-        }
-      }
-      return { maxCount, byColor: maxByColor, label: 'max pins / station' }
-    }
-
-    // ── MAP mode: per-grid-cell counts, using the same offset as the drawn grid ──
-    const { lngMin: LNG_MIN, latMin: LAT_MIN, refLat } = VIENNA_BOUNDS
-    const cellKm = heatmapCellM / 1000
-    const dLat = cellKm / 111.32
-    const dLng = cellKm / (111.32 * Math.cos(refLat * Math.PI / 180))
-    const offLng = heatmapTX * dLng
-    const offLat = heatmapTY * dLat
-    let maxCount = 0
-    const cellColorCounts = new Map()
-    for (const pin of mapHeatmapPins) {
-      const [pLng, pLat] = pin.coords
-      const col = Math.floor((pLng - LNG_MIN - offLng) / dLng)
-      const row = Math.floor((pLat - LAT_MIN - offLat) / dLat)
-      const key = `${col},${row}`
-      if (!cellColorCounts.has(key)) cellColorCounts.set(key, {})
-      const cc = cellColorCounts.get(key)
-      cc[pin.colorId] = (cc[pin.colorId] || 0) + 1
-    }
-    const maxByColor = {}
-    cellColorCounts.forEach(cc => {
-      const cellTotal = Object.values(cc).reduce((a, b) => a + b, 0)
-      if (cellTotal > maxCount) maxCount = cellTotal
-      for (const [cid, n] of Object.entries(cc)) {
-        if (n > (maxByColor[cid] || 0)) maxByColor[cid] = n
-      }
-    })
-    return { maxCount, byColor: maxByColor, label: 'max pins / cell' }
-  }, [heatmapOn, mapMode, savedPins, pinFilters, heatmapCellM, heatmapTX, heatmapTY, stopPinCounts, stopPinCountsTransmission, reachableStops, rawData, transWalkMin, stopPasses, mapHeatmapPins])
-
-  const pinsNearStationsByColor = useMemo(() => {
-    const counts = {}
-    for (const pin of pinsNearStations) {
-      counts[pin.colorId] = (counts[pin.colorId] || 0) + 1
-    }
-    return counts
-  }, [pinsNearStations])
-
-  // ════════════════════════════════════════════════════════════════════════════
-  // EFFECTS: per-stop heatmap colouring
-  // ════════════════════════════════════════════════════════════════════════════
-  // Transportation heatmap: color station circles and stop nodes by pin count
   useEffect(() => {
-    if (!mapReady || !rawData?.stopData) return
-    const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
-
-    const isTransportHeatmap = heatmapOn && mapMode === MAP_MODES.TRANSPORTATION && stopPinCounts
-    const isTransmissionHeatmap = heatmapOn && mapMode === MAP_MODES.TRANSMISSION && stopPinCountsTransmission
-    const activeCounts = isTransportHeatmap ? stopPinCounts : isTransmissionHeatmap ? stopPinCountsTransmission : null
-
-    if (!activeCounts) {
-      // Reset to default styling
-      try {
-        map.current.setPaintProperty('transit-stops-layer', 'circle-color', '#fff')
-        map.current.setPaintProperty('transit-stops-layer', 'circle-opacity', 0.85)
-        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-color', '#555')
-        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-width', 1)
-        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-opacity', 0.85)
-        map.current.setPaintProperty('transit-stops-layer', 'circle-radius',
-          ['interpolate',['linear'],['zoom'],10,2,14,5])
-      } catch {}
-      // Rebuild station-circles without color data
-      if (mapReady && rawData?.stopData) {
-        const features = []
-        for (const stop of Object.values(rawData.stopData)) {
-          if (!stopPasses(stop)) continue
-          try { features.push(turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' })) } catch {}
-        }
-        map.current?.getSource('station-circles')?.setData({ type:'FeatureCollection', features })
-        try {
-          map.current.setPaintProperty('station-circles-fill', 'fill-color', '#6366f1')
-          map.current.setPaintProperty('station-circles-border', 'line-color', '#6366f1')
-        } catch {}
+    if (!mapReady || !map.current.getLayer?.('transit-stops-layer')) return
+    const mode = transportHeat ? result.transportation : transmissionHeat ? result.transmission : null
+    const counted = mode ? Object.entries(mode.stopCounts).filter(([, count]) => count > 0) : []
+    const heat = counted.length > 0
+    const color = heat
+      ? ['match', ['get', '@id'],
+          ...counted.flatMap(([id, count]) => [id, heatmapColor(count / mode.maxPerStop)]), '#fff']
+      : '#fff'
+    const paint = {
+      'circle-color': color,
+      'circle-opacity': heat ? 1 : 0.85,
+      'circle-stroke-color': heat ? 'rgba(0,0,0,0.35)' : '#555',
+      'circle-stroke-width': 1,
+      'circle-stroke-opacity': heat ? 1 : 0.85,
+      // 50% larger nodes in heatmap mode
+      'circle-radius': ['interpolate',['linear'],['zoom'], 10, heat ? 3 : 2, 14, heat ? 7.5 : 5],
+    }
+    try {
+      for (const [property, value] of Object.entries(paint)) {
+        map.current.setPaintProperty('transit-stops-layer', property, value)
       }
-      // Reset walking-circles color (TRANSMISSION mode)
-      try {
-        map.current.setPaintProperty('walking-circles-fill', 'fill-color', '#6366f1')
-        map.current.setPaintProperty('walking-circles-fill', 'fill-opacity', 0.06)
-        map.current.setPaintProperty('walking-circles-border', 'line-color', '#6366f1')
-        map.current.setPaintProperty('walking-circles-border', 'line-opacity', 0.3)
-      } catch {}
-      return
-    }
-
-    // Find max count for normalization
-    const maxPins = Math.max(1, ...Object.values(activeCounts))
-
-    // Build colored walk-circle features for station-circles layer (TRANSPORTATION fixed radius)
-    if (isTransportHeatmap) {
-      const circleFeatures = []
-      for (const [osmId, stop] of Object.entries(rawData.stopData)) {
-        if (!stopPasses(stop)) continue
-        const count = activeCounts[osmId] || 0
-        const norm = count / maxPins
-        const color = heatmapColor(norm)
-        try {
-          const circle = turf.circle(stop.coords, radiusKm, { steps: 24, units: 'kilometers' })
-          circle.properties = { pinCount: count, heatColor: color }
-          circleFeatures.push(circle)
-        } catch {}
-      }
-      map.current?.getSource('station-circles')?.setData({ type:'FeatureCollection', features: circleFeatures })
-      try {
-        map.current.setPaintProperty('station-circles-fill', 'fill-color', ['get','heatColor'])
-        map.current.setPaintProperty('station-circles-fill', 'fill-opacity', heatmapOpacity)
-        map.current.setPaintProperty('station-circles-border', 'line-color', ['get','heatColor'])
-        map.current.setPaintProperty('station-circles-border', 'line-opacity', Math.min(1, heatmapOpacity * 2.5))
-      } catch {}
-    }
-
-    // In TRANSMISSION mode, color the walking-circles layer (variable radii)
-    if (isTransmissionHeatmap) {
-      const circleFeatures = []
-      for (const { osmId, coords, radiusKm: reachKm } of reachableStops) {
-        const count = activeCounts[osmId] || 0
-        const color = count === 0 ? EMPTY_CIRCLE_COLOR : heatmapColor(count / maxPins)
-        try {
-          const circle = turf.circle(coords, reachKm, { steps: 32, units: 'kilometers' })
-          circle.properties = { pinCount: count, heatColor: color }
-          circleFeatures.push(circle)
-        } catch {}
-      }
-      // Later features draw on top: ascending order layers the highest pin counts highest
-      circleFeatures.sort((a, b) => a.properties.pinCount - b.properties.pinCount)
-      map.current?.getSource('walking-circles')?.setData({ type:'FeatureCollection', features: circleFeatures })
-      try {
-        map.current.setPaintProperty('walking-circles-fill', 'fill-color', ['get','heatColor'])
-        map.current.setPaintProperty('walking-circles-fill', 'fill-opacity', TRANSMISSION_HEATMAP_OPACITY)
-        map.current.setPaintProperty('walking-circles-border', 'line-color', ['get','heatColor'])
-        map.current.setPaintProperty('walking-circles-border', 'line-opacity', Math.min(1, TRANSMISSION_HEATMAP_OPACITY * 2.5))
-      } catch {}
-    }
-
-    // Color stop nodes via transit-stops-layer using a match expression on @id
-    const stopColorMatch = ['match', ['get', '@id']]
-    let hasAny = false
-    for (const [osmId, count] of Object.entries(activeCounts)) {
-      if (count === 0) continue
-      const norm = count / maxPins
-      stopColorMatch.push(osmId, heatmapColor(norm))
-      hasAny = true
-    }
-    stopColorMatch.push('#fff') // fallback
-    if (hasAny) {
-      try {
-        // Fill the node with heatmap color, fully opaque; keep a thin dark outline for legibility
-        map.current.setPaintProperty('transit-stops-layer', 'circle-color', stopColorMatch)
-        map.current.setPaintProperty('transit-stops-layer', 'circle-opacity', 1)
-        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-color', 'rgba(0,0,0,0.35)')
-        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-width', 1)
-        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-opacity', 1)
-        // 50% larger nodes in heatmap mode
-        map.current.setPaintProperty('transit-stops-layer', 'circle-radius',
-          ['interpolate',['linear'],['zoom'],10,3,14,7.5])
-      } catch {}
-    } else {
-      // All pins filtered out — reset stop layer to default appearance
-      try {
-        map.current.setPaintProperty('transit-stops-layer', 'circle-color', '#fff')
-        map.current.setPaintProperty('transit-stops-layer', 'circle-opacity', 0.9)
-        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-color', 'rgba(0,0,0,0.5)')
-        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-width', 1)
-        map.current.setPaintProperty('transit-stops-layer', 'circle-stroke-opacity', 1)
-        map.current.setPaintProperty('transit-stops-layer', 'circle-radius',
-          ['interpolate',['linear'],['zoom'],10,2,14,5])
-      } catch {}
-    }
-  }, [heatmapOn, mapMode, stopPinCounts, stopPinCountsTransmission, reachableStops,
-      rawData, transWalkMin, heatmapOpacity, mapReady, heatmapColor, stopPasses])
+    } catch { /* layer not added yet */ }
+  }, [mapReady, result, transportHeat, transmissionHeat])
 
   // ════════════════════════════════════════════════════════════════════════════
   // RENDER
   // ════════════════════════════════════════════════════════════════════════════
-  const pct = ((timeBudget - 5) / 55 * 100).toFixed(1)
+  const pct = ((timeBudget - 5) / (MAX_RANGE_MIN - 5) * 100).toFixed(1)
+  const inRange = mapMode === MAP_MODES.TRANSMISSION ? result.transmission : result.transportation
+
+  // Chart for the line chosen in the Lines section, from the same calculation
+  const chartRequest = lightbox?.mode === 'chart' && snapshot ? lightbox : null
+  let chart = null
+  if (chartRequest?.kind === 'line' && rawData) {
+    chart = lineChartData({ ref: chartRequest.ref, lineData: rawData.lineData, stopData: rawData.stopData,
+      lineRadius: inRange.lineRadius, places: resultPlaces, visibleSaved: result.visibleSaved, metric: breakdownKey })
+  } else if (chartRequest?.kind === 'districts') {
+    const { sentiment: marks, legend } = snapshot.inputs.settings
+    const hiddenDistricts = new Set(Object.keys(DISTRICT_NAMES).filter(num => {
+      const mark = marks[num] ?? 0
+      return !(mark === 1 ? legend.pos : mark === -1 ? legend.neg : legend.neu)
+    }))
+    chart = districtChartData({ districtPins: result.districts, hiddenDistricts, places: resultPlaces, metric: breakdownKey })
+  } else if (chartRequest?.kind === 'maxStop') {
+    chart = stopTotalsChartData(inRange.stopCounts)
+  } else if (chartRequest?.kind === 'maxCell') {
+    chart = cellTotalsChartData(result.grid.cells)
+  } else if (chartRequest?.kind === 'lines' && rawData) {
+    chart = linesChartData({ lineData: rawData.lineData, linePins: inRange.lines, disabledLines,
+      places: resultPlaces, metric: breakdownKey })
+  }
+
+  // OSM results have no pin color, so their counts split only by a metadata key
+  const osmRows = breakdownKey === null ? null : rowsFor
+  const osmStat = overpassQuerySets.length > 0 && (
+    <CountStat key={`osm-${breakdownKey}`} count={inRange.osm.length} label="OSM results in range"
+      rows={osmRows?.(inRange.osm)} />
+  )
 
   return (
     <div className="app">
@@ -1553,6 +1297,7 @@ export default function App() {
         }}
         onScreenshot={handleScreenshot}
         overpassSearching={overpassSearching}
+        importing={importing}
       />
 
       <div className="app-body">
@@ -1692,6 +1437,15 @@ export default function App() {
             )}
             </>
             )}
+
+            <div className="sp-label" style={{marginTop:'6px'}}>Breakdown Metric</div>
+            <select className="mode-select breakdown-select" aria-label="Breakdown Metric"
+              value={breakdownKey === null ? 'color' : `key:${breakdownKey}`}
+              onChange={e => setBreakdownKey(e.target.value === 'color' ? null : e.target.value.slice(4))}>
+              <option value="color">COLOR</option>
+              {breakdownKeys.map(k => <option key={k} value={`key:${k}`}>{k}</option>)}
+            </select>
+            <CountStat count={result.visibleSaved.length} label="total pins" rows={rowsFor(result.visibleSaved)} />
           </div>
 
           {heatmapOn && (
@@ -1699,6 +1453,18 @@ export default function App() {
             <div className="collapsible-header" onClick={() => setHeatmapOpen(o => !o)} style={{marginBottom: heatmapOpen ? '6px' : 0}}>
               <span className="collapsible-chevron">{heatmapOpen ? '▾' : '▸'}</span>
               <span className="collapsible-title">Heatmap Settings</span>
+              <span style={{flex:1}}/>
+              {(mapMode === MAP_MODES.MAP ? result.grid.max : inRange.maxPerStop) > 0 && (
+                <button className="dp-chart-btn dp-chart-btn--header"
+                  title={`Distribution of pins per ${mapMode === MAP_MODES.MAP ? 'cell' : 'stop'}`}
+                  aria-label={`Distribution of pins per ${mapMode === MAP_MODES.MAP ? 'cell' : 'stop'}`}
+                  onClick={e => {
+                    e.stopPropagation()
+                    setLightbox({ mode: 'chart', kind: mapMode === MAP_MODES.MAP ? 'maxCell' : 'maxStop', histogramOnly: true })
+                  }}>
+                  <DistributionIcon size={13} />
+                </button>
+              )}
             </div>
             {heatmapOpen && <>
             {mapMode === MAP_MODES.MAP && <>
@@ -1736,28 +1502,9 @@ export default function App() {
               </div>
             </div>
             </>}
-            {savedPins.length > 0 && (
-              <div className="stats-row pins-in-range-row">
-                <span className="stat-num">{heatmapStats.maxCount}</span>
-                <span className="stat-lbl"> {heatmapStats.label}</span>
-                {heatmapStats.maxCount > 0 && (
-                  <button className="pins-range-toggle" onClick={() => setShowHeatmapBreakdown(v => !v)} title={showHeatmapBreakdown ? 'Collapse' : 'Expand'}>
-                    {showHeatmapBreakdown ? <ChevronCollapse /> : <ChevronExpand />}
-                  </button>
-                )}
-              </div>
-            )}
-            {showHeatmapBreakdown && heatmapStats.maxCount > 0 && (
-              <div className="pins-range-breakdown">
-                {PIN_COLORS.filter(c => heatmapStats.byColor[c.id]).map(c => (
-                  <div key={c.id} className="pins-range-item">
-                    <span className="pins-range-dot" style={{color: c.fill}}>&#9679;</span>
-                    <span className="pins-range-count">{heatmapStats.byColor[c.id]}</span>
-                    <span className="pins-range-label">{c.label}</span>
-                  </div>
-                ))}
-              </div>
-            )}
+            {mapMode === MAP_MODES.MAP
+              ? <CountStat count={result.grid.max} label="max pins per cell" />
+              : <CountStat count={inRange.maxPerStop} label="max pins per stop" />}
             </>}
           </div>
           )}
@@ -1773,46 +1520,29 @@ export default function App() {
               Walk radius
             </div>
             <div className="slider-row">
-              <input type="range" min={1} max={60} step={1} value={transWalkMin}
-                style={{'--pct':`${((transWalkMin - 1) / 59 * 100).toFixed(1)}%`}}
+              <input type="range" min={1} max={MAX_RANGE_MIN} step={1} value={transWalkMin}
+                style={{'--pct':`${((transWalkMin - 1) / (MAX_RANGE_MIN - 1) * 100).toFixed(1)}%`}}
                 className="slider"
                 onChange={e => setTransWalkMin(Number(e.target.value))}
-                // Station circles are visible only while this slider is being dragged
+                // Stop circles are visible only while this slider is being dragged
                 onPointerDown={() => {
                   if (map.current) {
-                    try { map.current.setLayoutProperty('station-circles-fill','visibility','visible') } catch {}
-                    try { map.current.setLayoutProperty('station-circles-border','visibility','visible') } catch {}
+                    try { map.current.setLayoutProperty('stop-circles-fill','visibility','visible') } catch {}
+                    try { map.current.setLayoutProperty('stop-circles-border','visibility','visible') } catch {}
                   }
                 }}
                 onPointerUp={() => {
                   if (map.current) {
-                    try { map.current.setLayoutProperty('station-circles-fill','visibility','none') } catch {}
-                    try { map.current.setLayoutProperty('station-circles-border','visibility','none') } catch {}
+                    try { map.current.setLayoutProperty('stop-circles-fill','visibility','none') } catch {}
+                    try { map.current.setLayoutProperty('stop-circles-border','visibility','none') } catch {}
                   }
                 }}
               />
-              <span className="slider-val">{transWalkMin}m</span>
+              <span className="slider-val">{transWalkMin} min · {formatMetricDist(walkMetres(transWalkMin))}</span>
             </div>
-            <div className="stats-row pins-in-range-row">
-              <span className="stat-num">{pinsNearStations.length}</span>
-              <span className="stat-lbl"> pins in range</span>
-              {pinsNearStations.length > 0 && (
-                <button className="pins-range-toggle" onClick={() => setShowPinsNearBreakdown(v => !v)} title={showPinsNearBreakdown ? 'Collapse' : 'Expand'}>
-                  {showPinsNearBreakdown ? <ChevronCollapse /> : <ChevronExpand />}
-                </button>
-              )}
-            </div>
-            {showPinsNearBreakdown && pinsNearStations.length > 0 && (
-              <div className="pins-range-breakdown">
-                {PIN_COLORS.filter(c => pinsNearStationsByColor[c.id]).map(c => (
-                  <div key={c.id} className="pins-range-item">
-                    <span className="pins-range-dot" style={{color: c.fill}}>&#9679;</span>
-                    <span className="pins-range-count">{pinsNearStationsByColor[c.id]}</span>
-                    <span className="pins-range-label">{c.label}</span>
-                  </div>
-                ))}
-              </div>
-            )}
+            <CountStat count={result.transportation.pins.length} label="pins in range"
+              rows={rowsFor(result.transportation.pins)} />
+            {osmStat}
             </>}
           </div>
         )}
@@ -1835,83 +1565,28 @@ export default function App() {
               <InfoTip text={TOOLTIPS.timeBudget} />
             </div>
             <div className="slider-row">
-              <input type="range" min={5} max={60} step={1} value={timeBudget}
+              <input type="range" min={5} max={MAX_RANGE_MIN} step={1} value={timeBudget}
                 style={{'--pct':`${pct}%`}} onChange={e => setTimeBudget(Number(e.target.value))}
                 className="slider" />
-              <span className="slider-val">{timeBudget}m</span>
+              <span className="slider-val">{timeBudget} min</span>
             </div>
-            <div className="stats-row">
-              <span className="stat-num">{activeStops}</span>
-              <span className="stat-lbl"> stops in range</span>
-            </div>
-            {savedPins.length > 0 && (
-              <div className="stats-row pins-in-range-row">
-                <span className="stat-num">{pinsInRange.length}</span>
-                <span className="stat-lbl"> pins in range</span>
-                <button className="pins-range-toggle" onClick={() => setShowPinsInRange(v => !v)} title={showPinsInRange ? 'Collapse' : 'Expand'}>
-                  {showPinsInRange
-                    ? <ChevronCollapse />
-                    : <ChevronExpand />
-                  }
-                </button>
-              </div>
-            )}
-            {showPinsInRange && savedPins.length > 0 && (
-              <div className="pins-range-breakdown">
-                {Object.keys(pinsInRangeByColor).length === 0
-                  ? <div className="pins-range-item" style={{color:'#64748b'}}>No pins in range</div>
-                  : PIN_COLORS.filter(c => pinsInRangeByColor[c.id]).map(c => (
-                      <div key={c.id} className="pins-range-item">
-                        <span className="pins-range-dot" style={{color: c.fill}}>&#9679;</span>
-                        <span className="pins-range-count">{pinsInRangeByColor[c.id]}</span>
-                        <span className="pins-range-label">{c.label}</span>
-                      </div>
-                    ))
-                }
-              </div>
-            )}
-            {overpassQuerySets.length > 0 && (
-              <div className="stats-row pins-in-range-row">
-                <span className="stat-num">{osmInRangeTotal}</span>
-                <span className="stat-lbl"> OSM results in range</span>
-                {osmInRange.length > 1 && (
-                  <button className="pins-range-toggle" onClick={() => setShowOsmInRange(v => !v)} title={showOsmInRange ? 'Collapse' : 'Expand'}>
-                    {showOsmInRange
-                      ? <ChevronCollapse />
-                      : <ChevronExpand />
-                    }
-                  </button>
-                )}
-              </div>
-            )}
-            {showOsmInRange && overpassQuerySets.length > 1 && (
-              <div className="pins-range-breakdown">
-                {osmInRange.every(r => r.count === 0)
-                  ? <div className="pins-range-item" style={{color:'#64748b'}}>No OSM results in range</div>
-                  : osmInRange.filter(r => r.count > 0).map((r, i) => (
-                      <div key={i} className="pins-range-item">
-                        <span className="pins-range-dot" style={{color:'#94a3b8'}}>&#9679;</span>
-                        <span className="pins-range-count">{r.count}</span>
-                        <span className="pins-range-label">{r.name}</span>
-                      </div>
-                    ))
-                }
-              </div>
-            )}
+            <CountStat count={Object.keys(result.transmission.stopRadius).length} label="stops in range" />
+            <CountStat count={result.transmission.pins.length} label="pins in range"
+              rows={rowsFor(result.transmission.pins)} />
+            {osmStat}
             </>}
           </div>
           )} {/* end TRANSMISSION only */}
 
 
 
-          {savedPins.length > 0 && (
             <SavedPinList
-              savedPins={savedPins}
+              listedPins={listedPins}
+              places={savedPlaces}
               pinFilters={pinFilters}
               setPinFilters={setPinFilters}
               pinFilterOpen={pinFilterOpen}
               setPinFilterOpen={setPinFilterOpen}
-              pinPassesFilters={pinPassesFilters}
               pinListRef={pinListRef}
               highlightPinId={highlightPinId}
               expandedPinId={expandedPinId}
@@ -1925,9 +1600,8 @@ export default function App() {
               onLink={handleLinkPin}
               onColor={handleColorPin}
               onDelete={handleDeletePin}
-              onClearAll={handleClearAllPins}
+              onClearAll={handleClearListedPins}
             />
-          )}
 
           {overpassQuerySets.length > 0 && (
             <OverpassPanel
@@ -1944,9 +1618,9 @@ export default function App() {
               setShowSaveAllPicker={setShowSaveAllPicker}
               highlightPinId={highlightPinId}
               onFlyTo={coords => map.current?.flyTo({ center: coords, zoom: 16, duration: 500 })}
-              onSave={(pin, colorId) => handleOverpassSave(pin, colorId)}
+              onSave={(pin, colorId) => saveOverpassPins([pin], colorId, { expand: true })}
               onSaveAll={(pins, colorId) => {
-                pins.forEach(pin => handleOverpassSave(pin, colorId, { expand: false }))
+                saveOverpassPins(pins, colorId)
                 setOverpassQuerySets(prev => {
                   const next = prev.filter((_, i) => i !== activeQueryIdx)
                   setActiveQueryIdx(idx => Math.min(idx, Math.max(0, next.length - 1)))
@@ -1970,6 +1644,12 @@ export default function App() {
               <span className="collapsible-chevron">{showDistricts ? '▾' : '▸'}</span>
               <span className="collapsible-title">Districts</span>
               <span style={{flex:1}}/>
+              {result.visibleSaved.length > 0 && (
+                <button className="dp-chart-btn dp-chart-btn--header" title="Chart pins per district" aria-label="Chart districts"
+                  onClick={e => { e.stopPropagation(); setLightbox({ mode: 'chart', kind: 'districts' }) }}>
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M4 20V10h4v10H4zm6 0V4h4v16h-4zm6 0v-7h4v7h-4z"/></svg>
+                </button>
+              )}
               <button
                 className={'dp-selectall-btn dp-selectall-btn--plus' + (Object.keys(DISTRICT_NAMES).every(k => (sentiment[k] ?? 0) === 1) ? ' active' : '')}
                 title={Object.keys(DISTRICT_NAMES).every(k => (sentiment[k] ?? 0) === 1) ? 'Deselect all (+)' : 'Select all (+)'}
@@ -1985,13 +1665,38 @@ export default function App() {
               <DistrictPanel
                 sentiment={sentiment}
                 onChange={(num,val) => setSentiment(p => ({...p,[num]:val}))}
-                savedPins={savedPins}
-                districtFeatures={districtFeatures}
-                pinFilters={pinFilters}
-                pinPassesFilters={pinPassesFilters}
+                districtPins={result.districts}
+                places={resultPlaces}
+                metric={breakdownKey}
               />
             )}
           </div>
+
+          {mapMode !== MAP_MODES.MAP && rawData && (
+          <div className="sp-section mobile-full collapsible-section">
+            <div className="collapsible-header" onClick={() => setShowLines(v => !v)} style={{marginBottom: showLines ? '4px' : 0}}>
+              <span className="collapsible-chevron">{showLines ? '▾' : '▸'}</span>
+              <span className="collapsible-title">Lines</span>
+              <span style={{flex:1}}/>
+              {inRange.pins.length > 0 && (
+                <button className="dp-chart-btn dp-chart-btn--header" title="Chart pins per line" aria-label="Chart lines"
+                  onClick={e => { e.stopPropagation(); setLightbox({ mode: 'chart', kind: 'lines' }) }}>
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M4 20V10h4v10H4zm6 0V4h4v16h-4zm6 0v-7h4v7h-4z"/></svg>
+                </button>
+              )}
+            </div>
+            {showLines && (
+              <LinePanel
+                lineData={rawData.lineData}
+                linePins={inRange.lines}
+                places={resultPlaces}
+                metric={breakdownKey}
+                disabledLines={disabledLines}
+                onChart={ref => setLightbox({ mode: 'chart', kind: 'line', ref })}
+              />
+            )}
+          </div>
+          )}
         </div>
 
         <div ref={mapContainer} className="map-container">
@@ -2033,9 +1738,8 @@ export default function App() {
           timeBudget={timeBudget}
           transWalkMin={transWalkMin}
           disabledLines={disabledLines}
-          savedPins={savedPins}
-          pinFilters={pinFilters}
-          pinPassesFilters={pinPassesFilters}
+          snapshot={snapshot}
+          metric={breakdownKey}
           onSelectStop={setClickedStop}
           onClose={() => setClickedStop(null)}
         />
@@ -2051,8 +1755,7 @@ export default function App() {
         onImport={handleImport}
         savedPins={savedPins}
         sentiment={sentiment}
-        pinFilters={pinFilters}
-        pinPassesFilters={pinPassesFilters}
+        isPinVisible={isPinVisible}
         exportMetaKeys={exportMetaKeys}
         setExportMetaKeys={setExportMetaKeys}
         exportMetaCalloutOpen={exportMetaCalloutOpen}
@@ -2062,9 +1765,16 @@ export default function App() {
         overpassLegendOpen={overpassLegendOpen}
         setOverpassLegendOpen={setOverpassLegendOpen}
         onOverpassSearch={handleOverpassSearch}
+        chart={chart}
+        metricLabel={breakdownKey === null ? 'Color' : breakdownKey}
       />
 
-      <Toast notif={overpassNotif} onClose={() => setOverpassNotif(null)} />
+      <div className="toast-stack">
+        <Toast notif={overpassNotif} onClose={() => setOverpassNotif(null)} />
+        <Toast notif={importNotif} onClose={() => setImportNotif(null)} />
+        <Toast notif={saveNotif} onClose={() => setSaveNotif(null)} />
+        <Toast notif={metricsNotif} onClose={() => setMetricsNotif(null)} />
+      </div>
     </div>
   )
 }

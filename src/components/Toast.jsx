@@ -1,6 +1,6 @@
 // ── Toast ─────────────────────────────────────────────────────────────────────
-// Status notification bar shown at bottom of screen (success / error / pending).
-// Rendered by App; dismissed via onClose.
+// Status notification (success / error / pending), stacked top-right.
+// Rendered by App inside .toast-stack; dismissed via onClose.
 
 export default function Toast({ notif, onClose }) {
   if (!notif) return null
