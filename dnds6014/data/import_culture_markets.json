@@ -398,52 +398,6 @@
       "osmId": 356304861
     },
     {
-      "id": 1795796218080.9373,
-      "coords": [
-        16.4007943,
-        48.2618193
-      ],
-      "label": "Al Kair Markt",
-      "name": "Al Kair Markt",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "name": "Al Kair Markt",
-        "shop": "supermarket",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 367997498
-    },
-    {
-      "id": 1795796218080.6606,
-      "coords": [
-        16.4027741,
-        48.2776039
-      ],
-      "label": "Pașam",
-      "name": "Pașam",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "name": "Pașam",
-        "shop": "supermarket",
-        "country": "TUR",
-        "region": "Western Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Turkish",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 368309642
-    },
-    {
       "id": 1795796218080.0283,
       "coords": [
         16.3414766,
@@ -514,32 +468,6 @@
       },
       "osmType": "node",
       "osmId": 380765442
-    },
-    {
-      "id": 1795796218080.8665,
-      "coords": [
-        16.4009307,
-        48.2617892
-      ],
-      "label": "Yusuf Obst und Gemüse",
-      "name": "Yusuf Obst und Gemüse",
-      "colorId": "red",
-      "link": "",
-      "metadata": {
-        "name": "Yusuf Obst und Gemüse",
-        "operator": "Yusuf",
-        "organic": "yes",
-        "phone": "+43 660 348 87 87",
-        "shop": "greengrocer",
-        "country": "",
-        "region": "Western Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Unidentified",
-        "group:confidence": "E"
-      },
-      "osmType": "node",
-      "osmId": 380765886
     },
     {
       "id": 1795796218080.8093,
@@ -660,39 +588,6 @@
       },
       "osmType": "node",
       "osmId": 475563745
-    },
-    {
-      "id": 1795796218080.0215,
-      "coords": [
-        16.3049001,
-        48.1982617
-      ],
-      "label": "Se&Pas",
-      "name": "Se&Pas",
-      "colorId": "purple",
-      "link": "https://se-pas.at/",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "151",
-        "addr:postcode": "1140",
-        "addr:street": "Hütteldorfer Straße",
-        "brand": "SE&PAS",
-        "check_date": "2025-11-21",
-        "name": "Se&Pas",
-        "opening_hours": "Mo-Sa 07:30-19:00",
-        "shop": "supermarket",
-        "website": "https://se-pas.at/",
-        "wheelchair": "yes",
-        "country": "TUR",
-        "region": "Western Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Turkish",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 541581268
     },
     {
       "id": 1795796218080.9517,
@@ -1015,30 +910,6 @@
       "osmId": 821350677
     },
     {
-      "id": 1795796218081.956,
-      "coords": [
-        16.3931137,
-        48.173377
-      ],
-      "label": "Sharri Markt",
-      "name": "Sharri Markt",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "name": "Sharri Markt",
-        "opening_hours": "Mo-Sa 10:00-18:00",
-        "shop": "convenience",
-        "country": "",
-        "region": "Southern Europe",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Balkan",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 835284256
-    },
-    {
       "id": 1795796218081.3945,
       "coords": [
         16.3523689,
@@ -1226,30 +1097,6 @@
       "osmId": 931631148
     },
     {
-      "id": 1795796218082.8835,
-      "coords": [
-        16.365538,
-        48.1766996
-      ],
-      "label": "Yunus Emre",
-      "name": "Yunus Emre",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "name": "Yunus Emre",
-        "shop": "supermarket",
-        "wheelchair": "limited",
-        "country": "TUR",
-        "region": "Western Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Turkish",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 945128055
-    },
-    {
       "id": 1795796218082.0398,
       "coords": [
         16.382982,
@@ -1307,73 +1154,6 @@
       },
       "osmType": "node",
       "osmId": 956430060
-    },
-    {
-      "id": 1795796218082.7263,
-      "coords": [
-        16.3199124,
-        48.1619645
-      ],
-      "label": "Mix Markt",
-      "name": "Mix Markt",
-      "colorId": "yellow",
-      "link": "https://www.mixmarkt.eu/de/austria/maerkte/8447/",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "18-22",
-        "addr:postcode": "1120",
-        "addr:street": "Sagedergasse",
-        "brand": "Mix Markt",
-        "brand:wikidata": "Q327854",
-        "brand:wikipedia": "de:Mix Markt",
-        "check_date:opening_hours": "2025-04-28",
-        "email": "mixmarkt4301@monolith-gruppe.com",
-        "name": "Mix Markt",
-        "opening_hours": "Mo-Fr 09:00-20:00; Sa 09:00-18:00",
-        "payment:cash": "yes",
-        "payment:girocard": "yes",
-        "payment:maestro": "yes",
-        "phone": "+43 12704421",
-        "shop": "supermarket",
-        "website": "https://www.mixmarkt.eu/de/austria/maerkte/8447/",
-        "country": "",
-        "region": "Eastern Europe",
-        "international": false,
-        "series": "culture_markets",
-        "group": "EastEuropean",
-        "group:confidence": "C"
-      },
-      "osmType": "node",
-      "osmId": 1002957012
-    },
-    {
-      "id": 1795796218082.6868,
-      "coords": [
-        16.4044566,
-        48.1932895
-      ],
-      "label": "Supermarkt Gezer",
-      "name": "Supermarkt Gezer",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "54",
-        "addr:postcode": "1030",
-        "addr:street": "Baumgasse",
-        "name": "Supermarkt Gezer",
-        "shop": "supermarket",
-        "country": "TUR",
-        "region": "Western Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Turkish",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 1005403711
     },
     {
       "id": 1795796218082.8264,
@@ -1658,39 +1438,6 @@
       },
       "osmType": "node",
       "osmId": 1166326894
-    },
-    {
-      "id": 1795796218083.3042,
-      "coords": [
-        16.3637333,
-        48.2523535
-      ],
-      "label": "Yanik",
-      "name": "Yanik",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "141-145",
-        "addr:postcode": "1190",
-        "addr:street": "Heiligenstädter Straße",
-        "at_bev:addr_date": "2017-10-01",
-        "check_date:opening_hours": "2024-08-04",
-        "name": "Yanik",
-        "opening_hours": "Mo-Fr 07:30-19:30; Sa 08:00-18:00",
-        "opening_hours:signed": "no",
-        "phone": "+436609092891",
-        "shop": "supermarket",
-        "country": "TUR",
-        "region": "Western Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Turkish",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 1166347477
     },
     {
       "id": 1795796218083.3071,
@@ -2059,31 +1806,6 @@
       },
       "osmType": "node",
       "osmId": 1466988246
-    },
-    {
-      "id": 1795796218083.3062,
-      "coords": [
-        16.3357456,
-        48.1942979
-      ],
-      "label": "Asia Supermarkt",
-      "name": "Asia Supermarkt",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "check_date:opening_hours": "2026-10-12",
-        "name": "Asia Supermarkt",
-        "opening_hours:signed": "no",
-        "shop": "supermarket",
-        "country": "",
-        "region": "Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "PanAsian",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 1467020992
     },
     {
       "id": 1795796218083.5647,
@@ -2535,41 +2257,6 @@
       },
       "osmType": "node",
       "osmId": 1604729947
-    },
-    {
-      "id": 1795796218084.143,
-      "coords": [
-        16.3441951,
-        48.1898087
-      ],
-      "label": "Mollard Kebap & Minimarkt",
-      "name": "Mollard Kebap & Minimarkt",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "62",
-        "addr:postcode": "1060",
-        "addr:street": "Mollardgasse",
-        "amenity": "fast_food",
-        "check_date:opening_hours": "2025-05-03",
-        "cuisine": "kebab",
-        "indoor_seating": "yes",
-        "name": "Mollard Kebap & Minimarkt",
-        "opening_hours": "Mo-Su,PH 10:00-22:00",
-        "outdoor_seating": "no",
-        "shop": "convenience",
-        "source": "local knowledge",
-        "country": "TUR",
-        "region": "Western Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Turkish",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 1635300032
     },
     {
       "id": 1795796218085.3582,
@@ -3141,30 +2828,6 @@
       "osmId": 2176779948
     },
     {
-      "id": 1795796218086.025,
-      "coords": [
-        16.3641467,
-        48.162637
-      ],
-      "label": "Hindukush",
-      "name": "Hindukush",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "name": "Hindukush",
-        "opening_hours": "Sa 10:00-12:00; Mo-Fr 11:00-18:30",
-        "shop": "convenience",
-        "country": "AFG",
-        "region": "Southern Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "PersianAfghan",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 2231397338
-    },
-    {
       "id": 1795796218086.6733,
       "coords": [
         16.2868897,
@@ -3437,37 +3100,6 @@
       },
       "osmType": "node",
       "osmId": 2488238833
-    },
-    {
-      "id": 1795796218087.8093,
-      "coords": [
-        16.3809229,
-        48.2359653
-      ],
-      "label": "Hür-Paş",
-      "name": "Hür-Paş",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:postcode": "1200",
-        "addr:street": "Dresdner Straße",
-        "check_date:opening_hours": "2024-12-13",
-        "diet:halal": "only",
-        "name": "Hür-Paş",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
-        "shop": "supermarket",
-        "wheelchair": "yes",
-        "country": "TUR",
-        "region": "Western Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Turkish",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 2488238851
     },
     {
       "id": 1795796218087.704,
@@ -3814,65 +3446,6 @@
       },
       "osmType": "node",
       "osmId": 2536414499
-    },
-    {
-      "id": 1795796218088.7717,
-      "coords": [
-        16.4097171,
-        48.1800302
-      ],
-      "label": "Günesim Market",
-      "name": "Günesim Market",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "40",
-        "addr:postcode": "1110",
-        "addr:street": "Simmeringer Hauptstraße",
-        "name": "Günesim Market",
-        "opening_hours": "Mo-Sa 07:30-19:00",
-        "shop": "convenience",
-        "country": "TUR",
-        "region": "Western Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Turkish",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 2537091451
-    },
-    {
-      "id": 1795796218088.2183,
-      "coords": [
-        16.4533528,
-        48.2259084
-      ],
-      "label": "Sürmeli",
-      "name": "Sürmeli",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "30-32",
-        "addr:postcode": "1220",
-        "addr:street": "Stadlauer Straße",
-        "name": "Sürmeli",
-        "opening_hours": "Mo-Fr 06:30-20:00; Sa 06:30-19:00",
-        "shop": "convenience",
-        "wheelchair": "no",
-        "country": "TUR",
-        "region": "Western Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Turkish",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 2570344706
     },
     {
       "id": 1795796218088.433,
@@ -4383,30 +3956,6 @@
       },
       "osmType": "node",
       "osmId": 3142417613
-    },
-    {
-      "id": 1795796218089.3057,
-      "coords": [
-        16.3413676,
-        48.2426435
-      ],
-      "label": "Beim Babic",
-      "name": "Beim Babic",
-      "colorId": "red",
-      "link": "",
-      "metadata": {
-        "name": "Beim Babic",
-        "opening_hours": "Mo 07:00-14:00; Tu-Fr 07:00-18:00; Sa 07:00-13:00",
-        "shop": "greengrocer",
-        "country": "",
-        "region": "Southern Europe",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Balkan",
-        "group:confidence": "E"
-      },
-      "osmType": "node",
-      "osmId": 3157985262
     },
     {
       "id": 1795796218089.2166,
@@ -5839,31 +5388,6 @@
       "osmId": 4224269647
     },
     {
-      "id": 1795796218092.1963,
-      "coords": [
-        16.4027012,
-        48.2564656
-      ],
-      "label": "Max Market",
-      "name": "Max Market",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "name": "Max Market",
-        "origin": "oriental",
-        "shop": "convenience",
-        "wheelchair": "no",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 4227675696
-    },
-    {
       "id": 1795796218092.4949,
       "coords": [
         16.3365102,
@@ -6050,30 +5574,6 @@
       },
       "osmType": "node",
       "osmId": 4348672718
-    },
-    {
-      "id": 1795796218092.1006,
-      "coords": [
-        16.3757738,
-        48.1721309
-      ],
-      "label": "Anatolien",
-      "name": "Anatolien",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "name": "Anatolien",
-        "opening_hours": "Mo-Fr 07:30-20:00; Sa 07:30-18:30",
-        "shop": "convenience",
-        "country": "TUR",
-        "region": "Western Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Turkish",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 4351432270
     },
     {
       "id": 1795796218092.4429,
@@ -7123,34 +6623,6 @@
       },
       "osmType": "node",
       "osmId": 5154681986
-    },
-    {
-      "id": 1795796218094.9978,
-      "coords": [
-        16.3323019,
-        48.1724752
-      ],
-      "label": "Orhan Yigiter",
-      "name": "Orhan Yigiter",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "check_date": "2025-06-18",
-        "diet:halal": "only",
-        "diet:kosher": "no",
-        "name": "Orhan Yigiter",
-        "opening_hours": "Mo-Sa 07:00-20:00; Su off",
-        "shop": "convenience",
-        "wheelchair": "no",
-        "country": "TUR",
-        "region": "Western Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Turkish",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 5221128666
     },
     {
       "id": 1795796218094.6304,
@@ -8303,39 +7775,6 @@
       "osmId": 6499125203
     },
     {
-      "id": 1795796218097.7349,
-      "coords": [
-        16.3412934,
-        48.2004479
-      ],
-      "label": "Mani",
-      "name": "Mani",
-      "colorId": "purple",
-      "link": "https://www.mani.bio",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "32",
-        "addr:postcode": "1070",
-        "addr:street": "Seidengasse",
-        "check_date:opening_hours": "2023-11-07",
-        "name": "Mani",
-        "opening_hours": "Mo-Fr 09:00-16:30",
-        "organic": "yes",
-        "phone": "+43 1 522 08 24",
-        "shop": "deli",
-        "website": "https://www.mani.bio",
-        "country": "GRC",
-        "region": "Southern Europe",
-        "international": false,
-        "series": "culture_markets",
-        "group": "SouthEuropean",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 6546873258
-    },
-    {
       "id": 1795796218097.0432,
       "coords": [
         16.4179377,
@@ -8384,30 +7823,6 @@
       },
       "osmType": "node",
       "osmId": 6557472374
-    },
-    {
-      "id": 1795796218097.5024,
-      "coords": [
-        16.3813689,
-        48.217797
-      ],
-      "label": "Yaprak Ketewana",
-      "name": "Yaprak Ketewana",
-      "colorId": "red",
-      "link": "",
-      "metadata": {
-        "name": "Yaprak Ketewana",
-        "opening_hours": "Mo-Fr 12:00-18:00; PH,Sa,Su off",
-        "shop": "greengrocer",
-        "country": "",
-        "region": "Western Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Unidentified",
-        "group:confidence": "E"
-      },
-      "osmType": "node",
-      "osmId": 6579797526
     },
     {
       "id": 1795796218097.762,
@@ -9559,33 +8974,6 @@
       "osmId": 8396755214
     },
     {
-      "id": 1795796218099.3042,
-      "coords": [
-        16.4695076,
-        48.1602466
-      ],
-      "label": "Hürpaş Supermarkt",
-      "name": "Hürpaş Supermarkt",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:housenumber": "281",
-        "addr:postcode": "1110",
-        "addr:street": "Kaiser-Ebersdorfer Straße",
-        "name": "Hürpaş Supermarkt",
-        "shop": "supermarket",
-        "country": "TUR",
-        "region": "Western Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Turkish",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 8400007829
-    },
-    {
       "id": 1795796218099.3098,
       "coords": [
         16.3101957,
@@ -10337,31 +9725,6 @@
       "osmId": 9118480164
     },
     {
-      "id": 1795796218101.0642,
-      "coords": [
-        16.4012541,
-        48.1967274
-      ],
-      "label": "Laila Lebensmittel",
-      "name": "Laila Lebensmittel",
-      "colorId": "red",
-      "link": "",
-      "metadata": {
-        "name": "Laila Lebensmittel",
-        "opening_hours": "Mo-Th 09:30-19:30; Fr 09:30-13:00,13:30-19:30; Sa 09:30-18:00",
-        "shop": "convenience",
-        "wheelchair": "limited",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "E"
-      },
-      "osmType": "node",
-      "osmId": 9139655027
-    },
-    {
       "id": 1795796218101.2236,
       "coords": [
         16.3653797,
@@ -10950,30 +10313,6 @@
       "osmId": 9654181296
     },
     {
-      "id": 1795796218102.66,
-      "coords": [
-        16.3767797,
-        48.1769397
-      ],
-      "label": "Mehjazi Mounzer",
-      "name": "Mehjazi Mounzer",
-      "colorId": "red",
-      "link": "",
-      "metadata": {
-        "name": "Mehjazi Mounzer",
-        "opening_hours": "Mo-Sa 08:00-18:00",
-        "shop": "convenience",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "E"
-      },
-      "osmType": "node",
-      "osmId": 9657715882
-    },
-    {
       "id": 1795796218102.2903,
       "coords": [
         16.386306,
@@ -11148,31 +10487,6 @@
       },
       "osmType": "node",
       "osmId": 9741354419
-    },
-    {
-      "id": 1795796218103.9602,
-      "coords": [
-        16.3654353,
-        48.2368312
-      ],
-      "label": "Al Saadi",
-      "name": "Al Saadi",
-      "colorId": "yellow",
-      "link": "",
-      "metadata": {
-        "check_date": "2024-10-10",
-        "name": "Al Saadi",
-        "origin": "syrian;iraqi",
-        "shop": "convenience",
-        "country": "",
-        "region": "Western Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "C"
-      },
-      "osmType": "node",
-      "osmId": 9811085862
     },
     {
       "id": 1795796218103.2012,
@@ -11474,35 +10788,6 @@
       "osmId": 10066473778
     },
     {
-      "id": 1795796218103.6052,
-      "coords": [
-        16.3718404,
-        48.1899386
-      ],
-      "label": "M&S Simply Food",
-      "name": "M&S Simply Food",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "branch": "Home Center",
-        "brand": "Marks & Spencer",
-        "brand:short": "M&S",
-        "brand:wikidata": "Q714491",
-        "check_date": "2024-09-09",
-        "name": "M&S Simply Food",
-        "opening_hours": "Mo-Fr 09:00-18:00; Sa 10:00-18:00",
-        "shop": "convenience",
-        "country": "GBR",
-        "region": "Northern Europe",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Exclude",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 10118500903
-    },
-    {
       "id": 1795796218103.6833,
       "coords": [
         16.3737992,
@@ -11747,31 +11032,6 @@
       "osmId": 10699178907
     },
     {
-      "id": 1795796218104.105,
-      "coords": [
-        16.3766412,
-        48.1792153
-      ],
-      "label": "Himalaya",
-      "name": "Himalaya",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "check_date:opening_hours": "2026-04-21",
-        "name": "Himalaya",
-        "opening_hours": "Mo-Fr 08:30-20:00; Sa 09:00-18:00",
-        "shop": "supermarket",
-        "country": "",
-        "region": "Southern Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "SouthAsian",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 10735248344
-    },
-    {
       "id": 1795796218104.7104,
       "coords": [
         16.368938,
@@ -11794,30 +11054,6 @@
       },
       "osmType": "node",
       "osmId": 10738878849
-    },
-    {
-      "id": 1795796218104.1802,
-      "coords": [
-        16.3689959,
-        48.2315587
-      ],
-      "label": "Alraafidayn Markt",
-      "name": "Alraafidayn Markt",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "check_date": "2023-03-16",
-        "name": "Alraafidayn Markt",
-        "shop": "convenience",
-        "country": "IRQ",
-        "region": "Western Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 10738878852
     },
     {
       "id": 1795796218104.754,
@@ -11890,30 +11126,6 @@
       "osmId": 10742024445
     },
     {
-      "id": 1795796218104.6833,
-      "coords": [
-        16.3687498,
-        48.2318152
-      ],
-      "label": "Fa Ahmed",
-      "name": "Fa Ahmed",
-      "colorId": "red",
-      "link": "",
-      "metadata": {
-        "check_date": "2023-03-22",
-        "name": "Fa Ahmed",
-        "shop": "greengrocer",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "E"
-      },
-      "osmType": "node",
-      "osmId": 10752690142
-    },
-    {
       "id": 1795796218104.0215,
       "coords": [
         16.3687194,
@@ -11936,30 +11148,6 @@
       },
       "osmType": "node",
       "osmId": 10752690144
-    },
-    {
-      "id": 1795796218104.2717,
-      "coords": [
-        16.3687049,
-        48.2320354
-      ],
-      "label": "Fa Ahmed",
-      "name": "Fa Ahmed",
-      "colorId": "red",
-      "link": "",
-      "metadata": {
-        "check_date": "2023-03-22",
-        "name": "Fa Ahmed",
-        "shop": "greengrocer",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "E"
-      },
-      "osmType": "node",
-      "osmId": 10752690145
     },
     {
       "id": 1795796218104.7925,
@@ -12541,60 +11729,6 @@
       "osmId": 10965713376
     },
     {
-      "id": 1795796218106.3428,
-      "coords": [
-        16.350458,
-        48.2258464
-      ],
-      "label": "Alsaied Markt",
-      "name": "Alsaied Markt",
-      "colorId": "yellow",
-      "link": "",
-      "metadata": {
-        "addr:housenumber": "25",
-        "addr:street": "Sechsschimmelgasse",
-        "check_date": "2026-02-10",
-        "check_date:opening_hours": "2026-02-10",
-        "name": "Alsaied Markt",
-        "name:ar": "ماركت السيد",
-        "opening_hours": "Mo-Fr 10:00-19:00; Sa 10:00-18:00",
-        "origin": "arab",
-        "shop": "convenience",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "C"
-      },
-      "osmType": "node",
-      "osmId": 10998260517
-    },
-    {
-      "id": 1795796218106.3489,
-      "coords": [
-        16.3742503,
-        48.1711024
-      ],
-      "label": "hamshahri martk",
-      "name": "hamshahri martk",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "check_date": "2023-06-26",
-        "name": "hamshahri martk",
-        "shop": "convenience",
-        "country": "IRN",
-        "region": "Southern Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "PersianAfghan",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 11010243771
-    },
-    {
       "id": 1795796218106.3628,
       "coords": [
         16.3830381,
@@ -12898,31 +12032,6 @@
       "osmId": 11149631705
     },
     {
-      "id": 1795796218106.3936,
-      "coords": [
-        16.3421215,
-        48.2079494
-      ],
-      "label": "Logiev Markt",
-      "name": "Logiev Markt",
-      "colorId": "yellow",
-      "link": "",
-      "metadata": {
-        "check_date": "2024-08-31",
-        "name": "Logiev Markt",
-        "origin": "ukrainian;russian",
-        "shop": "convenience",
-        "country": "",
-        "region": "Eastern Europe",
-        "international": false,
-        "series": "culture_markets",
-        "group": "EastEuropean",
-        "group:confidence": "C"
-      },
-      "osmType": "node",
-      "osmId": 11165581588
-    },
-    {
       "id": 1795796218106.0608,
       "coords": [
         16.3251654,
@@ -13143,131 +12252,6 @@
       "osmId": 11280480090
     },
     {
-      "id": 1795796218107.0825,
-      "coords": [
-        16.3764561,
-        48.1768617
-      ],
-      "label": "Gharnata",
-      "name": "Gharnata",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "Stand 88-90",
-        "addr:place": "Viktor-Adler-Markt",
-        "addr:postcode": "1100",
-        "check_date": "2026-04-21",
-        "check_date:opening_hours": "2026-04-21",
-        "name": "Gharnata",
-        "opening_hours": "Mo-Sa 08:00-18:00",
-        "shop": "convenience",
-        "wheelchair": "no",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 11326698747
-    },
-    {
-      "id": 1795796218107.618,
-      "coords": [
-        16.3761177,
-        48.1767885
-      ],
-      "label": "Al Arabi Markt",
-      "name": "Al Arabi Markt",
-      "colorId": "yellow",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "Stand 114",
-        "addr:place": "Viktor-Adler-Markt",
-        "addr:postcode": "1100",
-        "check_date": "2026-04-20",
-        "check_date:opening_hours": "2026-04-20",
-        "name": "Al Arabi Markt",
-        "opening_hours": "Mo-Sa 07:00-18:00",
-        "shop": "convenience",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "C"
-      },
-      "osmType": "node",
-      "osmId": 11326698749
-    },
-    {
-      "id": 1795796218107.6396,
-      "coords": [
-        16.3757626,
-        48.1768098
-      ],
-      "label": "Abd Rabou Sobhy",
-      "name": "Abd Rabou Sobhy",
-      "colorId": "red",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "Stand 134",
-        "addr:place": "Viktor-Adler-Markt",
-        "addr:postcode": "1100",
-        "check_date": "2026-04-20",
-        "check_date:opening_hours": "2026-04-20",
-        "name": "Abd Rabou Sobhy",
-        "opening_hours": "Mo-Sa 07:00-18:30",
-        "shop": "convenience",
-        "country": "",
-        "region": "Northern Africa",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "E"
-      },
-      "osmType": "node",
-      "osmId": 11326698751
-    },
-    {
-      "id": 1795796218107.8586,
-      "coords": [
-        16.3761201,
-        48.1768826
-      ],
-      "label": "Abo Abdalla",
-      "name": "Abo Abdalla",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "Stand 117",
-        "addr:place": "Viktor-Adler-Markt",
-        "addr:postcode": "1100",
-        "check_date": "2026-04-20",
-        "check_date:opening_hours": "2026-04-20",
-        "name": "Abo Abdalla",
-        "opening_hours": "Mo-Fr 06:00-18:00",
-        "shop": "greengrocer",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 11326698753
-    },
-    {
       "id": 1795796218107.625,
       "coords": [
         16.3762642,
@@ -13297,38 +12281,6 @@
       },
       "osmType": "node",
       "osmId": 11326698756
-    },
-    {
-      "id": 1795796218107.448,
-      "coords": [
-        16.376587,
-        48.1767868
-      ],
-      "label": "Hasan Shibli",
-      "name": "Hasan Shibli",
-      "colorId": "red",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "Stand 60",
-        "addr:place": "Viktor-Adler-Markt",
-        "addr:postcode": "1100",
-        "check_date": "2026-04-21",
-        "check_date:opening_hours": "2026-04-21",
-        "name": "Hasan Shibli",
-        "name:de": "Obst Garten",
-        "opening_hours": "Mo-Fr 06:00-18:00; Sa 06:00-16:30",
-        "shop": "greengrocer",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "E"
-      },
-      "osmType": "node",
-      "osmId": 11326698757
     },
     {
       "id": 1795796218107.8225,
@@ -13414,33 +12366,6 @@
       "osmId": 11327603582
     },
     {
-      "id": 1795796218107.6885,
-      "coords": [
-        16.3763992,
-        48.1767549
-      ],
-      "label": "Zetoun",
-      "name": "Zetoun",
-      "colorId": "yellow",
-      "link": "",
-      "metadata": {
-        "check_date": "2026-04-20",
-        "check_date:opening_hours": "2026-04-20",
-        "name": "Zetoun",
-        "opening_hours": "Mo-Sa 08:00-18:00",
-        "origin": "Arab",
-        "shop": "convenience",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "C"
-      },
-      "osmType": "node",
-      "osmId": 11331309564
-    },
-    {
       "id": 1795796218107.5686,
       "coords": [
         16.3548855,
@@ -13489,32 +12414,6 @@
       },
       "osmType": "node",
       "osmId": 11377288284
-    },
-    {
-      "id": 1795796218107.1672,
-      "coords": [
-        16.3768188,
-        48.1766204
-      ],
-      "label": "yunis markt",
-      "name": "yunis markt",
-      "colorId": "red",
-      "link": "",
-      "metadata": {
-        "check_date": "2026-04-21",
-        "check_date:opening_hours": "2026-04-21",
-        "name": "yunis markt",
-        "opening_hours": "Mo-Sa 07:00-18:00",
-        "shop": "greengrocer",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "E"
-      },
-      "osmType": "node",
-      "osmId": 11377288287
     },
     {
       "id": 1795796218107.0686,
@@ -13591,58 +12490,6 @@
       },
       "osmType": "node",
       "osmId": 11383557162
-    },
-    {
-      "id": 1795796218107.6377,
-      "coords": [
-        16.3759071,
-        48.1768008
-      ],
-      "label": "Balkan Market Nada & Sascha",
-      "name": "Balkan Market Nada & Sascha",
-      "colorId": "yellow",
-      "link": "",
-      "metadata": {
-        "check_date": "2026-04-20",
-        "check_date:opening_hours": "2026-04-20",
-        "name": "Balkan Market Nada & Sascha",
-        "opening_hours": "Mo-Fr 07:30-18:00; Sa 07:30-14:00",
-        "shop": "convenience",
-        "country": "",
-        "region": "Southern Europe",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Balkan",
-        "group:confidence": "C"
-      },
-      "osmType": "node",
-      "osmId": 11383557163
-    },
-    {
-      "id": 1795796218108.6504,
-      "coords": [
-        16.3762668,
-        48.1767189
-      ],
-      "label": "Goha Ahmed",
-      "name": "Goha Ahmed",
-      "colorId": "red",
-      "link": "",
-      "metadata": {
-        "check_date": "2026-04-20",
-        "check_date:opening_hours": "2026-04-20",
-        "name": "Goha Ahmed",
-        "opening_hours": "Mo-Sa 06:00-18:00",
-        "shop": "greengrocer",
-        "country": "",
-        "region": "Northern Africa",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "E"
-      },
-      "osmType": "node",
-      "osmId": 11383557166
     },
     {
       "id": 1795796218108.0315,
@@ -13907,31 +12754,6 @@
       "osmId": 11577267824
     },
     {
-      "id": 1795796218108.2803,
-      "coords": [
-        16.3640385,
-        48.1987338
-      ],
-      "label": "Mjölka",
-      "name": "Mjölka",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "check_date": "2024-02-01",
-        "name": "Mjölka",
-        "opening_hours": "Mo-Sa 09:00-18:00",
-        "shop": "deli",
-        "country": "SWE",
-        "region": "Northern Europe",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Unidentified",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 11577267845
-    },
-    {
       "id": 1795796218108.743,
       "coords": [
         16.3720351,
@@ -14020,33 +12842,6 @@
       },
       "osmType": "node",
       "osmId": 11663014825
-    },
-    {
-      "id": 1795796218108.82,
-      "coords": [
-        16.3611104,
-        48.1974811
-      ],
-      "label": "Lashin's Feinkost",
-      "name": "Lashin's Feinkost",
-      "colorId": "red",
-      "link": "",
-      "metadata": {
-        "addr:housenumber": "621-622",
-        "addr:place": "Naschmarkt",
-        "check_date": "2024-02-25",
-        "name": "Lashin's Feinkost",
-        "opening_hours": "Mo-Fr 07:00-18:30; Sa 06:00-18:00",
-        "shop": "deli",
-        "country": "",
-        "region": "Northern Africa",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "E"
-      },
-      "osmType": "node",
-      "osmId": 11663014826
     },
     {
       "id": 1795796218108.5261,
@@ -14861,30 +13656,6 @@
       "osmId": 12239224150
     },
     {
-      "id": 1795796218110.4424,
-      "coords": [
-        16.3304523,
-        48.2096836
-      ],
-      "label": "Bedr Et",
-      "name": "Bedr Et",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "name": "Bedr Et",
-        "opening_hours": "Mo-Fr 09:00-19:30; Sa 08:00-18:00",
-        "shop": "supermarket",
-        "country": "TUR",
-        "region": "Western Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Turkish",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 12239510654
-    },
-    {
       "id": 1795796218110.5798,
       "coords": [
         16.3313922,
@@ -15035,30 +13806,6 @@
       },
       "osmType": "node",
       "osmId": 12348196735
-    },
-    {
-      "id": 1795796218110.2292,
-      "coords": [
-        16.4074911,
-        48.1982794
-      ],
-      "label": "Al Hallo",
-      "name": "Al Hallo",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "name": "Al Hallo",
-        "opening_hours": "Mo-Sa 08:00-19:00",
-        "shop": "convenience",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 12348283854
     },
     {
       "id": 1795796218110.4048,
@@ -16012,30 +14759,6 @@
       "osmId": 13306433273
     },
     {
-      "id": 1795796218112.423,
-      "coords": [
-        16.3293401,
-        48.2074209
-      ],
-      "label": "Buhara",
-      "name": "Buhara",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "check_date": "2025-11-15",
-        "name": "Buhara",
-        "shop": "supermarket",
-        "country": "TUR",
-        "region": "Western Asia",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Turkish",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 13306433276
-    },
-    {
       "id": 1795796218112.7373,
       "coords": [
         16.4003076,
@@ -16944,33 +15667,6 @@
       "osmId": 14066968548
     },
     {
-      "id": 1795796218114.8901,
-      "coords": [
-        16.3660285,
-        48.1772591
-      ],
-      "label": "Samra Supermarkt",
-      "name": "Samra Supermarkt",
-      "colorId": "purple",
-      "link": "",
-      "metadata": {
-        "addr:housenumber": "84",
-        "addr:postcode": "1100",
-        "addr:street": "Pernerstorfergasse",
-        "check_date": "2026-08-02",
-        "name": "Samra Supermarkt",
-        "shop": "convenience",
-        "country": "",
-        "region": "Western Asia and Northern Africa",
-        "international": false,
-        "series": "culture_markets",
-        "group": "Arab",
-        "group:confidence": "D"
-      },
-      "osmType": "node",
-      "osmId": 14067593601
-    },
-    {
       "id": 1795796218114.0598,
       "coords": [
         16.3827417,
@@ -17209,6 +15905,758 @@
       },
       "osmType": "node",
       "osmId": 14338273525
+    },
+    {
+      "id": 1795964332372.4714,
+      "coords": [
+        16.4060984,
+        48.2225981
+      ],
+      "label": "ETSAN",
+      "name": "ETSAN",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "addr:housenumber": "191",
+        "addr:postcode": "1020",
+        "addr:street": "Engerthstraße",
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "brand:wikipedia": "de:ETSAN",
+        "check_date:opening_hours": "2026-05-27",
+        "description": "ehem. Zielpunkt",
+        "diet:halal": "only",
+        "name": "ETSAN",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
+        "shop": "supermarket",
+        "wheelchair": "limited",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 348383491
+    },
+    {
+      "id": 1795964332372.5632,
+      "coords": [
+        16.3478718,
+        48.2254615
+      ],
+      "label": "ETSAN",
+      "name": "ETSAN",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "addr:housenumber": "86",
+        "addr:postcode": "1180",
+        "addr:street": "Währinger Straße",
+        "branch": "Supermarkt",
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "brand:wikipedia": "de:ETSAN",
+        "check_date": "2025-05-04",
+        "check_date:opening_hours": "2025-05-04",
+        "diet:halal": "only",
+        "name": "ETSAN",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
+        "shop": "supermarket",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 360250648
+    },
+    {
+      "id": 1795964332373.7322,
+      "coords": [
+        16.3749845,
+        48.1749645
+      ],
+      "label": "ETSAN",
+      "name": "ETSAN",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "diet:halal": "only",
+        "name": "ETSAN",
+        "shop": "supermarket",
+        "wheelchair": "yes",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 394830998
+    },
+    {
+      "id": 1795964332374.4744,
+      "coords": [
+        16.3286624,
+        48.2026561
+      ],
+      "label": "Etsan",
+      "name": "Etsan",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "check_date:opening_hours": "2026-06-30",
+        "diet:halal": "only",
+        "name": "Etsan",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
+        "shop": "supermarket",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 440946270
+    },
+    {
+      "id": 1795964332377.9841,
+      "coords": [
+        16.3660148,
+        48.1747354
+      ],
+      "label": "ETSAN",
+      "name": "ETSAN",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "brand:wikipedia": "de:ETSAN",
+        "diet:halal": "only",
+        "name": "ETSAN",
+        "shop": "supermarket",
+        "wheelchair": "limited",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 793823704
+    },
+    {
+      "id": 1795964332378.486,
+      "coords": [
+        16.3560157,
+        48.1748974
+      ],
+      "label": "ETSAN",
+      "name": "ETSAN",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "brand:wikipedia": "de:ETSAN",
+        "diet:halal": "only",
+        "level": "0",
+        "name": "ETSAN",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00; PH closed",
+        "shop": "supermarket",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 897442117
+    },
+    {
+      "id": 1795964332378.2688,
+      "coords": [
+        16.3654157,
+        48.1760614
+      ],
+      "label": "ETSAN",
+      "name": "ETSAN",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "check_date": "2025-03-09",
+        "diet:halal": "only",
+        "name": "ETSAN",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00; Su,PH off",
+        "shop": "supermarket",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 906476479
+    },
+    {
+      "id": 1795964332379.1455,
+      "coords": [
+        16.3561615,
+        48.1838087
+      ],
+      "label": "ETSAN",
+      "name": "ETSAN",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "brand:wikipedia": "de:ETSAN",
+        "diet:halal": "only",
+        "name": "ETSAN",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
+        "shop": "supermarket",
+        "website": "https://www.etsan.at/",
+        "wheelchair": "no",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 1273619946
+    },
+    {
+      "id": 1795964332380.914,
+      "coords": [
+        16.3288821,
+        48.2136123
+      ],
+      "label": "Etsan",
+      "name": "Etsan",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "addr:housenumber": "69",
+        "addr:postcode": "1160",
+        "addr:street": "Ottakringer Straße",
+        "at_bev:addr_date": "2021-10-01",
+        "check_date": "2025-08-29",
+        "check_date:diet:halal": "2025-08-29",
+        "diet:halal": "yes",
+        "name": "Etsan",
+        "opening_hours": "Mo-Fr 07:30-19:30; Sa 08:00-18:00",
+        "shop": "convenience",
+        "wheelchair": "yes",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 1326672635
+    },
+    {
+      "id": 1795964332380.133,
+      "coords": [
+        16.3762991,
+        48.2301238
+      ],
+      "label": "Etsan",
+      "name": "Etsan",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "name": "Etsan",
+        "opening_hours": "Mo-Fr 07:45-20:00; Sa 08:00-19:00",
+        "shop": "convenience",
+        "website": "https://www.etsan.at/",
+        "wheelchair": "yes",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 1467300166
+    },
+    {
+      "id": 1795964332383.969,
+      "coords": [
+        16.4528903,
+        48.2707257
+      ],
+      "label": "ETSAN",
+      "name": "ETSAN",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "addr:housenumber": "13",
+        "addr:postcode": "1210",
+        "addr:street": "Adolf-Loos-Gasse",
+        "branch": "Supermarkt",
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "diet:halal": "only",
+        "name": "ETSAN",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
+        "shop": "supermarket",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 1954361931
+    },
+    {
+      "id": 1795964332384.2043,
+      "coords": [
+        16.3318767,
+        48.1821286
+      ],
+      "label": "ETSAN",
+      "name": "ETSAN",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "addr:housenumber": "90",
+        "addr:postcode": "1120",
+        "addr:street": "Arndtstraße",
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "brand:wikipedia": "de:ETSAN",
+        "check_date:opening_hours": "2026-02-16",
+        "diet:halal": "only",
+        "name": "ETSAN",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00; Su,PH off",
+        "operator": "Etsan",
+        "shop": "supermarket",
+        "wheelchair": "yes",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 2141259250
+    },
+    {
+      "id": 1795964332385.9692,
+      "coords": [
+        16.3666968,
+        48.2307987
+      ],
+      "label": "Etsan",
+      "name": "Etsan",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "addr:housenumber": "45",
+        "addr:postcode": "1200",
+        "addr:street": "Klosterneuburger Straße",
+        "name": "Etsan",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
+        "shop": "convenience",
+        "wheelchair": "no",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 2484899316
+    },
+    {
+      "id": 1795964332385.1968,
+      "coords": [
+        16.4521804,
+        48.2560021
+      ],
+      "label": "Etsan",
+      "name": "Etsan",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "addr:housenumber": "46",
+        "addr:postcode": "1220",
+        "addr:street": "Rennbahnweg",
+        "check_date:opening_hours": "2024-11-28",
+        "name": "Etsan",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 07:30-18:00",
+        "shop": "convenience",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 2508401938
+    },
+    {
+      "id": 1795964332385.7903,
+      "coords": [
+        16.2930349,
+        48.1431869
+      ],
+      "label": "Etsan",
+      "name": "Etsan",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "addr:housenumber": "323",
+        "addr:postcode": "1230",
+        "addr:street": "Breitenfurter Straße",
+        "name": "Etsan",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
+        "operator": "BASAK Handels GmbH",
+        "shop": "convenience",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 2515930491
+    },
+    {
+      "id": 1795964332385.6619,
+      "coords": [
+        16.4141376,
+        48.1757932
+      ],
+      "label": "ETSAN",
+      "name": "ETSAN",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "addr:housenumber": "1",
+        "addr:postcode": "1110",
+        "addr:street": "Enkplatz",
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "brand:wikipedia": "de:ETSAN",
+        "diet:halal": "only",
+        "name": "ETSAN",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
+        "operator": "“BASAK” Handels GmbH",
+        "shop": "supermarket",
+        "website": "https://www.etsan.at/",
+        "wheelchair": "limited",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 2518271403
+    },
+    {
+      "id": 1795964332387.235,
+      "coords": [
+        16.3784911,
+        48.1763866
+      ],
+      "label": "ETSAN",
+      "name": "ETSAN",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "addr:housenumber": "22",
+        "addr:street": "Pernerstorfergasse",
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "check_date": "2026-08-12",
+        "check_date:opening_hours": "2026-08-12",
+        "diet:halal": "only",
+        "name": "ETSAN",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:30",
+        "shop": "supermarket",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 3348154593
+    },
+    {
+      "id": 1795964332388.4626,
+      "coords": [
+        16.3685115,
+        48.2314299
+      ],
+      "label": "ETSAN",
+      "name": "ETSAN",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "addr:housenumber": "21",
+        "addr:postcode": "1200",
+        "addr:street": "Hannovergasse",
+        "at_bev:addr_date": "2018-10-01",
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "diet:halal": "only",
+        "name": "ETSAN",
+        "shop": "supermarket",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 3658255646
+    },
+    {
+      "id": 1795964332390.814,
+      "coords": [
+        16.3961059,
+        48.2590456
+      ],
+      "label": "Etsan",
+      "name": "Etsan",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "check_date:opening_hours": "2025-12-18",
+        "diet:halal": "only",
+        "name": "Etsan",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
+        "shop": "supermarket",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 4605998042
+    },
+    {
+      "id": 1795964332390.4282,
+      "coords": [
+        16.3005729,
+        48.1977215
+      ],
+      "label": "ETSAN",
+      "name": "ETSAN",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "diet:halal": "only",
+        "name": "ETSAN",
+        "opening_hours": "Sa 08:00-18:00; Mo-Fr 08:00-19:00",
+        "shop": "supermarket",
+        "website": "https://www.etsan.at/",
+        "wheelchair": "no",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 4790373329
+    },
+    {
+      "id": 1795964332392.7747,
+      "coords": [
+        16.390324,
+        48.1938179
+      ],
+      "label": "ETSAN",
+      "name": "ETSAN",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:housenumber": "59-61",
+        "addr:postcode": "1030",
+        "addr:street": "Rennweg",
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "brand:wikipedia": "de:ETSAN",
+        "check_date": "2025-04-07",
+        "diet:halal": "only",
+        "name": "ETSAN",
+        "opening_hours": "Mo-Fr 07:30-19:30; Sa 08:00-18:00",
+        "operator": "“BASAK” Handels GmbH",
+        "shop": "supermarket",
+        "website": "https://www.etsan.at/",
+        "wheelchair": "yes",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 6302308684
+    },
+    {
+      "id": 1795964332393.783,
+      "coords": [
+        16.4257739,
+        48.1654229
+      ],
+      "label": "ETSAN",
+      "name": "ETSAN",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:housenumber": "209-211",
+        "addr:postcode": "1110",
+        "addr:street": "Simmeringer Hauptstraße",
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "brand:wikipedia": "de:ETSAN",
+        "check_date:opening_hours": "2026-02-10",
+        "diet:halal": "only",
+        "name": "ETSAN",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
+        "operator": "“BASAK” Handels GmbH",
+        "shop": "supermarket",
+        "website": "https://www.etsan.at/",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 8397611909
+    },
+    {
+      "id": 1795964332394.6958,
+      "coords": [
+        16.3277987,
+        48.233032
+      ],
+      "label": "ETSAN",
+      "name": "ETSAN",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:housenumber": "43",
+        "addr:postcode": "1180",
+        "addr:street": "Salierigasse",
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "brand:wikipedia": "de:ETSAN",
+        "check_date": "2023-05-01",
+        "diet:halal": "only",
+        "name": "ETSAN",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
+        "shop": "supermarket",
+        "website": "https://www.etsan.at/",
+        "wheelchair": "no",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 8582599741
+    },
+    {
+      "id": 1795964332394.202,
+      "coords": [
+        16.3944075,
+        48.2314743
+      ],
+      "label": "ETSAN",
+      "name": "ETSAN",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "addr:housenumber": "148-150",
+        "addr:postcode": "1020",
+        "addr:street": "Engerthstraße",
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "check_date:opening_hours": "2025-08-22",
+        "contact:facebook": "etsan.at",
+        "contact:instagram": "etsan.at",
+        "diet:halal": "only",
+        "name": "ETSAN",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
+        "shop": "supermarket",
+        "website": "http://etsan.at",
+        "wheelchair": "yes",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 8920983357
+    },
+    {
+      "id": 1795964332396.7485,
+      "coords": [
+        16.3861593,
+        48.17427
+      ],
+      "label": "ETSAN",
+      "name": "ETSAN",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:housenumber": "65",
+        "addr:postcode": "1100",
+        "addr:street": "Quellenstraße",
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "diet:halal": "yes",
+        "name": "ETSAN",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
+        "shop": "supermarket",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "node",
+      "osmId": 10949323665
+    },
+    {
+      "id": 1795964332400.8574,
+      "coords": [
+        16.4085541,
+        48.2718696
+      ],
+      "label": "ETSAN",
+      "name": "ETSAN",
+      "colorId": "pink",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "addr:housenumber": "11",
+        "addr:postcode": "1210",
+        "addr:street": "Shuttleworthstraße",
+        "brand": "ETSAN",
+        "brand:wikidata": "Q25916921",
+        "building": "retail",
+        "diet:halal": "only",
+        "email": "office@etsan.at",
+        "name": "ETSAN",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
+        "payment:cards": "yes",
+        "payment:cash": "yes",
+        "payment:qr_code": "no",
+        "phone": "+43 1 6164360",
+        "shop": "supermarket",
+        "website": "https://www.etsan.at/",
+        "series": "culture_markets",
+        "group": "Turkish",
+        "group:confidence": "A"
+      },
+      "osmType": "way",
+      "osmId": 35653091
     }
   ],
   "sentiment": {

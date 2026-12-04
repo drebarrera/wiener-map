@@ -853,3 +853,22 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; }
 .line-chart-controls { justify-content: flex-end; }
 .line-chart-controls { gap: 8px; }
 .line-chart-controls .lightbox-close { margin-left: 4px; }
+
+/* Export lightbox: Session / Summary toggle and metric checkboxes */
+.export-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+.export-tab {
+  flex: 1; padding: 7px 10px; border: 1px solid #d1d5db; border-radius: 8px;
+  background: #fff; color: #374151; font: inherit; font-size: 13px; cursor: pointer;
+}
+.export-tab:hover { background: #f3f4f6; }
+.export-tab.active { background: #6366f1; border-color: #6366f1; color: #fff; }
+.export-check { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; cursor: pointer; }
+.overpass-toast-action {
+  border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 6px;
+  padding: 3px 9px; font: inherit; font-size: 12px; cursor: pointer; white-space: nowrap;
+}
+.overpass-toast-action:hover { background: rgba(0,0,0,0.06); }
+.pin-filter-toggle { flex-shrink: 0; width: 18px; height: 18px; background: none; border: none; color: #64748b; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; }
+.pin-filter-toggle:hover { color: #334155; }
+.pin-filter-toggle.off { color: #94a3b8; opacity: 0.45; }
+.pin-filter-row--off select { opacity: 0.5; }

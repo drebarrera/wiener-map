@@ -9,7 +9,7 @@ import { DISTRICT_NAMES } from '../constants.jsx'
 import { BreakdownRows } from './Breakdown.jsx'
 import { breakdownRows } from '../metrics/breakdown.js'
 
-export default function DistrictPanel({ sentiment, onChange, districtPins, places, metric }) {
+export default function DistrictPanel({ sentiment, onChange, districtPins, places, metric, colors }) {
   const [expandedDistrict, setExpandedDistrict] = useState(null)
 
   return (
@@ -44,7 +44,7 @@ export default function DistrictPanel({ sentiment, onChange, districtPins, place
                 <div className="dp-pin-breakdown-total">
                   PINS <span style={{color:'#334155',fontWeight:700}}>{pins.length}</span>
                 </div>
-                <BreakdownRows key={metric} variant="panel" rows={breakdownRows(places, pins, metric)} />
+                <BreakdownRows key={metric} variant="panel" rows={breakdownRows(places, pins, metric, colors)} />
               </div>
             )}
           </div>

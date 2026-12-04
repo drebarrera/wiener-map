@@ -1,0 +1,5 @@
+group,line,k,lq,flagged,top_station,top_share,n_above,run_len,run_p,pattern
+Turkish,31,7,2.7022792022792026,False,Klosterneuburger Straße/Wallensteinstraße,0.2857142857142857,7,3,0.2813718628137186,"over-represented, scattered"
+Turkish,11,6,2.5809523809523807,False,"Enkplatz, Grillgasse",0.3333333333333333,10,6,0.0052994700529947,corridor
+Turkish,9,5,2.5092592592592595,False,Schöffelgasse,0.2,8,3,0.6296370362963704,"over-represented, scattered"
+Turkish,6,6,2.441441441441441,False,Neilreichgasse,0.5,7,7,0.00029997000299970003,hub

@@ -11,7 +11,7 @@ const byValue = (a, b) =>
 
 // One alphabetical value list for the whole dataset (every saved pin, whatever the
 // filters), so a value keeps the same color in every chart. "No Value" sorts last.
-function valueColors(places, metric) {
+export function valueColors(places, metric) {
   const all = new Set()
   for (const { source, fields } of places) {
     if (source !== 'saved') continue
