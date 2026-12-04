@@ -3420,37 +3420,6 @@
       "osmId": 348382430
     },
     {
-      "id": 1795964332372.4714,
-      "coords": [
-        16.4060984,
-        48.2225981
-      ],
-      "label": "ETSAN",
-      "name": "ETSAN",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "191",
-        "addr:postcode": "1020",
-        "addr:street": "Engerthstraße",
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "brand:wikipedia": "de:ETSAN",
-        "check_date:opening_hours": "2026-05-27",
-        "description": "ehem. Zielpunkt",
-        "diet:halal": "only",
-        "name": "ETSAN",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
-        "shop": "supermarket",
-        "wheelchair": "limited",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 348383491
-    },
-    {
       "id": 1795964332372.0864,
       "coords": [
         16.4003054,
@@ -3634,37 +3603,6 @@
       },
       "osmType": "node",
       "osmId": 359951821
-    },
-    {
-      "id": 1795964332372.5632,
-      "coords": [
-        16.3478718,
-        48.2254615
-      ],
-      "label": "ETSAN",
-      "name": "ETSAN",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "86",
-        "addr:postcode": "1180",
-        "addr:street": "Währinger Straße",
-        "branch": "Supermarkt",
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "brand:wikipedia": "de:ETSAN",
-        "check_date": "2025-05-04",
-        "check_date:opening_hours": "2025-05-04",
-        "diet:halal": "only",
-        "name": "ETSAN",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
-        "shop": "supermarket",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 360250648
     },
     {
       "id": 1795964332372.3704,
@@ -3897,28 +3835,6 @@
       },
       "osmType": "node",
       "osmId": 394830990
-    },
-    {
-      "id": 1795964332373.7322,
-      "coords": [
-        16.3749845,
-        48.1749645
-      ],
-      "label": "ETSAN",
-      "name": "ETSAN",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "diet:halal": "only",
-        "name": "ETSAN",
-        "shop": "supermarket",
-        "wheelchair": "yes",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 394830998
     },
     {
       "id": 1795964332373.7207,
@@ -4474,29 +4390,6 @@
       },
       "osmType": "node",
       "osmId": 436352709
-    },
-    {
-      "id": 1795964332374.4744,
-      "coords": [
-        16.3286624,
-        48.2026561
-      ],
-      "label": "Etsan",
-      "name": "Etsan",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "check_date:opening_hours": "2026-06-30",
-        "diet:halal": "only",
-        "name": "Etsan",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
-        "shop": "supermarket",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 440946270
     },
     {
       "id": 1795964332374.1013,
@@ -6621,29 +6514,6 @@
       "osmId": 793823703
     },
     {
-      "id": 1795964332377.9841,
-      "coords": [
-        16.3660148,
-        48.1747354
-      ],
-      "label": "ETSAN",
-      "name": "ETSAN",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "brand:wikipedia": "de:ETSAN",
-        "diet:halal": "only",
-        "name": "ETSAN",
-        "shop": "supermarket",
-        "wheelchair": "limited",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 793823704
-    },
-    {
       "id": 1795964332377.8777,
       "coords": [
         16.3644797,
@@ -7270,30 +7140,6 @@
       "osmId": 897441982
     },
     {
-      "id": 1795964332378.486,
-      "coords": [
-        16.3560157,
-        48.1748974
-      ],
-      "label": "ETSAN",
-      "name": "ETSAN",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "brand:wikipedia": "de:ETSAN",
-        "diet:halal": "only",
-        "level": "0",
-        "name": "ETSAN",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00; PH closed",
-        "shop": "supermarket",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 897442117
-    },
-    {
       "id": 1795964332378.3171,
       "coords": [
         16.3572881,
@@ -7360,29 +7206,6 @@
       },
       "osmType": "node",
       "osmId": 904303255
-    },
-    {
-      "id": 1795964332378.2688,
-      "coords": [
-        16.3654157,
-        48.1760614
-      ],
-      "label": "ETSAN",
-      "name": "ETSAN",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "check_date": "2025-03-09",
-        "diet:halal": "only",
-        "name": "ETSAN",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00; Su,PH off",
-        "shop": "supermarket",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 906476479
     },
     {
       "id": 1795964332378.7566,
@@ -8404,31 +8227,6 @@
       "osmId": 1261426812
     },
     {
-      "id": 1795964332379.1455,
-      "coords": [
-        16.3561615,
-        48.1838087
-      ],
-      "label": "ETSAN",
-      "name": "ETSAN",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "brand:wikipedia": "de:ETSAN",
-        "diet:halal": "only",
-        "name": "ETSAN",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
-        "shop": "supermarket",
-        "website": "https://www.etsan.at/",
-        "wheelchair": "no",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 1273619946
-    },
-    {
       "id": 1795964332379.331,
       "coords": [
         16.2832516,
@@ -8538,35 +8336,6 @@
       },
       "osmType": "node",
       "osmId": 1324804251
-    },
-    {
-      "id": 1795964332380.914,
-      "coords": [
-        16.3288821,
-        48.2136123
-      ],
-      "label": "Etsan",
-      "name": "Etsan",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "69",
-        "addr:postcode": "1160",
-        "addr:street": "Ottakringer Straße",
-        "at_bev:addr_date": "2021-10-01",
-        "check_date": "2025-08-29",
-        "check_date:diet:halal": "2025-08-29",
-        "diet:halal": "yes",
-        "name": "Etsan",
-        "opening_hours": "Mo-Fr 07:30-19:30; Sa 08:00-18:00",
-        "shop": "convenience",
-        "wheelchair": "yes",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 1326672635
     },
     {
       "id": 1795964332380.342,
@@ -9016,27 +8785,6 @@
       },
       "osmType": "node",
       "osmId": 1447888088
-    },
-    {
-      "id": 1795964332380.133,
-      "coords": [
-        16.3762991,
-        48.2301238
-      ],
-      "label": "Etsan",
-      "name": "Etsan",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "name": "Etsan",
-        "opening_hours": "Mo-Fr 07:45-20:00; Sa 08:00-19:00",
-        "shop": "convenience",
-        "website": "https://www.etsan.at/",
-        "wheelchair": "yes",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 1467300166
     },
     {
       "id": 1795964332380.3684,
@@ -10864,34 +10612,6 @@
       "osmId": 1952255461
     },
     {
-      "id": 1795964332383.969,
-      "coords": [
-        16.4528903,
-        48.2707257
-      ],
-      "label": "ETSAN",
-      "name": "ETSAN",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "13",
-        "addr:postcode": "1210",
-        "addr:street": "Adolf-Loos-Gasse",
-        "branch": "Supermarkt",
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "diet:halal": "only",
-        "name": "ETSAN",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
-        "shop": "supermarket",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 1954361931
-    },
-    {
       "id": 1795964332383.2805,
       "coords": [
         16.3735963,
@@ -11176,37 +10896,6 @@
       },
       "osmType": "node",
       "osmId": 2125698378
-    },
-    {
-      "id": 1795964332384.2043,
-      "coords": [
-        16.3318767,
-        48.1821286
-      ],
-      "label": "ETSAN",
-      "name": "ETSAN",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "90",
-        "addr:postcode": "1120",
-        "addr:street": "Arndtstraße",
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "brand:wikipedia": "de:ETSAN",
-        "check_date:opening_hours": "2026-02-16",
-        "diet:halal": "only",
-        "name": "ETSAN",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00; Su,PH off",
-        "operator": "Etsan",
-        "shop": "supermarket",
-        "wheelchair": "yes",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 2141259250
     },
     {
       "id": 1795964332384.2783,
@@ -12021,31 +11710,6 @@
       "osmId": 2484040028
     },
     {
-      "id": 1795964332385.9692,
-      "coords": [
-        16.3666968,
-        48.2307987
-      ],
-      "label": "Etsan",
-      "name": "Etsan",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "45",
-        "addr:postcode": "1200",
-        "addr:street": "Klosterneuburger Straße",
-        "name": "Etsan",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
-        "shop": "convenience",
-        "wheelchair": "no",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 2484899316
-    },
-    {
       "id": 1795964332385.9995,
       "coords": [
         16.3673912,
@@ -12192,31 +11856,6 @@
       "osmId": 2505647517
     },
     {
-      "id": 1795964332385.1968,
-      "coords": [
-        16.4521804,
-        48.2560021
-      ],
-      "label": "Etsan",
-      "name": "Etsan",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "46",
-        "addr:postcode": "1220",
-        "addr:street": "Rennbahnweg",
-        "check_date:opening_hours": "2024-11-28",
-        "name": "Etsan",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 07:30-18:00",
-        "shop": "convenience",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 2508401938
-    },
-    {
       "id": 1795964332385.2842,
       "coords": [
         16.3969114,
@@ -12241,31 +11880,6 @@
       },
       "osmType": "node",
       "osmId": 2510193146
-    },
-    {
-      "id": 1795964332385.7903,
-      "coords": [
-        16.2930349,
-        48.1431869
-      ],
-      "label": "Etsan",
-      "name": "Etsan",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "323",
-        "addr:postcode": "1230",
-        "addr:street": "Breitenfurter Straße",
-        "name": "Etsan",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
-        "operator": "BASAK Handels GmbH",
-        "shop": "convenience",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 2515930491
     },
     {
       "id": 1795964332385.1416,
@@ -12294,37 +11908,6 @@
       },
       "osmType": "node",
       "osmId": 2517094478
-    },
-    {
-      "id": 1795964332385.6619,
-      "coords": [
-        16.4141376,
-        48.1757932
-      ],
-      "label": "ETSAN",
-      "name": "ETSAN",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "1",
-        "addr:postcode": "1110",
-        "addr:street": "Enkplatz",
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "brand:wikipedia": "de:ETSAN",
-        "diet:halal": "only",
-        "name": "ETSAN",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
-        "operator": "“BASAK” Handels GmbH",
-        "shop": "supermarket",
-        "website": "https://www.etsan.at/",
-        "wheelchair": "limited",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 2518271403
     },
     {
       "id": 1795964332385.248,
@@ -13364,32 +12947,6 @@
       "osmId": 3338949377
     },
     {
-      "id": 1795964332387.235,
-      "coords": [
-        16.3784911,
-        48.1763866
-      ],
-      "label": "ETSAN",
-      "name": "ETSAN",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "addr:housenumber": "22",
-        "addr:street": "Pernerstorfergasse",
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "check_date": "2026-08-12",
-        "check_date:opening_hours": "2026-08-12",
-        "diet:halal": "only",
-        "name": "ETSAN",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:30",
-        "shop": "supermarket",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 3348154593
-    },
-    {
       "id": 1795964332387.9307,
       "coords": [
         16.3537238,
@@ -13996,33 +13553,6 @@
       },
       "osmType": "node",
       "osmId": 3648840450
-    },
-    {
-      "id": 1795964332388.4626,
-      "coords": [
-        16.3685115,
-        48.2314299
-      ],
-      "label": "ETSAN",
-      "name": "ETSAN",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "21",
-        "addr:postcode": "1200",
-        "addr:street": "Hannovergasse",
-        "at_bev:addr_date": "2018-10-01",
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "diet:halal": "only",
-        "name": "ETSAN",
-        "shop": "supermarket",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 3658255646
     },
     {
       "id": 1795964332388.2783,
@@ -15360,29 +14890,6 @@
       "osmId": 4599517548
     },
     {
-      "id": 1795964332390.814,
-      "coords": [
-        16.3961059,
-        48.2590456
-      ],
-      "label": "Etsan",
-      "name": "Etsan",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "check_date:opening_hours": "2025-12-18",
-        "diet:halal": "only",
-        "name": "Etsan",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
-        "shop": "supermarket",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 4605998042
-    },
-    {
       "id": 1795964332390.815,
       "coords": [
         16.3788289,
@@ -15467,30 +14974,6 @@
       },
       "osmType": "node",
       "osmId": 4679345277
-    },
-    {
-      "id": 1795964332390.4282,
-      "coords": [
-        16.3005729,
-        48.1977215
-      ],
-      "label": "ETSAN",
-      "name": "ETSAN",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "diet:halal": "only",
-        "name": "ETSAN",
-        "opening_hours": "Sa 08:00-18:00; Mo-Fr 08:00-19:00",
-        "shop": "supermarket",
-        "website": "https://www.etsan.at/",
-        "wheelchair": "no",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 4790373329
     },
     {
       "id": 1795964332390.6562,
@@ -16925,37 +16408,6 @@
       "osmId": 6264867676
     },
     {
-      "id": 1795964332392.7747,
-      "coords": [
-        16.390324,
-        48.1938179
-      ],
-      "label": "ETSAN",
-      "name": "ETSAN",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:housenumber": "59-61",
-        "addr:postcode": "1030",
-        "addr:street": "Rennweg",
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "brand:wikipedia": "de:ETSAN",
-        "check_date": "2025-04-07",
-        "diet:halal": "only",
-        "name": "ETSAN",
-        "opening_hours": "Mo-Fr 07:30-19:30; Sa 08:00-18:00",
-        "operator": "“BASAK” Handels GmbH",
-        "shop": "supermarket",
-        "website": "https://www.etsan.at/",
-        "wheelchair": "yes",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 6302308684
-    },
-    {
       "id": 1795964332392.0967,
       "coords": [
         16.3146641,
@@ -17818,36 +17270,6 @@
       "osmId": 8357408742
     },
     {
-      "id": 1795964332393.783,
-      "coords": [
-        16.4257739,
-        48.1654229
-      ],
-      "label": "ETSAN",
-      "name": "ETSAN",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:housenumber": "209-211",
-        "addr:postcode": "1110",
-        "addr:street": "Simmeringer Hauptstraße",
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "brand:wikipedia": "de:ETSAN",
-        "check_date:opening_hours": "2026-02-10",
-        "diet:halal": "only",
-        "name": "ETSAN",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
-        "operator": "“BASAK” Handels GmbH",
-        "shop": "supermarket",
-        "website": "https://www.etsan.at/",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 8397611909
-    },
-    {
       "id": 1795964332393.7952,
       "coords": [
         16.3789928,
@@ -17908,36 +17330,6 @@
       },
       "osmType": "node",
       "osmId": 8581979969
-    },
-    {
-      "id": 1795964332394.6958,
-      "coords": [
-        16.3277987,
-        48.233032
-      ],
-      "label": "ETSAN",
-      "name": "ETSAN",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:housenumber": "43",
-        "addr:postcode": "1180",
-        "addr:street": "Salierigasse",
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "brand:wikipedia": "de:ETSAN",
-        "check_date": "2023-05-01",
-        "diet:halal": "only",
-        "name": "ETSAN",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
-        "shop": "supermarket",
-        "website": "https://www.etsan.at/",
-        "wheelchair": "no",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 8582599741
     },
     {
       "id": 1795964332394.134,
@@ -18056,38 +17448,6 @@
       },
       "osmType": "node",
       "osmId": 8866332793
-    },
-    {
-      "id": 1795964332394.202,
-      "coords": [
-        16.3944075,
-        48.2314743
-      ],
-      "label": "ETSAN",
-      "name": "ETSAN",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "148-150",
-        "addr:postcode": "1020",
-        "addr:street": "Engerthstraße",
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "check_date:opening_hours": "2025-08-22",
-        "contact:facebook": "etsan.at",
-        "contact:instagram": "etsan.at",
-        "diet:halal": "only",
-        "name": "ETSAN",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
-        "shop": "supermarket",
-        "website": "http://etsan.at",
-        "wheelchair": "yes",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 8920983357
     },
     {
       "id": 1795964332394.345,
@@ -19121,32 +18481,6 @@
       },
       "osmType": "node",
       "osmId": 10904699159
-    },
-    {
-      "id": 1795964332396.7485,
-      "coords": [
-        16.3861593,
-        48.17427
-      ],
-      "label": "ETSAN",
-      "name": "ETSAN",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:housenumber": "65",
-        "addr:postcode": "1100",
-        "addr:street": "Quellenstraße",
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "diet:halal": "yes",
-        "name": "ETSAN",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
-        "shop": "supermarket",
-        "series": "grocery_chains"
-      },
-      "osmType": "node",
-      "osmId": 10949323665
     },
     {
       "id": 1795964332396.9912,
@@ -22091,40 +21425,6 @@
       },
       "osmType": "way",
       "osmId": 35551232
-    },
-    {
-      "id": 1795964332400.8574,
-      "coords": [
-        16.4085541,
-        48.2718696
-      ],
-      "label": "ETSAN",
-      "name": "ETSAN",
-      "colorId": "pink",
-      "link": "",
-      "metadata": {
-        "addr:city": "Wien",
-        "addr:country": "AT",
-        "addr:housenumber": "11",
-        "addr:postcode": "1210",
-        "addr:street": "Shuttleworthstraße",
-        "brand": "ETSAN",
-        "brand:wikidata": "Q25916921",
-        "building": "retail",
-        "diet:halal": "only",
-        "email": "office@etsan.at",
-        "name": "ETSAN",
-        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-18:00",
-        "payment:cards": "yes",
-        "payment:cash": "yes",
-        "payment:qr_code": "no",
-        "phone": "+43 1 6164360",
-        "shop": "supermarket",
-        "website": "https://www.etsan.at/",
-        "series": "grocery_chains"
-      },
-      "osmType": "way",
-      "osmId": 35653091
     },
     {
       "id": 1795964332400.1572,

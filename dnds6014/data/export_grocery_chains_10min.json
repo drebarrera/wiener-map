@@ -1,0 +1,651 @@
+{
+  "settings": {
+    "mode": "TRANSPORTATION",
+    "walkRadiusMin": 10,
+    "metadataKeys": ["series", "amenity"],
+    "metrics": ["totalPins", "perDistrict", "pinsInRange", "maxPerStop", "perLine", "perLineStation"],
+    "linesOff": [],
+    "legend": {
+      "pos": true,
+      "neg": true,
+      "neu": true
+    },
+    "districtSentiment": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0,
+      "16": 0,
+      "17": 0,
+      "18": 0,
+      "19": 0,
+      "20": 0,
+      "21": 0,
+      "22": 0,
+      "23": 0
+    },
+    "filters": [],
+    "heatmap": {
+      "on": true,
+      "opacity": 0.3
+    },
+    "pinsFilteredOut": 0
+  },
+  "totalPins": {
+    "total": 853,
+    "series": {
+      "grocery_chains": 853
+    },
+    "amenity": {
+      "atm": 1,
+      "No Value": 852
+    }
+  },
+  "perDistrict": {
+    "names": ["1 Innere Stadt", "2 Leopoldstadt", "3 Landstraße", "4 Wieden", "5 Margareten", "6 Mariahilf", "7 Neubau", "8 Josefstadt", "9 Alsergrund", "10 Favoriten", "11 Simmering", "12 Meidling", "13 Hietzing", "14 Penzing", "15 Rudolfsheim", "16 Ottakring", "17 Hernals", "18 Währing", "19 Döbling", "20 Brigittenau", "21 Floridsdorf", "22 Donaustadt", "23 Liesing"],
+    "total": [20, 51, 49, 21, 20, 17, 23, 12, 19, 86, 42, 41, 21, 42, 30, 41, 20, 17, 32, 30, 81, 89, 48],
+    "series": {
+      "grocery_chains": [20, 51, 49, 21, 20, 17, 23, 12, 19, 86, 42, 41, 21, 42, 30, 41, 20, 17, 32, 30, 81, 89, 48]
+    },
+    "amenity": {
+      "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+      "No Value": [20, 51, 49, 21, 20, 17, 23, 12, 19, 86, 42, 41, 21, 42, 30, 41, 20, 17, 32, 30, 81, 88, 48]
+    },
+    "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+    "mean": 37.043,
+    "median": 30,
+    "max": 89,
+    "min": 12
+  },
+  "pinsInRange": {
+    "total": 720,
+    "series": {
+      "grocery_chains": 720
+    },
+    "amenity": {
+      "atm": 1,
+      "No Value": 719
+    }
+  },
+  "maxPerStop": {
+    "stopsInRange": 1098,
+    "basis": "per stop (each platform separately), as in the app",
+    "mean": 5.901,
+    "median": 5,
+    "max": 16,
+    "min": 0
+  },
+  "perLine": {
+    "names": ["U1", "U2", "U3", "U4", "U6", "1", "2", "5", "6", "9", "10", "11", "12", "18", "25", "26", "27", "30", "31", "37", "38", "40", "41", "42", "43", "44", "46", "49", "52", "60", "62", "71", "D", "O"],
+    "total": [119, 70, 121, 116, 120, 89, 112, 69, 74, 56, 46, 64, 67, 79, 45, 54, 54, 28, 63, 28, 28, 28, 30, 24, 37, 47, 52, 67, 46, 47, 63, 78, 76, 85],
+    "series": {
+      "grocery_chains": [119, 70, 121, 116, 120, 89, 112, 69, 74, 56, 46, 64, 67, 79, 45, 54, 54, 28, 63, 28, 28, 28, 30, 24, 37, 47, 52, 67, 46, 47, 63, 78, 76, 85]
+    },
+    "amenity": {
+      "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "No Value": [119, 70, 121, 116, 120, 89, 112, 69, 74, 56, 46, 64, 67, 79, 45, 53, 53, 28, 63, 28, 28, 28, 30, 24, 37, 47, 52, 67, 46, 47, 63, 78, 76, 85]
+    },
+    "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+    "mean": 64.176,
+    "median": 63,
+    "max": 121,
+    "min": 24
+  },
+  "perLineStation": {
+    "1": {
+      "names": ["Stefan-Fadinger-Platz", "Windtenstraße", "Troststraße/Knöllgasse", "Davidgasse", "Knöllgasse", "Matzleinsdorfer Platz", "Kliebergasse", "Laurenzgasse", "Johann-Strauß-Gasse", "Mayerhofgasse", "Paulanergasse", "Resselgasse", "Karlsplatz", "Oper, Karlsplatz", "Burgring", "Ring, Volkstheater", "Parlament", "Rathausplatz/Burgtheater", "Schottentor", "Börse", "Schottenring", "Salztorbrücke", "Schwedenplatz", "Julius-Raab-Platz", "Hintere Zollamtsstraße", "Radetzkyplatz", "Hetzgasse", "Löwengasse", "Wittelsbachstraße", "Prater Hauptallee"],
+      "total": [5, 6, 7, 9, 8, 8, 5, 10, 13, 11, 11, 12, 7, 7, 3, 3, 4, 6, 5, 9, 8, 9, 12, 11, 10, 6, 5, 7, 1, 1],
+      "series": {
+        "grocery_chains": [5, 6, 7, 9, 8, 8, 5, 10, 13, 11, 11, 12, 7, 7, 3, 3, 4, 6, 5, 9, 8, 9, 12, 11, 10, 6, 5, 7, 1, 1]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [5, 6, 7, 9, 8, 8, 5, 10, 13, 11, 11, 12, 7, 7, 3, 3, 4, 6, 5, 9, 8, 9, 12, 11, 10, 6, 5, 7, 1, 1]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 7.3,
+      "median": 7,
+      "max": 13,
+      "min": 1
+    },
+    "2": {
+      "names": ["Dornbach", "Liebknechtgasse", "Sandleitengasse", "Römergasse", "Wilhelminenstraße", "Mayssengasse", "Johann-Nepomuk-Berger-Platz", "Haberlgasse", "Brunnenmarkt", "Josefstädter Straße", "Blindengasse", "Albertgasse", "Lederergasse", "Rathaus", "Parlament", "Ring, Volkstheater", "Burgring", "Oper, Karlsplatz", "Schwarzenbergplatz", "Weihburggasse", "Stubentor", "Julius-Raab-Platz", "Schwedenplatz", "Marienbrücke", "Gredlerstraße", "Karmeliterplatz", "Taborstraße", "Heinestraße", "Am Tabor", "Rebhanngasse", "Innstraße", "Traisengasse", "Dresdner Straße", "Höchstädtplatz", "Friedrich-Engels-Platz"],
+      "total": [3, 4, 6, 12, 8, 6, 7, 14, 14, 11, 11, 7, 12, 8, 4, 3, 3, 7, 6, 7, 6, 12, 12, 11, 10, 12, 14, 10, 5, 3, 4, 2, 6, 7, 10],
+      "series": {
+        "grocery_chains": [3, 4, 6, 12, 8, 6, 7, 14, 14, 11, 11, 7, 12, 8, 4, 3, 3, 7, 6, 7, 6, 12, 12, 11, 10, 12, 14, 10, 5, 3, 4, 2, 6, 7, 10]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [3, 4, 6, 12, 8, 6, 7, 14, 14, 11, 11, 7, 12, 8, 4, 3, 3, 7, 6, 7, 6, 12, 12, 11, 10, 12, 14, 10, 5, 3, 4, 2, 6, 7, 10]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 7.914,
+      "median": 7,
+      "max": 14,
+      "min": 2
+    },
+    "5": {
+      "names": ["Praterstern", "Mühlfeldgasse", "Nordbahnstraße", "Am Tabor", "Nordwestbahnstraße", "Rauscherstraße", "Wallensteinplatz", "Klosterneuburger Straße/Wallensteinstraße", "Friedensbrücke", "Franz-Josefs-Bahnhof", "Alserbachstraße", "Spitalgasse", "Lazarettgasse", "Lange Gasse", "Laudongasse", "Florianigasse", "Albertgasse", "Blindengasse", "Lerchenfelder Straße", "Kaiserstraße, Neustiftgasse", "Kaiserstraße, Burggasse", "Kaiserstraße", "Stollgasse", "Mariahilfer Straße, Kaiserstraße", "Westbahnhof"],
+      "total": [8, 8, 9, 5, 3, 3, 5, 6, 6, 5, 6, 3, 5, 7, 9, 7, 6, 11, 12, 15, 12, 12, 14, 12, 13],
+      "series": {
+        "grocery_chains": [8, 8, 9, 5, 3, 3, 5, 6, 6, 5, 6, 3, 5, 7, 9, 7, 6, 11, 12, 15, 12, 12, 14, 12, 13]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [8, 8, 9, 5, 3, 3, 5, 6, 6, 5, 6, 3, 5, 7, 9, 7, 6, 11, 12, 15, 12, 12, 14, 12, 13]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 8.08,
+      "median": 7,
+      "max": 15,
+      "min": 3
+    },
+    "6": {
+      "names": ["Burggasse-Stadthalle", "Urban-Loritz-Platz", "Westbahnhof", "Mariahilfer Gürtel", "Gumpendorfer Straße", "Margaretengürtel", "Arbeitergasse, Gürtel", "Eichenstraße", "Matzleinsdorfer Platz", "Knöllgasse", "Bernhardtstalgasse", "Neilreichgasse", "Leebgasse", "Quellenplatz", "Reumannplatz", "Gellertplatz", "Schrankenberggasse", "Absberggasse", "Geiereckstraße"],
+      "total": [9, 9, 13, 14, 8, 10, 8, 4, 9, 8, 13, 10, 12, 12, 11, 10, 6, 5, 3],
+      "series": {
+        "grocery_chains": [9, 9, 13, 14, 8, 10, 8, 4, 9, 8, 13, 10, 12, 12, 11, 10, 6, 5, 3]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [9, 9, 13, 14, 8, 10, 8, 4, 9, 8, 13, 10, 12, 12, 11, 10, 6, 5, 3]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 9.158,
+      "median": 9,
+      "max": 14,
+      "min": 3
+    },
+    "9": {
+      "names": ["Schöffelgasse", "Gersthof, Wallrißstraße", "Gersthof", "Simonygasse", "Sommarugagasse", "Vinzenzgasse", "Blumengasse", "Elterleinplatz", "Rosensteingasse", "Mayssengasse", "Johann-Nepomuk-Berger-Platz", "Feßtgasse", "Panikengasse", "Camillo-Sitte-Gasse", "Guntherstraße", "Schweglerstraße", "Beingasse", "Urban-Loritz-Platz", "Westbahnhof"],
+      "total": [6, 6, 7, 6, 4, 2, 5, 8, 5, 5, 8, 9, 9, 6, 8, 8, 9, 12, 13],
+      "series": {
+        "grocery_chains": [6, 6, 7, 6, 4, 2, 5, 8, 5, 5, 8, 9, 9, 6, 8, 8, 9, 12, 13]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [6, 6, 7, 6, 4, 2, 5, 8, 5, 5, 8, 9, 9, 6, 8, 8, 9, 12, 13]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 7.158,
+      "median": 7,
+      "max": 13,
+      "min": 2
+    },
+    "10": {
+      "names": ["Dornbach", "Liebknechtgasse", "Sandleitengasse", "Maroltingergasse", "Rankgasse", "Joachimsthalerplatz", "Gutraterplatz", "Kendlerstraße", "Laurentiusplatz", "Hütteldorfer Straße", "Märzstraße", "Reinlgasse", "Linzer Straße", "Penzinger Straße", "Schloss Schönbrunn", "Hietzing", "Dommayergasse", "Wenzgasse", "Fichtnergasse", "Unter St. Veit, Verbindungsbahn", "Unter St. Veit, Hummelgasse"],
+      "total": [3, 4, 5, 10, 7, 5, 8, 9, 10, 7, 7, 3, 3, 3, 0, 4, 7, 6, 2, 4, 2],
+      "series": {
+        "grocery_chains": [3, 4, 5, 10, 7, 5, 8, 9, 10, 7, 7, 3, 3, 3, 0, 4, 7, 6, 2, 4, 2]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [3, 4, 5, 10, 7, 5, 8, 9, 10, 7, 7, 3, 3, 3, 0, 4, 7, 6, 2, 4, 2]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 5.19,
+      "median": 5,
+      "max": 10,
+      "min": 0
+    },
+    "11": {
+      "names": ["Kaiserebersdorf, Zinnergasse", "Valiergasse", "Svetelskystraße", "Leberberg", "Widholzgasse", "Zentralfriedhof 4. Tor", "Zentralfriedhof 3. Tor", "Zentralfriedhof 2. Tor", "Zentralfriedhof 1. Tor", "Weißenböckstraße", "Fickeysstraße", "Simmering", "Braunhubergasse", "Enkplatz, Grillgasse", "Enkplatz, Gottschalkgasse", "Polkorabplatz", "Geiselbergstraße", "Geiereckstraße", "Absberggasse", "Schrankenberggasse", "Gellertplatz", "Reumannplatz", "Quellenplatz", "Arthaberplatz", "Laxenburger Straße/Troststraße", "Neilreichgasse, Troststraße", "Raxstraße", "Sahulkastraße", "Wienerfeldgasse", "Frödenplatz", "Otto-Probst-Straße", "Tesarekplatz", "Otto-Probst-Platz"],
+      "total": [1, 2, 3, 3, 3, 1, 1, 0, 1, 3, 6, 6, 7, 7, 9, 10, 4, 3, 5, 6, 10, 11, 11, 12, 8, 11, 6, 4, 1, 0, 1, 1, 2],
+      "series": {
+        "grocery_chains": [1, 2, 3, 3, 3, 1, 1, 0, 1, 3, 6, 6, 7, 7, 9, 10, 4, 3, 5, 6, 10, 11, 11, 12, 8, 11, 6, 4, 1, 0, 1, 1, 2]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [1, 2, 3, 3, 3, 1, 1, 0, 1, 3, 6, 6, 7, 7, 9, 10, 4, 3, 5, 6, 10, 11, 11, 12, 8, 11, 6, 4, 1, 0, 1, 1, 2]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 4.818,
+      "median": 4,
+      "max": 12,
+      "min": 0
+    },
+    "12": {
+      "names": ["Hillerstraße", "Jungstraße", "Vorgartenstraße", "Haussteinstraße", "Bruno-Marek-Allee", "Rebhanngasse", "Innstraße", "Traisengasse", "Dresdner Straße", "Höchstädtplatz", "Jägerstraße", "Brigittaplatz", "Wallensteinplatz", "Klosterneuburger Straße/Wallensteinstraße", "Friedensbrücke", "Franz-Josefs-Bahnhof", "Alserbachstraße", "Spitalgasse", "Lazarettgasse", "Lange Gasse", "Laudongasse", "Florianigasse", "Albertgasse", "Blindengasse", "Josefstädter Straße"],
+      "total": [7, 7, 8, 7, 5, 2, 4, 2, 6, 6, 6, 8, 6, 6, 6, 5, 6, 3, 5, 7, 9, 7, 6, 11, 12],
+      "series": {
+        "grocery_chains": [7, 7, 8, 7, 5, 2, 4, 2, 6, 6, 6, 8, 6, 6, 6, 5, 6, 3, 5, 7, 9, 7, 6, 11, 12]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [7, 7, 8, 7, 5, 2, 4, 2, 6, 6, 6, 8, 6, 6, 6, 5, 6, 3, 5, 7, 9, 7, 6, 11, 12]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 6.28,
+      "median": 6,
+      "max": 12,
+      "min": 2
+    },
+    "18": {
+      "names": ["Ludwig-Koeßler-Platz", "Schlachthausgasse", "Baumgasse", "Viehmarktgasse", "St. Marx", "Wildgansplatz", "Heinrich-Drimmel-Platz", "Fasangasse", "Quartier Belvedere", "Hauptbahnhof", "Blechturmgasse", "Kliebergasse", "Matzleinsdorfer Platz", "Eichenstraße", "Arbeitergasse, Gürtel", "Margaretengürtel", "Gumpendorfer Straße", "Mariahilfer Gürtel", "Westbahnhof", "Urban-Loritz-Platz", "Burggasse-Stadthalle"],
+      "total": [5, 6, 10, 9, 7, 3, 2, 4, 8, 16, 6, 5, 7, 4, 8, 10, 8, 14, 13, 9, 9],
+      "series": {
+        "grocery_chains": [5, 6, 10, 9, 7, 3, 2, 4, 8, 16, 6, 5, 7, 4, 8, 10, 8, 14, 13, 9, 9]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [5, 6, 10, 9, 7, 3, 2, 4, 8, 16, 6, 5, 7, 4, 8, 10, 8, 14, 13, 9, 9]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 7.762,
+      "median": 8,
+      "max": 16,
+      "min": 2
+    },
+    "25": {
+      "names": ["Franz-Jonas-Platz/Schleife", "Floridsdorf", "Hoßplatz", "Fultonstraße", "Carminweg", "Josef-Baumann-Gasse", "Prandaugasse", "Kagran", "Siebeckstraße", "Kagraner Brücke", "Arminenstraße", "Donaustadtstraße", "Polgarstraße", "Erzherzog-Karl-Straße", "Konstanziagasse", "Langobardenstraße", "Hardeggasse", "Donauspital", "Kapellenweg", "Trondheimgasse", "Aspern, Oberdorfstraße"],
+      "total": [8, 10, 6, 4, 6, 7, 3, 3, 4, 2, 2, 4, 2, 3, 4, 5, 4, 2, 4, 3, 3],
+      "series": {
+        "grocery_chains": [8, 10, 6, 4, 6, 7, 3, 3, 4, 2, 2, 4, 2, 3, 4, 5, 4, 2, 4, 3, 3]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [8, 10, 6, 4, 6, 7, 3, 3, 4, 2, 2, 4, 2, 3, 4, 5, 4, 2, 4, 3, 3]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 4.238,
+      "median": 4,
+      "max": 10,
+      "min": 2
+    },
+    "26": {
+      "names": ["Hausfeldstraße", "Am Heidjöchl", "Zanggasse", "Prinzgasse", "Ziegelhofstraße", "Spargelfeldstraße", "Oberfeldgasse", "Gewerbepark Stadlau", "Forstnergasse", "Kraygasse", "Kagraner Platz", "Saikogasse", "Josef-Baumann-Gasse", "Carminweg", "Fultonstraße", "Hoßplatz", "Floridsdorf", "Am Spitz", "Nordbrücke", "Koloniestraße", "Hopfengasse", "Winkeläckerstraße", "Autokaderstraße", "Rußbergstraße", "Strebersdorf, Meriangasse"],
+      "total": [1, 2, 3, 5, 3, 3, 0, 5, 4, 5, 6, 5, 7, 6, 4, 6, 9, 10, 9, 6, 7, 4, 4, 1, 1],
+      "series": {
+        "grocery_chains": [1, 2, 3, 5, 3, 3, 0, 5, 4, 5, 6, 5, 7, 6, 4, 6, 9, 10, 9, 6, 7, 4, 4, 1, 1]
+      },
+      "amenity": {
+        "atm": [0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [1, 1, 2, 4, 3, 3, 0, 5, 4, 5, 6, 5, 7, 6, 4, 6, 9, 10, 9, 6, 7, 4, 4, 1, 1]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 4.64,
+      "median": 5,
+      "max": 10,
+      "min": 0
+    },
+    "27": {
+      "names": ["Schukowitzgasse", "Stemolakgasse", "Scheedgasse", "Berresgasse", "Prinzgasse", "Ziegelhofstraße", "Spargelfeldstraße", "Oberfeldgasse", "Gewerbepark Stadlau", "Forstnergasse", "Kraygasse", "Kagraner Platz", "Saikogasse", "Josef-Baumann-Gasse", "Carminweg", "Fultonstraße", "Hoßplatz", "Floridsdorf", "Am Spitz", "Nordbrücke", "Koloniestraße", "Hopfengasse", "Winkeläckerstraße", "Autokaderstraße", "Rußbergstraße", "Strebersdorf, Meriangasse"],
+      "total": [0, 1, 2, 2, 5, 3, 3, 0, 5, 4, 5, 6, 5, 7, 6, 4, 6, 9, 10, 9, 6, 7, 4, 4, 1, 1],
+      "series": {
+        "grocery_chains": [0, 1, 2, 2, 5, 3, 3, 0, 5, 4, 5, 6, 5, 7, 6, 4, 6, 9, 10, 9, 6, 7, 4, 4, 1, 1]
+      },
+      "amenity": {
+        "atm": [0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [0, 0, 1, 1, 4, 3, 3, 0, 5, 4, 5, 6, 5, 7, 6, 4, 6, 9, 10, 9, 6, 7, 4, 4, 1, 1]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 4.423,
+      "median": 4.5,
+      "max": 10,
+      "min": 0
+    },
+    "30": {
+      "names": ["Franz-Jonas-Platz/Schleife", "Floridsdorf", "Floridsdorfer Markt", "Bahnsteggasse", "Brünner Straße", "Shuttleworthstraße", "Großjedlersdorf", "Carabelligasse", "Hanreitergasse", "Empergergasse", "Anton-Schall-Gasse", "Van-Swieten-Kaserne", "Stammersdorf"],
+      "total": [8, 10, 6, 6, 6, 5, 3, 6, 4, 4, 2, 2, 3],
+      "series": {
+        "grocery_chains": [8, 10, 6, 6, 6, 5, 3, 6, 4, 4, 2, 2, 3]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [8, 10, 6, 6, 6, 5, 3, 6, 4, 4, 2, 2, 3]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 5,
+      "median": 5,
+      "max": 10,
+      "min": 2
+    },
+    "31": {
+      "names": ["Schottenring", "Obere Donaustraße", "Obere Augartenstraße", "Gaußplatz", "Klosterneuburger Straße/Wallensteinstraße", "Gerhardusgasse", "Wexstraße", "Jägerstraße", "Höchstädtplatz", "Friedrich-Engels-Platz", "Floridsdorfer Brücke", "Hubertusdamm", "Matthäus-Jiszda-Straße", "Floridsdorf", "Floridsdorfer Markt", "Bahnsteggasse", "Brünner Straße", "Shuttleworthstraße", "Großjedlersdorf", "Carabelligasse", "Hanreitergasse", "Empergergasse", "Anton-Schall-Gasse", "Van-Swieten-Kaserne", "Stammersdorf"],
+      "total": [7, 5, 4, 5, 5, 7, 6, 6, 7, 10, 0, 1, 6, 10, 8, 6, 6, 5, 3, 6, 4, 4, 2, 2, 3],
+      "series": {
+        "grocery_chains": [7, 5, 4, 5, 5, 7, 6, 6, 7, 10, 0, 1, 6, 10, 8, 6, 6, 5, 3, 6, 4, 4, 2, 2, 3]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [7, 5, 4, 5, 5, 7, 6, 6, 7, 10, 0, 1, 6, 10, 8, 6, 6, 5, 3, 6, 4, 4, 2, 2, 3]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 5.12,
+      "median": 5,
+      "max": 10,
+      "min": 0
+    },
+    "37": {
+      "names": ["Döblinger Bad", "Hohe Warte", "Perntergasse", "Barawitzkagasse", "Pokornygasse", "Döblinger Hauptstraße, Gatterburggasse", "Guneschgasse", "Glatzgasse", "Nußdorfer Straße", "Canisiusgasse", "Alserbachstraße", "Spitalgasse", "Sensengasse", "Schwarzspanierstraße", "Schottentor"],
+      "total": [2, 1, 1, 7, 4, 3, 4, 5, 4, 6, 5, 3, 5, 8, 5],
+      "series": {
+        "grocery_chains": [2, 1, 1, 7, 4, 3, 4, 5, 4, 6, 5, 3, 5, 8, 5]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [2, 1, 1, 7, 4, 3, 4, 5, 4, 6, 5, 3, 5, 8, 5]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 4.2,
+      "median": 4,
+      "max": 8,
+      "min": 1
+    },
+    "38": {
+      "names": ["Grinzing", "An den langen Lüssen", "Paradisgasse", "Sieveringer Straße", "Oberdöbling", "Silbergasse", "Gatterburggasse", "Hardtgasse", "Glatzgasse", "Nußdorfer Straße", "Canisiusgasse", "Alserbachstraße", "Spitalgasse", "Sensengasse", "Schwarzspanierstraße", "Schottentor"],
+      "total": [2, 2, 4, 4, 5, 3, 3, 2, 4, 4, 6, 5, 3, 5, 8, 5],
+      "series": {
+        "grocery_chains": [2, 2, 4, 4, 5, 3, 3, 2, 4, 4, 6, 5, 3, 5, 8, 5]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [2, 2, 4, 4, 5, 3, 3, 2, 4, 4, 6, 5, 3, 5, 8, 5]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 4.063,
+      "median": 4,
+      "max": 8,
+      "min": 2
+    },
+    "40": {
+      "names": ["Eckpergasse", "Herbeckstraße", "Alsegger Straße", "Schöffelgasse", "Gersthof, Wallrißstraße", "Gersthof", "Weinhauser Gasse", "Aumannplatz", "Martinstraße", "Kutschkergasse", "Währinger Straße-Volksoper", "Spitalgasse", "Sensengasse", "Schwarzspanierstraße", "Schottentor"],
+      "total": [0, 2, 6, 6, 6, 6, 5, 4, 9, 8, 4, 3, 5, 8, 5],
+      "series": {
+        "grocery_chains": [0, 2, 6, 6, 6, 6, 5, 4, 9, 8, 4, 3, 5, 8, 5]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [0, 2, 6, 6, 6, 6, 5, 4, 9, 8, 4, 3, 5, 8, 5]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 5.133,
+      "median": 5,
+      "max": 9,
+      "min": 0
+    },
+    "41": {
+      "names": ["Pötzleinsdorf", "Scheibenbergstraße", "Erndtgasse", "Türkenschanzplatz", "Gersthof", "Weinhauser Gasse", "Aumannplatz", "Martinstraße", "Kutschkergasse", "Währinger Straße-Volksoper", "Spitalgasse", "Sensengasse", "Schwarzspanierstraße", "Schottentor"],
+      "total": [0, 2, 2, 4, 6, 5, 4, 9, 8, 4, 3, 5, 8, 5],
+      "series": {
+        "grocery_chains": [0, 2, 2, 4, 6, 5, 4, 9, 8, 4, 3, 5, 8, 5]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [0, 2, 2, 4, 6, 5, 4, 9, 8, 4, 3, 5, 8, 5]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 4.643,
+      "median": 4.5,
+      "max": 9,
+      "min": 0
+    },
+    "42": {
+      "names": ["Antonigasse", "Sommarugagasse", "Vinzenzgasse", "Johann-Nepomuk-Vogl-Platz", "Eduardgasse", "Michelbeuern-AKH", "Währinger Straße-Volksoper", "Spitalgasse", "Sensengasse", "Schwarzspanierstraße", "Schottentor"],
+      "total": [4, 4, 2, 6, 6, 5, 4, 3, 5, 8, 5],
+      "series": {
+        "grocery_chains": [4, 4, 2, 6, 6, 5, 4, 3, 5, 8, 5]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [4, 4, 2, 6, 6, 5, 4, 3, 5, 8, 5]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 4.727,
+      "median": 5,
+      "max": 8,
+      "min": 2
+    },
+    "43": {
+      "names": ["Neuwaldegg", "Himmelmutterweg", "Dornbacher Straße", "Dornbach", "Hernals", "Hernals, Wattgasse", "Rosensteingasse", "Elterleinplatz", "Palffygasse", "Alser Straße", "Brünnlbadgasse", "Skodagasse", "Lange Gasse", "Landesgerichtsstraße", "Schottentor"],
+      "total": [1, 2, 2, 4, 9, 4, 5, 11, 9, 8, 7, 6, 7, 6, 5],
+      "series": {
+        "grocery_chains": [1, 2, 2, 4, 9, 4, 5, 11, 9, 8, 7, 6, 7, 6, 5]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [1, 2, 2, 4, 9, 4, 5, 11, 9, 8, 7, 6, 7, 6, 5]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 5.733,
+      "median": 6,
+      "max": 11,
+      "min": 1
+    },
+    "44": {
+      "names": ["Maroltingergasse", "Johannes-Krawarik-Gasse", "Weinheimergasse", "Ottakring", "Redtenbachergasse", "Familienplatz", "Johann-Nepomuk-Berger-Platz", "Frauengasse", "Yppengasse", "Hernalser Gürtel", "Brünnlbadgasse", "Skodagasse", "Lange Gasse", "Landesgerichtsstraße", "Schottentor"],
+      "total": [9, 11, 12, 12, 14, 11, 8, 9, 12, 11, 6, 6, 7, 6, 5],
+      "series": {
+        "grocery_chains": [9, 11, 12, 12, 14, 11, 8, 9, 12, 11, 6, 6, 7, 6, 5]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [9, 11, 12, 12, 14, 11, 8, 9, 12, 11, 6, 6, 7, 6, 5]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 9.267,
+      "median": 9,
+      "max": 14,
+      "min": 5
+    },
+    "46": {
+      "names": ["Ring, Volkstheater", "Schmerlingplatz, Volkstheater", "Auerspergstraße", "Strozzigasse", "Schottenfeldgasse", "Thaliastraße", "Brunnengasse", "Thaliastraße/Haberlgasse", "Feßtgasse", "Schuhmeierplatz", "Ottakring", "Maroltingergasse", "Rankgasse", "Joachimsthalerplatz"],
+      "total": [3, 3, 7, 14, 15, 12, 13, 11, 11, 11, 12, 10, 6, 4],
+      "series": {
+        "grocery_chains": [3, 3, 7, 14, 15, 12, 13, 11, 11, 11, 12, 10, 6, 4]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [3, 3, 7, 14, 15, 12, 13, 11, 11, 11, 12, 10, 6, 4]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 9.429,
+      "median": 11,
+      "max": 15,
+      "min": 3
+    },
+    "49": {
+      "names": ["Ring, Volkstheater", "Schmerlingplatz, Volkstheater", "Volkstheater", "Stiftgasse", "Kirchengasse", "Siebensterngasse", "Westbahnstraße/Zieglergasse", "Kaiserstraße", "Urban-Loritz-Platz", "Beingasse", "Schweglerstraße", "Huglgasse", "Johnstraße", "Hütteldorfer Straße", "Breitensee", "Leyserstraße", "Lützowgasse", "Seckendorfstraße", "Waidhausenstraße", "Hochsatzengasse", "Baumgarten", "Deutschordenstraße", "Rettichgasse", "Satzberggasse", "Hütteldorf, Bujattigasse"],
+      "total": [3, 3, 7, 12, 14, 16, 15, 12, 10, 9, 8, 9, 6, 8, 7, 7, 5, 4, 4, 3, 1, 2, 3, 4, 4],
+      "series": {
+        "grocery_chains": [3, 3, 7, 12, 14, 16, 15, 12, 10, 9, 8, 9, 6, 8, 7, 7, 5, 4, 4, 3, 1, 2, 3, 4, 4]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [3, 3, 7, 12, 14, 16, 15, 12, 10, 9, 8, 9, 6, 8, 7, 7, 5, 4, 4, 3, 1, 2, 3, 4, 4]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 7.04,
+      "median": 7,
+      "max": 16,
+      "min": 1
+    },
+    "52": {
+      "names": ["Baumgarten", "Linzer Straße/Hochsatzengasse", "Gruschaplatz", "Zehetnergasse", "Gusenleithnergasse", "Linzer Straße/Lützowgasse", "Ameisgasse", "Diesterweggasse", "Reinlgasse", "Linzer Straße", "Penzinger Straße", "Winckelmannstraße", "Rudolfsheim, Anschützgasse", "Rustengasse", "Geibelgasse", "Staglgasse", "Gerstnerstraße/Westbahnhof", "Westbahnhof"],
+      "total": [1, 4, 9, 5, 5, 9, 6, 6, 3, 3, 3, 3, 3, 8, 8, 12, 12, 12],
+      "series": {
+        "grocery_chains": [1, 4, 9, 5, 5, 9, 6, 6, 3, 3, 3, 3, 3, 8, 8, 12, 12, 12]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [1, 4, 9, 5, 5, 9, 6, 6, 3, 3, 3, 3, 3, 8, 8, 12, 12, 12]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 6.222,
+      "median": 5.5,
+      "max": 12,
+      "min": 1
+    },
+    "60": {
+      "names": ["Westbahnhof", "Gerstnerstraße/Westbahnhof", "Staglgasse", "Geibelgasse", "Rustengasse", "Rudolfsheim, Anschützgasse", "Winckelmannstraße", "Penzinger Straße", "Schloss Schönbrunn", "Hietzing", "Dommayergasse", "Gloriettegasse", "Stadlergasse", "Jagdschloßgasse", "Preyergasse", "Hofwiesengasse", "Speising, Hermesstraße", "Riedelgasse", "Sillerplatz", "Franz-Asenbauer-Gasse", "Maurer Hauptplatz", "Maurer Lange Gasse", "Anton-Krieger-Gasse", "Rodaunbrücke", "Kaiser-Franz-Josef-Straße", "Rodaun"],
+      "total": [13, 12, 12, 8, 8, 2, 3, 3, 0, 4, 5, 1, 0, 4, 5, 4, 2, 1, 1, 1, 4, 4, 0, 0, 0, 2],
+      "series": {
+        "grocery_chains": [13, 12, 12, 8, 8, 2, 3, 3, 0, 4, 5, 1, 0, 4, 5, 4, 2, 1, 1, 1, 4, 4, 0, 0, 0, 2]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [13, 12, 12, 8, 8, 2, 3, 3, 0, 4, 5, 1, 0, 4, 5, 4, 2, 1, 1, 1, 4, 4, 0, 0, 0, 2]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 3.808,
+      "median": 3,
+      "max": 13,
+      "min": 0
+    },
+    "62": {
+      "names": ["Lainz, Wolkersbergenstraße", "Versorgungsheimplatz", "Klinik Hietzing", "Speising, Hermesstraße", "Hofwiesengasse", "Wattmanngasse", "Atzgersdorfer Straße", "Rosenhügelstraße", "Schloss Hetzendorf", "Hetzendorf", "Altmannsdorfer Straße", "Sonnergasse", "Wienerbergbrücke", "Bahnhof Meidling", "Dörfelstraße", "Aßmayergasse", "Flurschützstraße", "Marx-Meidlinger-Straße", "Eichenstraße", "Matzleinsdorfer Platz", "Kliebergasse", "Laurenzgasse", "Johann-Strauß-Gasse", "Mayerhofgasse", "Paulanergasse", "Resselgasse", "Karlsplatz", "Oper, Karlsplatz"],
+      "total": [1, 1, 1, 2, 3, 2, 2, 3, 4, 4, 6, 3, 4, 5, 6, 6, 6, 6, 4, 7, 5, 10, 12, 11, 11, 10, 7, 5],
+      "series": {
+        "grocery_chains": [1, 1, 1, 2, 3, 2, 2, 3, 4, 4, 6, 3, 4, 5, 6, 6, 6, 6, 4, 7, 5, 10, 12, 11, 11, 10, 7, 5]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [1, 1, 1, 2, 3, 2, 2, 3, 4, 4, 6, 3, 4, 5, 6, 6, 6, 6, 4, 7, 5, 10, 12, 11, 11, 10, 7, 5]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 5.25,
+      "median": 5,
+      "max": 12,
+      "min": 1
+    },
+    "71": {
+      "names": ["Kaiserebersdorf, Zinnergasse", "Valiergasse", "Svetelskystraße", "Leberberg", "Widholzgasse", "Hauptwerkstätte", "Zentralfriedhof 4. Tor", "Zentralfriedhof 3. Tor", "Zentralfriedhof 2. Tor", "Zentralfriedhof 1. Tor", "Weißenböckstraße", "Fickeysstraße", "Simmering", "Braunhubergasse", "Enkplatz, Grillgasse", "Hauffgasse", "Zippererstraße", "Molitorgasse", "Litfaßstraße", "St. Marx", "Oberzellergasse", "Kleistgasse", "Rennweg", "Unteres Belvedere", "Am Heumarkt", "Schwarzenbergplatz", "Oper, Karlsplatz", "Burgring", "Ring, Volkstheater", "Parlament", "Rathausplatz/Burgtheater", "Schottentor", "Börse", "Schottenring"],
+      "total": [1, 2, 3, 3, 3, 3, 1, 1, 0, 1, 3, 6, 6, 7, 7, 10, 6, 4, 2, 7, 11, 7, 7, 6, 6, 8, 7, 3, 3, 4, 6, 5, 9, 8],
+      "series": {
+        "grocery_chains": [1, 2, 3, 3, 3, 3, 1, 1, 0, 1, 3, 6, 6, 7, 7, 10, 6, 4, 2, 7, 11, 7, 7, 6, 6, 8, 7, 3, 3, 4, 6, 5, 9, 8]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [1, 2, 3, 3, 3, 3, 1, 1, 0, 1, 3, 6, 6, 7, 7, 10, 6, 4, 2, 7, 11, 7, 7, 6, 6, 8, 7, 3, 3, 4, 6, 5, 9, 8]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 4.882,
+      "median": 5.5,
+      "max": 11,
+      "min": 0
+    },
+    "U1": {
+      "names": ["Leopoldau", "Großfeldsiedlung", "Aderklaaer Straße", "Rennbahnweg", "Kagraner Platz", "Kagran", "Alte Donau", "Kaisermühlen - VIC", "Donauinsel", "Vorgartenstraße", "Praterstern", "Nestroyplatz", "Schwedenplatz", "Stephansplatz", "Karlsplatz", "Resselgasse", "Taubstummengasse", "Südtiroler Platz-Hauptbahnhof", "Hauptbahnhof", "Keplerplatz", "Reumannplatz", "Troststraße", "Altes Landgut", "Alaudagasse", "Neulaa", "Oberlaa"],
+      "total": [0, 3, 5, 5, 4, 4, 2, 5, 2, 8, 8, 11, 11, 8, 7, 12, 10, 14, 16, 13, 12, 8, 3, 3, 2, 0],
+      "series": {
+        "grocery_chains": [0, 3, 5, 5, 4, 4, 2, 5, 2, 8, 8, 11, 11, 8, 7, 12, 10, 14, 16, 13, 12, 8, 3, 3, 2, 0]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [0, 3, 5, 5, 4, 4, 2, 5, 2, 8, 8, 11, 11, 8, 7, 12, 10, 14, 16, 13, 12, 8, 3, 3, 2, 0]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 6.769,
+      "median": 6,
+      "max": 16,
+      "min": 0
+    },
+    "U2": {
+      "names": ["Karlsplatz", "Museumsquartier", "Volkstheater", "Rathaus", "Landesgerichtsstraße", "Schottentor", "Schottenring", "Taborstraße", "Praterstern", "Messe-Prater", "Krieau", "Stadion", "Donaumarina", "Donaustadtbrücke", "Stadlau", "Hardeggasse", "Donauspital", "Aspernstraße", "Lina-Loos-Platz", "Hausfeldstraße"],
+      "total": [8, 4, 3, 5, 6, 8, 5, 13, 6, 5, 4, 2, 2, 1, 1, 3, 2, 5, 0, 1],
+      "series": {
+        "grocery_chains": [8, 4, 3, 5, 6, 8, 5, 13, 6, 5, 4, 2, 2, 1, 1, 3, 2, 5, 0, 1]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [8, 4, 3, 5, 6, 8, 5, 13, 6, 5, 4, 2, 2, 1, 1, 3, 2, 5, 0, 1]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 4.2,
+      "median": 4,
+      "max": 13,
+      "min": 0
+    },
+    "U3": {
+      "names": ["Simmering", "Enkplatz", "Zippererstraße", "Gasometer", "Erdberg", "Schlachthausgasse", "Kardinal-Nagl-Platz", "Rochusgasse", "Landstraße", "Stubentor", "Stephansplatz", "Herrengasse", "Ring, Volkstheater", "Volkstheater", "Neubaugasse", "Zieglergasse", "Westbahnhof", "Schweglerstraße", "Johnstraße", "Hütteldorfer Straße", "Kendlerstraße", "Ottakring"],
+      "total": [4, 9, 5, 5, 2, 6, 11, 8, 9, 8, 6, 5, 3, 3, 12, 13, 11, 8, 6, 8, 9, 13],
+      "series": {
+        "grocery_chains": [4, 9, 5, 5, 2, 6, 11, 8, 9, 8, 6, 5, 3, 3, 12, 13, 11, 8, 6, 8, 9, 13]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [4, 9, 5, 5, 2, 6, 11, 8, 9, 8, 6, 5, 3, 3, 12, 13, 11, 8, 6, 8, 9, 13]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 7.455,
+      "median": 8,
+      "max": 13,
+      "min": 2
+    },
+    "U4": {
+      "names": ["Heiligenstadt", "Spittelau", "Friedensbrücke", "Roßauer Lände", "Schottenring", "Salztorbrücke", "Schwedenplatz", "Landstraße", "Stadtpark", "Karlsplatz", "Kettenbrückengasse", "Pilgramgasse", "Margaretengürtel", "Längenfeldgasse", "Meidling Hauptstraße", "Schönbrunn", "Hietzing", "Braunschweiggasse", "Unter St. Veit", "Ober St. Veit", "Hütteldorf"],
+      "total": [5, 1, 6, 7, 7, 9, 12, 10, 4, 8, 12, 11, 11, 12, 11, 3, 4, 6, 6, 5, 5],
+      "series": {
+        "grocery_chains": [5, 1, 6, 7, 7, 9, 12, 10, 4, 8, 12, 11, 11, 12, 11, 3, 4, 6, 6, 5, 5]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [5, 1, 6, 7, 7, 9, 12, 10, 4, 8, 12, 11, 11, 12, 11, 3, 4, 6, 6, 5, 5]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 7.381,
+      "median": 7,
+      "max": 12,
+      "min": 1
+    },
+    "U6": {
+      "names": ["Siebenhirten", "Perfektastraße", "Erlaaer Straße", "Alterlaa", "Am Schöpfwerk", "Tscherttegasse", "Bahnhof Meidling", "Niederhofstraße", "Längenfeldgasse", "Gumpendorfer Straße", "Westbahnhof", "Urban-Loritz-Platz", "Burggasse-Stadthalle", "Thaliastraße", "Josefstädter Straße", "Alser Straße", "Michelbeuern-AKH", "Währinger Straße-Volksoper", "Nußdorfer Straße", "Spittelau", "Jägerstraße", "Dresdner Straße", "Handelskai", "Neue Donau", "Floridsdorf"],
+      "total": [2, 1, 1, 5, 5, 3, 6, 12, 12, 7, 13, 10, 8, 11, 12, 8, 4, 4, 4, 2, 6, 5, 4, 0, 9],
+      "series": {
+        "grocery_chains": [2, 1, 1, 5, 5, 3, 6, 12, 12, 7, 13, 10, 8, 11, 12, 8, 4, 4, 4, 2, 6, 5, 4, 0, 9]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [2, 1, 1, 5, 5, 3, 6, 12, 12, 7, 13, 10, 8, 11, 12, 8, 4, 4, 4, 2, 6, 5, 4, 0, 9]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 6.16,
+      "median": 5,
+      "max": 13,
+      "min": 0
+    },
+    "D": {
+      "names": ["Absberggasse", "Hlawkagasse", "Alfred-Adler-Straße", "Hauptbahnhof Ost", "Quartier Belvedere", "Schloss Belvedere", "Plößlgasse", "Gußhausstraße", "Schwarzenbergplatz", "Oper, Karlsplatz", "Burgring", "Ring, Volkstheater", "Parlament", "Rathausplatz/Burgtheater", "Schottentor", "Börse", "Schlickgasse", "Bauernfeldplatz", "Seegasse", "Franz-Josefs-Bahnhof", "Althanstraße", "Augasse", "Liechtenwerder Platz", "Spittelau", "Rampengasse", "Gunoldstraße", "Heiligenstadt, 12.-Februar-Platz", "Halteraugasse", "Grinzinger Straße", "Sickenberggasse", "Nußdorf"],
+      "total": [5, 6, 9, 9, 8, 5, 3, 5, 8, 7, 3, 3, 4, 6, 5, 9, 4, 4, 7, 6, 7, 5, 4, 2, 7, 6, 5, 5, 4, 4, 3],
+      "series": {
+        "grocery_chains": [5, 6, 9, 9, 8, 5, 3, 5, 8, 7, 3, 3, 4, 6, 5, 9, 4, 4, 7, 6, 7, 5, 4, 2, 7, 6, 5, 5, 4, 4, 3]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [5, 6, 9, 9, 8, 5, 3, 5, 8, 7, 3, 3, 4, 6, 5, 9, 4, 4, 7, 6, 7, 5, 4, 2, 7, 6, 5, 5, 4, 4, 3]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 5.419,
+      "median": 5,
+      "max": 9,
+      "min": 2
+    },
+    "O": {
+      "names": ["Bruno-Marek-Allee", "Krakauer Straße", "Nordbahnstraße", "Mühlfeldgasse", "Praterstern", "Franzensbrücke", "Radetzkyplatz", "Hintere Zollamtsstraße", "Marxergasse", "Landstraße, Wien Mitte", "Landstraße", "Sechskrügelgasse", "Ungargasse/Neulinggasse", "Rennweg", "Kölblgasse", "Fasangasse", "Quartier Belvedere", "Hauptbahnhof", "Columbusplatz", "Laxenburger Straße/Gudrunstraße", "Quellenplatz", "Arthaberplatz", "Laxenburger Straße/Troststraße", "Neilreichgasse, Troststraße", "Raxstraße"],
+      "total": [2, 7, 9, 8, 9, 4, 6, 11, 12, 9, 9, 8, 7, 7, 6, 4, 8, 16, 14, 14, 12, 12, 7, 11, 9],
+      "series": {
+        "grocery_chains": [2, 7, 9, 8, 9, 4, 6, 11, 12, 9, 9, 8, 7, 7, 6, 4, 8, 16, 14, 14, 12, 12, 7, 11, 9]
+      },
+      "amenity": {
+        "atm": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "No Value": [2, 7, 9, 8, 9, 4, 6, 11, 12, 9, 9, 8, 7, 7, 6, 4, 8, 16, 14, 14, 12, 12, 7, 11, 9]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 8.84,
+      "median": 9,
+      "max": 16,
+      "min": 2
+    }
+  }
+}

@@ -1,6 +1,5 @@
 import { useState, useEffect, useEffectEvent, useRef, useCallback, useMemo } from 'react'
 import mapboxgl from 'mapbox-gl'
-import * as turf from '@turf/turf'
 import 'mapbox-gl/dist/mapbox-gl.css'
 import './App.css'
 
@@ -19,19 +18,26 @@ import { formatMetricDist } from './utils/format.js'
 import { CountStat } from './components/Breakdown.jsx'
 import DistributionIcon from './components/DistributionIcon.jsx'
 import { useMetrics, useMetricPins } from './metrics/useMetrics.js'
+import { stringifyCompact } from './utils/stringifyCompact.js'
+import { buildSummary } from './metrics/summary.js'
 import { buildPlaces, savedPlace, listKeys } from './metrics/places.js'
 import { buildStops } from './metrics/reach.js'
 import { isVisible } from './metrics/visibility.js'
 import { createDistrictLookup } from './metrics/geo.js'
 import { createGrid } from './metrics/grid.js'
+import { computeStopRoutes } from './metrics/routes.js'
+import { compareLines } from './metrics/lineOrder.js'
+import { heatmapColor, heatNorm } from './utils/heatmapColor.js'
+import { circleAt, districtPolyString } from './utils/geometry.js'
 import { EMPTY_RESULT } from './metrics/engine.js'
 import { breakdownRows } from './metrics/breakdown.js'
+import { valueColors } from './metrics/chartData.js'
 import { lineChartData, districtChartData, linesChartData, stopTotalsChartData, cellTotalsChartData } from './metrics/lineChart.js'
 import { getStopLines } from './utils/stopLines.js'
 import { loadJson } from './utils/loadJson.js'
 import { useIsMobile } from './utils/useIsMobile.js'
 import {
-  DEFAULT_DEST, WALK_SPEED_KMH, MAX_ALIGHT_WALK_MIN, HOME_SNAP_M, MAX_RANGE_MIN, walkMetres,
+  DEFAULT_DEST, MAX_RANGE_MIN, walkMetres,
   WIEN_LOGO, PIN_COLORS, DISTRICT_NAMES, DEFAULT_SENTIMENT,
   LINE_COLORS, QUERY_RESULT_COLOR, TOOLTIPS, TRANSMISSION_HEATMAP_OPACITY,
   EMPTY_CIRCLE_COLOR, MAP_MODES,
@@ -46,7 +52,6 @@ const MOBILE_LIGHTBOX = { mode: 'welcome', mobile: true }
 const SLOW_MS = 300           // updates slower than this are announced
 const NOTICE_MS = 4000        // how long a finished-update notice stays up
 const IMPORT_BATCH = 250      // pins built between pauses that let the page repaint
-const CIRCLE_STEPS = 32       // smoothness of drawn circles; counts use true distances
 const WALK_COLOR = '#6366f1'
 
 // Resolves once the browser has had a chance to paint (also in a background tab)
@@ -55,105 +60,10 @@ const nextPaint = () => new Promise(resolve => {
   requestAnimationFrame(() => setTimeout(() => { clearTimeout(timeout); resolve() }))
 })
 
-const circleAt = (coords, radiusM, properties) => ({
-  ...turf.circle(coords, radiusM / 1000, { steps: CIRCLE_STEPS, units: 'kilometers' }),
-  properties,
-})
-
 function getLineColor(ref, routeType) {
   if (LINE_COLORS[ref]) return LINE_COLORS[ref]
   if (routeType === 'tram') return LINE_COLORS.tram
   return '#888'
-}
-
-function haversine(c1, c2) {
-  const R = 6371, r = d => d * Math.PI / 180
-  const dlat = r(c2[1]-c1[1]), dlon = r(c2[0]-c1[0])
-  const a = Math.sin(dlat/2)**2 + Math.cos(r(c1[1]))*Math.cos(r(c2[1]))*Math.sin(dlon/2)**2
-  return R * 2 * Math.asin(Math.sqrt(a))
-}
-
-function computeAllStopData(stopData, lineData, destCoords) {
-  const output = {}
-  for (const [osmId, stopInfo] of Object.entries(stopData)) {
-    if (!stopInfo.routes?.length) continue
-    const validOptions = []
-    const wrongDirOptions = []
-    for (const { line, direction } of stopInfo.routes) {
-      const lineInfo = lineData[line]
-      if (!lineInfo) continue
-      const ordered = lineInfo.directions[direction]
-      if (!ordered) continue
-      let bestDist = Infinity, alightEntry = null
-      for (const entry of ordered) {
-        if (entry.snap_dist >= HOME_SNAP_M) continue
-        const sd = stopData[entry.id]
-        if (!sd) continue
-        const d = haversine(sd.coords, destCoords)
-        if (d < bestDist) { bestDist = d; alightEntry = entry }
-      }
-      if (!alightEntry) continue
-      const alightStop = stopData[alightEntry.id]
-      if (!alightStop) continue
-      const walkMin = haversine(alightStop.coords, destCoords) / WALK_SPEED_KMH * 60
-      if (walkMin > MAX_ALIGHT_WALK_MIN) continue
-      const boardEntry = ordered.find(e => e.id === osmId)
-      if (!boardEntry) continue
-      if (boardEntry.cum_km > alightEntry.cum_km + 0.01) {
-        wrongDirOptions.push({ line })
-        continue
-      }
-      const transitMin = boardEntry.id === alightEntry.id
-        ? 0
-        : (alightEntry.cum_km - boardEntry.cum_km) / (lineInfo.speed_kmh / 1.2) * 60
-      if (transitMin < 0) continue
-      const total = transitMin + walkMin
-      validOptions.push({
-        line, direction,
-        transit_min: Math.round(transitMin * 10) / 10,
-        walk_min:    Math.round(walkMin * 10) / 10,
-        total:       Math.round(total * 10) / 10,
-      })
-    }
-    if (!validOptions.length && !wrongDirOptions.length) continue
-    validOptions.sort((a, b) => a.total - b.total)
-    output[osmId] = {
-      name:          stopInfo.name,
-      coords:        stopInfo.coords,
-      best:          validOptions[0] || null,
-      allOptions:    validOptions,
-      wrongDirRoutes: wrongDirOptions,
-      opposite_ids:  stopInfo.opposite_ids || {},
-    }
-  }
-  return output
-}
-
-// Helper: map a 0-1 normalized value to the heatmap color ramp (white→yellow→orange→red)
-function heatmapColor(norm) {
-  if (norm <= 0) return '#ffffff'
-  if (norm <= 0.33) {
-    const t = norm / 0.33
-    // white (#fff) → yellow (#fef08a)
-    const r = Math.round(255)
-    const g = Math.round(255)
-    const b = Math.round(255 - t * (255 - 138))
-    return `rgb(${r},${g},${b})`
-  }
-  if (norm <= 0.66) {
-    const t = (norm - 0.33) / 0.33
-    // yellow (#fef08a) → orange (#f97316)
-    const r = Math.round(254 + t * (249 - 254))
-    const g = Math.round(240 - t * (240 - 115))
-    const b = Math.round(138 - t * (138 - 22))
-    return `rgb(${r},${g},${b})`
-  }
-  const t = (norm - 0.66) / 0.34
-  // orange (#f97316) → red (#b91c1c)
-  const r = Math.round(249 - t * (249 - 185))
-  const g = Math.round(115 - t * (115 - 28))
-  const b = Math.round(22 - t * (22 - 28))
-  return `rgb(${r},${g},${b})`
 }
 
 // ── Main App ──────────────────────────────────────────────────────────────────
@@ -263,6 +173,8 @@ export default function App() {
   const [metricsNotif, setMetricsNotif] = useState(null)         // slow or failed recalculation
   const [saveNotif, setSaveNotif] = useState(null)               // saved pins that are filtered out
   const [importNotif, setImportNotif] = useState(null)
+  const [summaryNotif, setSummaryNotif] = useState(null)       // Export Summary progress / ready notice
+  const [exporting, setExporting] = useState(false)
   const [importing, setImporting] = useState(false)
   const importRef = useRef(null)                                 // the import in progress, if any
   const shownMarkersRef = useRef(new Set())                      // saved pin markers now on the map
@@ -270,6 +182,7 @@ export default function App() {
   // ── Modals ────────────────────────────────────────────────────────────────
   const [lightbox, setLightbox] = useState(null)                 // { mode, ... }; see LightboxRouter
   const [exportMetaKeys, setExportMetaKeys] = useState([])       // metadata keys to export; empty = all
+  const [exportNoMeta, setExportNoMeta] = useState(false)         // Export Session with no metadata at all
   const [exportMetaCalloutOpen, setExportMetaCalloutOpen] = useState(false)
 
   // ════════════════════════════════════════════════════════════════════════════
@@ -330,6 +243,33 @@ export default function App() {
     [mapReady, places, districtFeatures, stops, stopResults, settings]
   )
 
+  // Export Summary builds in the background; the lightbox closes and a notice reports
+  // progress, then offers the data. The calculation is read now, so it stays consistent.
+  const handleExportSummary = async ({ metrics, keys }) => {
+    const context = {
+      snapshot, lineData: rawData?.lineData || {}, stopData: rawData?.stopData || {}, stopLines,
+      mapMode, heatmapOn, heatmapOpacity, dest,
+    }
+    setLightbox(null)
+    setExporting(true)
+    setSummaryNotif({ type: 'pending', msg: 'Preparing the summary export…' })
+    try {
+      await nextPaint()
+      const data = await buildSummary({ ...context, metrics, keys, yieldToUi: nextPaint })
+      await nextPaint()
+      const text = stringifyCompact(data)
+      setSummaryNotif({
+        type: 'success', msg: 'Summary export is ready',
+        action: { label: 'Inspect data', onClick: () => { setSummaryNotif(null); setLightbox({ mode: 'summary', text }) } },
+      })
+    } catch (error) {
+      console.error('Export summary:', error)
+      setSummaryNotif({ type: 'error', msg: 'Could not build the summary export.' })
+    } finally {
+      setExporting(false)
+    }
+  }
+
   const finishImport = (notice) => {
     const job = importRef.current
     if (!job) return
@@ -354,7 +294,30 @@ export default function App() {
   })
   const result = snapshot?.result || EMPTY_RESULT
   const resultPlaces = useMemo(() => snapshot?.inputs.places || [], [snapshot])
-  const rowsFor = indices => () => breakdownRows(resultPlaces, indices, breakdownKey)
+  // The color of each value of the Breakdown Metric: the same colors the charts use.
+  // Only what is shown changes; a pin's own color setting is never touched.
+  const metricColors = useMemo(
+    () => breakdownKey === null ? null : valueColors(places, breakdownKey), [places, breakdownKey])
+  const metricColorOfPin = useMemo(() => {
+    if (!metricColors) return null
+    return new Map(savedPlaces.map(p => [p.id,
+      metricColors.get(Object.hasOwn(p.fields, breakdownKey) ? p.fields[breakdownKey] : 'No Value')]))
+  }, [metricColors, savedPlaces, breakdownKey])
+  const rowsFor = indices => () => breakdownRows(resultPlaces, indices, breakdownKey, metricColors)
+
+  // Paint each saved pin: its own color, or the Breakdown Metric's color for its value
+  // (the same colors as the charts). Skips markers that are already painted that way.
+  useEffect(() => {
+    for (const pin of savedPins) {
+      const own = PIN_COLORS.find(x => x.id === pin.colorId) || PIN_COLORS[0]
+      const shown = metricColorOfPin?.get(pin.id)
+      const fill = shown || own.fill, stroke = shown ? '#334155' : own.stroke
+      const el = pin.marker.getElement()
+      if (el.dataset.paint === `${fill}|${stroke}`) continue
+      el.dataset.paint = `${fill}|${stroke}`
+      el.innerHTML = `<svg viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C7.58 0 4 3.58 4 8c0 5.25 8 16 8 16s8-10.75 8-16c0-4.42-3.58-8-8-8z" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/><circle cx="12" cy="8" r="3" fill="white"/></svg>`
+    }
+  }, [savedPins, metricColorOfPin])
 
   // Saved pins that passed the Legend and "Filter by" in the latest calculation.
   // A new pin therefore appears only once the counts include it. Matching on the
@@ -473,7 +436,7 @@ export default function App() {
 
   useEffect(() => {
     if (!rawData) return
-    setStopResults(computeAllStopData(rawData.stopData, rawData.lineData, dest.coords))
+    setStopResults(computeStopRoutes(rawData.stopData, rawData.lineData, dest.coords))
   }, [rawData, dest])
 
   useEffect(() => {
@@ -620,7 +583,7 @@ export default function App() {
     if (!mapReady || !rawData?.stopData) return
     const { stopRadius, stopCounts, maxPerStop } = result.transportation
     const features = Object.entries(stopRadius).map(([id, radiusM]) => circleAt(rawData.stopData[id].coords, radiusM, {
-      color: transportHeat ? heatmapColor(stopCounts[id] / Math.max(1, maxPerStop)) : WALK_COLOR,
+      color: transportHeat ? heatmapColor(heatNorm(stopCounts[id], maxPerStop)) : WALK_COLOR,
     }))
     map.current.getSource('stop-circles')?.setData({ type:'FeatureCollection', features })
   }, [mapReady, rawData, result, transportHeat])
@@ -641,7 +604,7 @@ export default function App() {
     const { stopRadius, stopCounts, maxPerStop } = result.transmission
     const features = Object.entries(stopRadius).map(([id, radiusM]) => {
       const count = stopCounts[id]
-      const heat = count === 0 ? EMPTY_CIRCLE_COLOR : heatmapColor(count / Math.max(1, maxPerStop))
+      const heat = count === 0 ? EMPTY_CIRCLE_COLOR : heatmapColor(heatNorm(count, maxPerStop))
       return circleAt(rawData.stopData[id].coords, radiusM, { count, color: transmissionHeat ? heat : WALK_COLOR })
     })
     // Later features draw on top: ascending order layers the highest pin counts highest
@@ -721,7 +684,7 @@ export default function App() {
     let color = WALK_COLOR, border = WALK_COLOR
     if (transportHeat) {
       const { stopCounts, maxPerStop } = result.transportation
-      const norm = stopCounts[clickedStop.osmId] / Math.max(1, maxPerStop)
+      const norm = heatNorm(stopCounts[clickedStop.osmId], maxPerStop)
       color = heatmapColor(norm)
       border = norm === 0 ? '#94a3b8' : color   // keep empty circles visible
     }
@@ -795,10 +758,7 @@ export default function App() {
   const handleColorPin = useCallback((id, colorId) => {
     setSavedPins(prev => prev.map(p => {
       if (p.id !== id) return p
-      const c = PIN_COLORS.find(x => x.id === colorId)
-      const el = p.marker.getElement()
-      el.innerHTML = `<svg viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C7.58 0 4 3.58 4 8c0 5.25 8 16 8 16s8-10.75 8-16c0-4.42-3.58-8-8-8z" fill="${c.fill}" stroke="${c.stroke}" stroke-width="1.5"/><circle cx="12" cy="8" r="3" fill="white"/></svg>`
-      return { ...p, colorId }
+      return { ...p, colorId }   // the marker effect repaints the pin
     }))
   }, [])
 
@@ -970,30 +930,8 @@ export default function App() {
     const stripMeta = q => q.replace(/\[timeout:\d+\]/gi, '').replace(/\[maxsize:\d+\]/gi, '').trim()
 
     // Build a poly: string from simplified district ring coords
-    const districtCoordsRef_current = districtFeaturesRef.current
-    const toPoly = (num) => {
-      const f = districtCoordsRef_current.find(f => String(f.properties.districtNum) === String(num))
-      if (!f) return null
-      const rings = f.geometry.type === 'Polygon'
-        ? [f.geometry.coordinates[0]]
-        : f.geometry.coordinates.map(p => p[0])
-      const ring = rings.reduce((a, b) => b.length > a.length ? b : a, rings[0])
-      // RDP simplify
-      const rdp = (pts, tol) => {
-        if (pts.length < 3) return pts
-        const perp = (pt, a, b) => {
-          const dx = b[0]-a[0], dy = b[1]-a[1], d = dx*dx+dy*dy
-          if (!d) return (pt[0]-a[0])**2+(pt[1]-a[1])**2
-          const t = Math.max(0,Math.min(1,((pt[0]-a[0])*dx+(pt[1]-a[1])*dy)/d))
-          return (pt[0]-a[0]-t*dx)**2+(pt[1]-a[1]-t*dy)**2
-        }
-        let dmax=0, idx=0
-        for (let i=1;i<pts.length-1;i++){const d=perp(pts[i],pts[0],pts[pts.length-1]);if(d>dmax){dmax=d;idx=i}}
-        if (dmax > tol*tol) return [...rdp(pts.slice(0,idx+1),tol).slice(0,-1),...rdp(pts.slice(idx),tol)]
-        return [pts[0],pts[pts.length-1]]
-      }
-      return rdp(ring, 0.002).map(([lng,lat]) => `${lat} ${lng}`).join(' ')
-    }
+    const toPoly = (num) => districtPolyString(
+      districtFeaturesRef.current.find(f => String(f.properties.districtNum) === String(num)))
 
     const buildSingleQuery = (areaFilters, qBase) => {
       // areaFilters: array of strings — poly:"lat lon ..." or bbox:s,w,n,e
@@ -1092,11 +1030,10 @@ export default function App() {
 
     // ── Post-filter helper ───────────────────────────────────────────────────
     const distFeatures = districtFeaturesRef.current
+    const districtOf = createDistrictLookup(distFeatures)
     const pinAllowed = (lon, lat) => {
       if (redDistricts.size === 0 || distFeatures.length === 0) return true
-      const pt = turf.point([lon, lat])
-      const inDistrict = distFeatures.find(f => turf.booleanPointInPolygon(pt, f))
-      const num = inDistrict?.properties?.districtNum
+      const num = districtOf([lon, lat])
       return num == null || !redDistricts.has(num)
     }
 
@@ -1250,7 +1187,7 @@ export default function App() {
   const chartRequest = lightbox?.mode === 'chart' && snapshot ? lightbox : null
   let chart = null
   if (chartRequest?.kind === 'line' && rawData) {
-    chart = lineChartData({ ref: chartRequest.ref, lineData: rawData.lineData, stopData: rawData.stopData,
+    chart = lineChartData({ ref: chartRequest.ref, lineData: rawData.lineData, stopData: rawData.stopData, stopLines,
       lineRadius: inRange.lineRadius, places: resultPlaces, visibleSaved: result.visibleSaved, metric: breakdownKey })
   } else if (chartRequest?.kind === 'districts') {
     const { sentiment: marks, legend } = snapshot.inputs.settings
@@ -1298,6 +1235,7 @@ export default function App() {
         onScreenshot={handleScreenshot}
         overpassSearching={overpassSearching}
         importing={importing}
+        exporting={exporting}
       />
 
       <div className="app-body">
@@ -1368,7 +1306,7 @@ export default function App() {
                 const tramRefs = rawData?.lineData
                   ? Object.entries(rawData.lineData)
                       .filter(([,info]) => info.route_type === 'tram')
-                      .sort(([a],[b]) => { const na=isNaN(+a),nb=isNaN(+b); if(na&&nb) return a.localeCompare(b); if(na) return 1; if(nb) return -1; return +a - +b })
+                      .sort(([a],[b]) => compareLines(a, b))
                       .map(([ref]) => ref)
                   : []
                 const allTramOff = tramRefs.length > 0 && tramRefs.every(r => disabledLines.has(r))
@@ -1420,7 +1358,7 @@ export default function App() {
                 })()}
                 {Object.entries(rawData.lineData)
                   .filter(([,info]) => info.route_type === 'tram')
-                  .sort(([a],[b]) => { const na=isNaN(+a),nb=isNaN(+b); if(na&&nb) return a.localeCompare(b); if(na) return 1; if(nb) return -1; return +a - +b })
+                  .sort(([a],[b]) => compareLines(a, b))
                   .map(([ref]) => {
                     const off = disabledLines.has(ref)
                     return (
@@ -1438,7 +1376,10 @@ export default function App() {
             </>
             )}
 
-            <div className="sp-label" style={{marginTop:'6px'}}>Breakdown Metric</div>
+            <div className="sp-label" style={{marginTop:'6px'}}>
+              Breakdown Metric
+              <InfoTip text={TOOLTIPS.breakdown} />
+            </div>
             <select className="mode-select breakdown-select" aria-label="Breakdown Metric"
               value={breakdownKey === null ? 'color' : `key:${breakdownKey}`}
               onChange={e => setBreakdownKey(e.target.value === 'color' ? null : e.target.value.slice(4))}>
@@ -1581,6 +1522,7 @@ export default function App() {
 
 
             <SavedPinList
+              metricColorOfPin={metricColorOfPin}
               listedPins={listedPins}
               places={savedPlaces}
               pinFilters={pinFilters}
@@ -1643,6 +1585,7 @@ export default function App() {
             <div className="collapsible-header" onClick={() => setShowDistricts(v => !v)} style={{marginBottom: showDistricts ? '4px' : 0}}>
               <span className="collapsible-chevron">{showDistricts ? '▾' : '▸'}</span>
               <span className="collapsible-title">Districts</span>
+              <span onClick={e => e.stopPropagation()}><InfoTip text={TOOLTIPS.districts} /></span>
               <span style={{flex:1}}/>
               {result.visibleSaved.length > 0 && (
                 <button className="dp-chart-btn dp-chart-btn--header" title="Chart pins per district" aria-label="Chart districts"
@@ -1668,6 +1611,7 @@ export default function App() {
                 districtPins={result.districts}
                 places={resultPlaces}
                 metric={breakdownKey}
+                colors={metricColors}
               />
             )}
           </div>
@@ -1677,6 +1621,7 @@ export default function App() {
             <div className="collapsible-header" onClick={() => setShowLines(v => !v)} style={{marginBottom: showLines ? '4px' : 0}}>
               <span className="collapsible-chevron">{showLines ? '▾' : '▸'}</span>
               <span className="collapsible-title">Lines</span>
+              <span onClick={e => e.stopPropagation()}><InfoTip text={TOOLTIPS.lines} /></span>
               <span style={{flex:1}}/>
               {inRange.pins.length > 0 && (
                 <button className="dp-chart-btn dp-chart-btn--header" title="Chart pins per line" aria-label="Chart lines"
@@ -1691,6 +1636,7 @@ export default function App() {
                 linePins={inRange.lines}
                 places={resultPlaces}
                 metric={breakdownKey}
+                colors={metricColors}
                 disabledLines={disabledLines}
                 onChart={ref => setLightbox({ mode: 'chart', kind: 'line', ref })}
               />
@@ -1740,6 +1686,7 @@ export default function App() {
           disabledLines={disabledLines}
           snapshot={snapshot}
           metric={breakdownKey}
+          colors={metricColors}
           onSelectStop={setClickedStop}
           onClose={() => setClickedStop(null)}
         />
@@ -1758,6 +1705,8 @@ export default function App() {
         isPinVisible={isPinVisible}
         exportMetaKeys={exportMetaKeys}
         setExportMetaKeys={setExportMetaKeys}
+        exportNoMeta={exportNoMeta}
+        setExportNoMeta={setExportNoMeta}
         exportMetaCalloutOpen={exportMetaCalloutOpen}
         setExportMetaCalloutOpen={setExportMetaCalloutOpen}
         lightboxSentiment={lightboxSentiment}
@@ -1767,6 +1716,8 @@ export default function App() {
         onOverpassSearch={handleOverpassSearch}
         chart={chart}
         metricLabel={breakdownKey === null ? 'Color' : breakdownKey}
+        summaryContext={{ ready: snapshot !== null, mapMode, heatmapOn }}
+        onExportSummary={handleExportSummary}
       />
 
       <div className="toast-stack">
@@ -1774,6 +1725,7 @@ export default function App() {
         <Toast notif={importNotif} onClose={() => setImportNotif(null)} />
         <Toast notif={saveNotif} onClose={() => setSaveNotif(null)} />
         <Toast notif={metricsNotif} onClose={() => setMetricsNotif(null)} />
+        <Toast notif={summaryNotif} onClose={() => setSummaryNotif(null)} />
       </div>
     </div>
   )

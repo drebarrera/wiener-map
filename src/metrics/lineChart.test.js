@@ -3,19 +3,21 @@ import { lineChartData } from './lineChart.js'
 import { buildPlaces } from './places.js'
 
 const at = metres => [16.37, 48.2 + metres / 111195]
-const stopData = { a: { name: 'A', coords: at(0) }, b: { name: 'B', coords: at(1000) }, c: { name: 'C', coords: at(2000) } }
-const lineData = { U9: { directions: { Far: [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'b' }] } } }
+// B has two platforms, one per direction, 20 m apart
+const stopData = { a: { name: 'A', coords: at(0) }, b: { name: 'B', coords: at(1000) }, b2: { name: 'B', coords: at(1020) }, c: { name: 'C', coords: at(2000) } }
+const lineData = { U9: { directions: { Far: [{ id: 'a' }, { id: 'b' }, { id: 'c' }], Near: [{ id: 'c' }, { id: 'b2' }, { id: 'a' }] } } }
 const pins = [
   { id: 1, coords: at(10), colorId: 'red', metadata: { kind: 'x' } },
   { id: 2, coords: at(20), colorId: 'blue' },
   { id: 3, coords: at(990), colorId: 'red', metadata: { kind: 'Z' } },
 ]
 const places = buildPlaces(pins, [])
-const base = { ref: 'U9', lineData, stopData, places, visibleSaved: [0, 1, 2], lineRadius: { U9: { a: 100, b: 100 } } }
+const base = { ref: 'U9', lineData, stopData, places, visibleSaved: [0, 1, 2], lineRadius: { U9: { a: 100, b: 100, b2: 100 } } }
 
 describe('lineChartData', () => {
-  it('lists stops in running order, once each, with the pins counted at each', () => {
+  it('lists stations in running order, once each, with the pins counted at each', () => {
     const data = lineChartData({ ...base, metric: null })
+    expect(data.unit).toBe('Station')
     expect(data.bars.map(s => s.name)).toEqual(['A', 'B', 'C'])
     expect(data.bars.map(s => s.total)).toEqual([2, 1, 0])
     expect(data.bars.map(s => s.measured)).toEqual([true, true, false])
@@ -74,5 +76,19 @@ describe('max pins charts', () => {
     const cells = cellTotalsChartData([[0, 0, 3], [1, 2, 5]])
     expect(cells.bars.map(b => b.total)).toEqual([3, 5])
     expect(cells.unit).toBe('Cell')
+  })
+})
+
+describe('breakdown row colors', () => {
+  it('rows take the same colors as the charts, with No Value included', async () => {
+    const { breakdownRows } = await import('./breakdown.js')
+    const { valueColors } = await import('./chartData.js')
+    const colors = valueColors(places, 'kind')
+    const rows = breakdownRows(places, [0, 1, 2], 'kind', colors)
+    for (const row of rows) expect(row.color).toBe(colors.get(row.label))
+    expect(new Set(rows.map(r => r.color)).size).toBe(rows.length)
+    // without a color map the rows stay grey, and pin colors are unchanged
+    expect(breakdownRows(places, [0], 'kind')[0].color).toBe('#94a3b8')
+    expect(breakdownRows(places, [0, 1], null, colors).map(r => r.label)).toEqual(['Red', 'Blue'])
   })
 })
