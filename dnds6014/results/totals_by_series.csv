@@ -1,0 +1,5 @@
+series,set,role,venues,in_range,labelled,walk_min,share_in_range
+markets,Culture markets,culture,599,474,317.0,5,0.7913188647746243
+markets,Chains,control,853,542,,5,0.6354044548651817
+restaurants,Culture restaurants (non-Austrian),culture,2084,1579,1543.0,5,0.7576775431861804
+restaurants,Austrian restaurants,control,825,471,,5,0.5709090909090909

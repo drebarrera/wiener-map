@@ -1,0 +1,1333 @@
+{
+  "settings": {
+    "mode": "TRANSPORTATION",
+    "walkRadiusMin": 10,
+    "metadataKeys": ["group", "group:confidence", "country", "series", "amenity", "international", "local"],
+    "metrics": ["totalPins", "perDistrict", "pinsInRange", "perLine", "perLineStation"],
+    "linesOff": [],
+    "legend": {
+      "pos": true,
+      "neg": true,
+      "neu": true
+    },
+    "districtSentiment": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0,
+      "15": 0,
+      "16": 0,
+      "17": 0,
+      "18": 0,
+      "19": 0,
+      "20": 0,
+      "21": 0,
+      "22": 0,
+      "23": 0
+    },
+    "filters": [
+      {
+        "combinator": "&",
+        "key": "local",
+        "value": "true"
+      }
+    ],
+    "heatmap": {
+      "on": false,
+      "opacity": 0.3
+    },
+    "pinsFilteredOut": 2084
+  },
+  "totalPins": {
+    "total": 825,
+    "group": {
+      "Local": 825
+    },
+    "group:confidence": {
+      "A": 418,
+      "B": 95,
+      "C": 1,
+      "D": 253,
+      "E": 58
+    },
+    "country": {
+      "AUT": 825
+    },
+    "series": {
+      "restaurants": 825
+    },
+    "amenity": {
+      "restaurant": 825
+    },
+    "international": {
+      "false": 825
+    },
+    "local": {
+      "true": 825
+    }
+  },
+  "perDistrict": {
+    "names": ["1 Innere Stadt", "2 Leopoldstadt", "3 Landstraße", "4 Wieden", "5 Margareten", "6 Mariahilf", "7 Neubau", "8 Josefstadt", "9 Alsergrund", "10 Favoriten", "11 Simmering", "12 Meidling", "13 Hietzing", "14 Penzing", "15 Rudolfsheim", "16 Ottakring", "17 Hernals", "18 Währing", "19 Döbling", "20 Brigittenau", "21 Floridsdorf", "22 Donaustadt", "23 Liesing"],
+    "total": [108, 51, 46, 24, 16, 16, 35, 21, 32, 36, 18, 35, 22, 25, 22, 28, 24, 15, 80, 14, 82, 46, 29],
+    "group": {
+      "Local": [108, 51, 46, 24, 16, 16, 35, 21, 32, 36, 18, 35, 22, 25, 22, 28, 24, 15, 80, 14, 82, 46, 29]
+    },
+    "group:confidence": {
+      "A": [51, 24, 21, 10, 11, 7, 16, 13, 19, 20, 6, 10, 10, 5, 7, 14, 9, 4, 65, 7, 60, 16, 13],
+      "B": [17, 6, 6, 4, 1, 1, 7, 3, 2, 1, 2, 3, 5, 4, 4, 3, 4, 4, 6, 1, 3, 6, 2],
+      "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "D": [28, 17, 14, 8, 4, 7, 9, 2, 10, 12, 8, 21, 5, 14, 7, 9, 11, 6, 8, 5, 15, 19, 14],
+      "E": [12, 4, 5, 2, 0, 1, 3, 3, 1, 3, 1, 1, 2, 2, 4, 2, 0, 1, 1, 1, 4, 5, 0]
+    },
+    "country": {
+      "AUT": [108, 51, 46, 24, 16, 16, 35, 21, 32, 36, 18, 35, 22, 25, 22, 28, 24, 15, 80, 14, 82, 46, 29]
+    },
+    "series": {
+      "restaurants": [108, 51, 46, 24, 16, 16, 35, 21, 32, 36, 18, 35, 22, 25, 22, 28, 24, 15, 80, 14, 82, 46, 29]
+    },
+    "amenity": {
+      "restaurant": [108, 51, 46, 24, 16, 16, 35, 21, 32, 36, 18, 35, 22, 25, 22, 28, 24, 15, 80, 14, 82, 46, 29]
+    },
+    "international": {
+      "false": [108, 51, 46, 24, 16, 16, 35, 21, 32, 36, 18, 35, 22, 25, 22, 28, 24, 15, 80, 14, 82, 46, 29]
+    },
+    "local": {
+      "true": [108, 51, 46, 24, 16, 16, 35, 21, 32, 36, 18, 35, 22, 25, 22, 28, 24, 15, 80, 14, 82, 46, 29]
+    },
+    "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+    "mean": 35.87,
+    "median": 28,
+    "max": 108,
+    "min": 14
+  },
+  "pinsInRange": {
+    "total": 625,
+    "group": {
+      "Local": 625
+    },
+    "group:confidence": {
+      "A": 305,
+      "B": 80,
+      "C": 0,
+      "D": 190,
+      "E": 50
+    },
+    "country": {
+      "AUT": 625
+    },
+    "series": {
+      "restaurants": 625
+    },
+    "amenity": {
+      "restaurant": 625
+    },
+    "international": {
+      "false": 625
+    },
+    "local": {
+      "true": 625
+    }
+  },
+  "perLine": {
+    "names": ["U1", "U2", "U3", "U4", "U6", "1", "2", "5", "6", "9", "10", "11", "12", "18", "25", "26", "27", "30", "31", "37", "38", "40", "41", "42", "43", "44", "46", "49", "52", "60", "62", "71", "D", "O"],
+    "total": [153, 125, 182, 180, 91, 167, 161, 82, 37, 44, 32, 21, 59, 54, 17, 19, 19, 19, 50, 49, 54, 46, 46, 46, 60, 64, 60, 68, 30, 39, 81, 114, 131, 63],
+    "group": {
+      "Local": [153, 125, 182, 180, 91, 167, 161, 82, 37, 44, 32, 21, 59, 54, 17, 19, 19, 19, 50, 49, 54, 46, 46, 46, 60, 64, 60, 68, 30, 39, 81, 114, 131, 63]
+    },
+    "group:confidence": {
+      "A": [71, 64, 77, 86, 40, 77, 77, 49, 18, 17, 14, 9, 37, 24, 9, 9, 9, 14, 33, 30, 33, 23, 24, 25, 33, 36, 25, 23, 10, 23, 28, 50, 59, 28],
+      "B": [24, 18, 30, 25, 11, 25, 25, 8, 2, 9, 4, 1, 5, 5, 3, 2, 2, 2, 4, 7, 6, 5, 5, 6, 10, 10, 11, 14, 2, 1, 13, 18, 21, 7],
+      "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      "D": [45, 30, 55, 50, 35, 46, 44, 20, 12, 14, 11, 9, 14, 20, 4, 6, 6, 3, 12, 8, 11, 13, 12, 11, 13, 13, 17, 21, 14, 10, 33, 34, 39, 22],
+      "E": [13, 13, 20, 19, 5, 19, 15, 5, 5, 4, 3, 2, 3, 5, 1, 2, 2, 0, 1, 4, 4, 5, 5, 4, 4, 5, 7, 10, 4, 5, 7, 12, 12, 6]
+    },
+    "country": {
+      "AUT": [153, 125, 182, 180, 91, 167, 161, 82, 37, 44, 32, 21, 59, 54, 17, 19, 19, 19, 50, 49, 54, 46, 46, 46, 60, 64, 60, 68, 30, 39, 81, 114, 131, 63]
+    },
+    "series": {
+      "restaurants": [153, 125, 182, 180, 91, 167, 161, 82, 37, 44, 32, 21, 59, 54, 17, 19, 19, 19, 50, 49, 54, 46, 46, 46, 60, 64, 60, 68, 30, 39, 81, 114, 131, 63]
+    },
+    "amenity": {
+      "restaurant": [153, 125, 182, 180, 91, 167, 161, 82, 37, 44, 32, 21, 59, 54, 17, 19, 19, 19, 50, 49, 54, 46, 46, 46, 60, 64, 60, 68, 30, 39, 81, 114, 131, 63]
+    },
+    "international": {
+      "false": [153, 125, 182, 180, 91, 167, 161, 82, 37, 44, 32, 21, 59, 54, 17, 19, 19, 19, 50, 49, 54, 46, 46, 46, 60, 64, 60, 68, 30, 39, 81, 114, 131, 63]
+    },
+    "local": {
+      "true": [153, 125, 182, 180, 91, 167, 161, 82, 37, 44, 32, 21, 59, 54, 17, 19, 19, 19, 50, 49, 54, 46, 46, 46, 60, 64, 60, 68, 30, 39, 81, 114, 131, 63]
+    },
+    "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+    "mean": 72.441,
+    "median": 56.5,
+    "max": 182,
+    "min": 17
+  },
+  "perLineStation": {
+    "1": {
+      "names": ["Stefan-Fadinger-Platz", "Windtenstraße", "Troststraße/Knöllgasse", "Davidgasse", "Knöllgasse", "Matzleinsdorfer Platz", "Kliebergasse", "Laurenzgasse", "Johann-Strauß-Gasse", "Mayerhofgasse", "Paulanergasse", "Resselgasse", "Karlsplatz", "Oper, Karlsplatz", "Burgring", "Ring, Volkstheater", "Parlament", "Rathausplatz/Burgtheater", "Schottentor", "Börse", "Schottenring", "Salztorbrücke", "Schwedenplatz", "Julius-Raab-Platz", "Hintere Zollamtsstraße", "Radetzkyplatz", "Hetzgasse", "Löwengasse", "Wittelsbachstraße", "Prater Hauptallee"],
+      "total": [0, 0, 0, 0, 1, 1, 4, 4, 16, 13, 19, 21, 31, 34, 16, 13, 20, 23, 19, 19, 11, 31, 32, 15, 14, 10, 10, 9, 4, 6],
+      "group": {
+        "Local": [0, 0, 0, 0, 1, 1, 4, 4, 16, 13, 19, 21, 31, 34, 16, 13, 20, 23, 19, 19, 11, 31, 32, 15, 14, 10, 10, 9, 4, 6]
+      },
+      "group:confidence": {
+        "A": [0, 0, 0, 0, 1, 1, 1, 1, 5, 6, 11, 11, 12, 11, 4, 3, 8, 12, 11, 12, 7, 17, 19, 6, 7, 5, 6, 6, 2, 1],
+        "B": [0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 2, 4, 6, 3, 3, 4, 4, 2, 2, 1, 4, 5, 3, 1, 1, 1, 0, 0, 0],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [0, 0, 0, 0, 0, 0, 3, 3, 7, 3, 2, 5, 10, 11, 7, 6, 5, 5, 3, 3, 2, 7, 5, 5, 4, 2, 1, 1, 2, 4],
+        "E": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 5, 6, 2, 1, 3, 2, 3, 2, 1, 3, 3, 1, 2, 2, 2, 2, 0, 1]
+      },
+      "country": {
+        "AUT": [0, 0, 0, 0, 1, 1, 4, 4, 16, 13, 19, 21, 31, 34, 16, 13, 20, 23, 19, 19, 11, 31, 32, 15, 14, 10, 10, 9, 4, 6]
+      },
+      "series": {
+        "restaurants": [0, 0, 0, 0, 1, 1, 4, 4, 16, 13, 19, 21, 31, 34, 16, 13, 20, 23, 19, 19, 11, 31, 32, 15, 14, 10, 10, 9, 4, 6]
+      },
+      "amenity": {
+        "restaurant": [0, 0, 0, 0, 1, 1, 4, 4, 16, 13, 19, 21, 31, 34, 16, 13, 20, 23, 19, 19, 11, 31, 32, 15, 14, 10, 10, 9, 4, 6]
+      },
+      "international": {
+        "false": [0, 0, 0, 0, 1, 1, 4, 4, 16, 13, 19, 21, 31, 34, 16, 13, 20, 23, 19, 19, 11, 31, 32, 15, 14, 10, 10, 9, 4, 6]
+      },
+      "local": {
+        "true": [0, 0, 0, 0, 1, 1, 4, 4, 16, 13, 19, 21, 31, 34, 16, 13, 20, 23, 19, 19, 11, 31, 32, 15, 14, 10, 10, 9, 4, 6]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 13.2,
+      "median": 13,
+      "max": 34,
+      "min": 0
+    },
+    "2": {
+      "names": ["Dornbach", "Liebknechtgasse", "Sandleitengasse", "Römergasse", "Wilhelminenstraße", "Mayssengasse", "Johann-Nepomuk-Berger-Platz", "Haberlgasse", "Brunnenmarkt", "Josefstädter Straße", "Blindengasse", "Albertgasse", "Lederergasse", "Rathaus", "Parlament", "Ring, Volkstheater", "Burgring", "Oper, Karlsplatz", "Schwarzenbergplatz", "Weihburggasse", "Stubentor", "Julius-Raab-Platz", "Schwedenplatz", "Marienbrücke", "Gredlerstraße", "Karmeliterplatz", "Taborstraße", "Heinestraße", "Am Tabor", "Rebhanngasse", "Innstraße", "Traisengasse", "Dresdner Straße", "Höchstädtplatz", "Friedrich-Engels-Platz"],
+      "total": [1, 1, 6, 10, 10, 6, 5, 3, 3, 7, 8, 13, 20, 19, 14, 13, 16, 34, 32, 40, 38, 18, 32, 24, 15, 6, 8, 6, 2, 1, 1, 2, 2, 1, 1],
+      "group": {
+        "Local": [1, 1, 6, 10, 10, 6, 5, 3, 3, 7, 8, 13, 20, 19, 14, 13, 16, 34, 32, 40, 38, 18, 32, 24, 15, 6, 8, 6, 2, 1, 1, 2, 2, 1, 1]
+      },
+      "group:confidence": {
+        "A": [0, 1, 5, 6, 3, 2, 2, 1, 2, 5, 6, 10, 12, 9, 7, 3, 4, 11, 9, 19, 21, 10, 19, 14, 8, 3, 5, 5, 1, 1, 1, 1, 0, 0, 0],
+        "B": [0, 0, 0, 0, 1, 2, 1, 1, 1, 1, 1, 1, 2, 3, 1, 3, 3, 6, 7, 9, 6, 2, 5, 4, 3, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [1, 0, 1, 4, 6, 2, 2, 1, 0, 1, 1, 1, 2, 3, 4, 6, 7, 11, 10, 9, 9, 5, 5, 3, 2, 2, 2, 0, 0, 0, 0, 1, 1, 0, 1],
+        "E": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 4, 2, 1, 2, 6, 6, 3, 2, 1, 3, 3, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      "country": {
+        "AUT": [1, 1, 6, 10, 10, 6, 5, 3, 3, 7, 8, 13, 20, 19, 14, 13, 16, 34, 32, 40, 38, 18, 32, 24, 15, 6, 8, 6, 2, 1, 1, 2, 2, 1, 1]
+      },
+      "series": {
+        "restaurants": [1, 1, 6, 10, 10, 6, 5, 3, 3, 7, 8, 13, 20, 19, 14, 13, 16, 34, 32, 40, 38, 18, 32, 24, 15, 6, 8, 6, 2, 1, 1, 2, 2, 1, 1]
+      },
+      "amenity": {
+        "restaurant": [1, 1, 6, 10, 10, 6, 5, 3, 3, 7, 8, 13, 20, 19, 14, 13, 16, 34, 32, 40, 38, 18, 32, 24, 15, 6, 8, 6, 2, 1, 1, 2, 2, 1, 1]
+      },
+      "international": {
+        "false": [1, 1, 6, 10, 10, 6, 5, 3, 3, 7, 8, 13, 20, 19, 14, 13, 16, 34, 32, 40, 38, 18, 32, 24, 15, 6, 8, 6, 2, 1, 1, 2, 2, 1, 1]
+      },
+      "local": {
+        "true": [1, 1, 6, 10, 10, 6, 5, 3, 3, 7, 8, 13, 20, 19, 14, 13, 16, 34, 32, 40, 38, 18, 32, 24, 15, 6, 8, 6, 2, 1, 1, 2, 2, 1, 1]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 11.943,
+      "median": 8,
+      "max": 40,
+      "min": 1
+    },
+    "5": {
+      "names": ["Praterstern", "Mühlfeldgasse", "Nordbahnstraße", "Am Tabor", "Nordwestbahnstraße", "Rauscherstraße", "Wallensteinplatz", "Klosterneuburger Straße/Wallensteinstraße", "Friedensbrücke", "Franz-Josefs-Bahnhof", "Alserbachstraße", "Spitalgasse", "Lazarettgasse", "Lange Gasse", "Laudongasse", "Florianigasse", "Albertgasse", "Blindengasse", "Lerchenfelder Straße", "Kaiserstraße, Neustiftgasse", "Kaiserstraße, Burggasse", "Kaiserstraße", "Stollgasse", "Mariahilfer Straße, Kaiserstraße", "Westbahnhof"],
+      "total": [9, 4, 2, 2, 3, 4, 7, 5, 8, 12, 11, 8, 7, 15, 18, 13, 12, 9, 6, 9, 10, 8, 13, 11, 9],
+      "group": {
+        "Local": [9, 4, 2, 2, 3, 4, 7, 5, 8, 12, 11, 8, 7, 15, 18, 13, 12, 9, 6, 9, 10, 8, 13, 11, 9]
+      },
+      "group:confidence": {
+        "A": [5, 2, 1, 1, 2, 2, 4, 4, 4, 6, 5, 4, 5, 11, 14, 10, 9, 7, 4, 4, 6, 4, 7, 5, 6],
+        "B": [3, 2, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 2, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [1, 0, 0, 0, 0, 1, 2, 1, 4, 5, 5, 3, 2, 2, 1, 1, 1, 1, 1, 3, 2, 2, 4, 5, 3],
+        "E": [0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 2, 1, 0]
+      },
+      "country": {
+        "AUT": [9, 4, 2, 2, 3, 4, 7, 5, 8, 12, 11, 8, 7, 15, 18, 13, 12, 9, 6, 9, 10, 8, 13, 11, 9]
+      },
+      "series": {
+        "restaurants": [9, 4, 2, 2, 3, 4, 7, 5, 8, 12, 11, 8, 7, 15, 18, 13, 12, 9, 6, 9, 10, 8, 13, 11, 9]
+      },
+      "amenity": {
+        "restaurant": [9, 4, 2, 2, 3, 4, 7, 5, 8, 12, 11, 8, 7, 15, 18, 13, 12, 9, 6, 9, 10, 8, 13, 11, 9]
+      },
+      "international": {
+        "false": [9, 4, 2, 2, 3, 4, 7, 5, 8, 12, 11, 8, 7, 15, 18, 13, 12, 9, 6, 9, 10, 8, 13, 11, 9]
+      },
+      "local": {
+        "true": [9, 4, 2, 2, 3, 4, 7, 5, 8, 12, 11, 8, 7, 15, 18, 13, 12, 9, 6, 9, 10, 8, 13, 11, 9]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 8.6,
+      "median": 9,
+      "max": 18,
+      "min": 2
+    },
+    "6": {
+      "names": ["Burggasse-Stadthalle", "Urban-Loritz-Platz", "Westbahnhof", "Mariahilfer Gürtel", "Gumpendorfer Straße", "Margaretengürtel", "Arbeitergasse, Gürtel", "Eichenstraße", "Matzleinsdorfer Platz", "Knöllgasse", "Bernhardtstalgasse", "Neilreichgasse", "Leebgasse", "Quellenplatz", "Reumannplatz", "Gellertplatz", "Schrankenberggasse", "Absberggasse", "Geiereckstraße"],
+      "total": [8, 8, 9, 11, 8, 2, 5, 3, 1, 1, 2, 3, 3, 4, 4, 5, 1, 1, 1],
+      "group": {
+        "Local": [8, 8, 9, 11, 8, 2, 5, 3, 1, 1, 2, 3, 3, 4, 4, 5, 1, 1, 1]
+      },
+      "group:confidence": {
+        "A": [3, 3, 6, 6, 3, 2, 3, 1, 1, 1, 1, 1, 1, 2, 2, 2, 0, 0, 1],
+        "B": [2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [2, 2, 3, 4, 2, 0, 2, 2, 0, 0, 0, 1, 1, 1, 2, 3, 1, 1, 0],
+        "E": [1, 1, 0, 1, 3, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0]
+      },
+      "country": {
+        "AUT": [8, 8, 9, 11, 8, 2, 5, 3, 1, 1, 2, 3, 3, 4, 4, 5, 1, 1, 1]
+      },
+      "series": {
+        "restaurants": [8, 8, 9, 11, 8, 2, 5, 3, 1, 1, 2, 3, 3, 4, 4, 5, 1, 1, 1]
+      },
+      "amenity": {
+        "restaurant": [8, 8, 9, 11, 8, 2, 5, 3, 1, 1, 2, 3, 3, 4, 4, 5, 1, 1, 1]
+      },
+      "international": {
+        "false": [8, 8, 9, 11, 8, 2, 5, 3, 1, 1, 2, 3, 3, 4, 4, 5, 1, 1, 1]
+      },
+      "local": {
+        "true": [8, 8, 9, 11, 8, 2, 5, 3, 1, 1, 2, 3, 3, 4, 4, 5, 1, 1, 1]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 4.211,
+      "median": 3,
+      "max": 11,
+      "min": 1
+    },
+    "9": {
+      "names": ["Schöffelgasse", "Gersthof, Wallrißstraße", "Gersthof", "Simonygasse", "Sommarugagasse", "Vinzenzgasse", "Blumengasse", "Elterleinplatz", "Rosensteingasse", "Mayssengasse", "Johann-Nepomuk-Berger-Platz", "Feßtgasse", "Panikengasse", "Camillo-Sitte-Gasse", "Guntherstraße", "Schweglerstraße", "Beingasse", "Urban-Loritz-Platz", "Westbahnhof"],
+      "total": [5, 5, 5, 4, 4, 6, 6, 10, 10, 6, 5, 3, 3, 4, 7, 5, 3, 8, 10],
+      "group": {
+        "Local": [5, 5, 5, 4, 4, 6, 6, 10, 10, 6, 5, 3, 3, 4, 7, 5, 3, 8, 10]
+      },
+      "group:confidence": {
+        "A": [1, 1, 1, 1, 2, 3, 3, 4, 3, 2, 2, 1, 1, 3, 3, 1, 1, 3, 7],
+        "B": [1, 1, 1, 1, 1, 1, 2, 4, 3, 2, 1, 0, 0, 1, 3, 2, 1, 2, 0],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [2, 2, 2, 1, 1, 2, 1, 2, 4, 2, 2, 1, 1, 0, 1, 1, 1, 2, 3],
+        "E": [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0]
+      },
+      "country": {
+        "AUT": [5, 5, 5, 4, 4, 6, 6, 10, 10, 6, 5, 3, 3, 4, 7, 5, 3, 8, 10]
+      },
+      "series": {
+        "restaurants": [5, 5, 5, 4, 4, 6, 6, 10, 10, 6, 5, 3, 3, 4, 7, 5, 3, 8, 10]
+      },
+      "amenity": {
+        "restaurant": [5, 5, 5, 4, 4, 6, 6, 10, 10, 6, 5, 3, 3, 4, 7, 5, 3, 8, 10]
+      },
+      "international": {
+        "false": [5, 5, 5, 4, 4, 6, 6, 10, 10, 6, 5, 3, 3, 4, 7, 5, 3, 8, 10]
+      },
+      "local": {
+        "true": [5, 5, 5, 4, 4, 6, 6, 10, 10, 6, 5, 3, 3, 4, 7, 5, 3, 8, 10]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 5.737,
+      "median": 5,
+      "max": 10,
+      "min": 3
+    },
+    "10": {
+      "names": ["Dornbach", "Liebknechtgasse", "Sandleitengasse", "Maroltingergasse", "Rankgasse", "Joachimsthalerplatz", "Gutraterplatz", "Kendlerstraße", "Laurentiusplatz", "Hütteldorfer Straße", "Märzstraße", "Reinlgasse", "Linzer Straße", "Penzinger Straße", "Schloss Schönbrunn", "Hietzing", "Dommayergasse", "Wenzgasse", "Fichtnergasse", "Unter St. Veit, Verbindungsbahn", "Unter St. Veit, Hummelgasse"],
+      "total": [1, 1, 5, 7, 5, 2, 2, 1, 4, 8, 6, 3, 3, 2, 3, 7, 6, 4, 1, 1, 1],
+      "group": {
+        "Local": [1, 1, 5, 7, 5, 2, 2, 1, 4, 8, 6, 3, 3, 2, 3, 7, 6, 4, 1, 1, 1]
+      },
+      "group:confidence": {
+        "A": [0, 1, 4, 3, 2, 0, 0, 0, 1, 3, 2, 0, 0, 1, 2, 2, 2, 1, 1, 1, 1],
+        "B": [0, 0, 0, 2, 2, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [1, 0, 1, 1, 0, 0, 1, 1, 3, 5, 4, 3, 2, 0, 0, 2, 2, 1, 0, 0, 0],
+        "E": [0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 1, 1, 0, 0, 0]
+      },
+      "country": {
+        "AUT": [1, 1, 5, 7, 5, 2, 2, 1, 4, 8, 6, 3, 3, 2, 3, 7, 6, 4, 1, 1, 1]
+      },
+      "series": {
+        "restaurants": [1, 1, 5, 7, 5, 2, 2, 1, 4, 8, 6, 3, 3, 2, 3, 7, 6, 4, 1, 1, 1]
+      },
+      "amenity": {
+        "restaurant": [1, 1, 5, 7, 5, 2, 2, 1, 4, 8, 6, 3, 3, 2, 3, 7, 6, 4, 1, 1, 1]
+      },
+      "international": {
+        "false": [1, 1, 5, 7, 5, 2, 2, 1, 4, 8, 6, 3, 3, 2, 3, 7, 6, 4, 1, 1, 1]
+      },
+      "local": {
+        "true": [1, 1, 5, 7, 5, 2, 2, 1, 4, 8, 6, 3, 3, 2, 3, 7, 6, 4, 1, 1, 1]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 3.476,
+      "median": 3,
+      "max": 8,
+      "min": 1
+    },
+    "11": {
+      "names": ["Kaiserebersdorf, Zinnergasse", "Valiergasse", "Svetelskystraße", "Leberberg", "Widholzgasse", "Zentralfriedhof 4. Tor", "Zentralfriedhof 3. Tor", "Zentralfriedhof 2. Tor", "Zentralfriedhof 1. Tor", "Weißenböckstraße", "Fickeysstraße", "Simmering", "Braunhubergasse", "Enkplatz, Grillgasse", "Enkplatz, Gottschalkgasse", "Polkorabplatz", "Geiselbergstraße", "Geiereckstraße", "Absberggasse", "Schrankenberggasse", "Gellertplatz", "Reumannplatz", "Quellenplatz", "Arthaberplatz", "Laxenburger Straße/Troststraße", "Neilreichgasse, Troststraße", "Raxstraße", "Sahulkastraße", "Wienerfeldgasse", "Frödenplatz", "Otto-Probst-Straße", "Tesarekplatz", "Otto-Probst-Platz"],
+      "total": [1, 1, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 3, 4, 5, 1, 2, 1, 1, 5, 4, 4, 3, 2, 1, 1, 0, 0, 0, 1, 1, 1],
+      "group": {
+        "Local": [1, 1, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 3, 4, 5, 1, 2, 1, 1, 5, 4, 4, 3, 2, 1, 1, 0, 0, 0, 1, 1, 1]
+      },
+      "group:confidence": {
+        "A": [1, 1, 0, 0, 0, 0, 1, 1, 1, 2, 2, 1, 0, 0, 0, 0, 0, 1, 0, 0, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1],
+        "B": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 3, 4, 1, 1, 1, 1, 3, 2, 1, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0],
+        "E": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      "country": {
+        "AUT": [1, 1, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 3, 4, 5, 1, 2, 1, 1, 5, 4, 4, 3, 2, 1, 1, 0, 0, 0, 1, 1, 1]
+      },
+      "series": {
+        "restaurants": [1, 1, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 3, 4, 5, 1, 2, 1, 1, 5, 4, 4, 3, 2, 1, 1, 0, 0, 0, 1, 1, 1]
+      },
+      "amenity": {
+        "restaurant": [1, 1, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 3, 4, 5, 1, 2, 1, 1, 5, 4, 4, 3, 2, 1, 1, 0, 0, 0, 1, 1, 1]
+      },
+      "international": {
+        "false": [1, 1, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 3, 4, 5, 1, 2, 1, 1, 5, 4, 4, 3, 2, 1, 1, 0, 0, 0, 1, 1, 1]
+      },
+      "local": {
+        "true": [1, 1, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 3, 4, 5, 1, 2, 1, 1, 5, 4, 4, 3, 2, 1, 1, 0, 0, 0, 1, 1, 1]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 1.697,
+      "median": 1,
+      "max": 5,
+      "min": 0
+    },
+    "12": {
+      "names": ["Hillerstraße", "Jungstraße", "Vorgartenstraße", "Haussteinstraße", "Bruno-Marek-Allee", "Rebhanngasse", "Innstraße", "Traisengasse", "Dresdner Straße", "Höchstädtplatz", "Jägerstraße", "Brigittaplatz", "Wallensteinplatz", "Klosterneuburger Straße/Wallensteinstraße", "Friedensbrücke", "Franz-Josefs-Bahnhof", "Alserbachstraße", "Spitalgasse", "Lazarettgasse", "Lange Gasse", "Laudongasse", "Florianigasse", "Albertgasse", "Blindengasse", "Josefstädter Straße"],
+      "total": [3, 4, 4, 2, 1, 1, 1, 2, 2, 1, 4, 6, 7, 5, 8, 12, 11, 8, 7, 15, 18, 13, 12, 8, 6],
+      "group": {
+        "Local": [3, 4, 4, 2, 1, 1, 1, 2, 2, 1, 4, 6, 7, 5, 8, 12, 11, 8, 7, 15, 18, 13, 12, 8, 6]
+      },
+      "group:confidence": {
+        "A": [2, 3, 3, 1, 1, 1, 1, 1, 0, 0, 3, 4, 4, 4, 4, 6, 5, 4, 5, 11, 14, 10, 9, 6, 4],
+        "B": [1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 2, 1, 1, 1, 1],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 2, 1, 4, 5, 5, 3, 2, 2, 1, 1, 1, 1, 1],
+        "E": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0]
+      },
+      "country": {
+        "AUT": [3, 4, 4, 2, 1, 1, 1, 2, 2, 1, 4, 6, 7, 5, 8, 12, 11, 8, 7, 15, 18, 13, 12, 8, 6]
+      },
+      "series": {
+        "restaurants": [3, 4, 4, 2, 1, 1, 1, 2, 2, 1, 4, 6, 7, 5, 8, 12, 11, 8, 7, 15, 18, 13, 12, 8, 6]
+      },
+      "amenity": {
+        "restaurant": [3, 4, 4, 2, 1, 1, 1, 2, 2, 1, 4, 6, 7, 5, 8, 12, 11, 8, 7, 15, 18, 13, 12, 8, 6]
+      },
+      "international": {
+        "false": [3, 4, 4, 2, 1, 1, 1, 2, 2, 1, 4, 6, 7, 5, 8, 12, 11, 8, 7, 15, 18, 13, 12, 8, 6]
+      },
+      "local": {
+        "true": [3, 4, 4, 2, 1, 1, 1, 2, 2, 1, 4, 6, 7, 5, 8, 12, 11, 8, 7, 15, 18, 13, 12, 8, 6]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 6.44,
+      "median": 6,
+      "max": 18,
+      "min": 1
+    },
+    "18": {
+      "names": ["Ludwig-Koeßler-Platz", "Schlachthausgasse", "Baumgasse", "Viehmarktgasse", "St. Marx", "Wildgansplatz", "Heinrich-Drimmel-Platz", "Fasangasse", "Quartier Belvedere", "Hauptbahnhof", "Blechturmgasse", "Kliebergasse", "Matzleinsdorfer Platz", "Eichenstraße", "Arbeitergasse, Gürtel", "Margaretengürtel", "Gumpendorfer Straße", "Mariahilfer Gürtel", "Westbahnhof", "Urban-Loritz-Platz", "Burggasse-Stadthalle"],
+      "total": [2, 5, 6, 4, 2, 0, 4, 6, 7, 10, 7, 4, 1, 3, 5, 2, 8, 11, 9, 8, 8],
+      "group": {
+        "Local": [2, 5, 6, 4, 2, 0, 4, 6, 7, 10, 7, 4, 1, 3, 5, 2, 8, 11, 9, 8, 8]
+      },
+      "group:confidence": {
+        "A": [0, 1, 2, 2, 1, 0, 3, 4, 2, 4, 4, 1, 1, 1, 3, 2, 3, 6, 6, 3, 3],
+        "B": [1, 2, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [1, 2, 3, 2, 1, 0, 1, 1, 4, 5, 3, 3, 0, 2, 2, 0, 2, 4, 3, 2, 2],
+        "E": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3, 1, 0, 1, 1]
+      },
+      "country": {
+        "AUT": [2, 5, 6, 4, 2, 0, 4, 6, 7, 10, 7, 4, 1, 3, 5, 2, 8, 11, 9, 8, 8]
+      },
+      "series": {
+        "restaurants": [2, 5, 6, 4, 2, 0, 4, 6, 7, 10, 7, 4, 1, 3, 5, 2, 8, 11, 9, 8, 8]
+      },
+      "amenity": {
+        "restaurant": [2, 5, 6, 4, 2, 0, 4, 6, 7, 10, 7, 4, 1, 3, 5, 2, 8, 11, 9, 8, 8]
+      },
+      "international": {
+        "false": [2, 5, 6, 4, 2, 0, 4, 6, 7, 10, 7, 4, 1, 3, 5, 2, 8, 11, 9, 8, 8]
+      },
+      "local": {
+        "true": [2, 5, 6, 4, 2, 0, 4, 6, 7, 10, 7, 4, 1, 3, 5, 2, 8, 11, 9, 8, 8]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 5.333,
+      "median": 5,
+      "max": 11,
+      "min": 0
+    },
+    "25": {
+      "names": ["Franz-Jonas-Platz/Schleife", "Floridsdorf", "Hoßplatz", "Fultonstraße", "Carminweg", "Josef-Baumann-Gasse", "Prandaugasse", "Kagran", "Siebeckstraße", "Kagraner Brücke", "Arminenstraße", "Donaustadtstraße", "Polgarstraße", "Erzherzog-Karl-Straße", "Konstanziagasse", "Langobardenstraße", "Hardeggasse", "Donauspital", "Kapellenweg", "Trondheimgasse", "Aspern, Oberdorfstraße"],
+      "total": [3, 5, 3, 4, 1, 0, 0, 2, 2, 4, 2, 2, 1, 1, 0, 1, 1, 1, 1, 1, 0],
+      "group": {
+        "Local": [3, 5, 3, 4, 1, 0, 0, 2, 2, 4, 2, 2, 1, 1, 0, 1, 1, 1, 1, 1, 0]
+      },
+      "group:confidence": {
+        "A": [1, 2, 3, 3, 0, 0, 0, 0, 0, 2, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+        "B": [1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [1, 2, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0],
+        "E": [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      "country": {
+        "AUT": [3, 5, 3, 4, 1, 0, 0, 2, 2, 4, 2, 2, 1, 1, 0, 1, 1, 1, 1, 1, 0]
+      },
+      "series": {
+        "restaurants": [3, 5, 3, 4, 1, 0, 0, 2, 2, 4, 2, 2, 1, 1, 0, 1, 1, 1, 1, 1, 0]
+      },
+      "amenity": {
+        "restaurant": [3, 5, 3, 4, 1, 0, 0, 2, 2, 4, 2, 2, 1, 1, 0, 1, 1, 1, 1, 1, 0]
+      },
+      "international": {
+        "false": [3, 5, 3, 4, 1, 0, 0, 2, 2, 4, 2, 2, 1, 1, 0, 1, 1, 1, 1, 1, 0]
+      },
+      "local": {
+        "true": [3, 5, 3, 4, 1, 0, 0, 2, 2, 4, 2, 2, 1, 1, 0, 1, 1, 1, 1, 1, 0]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 1.667,
+      "median": 1,
+      "max": 5,
+      "min": 0
+    },
+    "26": {
+      "names": ["Hausfeldstraße", "Am Heidjöchl", "Zanggasse", "Prinzgasse", "Ziegelhofstraße", "Spargelfeldstraße", "Oberfeldgasse", "Gewerbepark Stadlau", "Forstnergasse", "Kraygasse", "Kagraner Platz", "Saikogasse", "Josef-Baumann-Gasse", "Carminweg", "Fultonstraße", "Hoßplatz", "Floridsdorf", "Am Spitz", "Nordbrücke", "Koloniestraße", "Hopfengasse", "Winkeläckerstraße", "Autokaderstraße", "Rußbergstraße", "Strebersdorf, Meriangasse"],
+      "total": [0, 1, 2, 1, 3, 2, 1, 0, 1, 1, 0, 0, 0, 1, 4, 3, 5, 4, 6, 2, 2, 1, 0, 2, 2],
+      "group": {
+        "Local": [0, 1, 2, 1, 3, 2, 1, 0, 1, 1, 0, 0, 0, 1, 4, 3, 5, 4, 6, 2, 2, 1, 0, 2, 2]
+      },
+      "group:confidence": {
+        "A": [0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 3, 3, 2, 2, 4, 1, 1, 0, 0, 0, 0],
+        "B": [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 2, 2, 2, 0, 0, 0, 0, 2, 2],
+        "E": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0]
+      },
+      "country": {
+        "AUT": [0, 1, 2, 1, 3, 2, 1, 0, 1, 1, 0, 0, 0, 1, 4, 3, 5, 4, 6, 2, 2, 1, 0, 2, 2]
+      },
+      "series": {
+        "restaurants": [0, 1, 2, 1, 3, 2, 1, 0, 1, 1, 0, 0, 0, 1, 4, 3, 5, 4, 6, 2, 2, 1, 0, 2, 2]
+      },
+      "amenity": {
+        "restaurant": [0, 1, 2, 1, 3, 2, 1, 0, 1, 1, 0, 0, 0, 1, 4, 3, 5, 4, 6, 2, 2, 1, 0, 2, 2]
+      },
+      "international": {
+        "false": [0, 1, 2, 1, 3, 2, 1, 0, 1, 1, 0, 0, 0, 1, 4, 3, 5, 4, 6, 2, 2, 1, 0, 2, 2]
+      },
+      "local": {
+        "true": [0, 1, 2, 1, 3, 2, 1, 0, 1, 1, 0, 0, 0, 1, 4, 3, 5, 4, 6, 2, 2, 1, 0, 2, 2]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 1.76,
+      "median": 1,
+      "max": 6,
+      "min": 0
+    },
+    "27": {
+      "names": ["Schukowitzgasse", "Stemolakgasse", "Scheedgasse", "Berresgasse", "Prinzgasse", "Ziegelhofstraße", "Spargelfeldstraße", "Oberfeldgasse", "Gewerbepark Stadlau", "Forstnergasse", "Kraygasse", "Kagraner Platz", "Saikogasse", "Josef-Baumann-Gasse", "Carminweg", "Fultonstraße", "Hoßplatz", "Floridsdorf", "Am Spitz", "Nordbrücke", "Koloniestraße", "Hopfengasse", "Winkeläckerstraße", "Autokaderstraße", "Rußbergstraße", "Strebersdorf, Meriangasse"],
+      "total": [0, 1, 1, 2, 1, 3, 2, 1, 0, 1, 1, 0, 0, 0, 1, 4, 3, 5, 4, 6, 2, 2, 1, 0, 2, 2],
+      "group": {
+        "Local": [0, 1, 1, 2, 1, 3, 2, 1, 0, 1, 1, 0, 0, 0, 1, 4, 3, 5, 4, 6, 2, 2, 1, 0, 2, 2]
+      },
+      "group:confidence": {
+        "A": [0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 3, 3, 2, 2, 4, 1, 1, 0, 0, 0, 0],
+        "B": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 2, 2, 2, 0, 0, 0, 0, 2, 2],
+        "E": [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0]
+      },
+      "country": {
+        "AUT": [0, 1, 1, 2, 1, 3, 2, 1, 0, 1, 1, 0, 0, 0, 1, 4, 3, 5, 4, 6, 2, 2, 1, 0, 2, 2]
+      },
+      "series": {
+        "restaurants": [0, 1, 1, 2, 1, 3, 2, 1, 0, 1, 1, 0, 0, 0, 1, 4, 3, 5, 4, 6, 2, 2, 1, 0, 2, 2]
+      },
+      "amenity": {
+        "restaurant": [0, 1, 1, 2, 1, 3, 2, 1, 0, 1, 1, 0, 0, 0, 1, 4, 3, 5, 4, 6, 2, 2, 1, 0, 2, 2]
+      },
+      "international": {
+        "false": [0, 1, 1, 2, 1, 3, 2, 1, 0, 1, 1, 0, 0, 0, 1, 4, 3, 5, 4, 6, 2, 2, 1, 0, 2, 2]
+      },
+      "local": {
+        "true": [0, 1, 1, 2, 1, 3, 2, 1, 0, 1, 1, 0, 0, 0, 1, 4, 3, 5, 4, 6, 2, 2, 1, 0, 2, 2]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 1.731,
+      "median": 1,
+      "max": 6,
+      "min": 0
+    },
+    "30": {
+      "names": ["Franz-Jonas-Platz/Schleife", "Floridsdorf", "Floridsdorfer Markt", "Bahnsteggasse", "Brünner Straße", "Shuttleworthstraße", "Großjedlersdorf", "Carabelligasse", "Hanreitergasse", "Empergergasse", "Anton-Schall-Gasse", "Van-Swieten-Kaserne", "Stammersdorf"],
+      "total": [3, 5, 4, 2, 0, 1, 7, 8, 4, 0, 0, 0, 4],
+      "group": {
+        "Local": [3, 5, 4, 2, 0, 1, 7, 8, 4, 0, 0, 0, 4]
+      },
+      "group:confidence": {
+        "A": [1, 2, 2, 1, 0, 0, 5, 7, 3, 0, 0, 0, 4],
+        "B": [1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [1, 2, 2, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0],
+        "E": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      "country": {
+        "AUT": [3, 5, 4, 2, 0, 1, 7, 8, 4, 0, 0, 0, 4]
+      },
+      "series": {
+        "restaurants": [3, 5, 4, 2, 0, 1, 7, 8, 4, 0, 0, 0, 4]
+      },
+      "amenity": {
+        "restaurant": [3, 5, 4, 2, 0, 1, 7, 8, 4, 0, 0, 0, 4]
+      },
+      "international": {
+        "false": [3, 5, 4, 2, 0, 1, 7, 8, 4, 0, 0, 0, 4]
+      },
+      "local": {
+        "true": [3, 5, 4, 2, 0, 1, 7, 8, 4, 0, 0, 0, 4]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 2.923,
+      "median": 3,
+      "max": 8,
+      "min": 0
+    },
+    "31": {
+      "names": ["Schottenring", "Obere Donaustraße", "Obere Augartenstraße", "Gaußplatz", "Klosterneuburger Straße/Wallensteinstraße", "Gerhardusgasse", "Wexstraße", "Jägerstraße", "Höchstädtplatz", "Friedrich-Engels-Platz", "Floridsdorfer Brücke", "Hubertusdamm", "Matthäus-Jiszda-Straße", "Floridsdorf", "Floridsdorfer Markt", "Bahnsteggasse", "Brünner Straße", "Shuttleworthstraße", "Großjedlersdorf", "Carabelligasse", "Hanreitergasse", "Empergergasse", "Anton-Schall-Gasse", "Van-Swieten-Kaserne", "Stammersdorf"],
+      "total": [10, 11, 6, 6, 5, 2, 2, 2, 1, 1, 1, 3, 5, 5, 4, 2, 0, 1, 7, 8, 4, 0, 0, 0, 4],
+      "group": {
+        "Local": [10, 11, 6, 6, 5, 2, 2, 2, 1, 1, 1, 3, 5, 5, 4, 2, 0, 1, 7, 8, 4, 0, 0, 0, 4]
+      },
+      "group:confidence": {
+        "A": [6, 7, 4, 3, 4, 2, 2, 1, 0, 0, 1, 2, 3, 2, 2, 1, 0, 0, 5, 7, 3, 0, 0, 0, 4],
+        "B": [1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [2, 3, 1, 3, 1, 0, 0, 1, 0, 1, 0, 1, 1, 2, 2, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0],
+        "E": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      "country": {
+        "AUT": [10, 11, 6, 6, 5, 2, 2, 2, 1, 1, 1, 3, 5, 5, 4, 2, 0, 1, 7, 8, 4, 0, 0, 0, 4]
+      },
+      "series": {
+        "restaurants": [10, 11, 6, 6, 5, 2, 2, 2, 1, 1, 1, 3, 5, 5, 4, 2, 0, 1, 7, 8, 4, 0, 0, 0, 4]
+      },
+      "amenity": {
+        "restaurant": [10, 11, 6, 6, 5, 2, 2, 2, 1, 1, 1, 3, 5, 5, 4, 2, 0, 1, 7, 8, 4, 0, 0, 0, 4]
+      },
+      "international": {
+        "false": [10, 11, 6, 6, 5, 2, 2, 2, 1, 1, 1, 3, 5, 5, 4, 2, 0, 1, 7, 8, 4, 0, 0, 0, 4]
+      },
+      "local": {
+        "true": [10, 11, 6, 6, 5, 2, 2, 2, 1, 1, 1, 3, 5, 5, 4, 2, 0, 1, 7, 8, 4, 0, 0, 0, 4]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 3.6,
+      "median": 3,
+      "max": 11,
+      "min": 0
+    },
+    "37": {
+      "names": ["Döblinger Bad", "Hohe Warte", "Perntergasse", "Barawitzkagasse", "Pokornygasse", "Döblinger Hauptstraße, Gatterburggasse", "Guneschgasse", "Glatzgasse", "Nußdorfer Straße", "Canisiusgasse", "Alserbachstraße", "Spitalgasse", "Sensengasse", "Schwarzspanierstraße", "Schottentor"],
+      "total": [6, 7, 0, 0, 1, 2, 4, 3, 6, 5, 10, 8, 10, 15, 19],
+      "group": {
+        "Local": [6, 7, 0, 0, 1, 2, 4, 3, 6, 5, 10, 8, 10, 15, 19]
+      },
+      "group:confidence": {
+        "A": [5, 6, 0, 0, 0, 1, 2, 2, 3, 2, 5, 4, 5, 8, 11],
+        "B": [1, 1, 0, 0, 1, 1, 2, 1, 1, 1, 1, 1, 1, 2, 2],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 4, 3, 3, 3, 3],
+        "E": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3]
+      },
+      "country": {
+        "AUT": [6, 7, 0, 0, 1, 2, 4, 3, 6, 5, 10, 8, 10, 15, 19]
+      },
+      "series": {
+        "restaurants": [6, 7, 0, 0, 1, 2, 4, 3, 6, 5, 10, 8, 10, 15, 19]
+      },
+      "amenity": {
+        "restaurant": [6, 7, 0, 0, 1, 2, 4, 3, 6, 5, 10, 8, 10, 15, 19]
+      },
+      "international": {
+        "false": [6, 7, 0, 0, 1, 2, 4, 3, 6, 5, 10, 8, 10, 15, 19]
+      },
+      "local": {
+        "true": [6, 7, 0, 0, 1, 2, 4, 3, 6, 5, 10, 8, 10, 15, 19]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 6.4,
+      "median": 6,
+      "max": 19,
+      "min": 0
+    },
+    "38": {
+      "names": ["Grinzing", "An den langen Lüssen", "Paradisgasse", "Sieveringer Straße", "Oberdöbling", "Silbergasse", "Gatterburggasse", "Hardtgasse", "Glatzgasse", "Nußdorfer Straße", "Canisiusgasse", "Alserbachstraße", "Spitalgasse", "Sensengasse", "Schwarzspanierstraße", "Schottentor"],
+      "total": [9, 4, 3, 3, 3, 3, 2, 3, 3, 6, 5, 10, 8, 10, 15, 19],
+      "group": {
+        "Local": [9, 4, 3, 3, 3, 3, 2, 3, 3, 6, 5, 10, 8, 10, 15, 19]
+      },
+      "group:confidence": {
+        "A": [6, 4, 3, 3, 3, 2, 0, 1, 2, 3, 2, 5, 4, 5, 8, 11],
+        "B": [0, 0, 0, 0, 0, 1, 2, 2, 1, 1, 1, 1, 1, 1, 2, 2],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [3, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 4, 3, 3, 3, 3],
+        "E": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3]
+      },
+      "country": {
+        "AUT": [9, 4, 3, 3, 3, 3, 2, 3, 3, 6, 5, 10, 8, 10, 15, 19]
+      },
+      "series": {
+        "restaurants": [9, 4, 3, 3, 3, 3, 2, 3, 3, 6, 5, 10, 8, 10, 15, 19]
+      },
+      "amenity": {
+        "restaurant": [9, 4, 3, 3, 3, 3, 2, 3, 3, 6, 5, 10, 8, 10, 15, 19]
+      },
+      "international": {
+        "false": [9, 4, 3, 3, 3, 3, 2, 3, 3, 6, 5, 10, 8, 10, 15, 19]
+      },
+      "local": {
+        "true": [9, 4, 3, 3, 3, 3, 2, 3, 3, 6, 5, 10, 8, 10, 15, 19]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 6.625,
+      "median": 4.5,
+      "max": 19,
+      "min": 2
+    },
+    "40": {
+      "names": ["Eckpergasse", "Herbeckstraße", "Alsegger Straße", "Schöffelgasse", "Gersthof, Wallrißstraße", "Gersthof", "Weinhauser Gasse", "Aumannplatz", "Martinstraße", "Kutschkergasse", "Währinger Straße-Volksoper", "Spitalgasse", "Sensengasse", "Schwarzspanierstraße", "Schottentor"],
+      "total": [1, 1, 4, 5, 5, 5, 6, 2, 5, 4, 10, 8, 10, 15, 19],
+      "group": {
+        "Local": [1, 1, 4, 5, 5, 5, 6, 2, 5, 4, 10, 8, 10, 15, 19]
+      },
+      "group:confidence": {
+        "A": [0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 5, 4, 5, 8, 11],
+        "B": [0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 2, 2],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [1, 1, 2, 2, 2, 2, 3, 1, 3, 2, 4, 3, 3, 3, 3],
+        "E": [0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 2, 3]
+      },
+      "country": {
+        "AUT": [1, 1, 4, 5, 5, 5, 6, 2, 5, 4, 10, 8, 10, 15, 19]
+      },
+      "series": {
+        "restaurants": [1, 1, 4, 5, 5, 5, 6, 2, 5, 4, 10, 8, 10, 15, 19]
+      },
+      "amenity": {
+        "restaurant": [1, 1, 4, 5, 5, 5, 6, 2, 5, 4, 10, 8, 10, 15, 19]
+      },
+      "international": {
+        "false": [1, 1, 4, 5, 5, 5, 6, 2, 5, 4, 10, 8, 10, 15, 19]
+      },
+      "local": {
+        "true": [1, 1, 4, 5, 5, 5, 6, 2, 5, 4, 10, 8, 10, 15, 19]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 6.667,
+      "median": 5,
+      "max": 19,
+      "min": 1
+    },
+    "41": {
+      "names": ["Pötzleinsdorf", "Scheibenbergstraße", "Erndtgasse", "Türkenschanzplatz", "Gersthof", "Weinhauser Gasse", "Aumannplatz", "Martinstraße", "Kutschkergasse", "Währinger Straße-Volksoper", "Spitalgasse", "Sensengasse", "Schwarzspanierstraße", "Schottentor"],
+      "total": [1, 0, 0, 3, 5, 6, 2, 5, 4, 10, 8, 10, 15, 19],
+      "group": {
+        "Local": [1, 0, 0, 3, 5, 6, 2, 5, 4, 10, 8, 10, 15, 19]
+      },
+      "group:confidence": {
+        "A": [1, 0, 0, 0, 1, 1, 1, 2, 2, 5, 4, 5, 8, 11],
+        "B": [0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 2, 2],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [0, 0, 0, 2, 2, 3, 1, 3, 2, 4, 3, 3, 3, 3],
+        "E": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 2, 3]
+      },
+      "country": {
+        "AUT": [1, 0, 0, 3, 5, 6, 2, 5, 4, 10, 8, 10, 15, 19]
+      },
+      "series": {
+        "restaurants": [1, 0, 0, 3, 5, 6, 2, 5, 4, 10, 8, 10, 15, 19]
+      },
+      "amenity": {
+        "restaurant": [1, 0, 0, 3, 5, 6, 2, 5, 4, 10, 8, 10, 15, 19]
+      },
+      "international": {
+        "false": [1, 0, 0, 3, 5, 6, 2, 5, 4, 10, 8, 10, 15, 19]
+      },
+      "local": {
+        "true": [1, 0, 0, 3, 5, 6, 2, 5, 4, 10, 8, 10, 15, 19]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 6.286,
+      "median": 5,
+      "max": 19,
+      "min": 0
+    },
+    "42": {
+      "names": ["Antonigasse", "Sommarugagasse", "Vinzenzgasse", "Johann-Nepomuk-Vogl-Platz", "Eduardgasse", "Michelbeuern-AKH", "Währinger Straße-Volksoper", "Spitalgasse", "Sensengasse", "Schwarzspanierstraße", "Schottentor"],
+      "total": [3, 4, 5, 4, 3, 3, 9, 8, 10, 15, 19],
+      "group": {
+        "Local": [3, 4, 5, 4, 3, 3, 9, 8, 10, 15, 19]
+      },
+      "group:confidence": {
+        "A": [2, 2, 2, 2, 1, 2, 5, 4, 5, 8, 11],
+        "B": [1, 1, 1, 0, 1, 1, 1, 1, 1, 2, 2],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [0, 1, 2, 2, 1, 0, 3, 3, 3, 3, 3],
+        "E": [0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3]
+      },
+      "country": {
+        "AUT": [3, 4, 5, 4, 3, 3, 9, 8, 10, 15, 19]
+      },
+      "series": {
+        "restaurants": [3, 4, 5, 4, 3, 3, 9, 8, 10, 15, 19]
+      },
+      "amenity": {
+        "restaurant": [3, 4, 5, 4, 3, 3, 9, 8, 10, 15, 19]
+      },
+      "international": {
+        "false": [3, 4, 5, 4, 3, 3, 9, 8, 10, 15, 19]
+      },
+      "local": {
+        "true": [3, 4, 5, 4, 3, 3, 9, 8, 10, 15, 19]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 7.545,
+      "median": 5,
+      "max": 19,
+      "min": 3
+    },
+    "43": {
+      "names": ["Neuwaldegg", "Himmelmutterweg", "Dornbacher Straße", "Dornbach", "Hernals", "Hernals, Wattgasse", "Rosensteingasse", "Elterleinplatz", "Palffygasse", "Alser Straße", "Brünnlbadgasse", "Skodagasse", "Lange Gasse", "Landesgerichtsstraße", "Schottentor"],
+      "total": [1, 2, 1, 1, 3, 6, 10, 9, 10, 9, 13, 14, 14, 17, 19],
+      "group": {
+        "Local": [1, 2, 1, 1, 3, 6, 10, 9, 10, 9, 13, 14, 14, 17, 19]
+      },
+      "group:confidence": {
+        "A": [0, 1, 1, 0, 1, 1, 3, 4, 4, 5, 11, 12, 11, 11, 11],
+        "B": [0, 0, 0, 0, 0, 2, 3, 2, 4, 3, 2, 1, 0, 2, 2],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [1, 1, 0, 1, 2, 3, 4, 3, 2, 1, 0, 0, 2, 3, 3],
+        "E": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 3]
+      },
+      "country": {
+        "AUT": [1, 2, 1, 1, 3, 6, 10, 9, 10, 9, 13, 14, 14, 17, 19]
+      },
+      "series": {
+        "restaurants": [1, 2, 1, 1, 3, 6, 10, 9, 10, 9, 13, 14, 14, 17, 19]
+      },
+      "amenity": {
+        "restaurant": [1, 2, 1, 1, 3, 6, 10, 9, 10, 9, 13, 14, 14, 17, 19]
+      },
+      "international": {
+        "false": [1, 2, 1, 1, 3, 6, 10, 9, 10, 9, 13, 14, 14, 17, 19]
+      },
+      "local": {
+        "true": [1, 2, 1, 1, 3, 6, 10, 9, 10, 9, 13, 14, 14, 17, 19]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 8.6,
+      "median": 9,
+      "max": 19,
+      "min": 1
+    },
+    "44": {
+      "names": ["Maroltingergasse", "Johannes-Krawarik-Gasse", "Weinheimergasse", "Ottakring", "Redtenbachergasse", "Familienplatz", "Johann-Nepomuk-Berger-Platz", "Frauengasse", "Yppengasse", "Hernalser Gürtel", "Brünnlbadgasse", "Skodagasse", "Lange Gasse", "Landesgerichtsstraße", "Schottentor"],
+      "total": [8, 8, 11, 10, 9, 7, 5, 5, 11, 12, 13, 14, 14, 17, 19],
+      "group": {
+        "Local": [8, 8, 11, 10, 9, 7, 5, 5, 11, 12, 13, 14, 14, 17, 19]
+      },
+      "group:confidence": {
+        "A": [4, 5, 6, 6, 6, 3, 2, 2, 6, 8, 11, 12, 11, 11, 11],
+        "B": [2, 1, 0, 0, 0, 0, 1, 1, 4, 3, 2, 1, 0, 2, 2],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [1, 1, 4, 3, 3, 4, 2, 2, 1, 1, 0, 0, 2, 3, 3],
+        "E": [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 3]
+      },
+      "country": {
+        "AUT": [8, 8, 11, 10, 9, 7, 5, 5, 11, 12, 13, 14, 14, 17, 19]
+      },
+      "series": {
+        "restaurants": [8, 8, 11, 10, 9, 7, 5, 5, 11, 12, 13, 14, 14, 17, 19]
+      },
+      "amenity": {
+        "restaurant": [8, 8, 11, 10, 9, 7, 5, 5, 11, 12, 13, 14, 14, 17, 19]
+      },
+      "international": {
+        "false": [8, 8, 11, 10, 9, 7, 5, 5, 11, 12, 13, 14, 14, 17, 19]
+      },
+      "local": {
+        "true": [8, 8, 11, 10, 9, 7, 5, 5, 11, 12, 13, 14, 14, 17, 19]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 10.867,
+      "median": 11,
+      "max": 19,
+      "min": 5
+    },
+    "46": {
+      "names": ["Ring, Volkstheater", "Schmerlingplatz, Volkstheater", "Auerspergstraße", "Strozzigasse", "Schottenfeldgasse", "Thaliastraße", "Brunnengasse", "Thaliastraße/Haberlgasse", "Feßtgasse", "Schuhmeierplatz", "Ottakring", "Maroltingergasse", "Rankgasse", "Joachimsthalerplatz"],
+      "total": [14, 20, 29, 25, 10, 5, 0, 2, 3, 7, 10, 7, 4, 2],
+      "group": {
+        "Local": [14, 20, 29, 25, 10, 5, 0, 2, 3, 7, 10, 7, 4, 2]
+      },
+      "group:confidence": {
+        "A": [4, 5, 10, 9, 5, 4, 0, 1, 1, 2, 6, 3, 2, 0],
+        "B": [3, 6, 7, 4, 2, 0, 0, 0, 0, 0, 0, 2, 1, 1],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [6, 6, 8, 8, 1, 1, 0, 1, 1, 4, 3, 1, 0, 0],
+        "E": [1, 3, 4, 4, 2, 0, 0, 0, 1, 1, 1, 1, 1, 1]
+      },
+      "country": {
+        "AUT": [14, 20, 29, 25, 10, 5, 0, 2, 3, 7, 10, 7, 4, 2]
+      },
+      "series": {
+        "restaurants": [14, 20, 29, 25, 10, 5, 0, 2, 3, 7, 10, 7, 4, 2]
+      },
+      "amenity": {
+        "restaurant": [14, 20, 29, 25, 10, 5, 0, 2, 3, 7, 10, 7, 4, 2]
+      },
+      "international": {
+        "false": [14, 20, 29, 25, 10, 5, 0, 2, 3, 7, 10, 7, 4, 2]
+      },
+      "local": {
+        "true": [14, 20, 29, 25, 10, 5, 0, 2, 3, 7, 10, 7, 4, 2]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 9.857,
+      "median": 7,
+      "max": 29,
+      "min": 0
+    },
+    "49": {
+      "names": ["Ring, Volkstheater", "Schmerlingplatz, Volkstheater", "Volkstheater", "Stiftgasse", "Kirchengasse", "Siebensterngasse", "Westbahnstraße/Zieglergasse", "Kaiserstraße", "Urban-Loritz-Platz", "Beingasse", "Schweglerstraße", "Huglgasse", "Johnstraße", "Hütteldorfer Straße", "Breitensee", "Leyserstraße", "Lützowgasse", "Seckendorfstraße", "Waidhausenstraße", "Hochsatzengasse", "Baumgarten", "Deutschordenstraße", "Rettichgasse", "Satzberggasse", "Hütteldorf, Bujattigasse"],
+      "total": [14, 20, 20, 26, 28, 27, 15, 8, 8, 3, 5, 5, 7, 7, 5, 3, 1, 2, 3, 3, 1, 3, 2, 3, 2],
+      "group": {
+        "Local": [14, 20, 20, 26, 28, 27, 15, 8, 8, 3, 5, 5, 7, 7, 5, 3, 1, 2, 3, 3, 1, 3, 2, 3, 2]
+      },
+      "group:confidence": {
+        "A": [4, 5, 7, 11, 12, 13, 7, 4, 3, 1, 1, 1, 2, 2, 1, 1, 0, 0, 0, 0, 0, 1, 1, 2, 2],
+        "B": [3, 6, 5, 6, 6, 5, 2, 1, 2, 1, 2, 2, 3, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 0],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [6, 6, 7, 7, 7, 7, 3, 2, 2, 1, 1, 1, 1, 5, 3, 1, 0, 1, 2, 2, 1, 1, 0, 0, 0],
+        "E": [1, 3, 1, 2, 3, 2, 3, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      "country": {
+        "AUT": [14, 20, 20, 26, 28, 27, 15, 8, 8, 3, 5, 5, 7, 7, 5, 3, 1, 2, 3, 3, 1, 3, 2, 3, 2]
+      },
+      "series": {
+        "restaurants": [14, 20, 20, 26, 28, 27, 15, 8, 8, 3, 5, 5, 7, 7, 5, 3, 1, 2, 3, 3, 1, 3, 2, 3, 2]
+      },
+      "amenity": {
+        "restaurant": [14, 20, 20, 26, 28, 27, 15, 8, 8, 3, 5, 5, 7, 7, 5, 3, 1, 2, 3, 3, 1, 3, 2, 3, 2]
+      },
+      "international": {
+        "false": [14, 20, 20, 26, 28, 27, 15, 8, 8, 3, 5, 5, 7, 7, 5, 3, 1, 2, 3, 3, 1, 3, 2, 3, 2]
+      },
+      "local": {
+        "true": [14, 20, 20, 26, 28, 27, 15, 8, 8, 3, 5, 5, 7, 7, 5, 3, 1, 2, 3, 3, 1, 3, 2, 3, 2]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 8.84,
+      "median": 5,
+      "max": 28,
+      "min": 1
+    },
+    "52": {
+      "names": ["Baumgarten", "Linzer Straße/Hochsatzengasse", "Gruschaplatz", "Zehetnergasse", "Gusenleithnergasse", "Linzer Straße/Lützowgasse", "Ameisgasse", "Diesterweggasse", "Reinlgasse", "Linzer Straße", "Penzinger Straße", "Winckelmannstraße", "Rudolfsheim, Anschützgasse", "Rustengasse", "Geibelgasse", "Staglgasse", "Gerstnerstraße/Westbahnhof", "Westbahnhof"],
+      "total": [1, 3, 2, 2, 1, 1, 1, 6, 4, 3, 1, 2, 3, 2, 6, 8, 9, 10],
+      "group": {
+        "Local": [1, 3, 2, 2, 1, 1, 1, 6, 4, 3, 1, 2, 3, 2, 6, 8, 9, 10]
+      },
+      "group:confidence": {
+        "A": [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 3, 6, 5, 6],
+        "B": [0, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [1, 2, 1, 1, 1, 1, 0, 4, 3, 2, 0, 2, 3, 0, 0, 1, 3, 3],
+        "E": [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 3, 1, 1, 1]
+      },
+      "country": {
+        "AUT": [1, 3, 2, 2, 1, 1, 1, 6, 4, 3, 1, 2, 3, 2, 6, 8, 9, 10]
+      },
+      "series": {
+        "restaurants": [1, 3, 2, 2, 1, 1, 1, 6, 4, 3, 1, 2, 3, 2, 6, 8, 9, 10]
+      },
+      "amenity": {
+        "restaurant": [1, 3, 2, 2, 1, 1, 1, 6, 4, 3, 1, 2, 3, 2, 6, 8, 9, 10]
+      },
+      "international": {
+        "false": [1, 3, 2, 2, 1, 1, 1, 6, 4, 3, 1, 2, 3, 2, 6, 8, 9, 10]
+      },
+      "local": {
+        "true": [1, 3, 2, 2, 1, 1, 1, 6, 4, 3, 1, 2, 3, 2, 6, 8, 9, 10]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 3.611,
+      "median": 2.5,
+      "max": 10,
+      "min": 1
+    },
+    "60": {
+      "names": ["Westbahnhof", "Gerstnerstraße/Westbahnhof", "Staglgasse", "Geibelgasse", "Rustengasse", "Rudolfsheim, Anschützgasse", "Winckelmannstraße", "Penzinger Straße", "Schloss Schönbrunn", "Hietzing", "Dommayergasse", "Gloriettegasse", "Stadlergasse", "Jagdschloßgasse", "Preyergasse", "Hofwiesengasse", "Speising, Hermesstraße", "Riedelgasse", "Sillerplatz", "Franz-Asenbauer-Gasse", "Maurer Hauptplatz", "Maurer Lange Gasse", "Anton-Krieger-Gasse", "Rodaunbrücke", "Kaiser-Franz-Josef-Straße", "Rodaun"],
+      "total": [9, 9, 8, 6, 2, 3, 2, 2, 3, 7, 6, 1, 1, 2, 1, 1, 1, 0, 0, 1, 9, 8, 0, 0, 1, 2],
+      "group": {
+        "Local": [9, 9, 8, 6, 2, 3, 2, 2, 3, 7, 6, 1, 1, 2, 1, 1, 1, 0, 0, 1, 9, 8, 0, 0, 1, 2]
+      },
+      "group:confidence": {
+        "A": [6, 5, 6, 3, 1, 0, 0, 1, 2, 2, 2, 1, 1, 1, 0, 0, 0, 0, 0, 0, 8, 8, 0, 0, 1, 2],
+        "B": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [3, 3, 1, 0, 0, 3, 2, 0, 0, 2, 2, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0],
+        "E": [0, 1, 1, 3, 1, 0, 0, 1, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      "country": {
+        "AUT": [9, 9, 8, 6, 2, 3, 2, 2, 3, 7, 6, 1, 1, 2, 1, 1, 1, 0, 0, 1, 9, 8, 0, 0, 1, 2]
+      },
+      "series": {
+        "restaurants": [9, 9, 8, 6, 2, 3, 2, 2, 3, 7, 6, 1, 1, 2, 1, 1, 1, 0, 0, 1, 9, 8, 0, 0, 1, 2]
+      },
+      "amenity": {
+        "restaurant": [9, 9, 8, 6, 2, 3, 2, 2, 3, 7, 6, 1, 1, 2, 1, 1, 1, 0, 0, 1, 9, 8, 0, 0, 1, 2]
+      },
+      "international": {
+        "false": [9, 9, 8, 6, 2, 3, 2, 2, 3, 7, 6, 1, 1, 2, 1, 1, 1, 0, 0, 1, 9, 8, 0, 0, 1, 2]
+      },
+      "local": {
+        "true": [9, 9, 8, 6, 2, 3, 2, 2, 3, 7, 6, 1, 1, 2, 1, 1, 1, 0, 0, 1, 9, 8, 0, 0, 1, 2]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 3.269,
+      "median": 2,
+      "max": 9,
+      "min": 0
+    },
+    "62": {
+      "names": ["Lainz, Wolkersbergenstraße", "Versorgungsheimplatz", "Klinik Hietzing", "Speising, Hermesstraße", "Hofwiesengasse", "Wattmanngasse", "Atzgersdorfer Straße", "Rosenhügelstraße", "Schloss Hetzendorf", "Hetzendorf", "Altmannsdorfer Straße", "Sonnergasse", "Wienerbergbrücke", "Bahnhof Meidling", "Dörfelstraße", "Aßmayergasse", "Flurschützstraße", "Marx-Meidlinger-Straße", "Eichenstraße", "Matzleinsdorfer Platz", "Kliebergasse", "Laurenzgasse", "Johann-Strauß-Gasse", "Mayerhofgasse", "Paulanergasse", "Resselgasse", "Karlsplatz", "Oper, Karlsplatz"],
+      "total": [0, 0, 0, 1, 1, 0, 1, 1, 2, 3, 3, 1, 4, 7, 6, 10, 8, 5, 3, 1, 4, 4, 13, 13, 19, 19, 31, 33],
+      "group": {
+        "Local": [0, 0, 0, 1, 1, 0, 1, 1, 2, 3, 3, 1, 4, 7, 6, 10, 8, 5, 3, 1, 4, 4, 13, 13, 19, 19, 31, 33]
+      },
+      "group:confidence": {
+        "A": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 5, 4, 3, 1, 1, 1, 1, 4, 6, 11, 11, 12, 10],
+        "B": [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 4, 4, 4, 2, 4, 6],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [0, 0, 0, 1, 1, 0, 1, 1, 1, 2, 2, 0, 4, 6, 5, 4, 3, 2, 2, 0, 3, 3, 5, 3, 2, 3, 10, 11],
+        "E": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 5, 6]
+      },
+      "country": {
+        "AUT": [0, 0, 0, 1, 1, 0, 1, 1, 2, 3, 3, 1, 4, 7, 6, 10, 8, 5, 3, 1, 4, 4, 13, 13, 19, 19, 31, 33]
+      },
+      "series": {
+        "restaurants": [0, 0, 0, 1, 1, 0, 1, 1, 2, 3, 3, 1, 4, 7, 6, 10, 8, 5, 3, 1, 4, 4, 13, 13, 19, 19, 31, 33]
+      },
+      "amenity": {
+        "restaurant": [0, 0, 0, 1, 1, 0, 1, 1, 2, 3, 3, 1, 4, 7, 6, 10, 8, 5, 3, 1, 4, 4, 13, 13, 19, 19, 31, 33]
+      },
+      "international": {
+        "false": [0, 0, 0, 1, 1, 0, 1, 1, 2, 3, 3, 1, 4, 7, 6, 10, 8, 5, 3, 1, 4, 4, 13, 13, 19, 19, 31, 33]
+      },
+      "local": {
+        "true": [0, 0, 0, 1, 1, 0, 1, 1, 2, 3, 3, 1, 4, 7, 6, 10, 8, 5, 3, 1, 4, 4, 13, 13, 19, 19, 31, 33]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 6.893,
+      "median": 3.5,
+      "max": 33,
+      "min": 0
+    },
+    "71": {
+      "names": ["Kaiserebersdorf, Zinnergasse", "Valiergasse", "Svetelskystraße", "Leberberg", "Widholzgasse", "Hauptwerkstätte", "Zentralfriedhof 4. Tor", "Zentralfriedhof 3. Tor", "Zentralfriedhof 2. Tor", "Zentralfriedhof 1. Tor", "Weißenböckstraße", "Fickeysstraße", "Simmering", "Braunhubergasse", "Enkplatz, Grillgasse", "Hauffgasse", "Zippererstraße", "Molitorgasse", "Litfaßstraße", "St. Marx", "Oberzellergasse", "Kleistgasse", "Rennweg", "Unteres Belvedere", "Am Heumarkt", "Schwarzenbergplatz", "Oper, Karlsplatz", "Burgring", "Ring, Volkstheater", "Parlament", "Rathausplatz/Burgtheater", "Schottentor", "Börse", "Schottenring"],
+      "total": [1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 3, 3, 2, 3, 2, 3, 5, 5, 4, 6, 11, 32, 34, 16, 13, 20, 23, 19, 19, 12],
+      "group": {
+        "Local": [1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 3, 3, 2, 3, 2, 3, 5, 5, 4, 6, 11, 32, 34, 16, 13, 20, 23, 19, 19, 12]
+      },
+      "group:confidence": {
+        "A": [1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 1, 0, 0, 0, 0, 0, 1, 2, 2, 3, 2, 1, 4, 9, 11, 4, 3, 8, 12, 11, 12, 8],
+        "B": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 8, 6, 3, 3, 4, 4, 2, 2, 1],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 3, 2, 2, 0, 1, 3, 1, 1, 3, 4, 9, 11, 7, 6, 5, 5, 3, 3, 2],
+        "E": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 6, 6, 2, 1, 3, 2, 3, 2, 1]
+      },
+      "country": {
+        "AUT": [1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 3, 3, 2, 3, 2, 3, 5, 5, 4, 6, 11, 32, 34, 16, 13, 20, 23, 19, 19, 12]
+      },
+      "series": {
+        "restaurants": [1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 3, 3, 2, 3, 2, 3, 5, 5, 4, 6, 11, 32, 34, 16, 13, 20, 23, 19, 19, 12]
+      },
+      "amenity": {
+        "restaurant": [1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 3, 3, 2, 3, 2, 3, 5, 5, 4, 6, 11, 32, 34, 16, 13, 20, 23, 19, 19, 12]
+      },
+      "international": {
+        "false": [1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 3, 3, 2, 3, 2, 3, 5, 5, 4, 6, 11, 32, 34, 16, 13, 20, 23, 19, 19, 12]
+      },
+      "local": {
+        "true": [1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 3, 3, 2, 3, 2, 3, 5, 5, 4, 6, 11, 32, 34, 16, 13, 20, 23, 19, 19, 12]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 7.382,
+      "median": 3,
+      "max": 34,
+      "min": 0
+    },
+    "U1": {
+      "names": ["Leopoldau", "Großfeldsiedlung", "Aderklaaer Straße", "Rennbahnweg", "Kagraner Platz", "Kagran", "Alte Donau", "Kaisermühlen - VIC", "Donauinsel", "Vorgartenstraße", "Praterstern", "Nestroyplatz", "Schwedenplatz", "Stephansplatz", "Karlsplatz", "Resselgasse", "Taubstummengasse", "Südtiroler Platz-Hauptbahnhof", "Hauptbahnhof", "Keplerplatz", "Reumannplatz", "Troststraße", "Altes Landgut", "Alaudagasse", "Neulaa", "Oberlaa"],
+      "total": [1, 1, 2, 0, 1, 2, 4, 0, 0, 4, 7, 8, 30, 71, 28, 21, 9, 8, 10, 5, 4, 1, 1, 0, 0, 4],
+      "group": {
+        "Local": [1, 1, 2, 0, 1, 2, 4, 0, 0, 4, 7, 8, 30, 71, 28, 21, 9, 8, 10, 5, 4, 1, 1, 0, 0, 4]
+      },
+      "group:confidence": {
+        "A": [0, 0, 1, 0, 0, 0, 2, 0, 0, 3, 4, 5, 18, 32, 9, 11, 5, 4, 4, 2, 2, 0, 0, 0, 0, 4],
+        "B": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 2, 1, 4, 13, 4, 2, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [1, 1, 0, 0, 0, 0, 2, 0, 0, 1, 1, 2, 5, 20, 10, 5, 1, 4, 5, 2, 2, 1, 1, 0, 0, 0],
+        "E": [0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3, 6, 5, 3, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0]
+      },
+      "country": {
+        "AUT": [1, 1, 2, 0, 1, 2, 4, 0, 0, 4, 7, 8, 30, 71, 28, 21, 9, 8, 10, 5, 4, 1, 1, 0, 0, 4]
+      },
+      "series": {
+        "restaurants": [1, 1, 2, 0, 1, 2, 4, 0, 0, 4, 7, 8, 30, 71, 28, 21, 9, 8, 10, 5, 4, 1, 1, 0, 0, 4]
+      },
+      "amenity": {
+        "restaurant": [1, 1, 2, 0, 1, 2, 4, 0, 0, 4, 7, 8, 30, 71, 28, 21, 9, 8, 10, 5, 4, 1, 1, 0, 0, 4]
+      },
+      "international": {
+        "false": [1, 1, 2, 0, 1, 2, 4, 0, 0, 4, 7, 8, 30, 71, 28, 21, 9, 8, 10, 5, 4, 1, 1, 0, 0, 4]
+      },
+      "local": {
+        "true": [1, 1, 2, 0, 1, 2, 4, 0, 0, 4, 7, 8, 30, 71, 28, 21, 9, 8, 10, 5, 4, 1, 1, 0, 0, 4]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 8.538,
+      "median": 4,
+      "max": 71,
+      "min": 0
+    },
+    "U2": {
+      "names": ["Karlsplatz", "Museumsquartier", "Volkstheater", "Rathaus", "Landesgerichtsstraße", "Schottentor", "Schottenring", "Taborstraße", "Praterstern", "Messe-Prater", "Krieau", "Stadion", "Donaumarina", "Donaustadtbrücke", "Stadlau", "Hardeggasse", "Donauspital", "Aspernstraße", "Lina-Loos-Platz", "Hausfeldstraße"],
+      "total": [29, 19, 20, 22, 17, 19, 11, 8, 8, 11, 5, 2, 0, 1, 1, 1, 1, 0, 0, 0],
+      "group": {
+        "Local": [29, 19, 20, 22, 17, 19, 11, 8, 8, 11, 5, 2, 0, 1, 1, 1, 1, 0, 0, 0]
+      },
+      "group:confidence": {
+        "A": [11, 10, 7, 13, 11, 13, 8, 5, 5, 6, 2, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+        "B": [3, 5, 6, 3, 2, 2, 1, 1, 2, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [10, 4, 6, 3, 3, 2, 2, 2, 1, 3, 1, 2, 0, 0, 0, 0, 1, 0, 0, 0],
+        "E": [5, 0, 1, 3, 1, 2, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      "country": {
+        "AUT": [29, 19, 20, 22, 17, 19, 11, 8, 8, 11, 5, 2, 0, 1, 1, 1, 1, 0, 0, 0]
+      },
+      "series": {
+        "restaurants": [29, 19, 20, 22, 17, 19, 11, 8, 8, 11, 5, 2, 0, 1, 1, 1, 1, 0, 0, 0]
+      },
+      "amenity": {
+        "restaurant": [29, 19, 20, 22, 17, 19, 11, 8, 8, 11, 5, 2, 0, 1, 1, 1, 1, 0, 0, 0]
+      },
+      "international": {
+        "false": [29, 19, 20, 22, 17, 19, 11, 8, 8, 11, 5, 2, 0, 1, 1, 1, 1, 0, 0, 0]
+      },
+      "local": {
+        "true": [29, 19, 20, 22, 17, 19, 11, 8, 8, 11, 5, 2, 0, 1, 1, 1, 1, 0, 0, 0]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 8.75,
+      "median": 6.5,
+      "max": 29,
+      "min": 0
+    },
+    "U3": {
+      "names": ["Simmering", "Enkplatz", "Zippererstraße", "Gasometer", "Erdberg", "Schlachthausgasse", "Kardinal-Nagl-Platz", "Rochusgasse", "Landstraße", "Stubentor", "Stephansplatz", "Herrengasse", "Ring, Volkstheater", "Volkstheater", "Neubaugasse", "Zieglergasse", "Westbahnhof", "Schweglerstraße", "Johnstraße", "Hütteldorfer Straße", "Kendlerstraße", "Ottakring"],
+      "total": [3, 4, 3, 2, 2, 4, 5, 9, 15, 41, 71, 36, 13, 19, 21, 13, 10, 5, 5, 7, 2, 6],
+      "group": {
+        "Local": [3, 4, 3, 2, 2, 4, 5, 9, 15, 41, 71, 36, 13, 19, 21, 13, 10, 5, 5, 7, 2, 6]
+      },
+      "group:confidence": {
+        "A": [1, 0, 0, 1, 1, 1, 3, 5, 8, 22, 32, 16, 3, 6, 10, 5, 6, 1, 2, 3, 1, 3],
+        "B": [1, 0, 0, 0, 1, 1, 0, 0, 0, 8, 12, 4, 3, 5, 4, 1, 0, 2, 2, 0, 0, 1],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [1, 3, 2, 0, 0, 2, 2, 2, 5, 9, 20, 13, 6, 6, 5, 5, 3, 1, 0, 4, 1, 1],
+        "E": [0, 1, 1, 1, 0, 0, 0, 2, 2, 2, 7, 3, 1, 2, 2, 2, 1, 1, 1, 0, 0, 1]
+      },
+      "country": {
+        "AUT": [3, 4, 3, 2, 2, 4, 5, 9, 15, 41, 71, 36, 13, 19, 21, 13, 10, 5, 5, 7, 2, 6]
+      },
+      "series": {
+        "restaurants": [3, 4, 3, 2, 2, 4, 5, 9, 15, 41, 71, 36, 13, 19, 21, 13, 10, 5, 5, 7, 2, 6]
+      },
+      "amenity": {
+        "restaurant": [3, 4, 3, 2, 2, 4, 5, 9, 15, 41, 71, 36, 13, 19, 21, 13, 10, 5, 5, 7, 2, 6]
+      },
+      "international": {
+        "false": [3, 4, 3, 2, 2, 4, 5, 9, 15, 41, 71, 36, 13, 19, 21, 13, 10, 5, 5, 7, 2, 6]
+      },
+      "local": {
+        "true": [3, 4, 3, 2, 2, 4, 5, 9, 15, 41, 71, 36, 13, 19, 21, 13, 10, 5, 5, 7, 2, 6]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 13.455,
+      "median": 6.5,
+      "max": 71,
+      "min": 2
+    },
+    "U4": {
+      "names": ["Heiligenstadt", "Spittelau", "Friedensbrücke", "Roßauer Lände", "Schottenring", "Salztorbrücke", "Schwedenplatz", "Landstraße", "Stadtpark", "Karlsplatz", "Kettenbrückengasse", "Pilgramgasse", "Margaretengürtel", "Längenfeldgasse", "Meidling Hauptstraße", "Schönbrunn", "Hietzing", "Braunschweiggasse", "Unter St. Veit", "Ober St. Veit", "Hütteldorf"],
+      "total": [0, 2, 9, 13, 12, 31, 29, 20, 22, 25, 12, 13, 2, 14, 16, 7, 8, 4, 2, 1, 3],
+      "group": {
+        "Local": [0, 2, 9, 13, 12, 31, 29, 20, 22, 25, 12, 13, 2, 14, 16, 7, 8, 4, 2, 1, 3]
+      },
+      "group:confidence": {
+        "A": [0, 2, 5, 7, 8, 17, 17, 10, 9, 11, 7, 8, 2, 4, 5, 3, 3, 1, 1, 0, 0],
+        "B": [0, 0, 0, 1, 1, 4, 4, 1, 7, 2, 2, 2, 0, 1, 2, 1, 1, 1, 0, 1, 2],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [0, 0, 4, 5, 2, 7, 5, 7, 4, 7, 2, 3, 0, 6, 8, 3, 2, 1, 1, 0, 1],
+        "E": [0, 0, 0, 0, 1, 3, 3, 2, 2, 5, 1, 0, 0, 3, 1, 0, 2, 1, 0, 0, 0]
+      },
+      "country": {
+        "AUT": [0, 2, 9, 13, 12, 31, 29, 20, 22, 25, 12, 13, 2, 14, 16, 7, 8, 4, 2, 1, 3]
+      },
+      "series": {
+        "restaurants": [0, 2, 9, 13, 12, 31, 29, 20, 22, 25, 12, 13, 2, 14, 16, 7, 8, 4, 2, 1, 3]
+      },
+      "amenity": {
+        "restaurant": [0, 2, 9, 13, 12, 31, 29, 20, 22, 25, 12, 13, 2, 14, 16, 7, 8, 4, 2, 1, 3]
+      },
+      "international": {
+        "false": [0, 2, 9, 13, 12, 31, 29, 20, 22, 25, 12, 13, 2, 14, 16, 7, 8, 4, 2, 1, 3]
+      },
+      "local": {
+        "true": [0, 2, 9, 13, 12, 31, 29, 20, 22, 25, 12, 13, 2, 14, 16, 7, 8, 4, 2, 1, 3]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 11.667,
+      "median": 12,
+      "max": 31,
+      "min": 0
+    },
+    "U6": {
+      "names": ["Siebenhirten", "Perfektastraße", "Erlaaer Straße", "Alterlaa", "Am Schöpfwerk", "Tscherttegasse", "Bahnhof Meidling", "Niederhofstraße", "Längenfeldgasse", "Gumpendorfer Straße", "Westbahnhof", "Urban-Loritz-Platz", "Burggasse-Stadthalle", "Thaliastraße", "Josefstädter Straße", "Alser Straße", "Michelbeuern-AKH", "Währinger Straße-Volksoper", "Nußdorfer Straße", "Spittelau", "Jägerstraße", "Dresdner Straße", "Handelskai", "Neue Donau", "Floridsdorf"],
+      "total": [2, 1, 1, 1, 0, 2, 6, 16, 14, 7, 9, 8, 8, 5, 6, 10, 5, 10, 6, 2, 3, 2, 1, 2, 5],
+      "group": {
+        "Local": [2, 1, 1, 1, 0, 2, 6, 16, 14, 7, 9, 8, 8, 5, 6, 10, 5, 10, 6, 2, 3, 2, 1, 2, 5]
+      },
+      "group:confidence": {
+        "A": [0, 0, 0, 1, 0, 1, 1, 5, 4, 3, 6, 3, 3, 3, 4, 6, 3, 5, 3, 2, 2, 0, 1, 1, 2],
+        "B": [1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 2, 2, 1, 1, 3, 2, 1, 1, 0, 0, 1, 0, 0, 1],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [1, 1, 1, 0, 0, 1, 5, 9, 6, 1, 3, 2, 2, 1, 1, 1, 0, 4, 2, 0, 1, 1, 0, 1, 2],
+        "E": [0, 0, 0, 0, 0, 0, 0, 1, 3, 3, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      "country": {
+        "AUT": [2, 1, 1, 1, 0, 2, 6, 16, 14, 7, 9, 8, 8, 5, 6, 10, 5, 10, 6, 2, 3, 2, 1, 2, 5]
+      },
+      "series": {
+        "restaurants": [2, 1, 1, 1, 0, 2, 6, 16, 14, 7, 9, 8, 8, 5, 6, 10, 5, 10, 6, 2, 3, 2, 1, 2, 5]
+      },
+      "amenity": {
+        "restaurant": [2, 1, 1, 1, 0, 2, 6, 16, 14, 7, 9, 8, 8, 5, 6, 10, 5, 10, 6, 2, 3, 2, 1, 2, 5]
+      },
+      "international": {
+        "false": [2, 1, 1, 1, 0, 2, 6, 16, 14, 7, 9, 8, 8, 5, 6, 10, 5, 10, 6, 2, 3, 2, 1, 2, 5]
+      },
+      "local": {
+        "true": [2, 1, 1, 1, 0, 2, 6, 16, 14, 7, 9, 8, 8, 5, 6, 10, 5, 10, 6, 2, 3, 2, 1, 2, 5]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 5.28,
+      "median": 5,
+      "max": 16,
+      "min": 0
+    },
+    "D": {
+      "names": ["Absberggasse", "Hlawkagasse", "Alfred-Adler-Straße", "Hauptbahnhof Ost", "Quartier Belvedere", "Schloss Belvedere", "Plößlgasse", "Gußhausstraße", "Schwarzenbergplatz", "Oper, Karlsplatz", "Burgring", "Ring, Volkstheater", "Parlament", "Rathausplatz/Burgtheater", "Schottentor", "Börse", "Schlickgasse", "Bauernfeldplatz", "Seegasse", "Franz-Josefs-Bahnhof", "Althanstraße", "Augasse", "Liechtenwerder Platz", "Spittelau", "Rampengasse", "Gunoldstraße", "Heiligenstadt, 12.-Februar-Platz", "Halteraugasse", "Grinzinger Straße", "Sickenberggasse", "Nußdorf"],
+      "total": [1, 3, 4, 8, 5, 5, 3, 13, 29, 34, 16, 13, 20, 23, 19, 19, 11, 16, 16, 10, 6, 5, 5, 4, 0, 0, 0, 3, 5, 7, 8],
+      "group": {
+        "Local": [1, 3, 4, 8, 5, 5, 3, 13, 29, 34, 16, 13, 20, 23, 19, 19, 11, 16, 16, 10, 6, 5, 5, 4, 0, 0, 0, 3, 5, 7, 8]
+      },
+      "group:confidence": {
+        "A": [0, 0, 1, 4, 2, 2, 2, 5, 9, 11, 4, 3, 8, 12, 11, 12, 6, 8, 9, 5, 4, 3, 3, 2, 0, 0, 0, 2, 4, 6, 6],
+        "B": [0, 0, 0, 0, 1, 1, 0, 2, 6, 6, 3, 3, 4, 4, 2, 2, 1, 1, 1, 0, 0, 0, 1, 2, 0, 0, 0, 1, 1, 1, 2],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [1, 2, 2, 3, 2, 2, 1, 4, 9, 11, 7, 6, 5, 5, 3, 3, 2, 6, 5, 5, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+        "E": [0, 1, 1, 1, 0, 0, 0, 2, 5, 6, 2, 1, 3, 2, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      },
+      "country": {
+        "AUT": [1, 3, 4, 8, 5, 5, 3, 13, 29, 34, 16, 13, 20, 23, 19, 19, 11, 16, 16, 10, 6, 5, 5, 4, 0, 0, 0, 3, 5, 7, 8]
+      },
+      "series": {
+        "restaurants": [1, 3, 4, 8, 5, 5, 3, 13, 29, 34, 16, 13, 20, 23, 19, 19, 11, 16, 16, 10, 6, 5, 5, 4, 0, 0, 0, 3, 5, 7, 8]
+      },
+      "amenity": {
+        "restaurant": [1, 3, 4, 8, 5, 5, 3, 13, 29, 34, 16, 13, 20, 23, 19, 19, 11, 16, 16, 10, 6, 5, 5, 4, 0, 0, 0, 3, 5, 7, 8]
+      },
+      "international": {
+        "false": [1, 3, 4, 8, 5, 5, 3, 13, 29, 34, 16, 13, 20, 23, 19, 19, 11, 16, 16, 10, 6, 5, 5, 4, 0, 0, 0, 3, 5, 7, 8]
+      },
+      "local": {
+        "true": [1, 3, 4, 8, 5, 5, 3, 13, 29, 34, 16, 13, 20, 23, 19, 19, 11, 16, 16, 10, 6, 5, 5, 4, 0, 0, 0, 3, 5, 7, 8]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 10.032,
+      "median": 7,
+      "max": 34,
+      "min": 0
+    },
+    "O": {
+      "names": ["Bruno-Marek-Allee", "Krakauer Straße", "Nordbahnstraße", "Mühlfeldgasse", "Praterstern", "Franzensbrücke", "Radetzkyplatz", "Hintere Zollamtsstraße", "Marxergasse", "Landstraße, Wien Mitte", "Landstraße", "Sechskrügelgasse", "Ungargasse/Neulinggasse", "Rennweg", "Kölblgasse", "Fasangasse", "Quartier Belvedere", "Hauptbahnhof", "Columbusplatz", "Laxenburger Straße/Gudrunstraße", "Quellenplatz", "Arthaberplatz", "Laxenburger Straße/Troststraße", "Neilreichgasse, Troststraße", "Raxstraße"],
+      "total": [1, 1, 3, 4, 9, 10, 10, 14, 19, 17, 15, 12, 10, 5, 4, 6, 7, 10, 7, 6, 3, 3, 2, 1, 1],
+      "group": {
+        "Local": [1, 1, 3, 4, 9, 10, 10, 14, 19, 17, 15, 12, 10, 5, 4, 6, 7, 10, 7, 6, 3, 3, 2, 1, 1]
+      },
+      "group:confidence": {
+        "A": [1, 0, 1, 2, 5, 5, 5, 7, 10, 9, 8, 6, 5, 3, 1, 4, 2, 4, 3, 2, 2, 1, 0, 0, 0],
+        "B": [0, 0, 1, 2, 3, 3, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+        "C": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "D": [0, 1, 1, 0, 1, 1, 2, 4, 6, 6, 5, 4, 3, 1, 2, 1, 4, 5, 3, 2, 0, 2, 2, 1, 1],
+        "E": [0, 0, 0, 0, 0, 1, 2, 2, 2, 2, 2, 2, 1, 0, 0, 0, 0, 1, 1, 2, 1, 0, 0, 0, 0]
+      },
+      "country": {
+        "AUT": [1, 1, 3, 4, 9, 10, 10, 14, 19, 17, 15, 12, 10, 5, 4, 6, 7, 10, 7, 6, 3, 3, 2, 1, 1]
+      },
+      "series": {
+        "restaurants": [1, 1, 3, 4, 9, 10, 10, 14, 19, 17, 15, 12, 10, 5, 4, 6, 7, 10, 7, 6, 3, 3, 2, 1, 1]
+      },
+      "amenity": {
+        "restaurant": [1, 1, 3, 4, 9, 10, 10, 14, 19, 17, 15, 12, 10, 5, 4, 6, 7, 10, 7, 6, 3, 3, 2, 1, 1]
+      },
+      "international": {
+        "false": [1, 1, 3, 4, 9, 10, 10, 14, 19, 17, 15, 12, 10, 5, 4, 6, 7, 10, 7, 6, 3, 3, 2, 1, 1]
+      },
+      "local": {
+        "true": [1, 1, 3, 4, 9, 10, 10, 14, 19, 17, 15, 12, 10, 5, 4, 6, 7, 10, 7, 6, 3, 3, 2, 1, 1]
+      },
+      "measured": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true],
+      "mean": 7.2,
+      "median": 6,
+      "max": 19,
+      "min": 1
+    }
+  }
+}

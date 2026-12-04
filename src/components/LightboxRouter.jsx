@@ -12,10 +12,10 @@
 import WelcomeLightbox from './WelcomeLightbox.jsx'
 import ScreenshotModal from './ScreenshotModal.jsx'
 import ImportExportModal from './ImportExportModal.jsx'
-import ExportMetaSelector from './ExportMetaSelector.jsx'
+import ExportModal from './ExportModal.jsx'
+import SummaryResultModal from './SummaryResultModal.jsx'
 import OverpassModal from './OverpassModal.jsx'
 import ChartModal from './ChartModal.jsx'
-import { buildSessionExport } from '../utils/buildSessionExport.js'
 
 export default function LightboxRouter({
   lightbox,
@@ -31,6 +31,8 @@ export default function LightboxRouter({
   isPinVisible,
   exportMetaKeys,
   setExportMetaKeys,
+  exportNoMeta,
+  setExportNoMeta,
   exportMetaCalloutOpen,
   setExportMetaCalloutOpen,
   // overpass
@@ -42,6 +44,9 @@ export default function LightboxRouter({
   // charts
   chart,
   metricLabel,
+  // export summary
+  summaryContext,
+  onExportSummary,
 }) {
   const close = () => setLightbox(null)
 
@@ -63,36 +68,28 @@ export default function LightboxRouter({
       return <ScreenshotModal dataUrl={lightbox.dataUrl} onClose={close} />
 
     case 'import':
-    case 'export': {
-      const isExport = lightbox.mode === 'export'
-      // Rebuilt on each render so the JSON tracks the metadata key selection live
-      const session = isExport
-        ? buildSessionExport({ savedPins, sentiment, isPinVisible, metaKeys: exportMetaKeys })
-        : null
-      const exportJson = session ? JSON.stringify(session, null, 2) : ''
-      const filteredOut = session ? savedPins.length - session.savedPins.length : 0
-      const allMetaKeys = isExport
-        ? [...new Set(savedPins.flatMap(p => p.metadata ? Object.keys(p.metadata) : []))].sort()
-        : []
+      return <ImportExportModal lightbox={lightbox} setLightbox={setLightbox} onImport={onImport} />
+
+    case 'export':
       return (
-        <ImportExportModal
-          lightbox={lightbox}
+        <ExportModal
           setLightbox={setLightbox}
-          onImport={onImport}
-          exportJson={exportJson}
-          filteredOut={filteredOut}
-          exportMetaSlot={isExport && (
-            <ExportMetaSelector
-              allKeys={allMetaKeys}
-              selectedKeys={exportMetaKeys}
-              setSelectedKeys={setExportMetaKeys}
-              open={exportMetaCalloutOpen}
-              setOpen={setExportMetaCalloutOpen}
-            />
-          )}
+          savedPins={savedPins}
+          sentiment={sentiment}
+          isPinVisible={isPinVisible}
+          exportMetaKeys={exportMetaKeys}
+          setExportMetaKeys={setExportMetaKeys}
+          exportNoMeta={exportNoMeta}
+          setExportNoMeta={setExportNoMeta}
+          exportMetaCalloutOpen={exportMetaCalloutOpen}
+          setExportMetaCalloutOpen={setExportMetaCalloutOpen}
+          summaryContext={summaryContext}
+          onExportSummary={onExportSummary}
         />
       )
-    }
+
+    case 'summary':
+      return <SummaryResultModal text={lightbox.text} onClose={close} />
 
     case 'overpass':
       return (

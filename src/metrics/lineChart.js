@@ -1,33 +1,22 @@
-// The three charts: pins at each stop of one line, pins per district, pins per line.
+// The three charts: pins at each station of one line, pins per district, pins per line.
 // Each reads the same calculation as the sidebar, so the bars match its counts.
 
-import { distanceM } from './geo.js'
+import { stationsOfLine, stationPins } from './stations.js'
 import { barChartData } from './chartData.js'
 import { compareLines } from './lineOrder.js'
 import { DISTRICT_NAMES } from '../constants.jsx'
 
-// The same pins as the line's counts: visible saved pins within the walk that
-// counts at the stop for this line (the line's own remaining time in Transmission).
-export function lineChartData({ ref, lineData, stopData, lineRadius, places, visibleSaved, metric }) {
-  const directions = lineData[ref]?.directions || {}
-  const direction = Object.keys(directions)[0]
-  const seen = new Set()
-  const bars = (directions[direction] || [])
-    .filter(({ id }) => {
-      if (!stopData[id]?.coords || seen.has(id)) return false
-      seen.add(id)
-      return true
-    })
-    .map(({ id }) => {
-      const radius = lineRadius?.[ref]?.[id] || 0
-      const indices = radius > 0
-        ? visibleSaved.filter(i => distanceM(places[i].coords, stopData[id].coords) <= radius)
-        : []
-      return { id, name: stopData[id].name || id, indices, measured: radius > 0 }
-    })
-  return barChartData({
-    unit: 'Stop', filename: `line-${ref}${direction ? `-towards-${direction}` : ''}-pins.png`, bars, places, metric,
+// One bar per station of the line (the platforms with the same name on the line are one
+// station, so nothing is counted twice). A station's count is the visible saved pins within
+// the line's walk of any of its platforms: the walk that counts at the stop for this line
+// (the line's own remaining time in Transmission).
+export function lineChartData({ ref, lineData, stopData, stopLines, lineRadius, places, visibleSaved, metric }) {
+  const radius = lineRadius?.[ref] || {}
+  const bars = stationsOfLine(ref, lineData, stopData, stopLines).map(station => {
+    const { indices, measured } = stationPins(station, radius, visibleSaved, places)
+    return { id: station.name, name: station.name, indices, measured }
   })
+  return barChartData({ unit: 'Station', filename: `line-${ref}-pins.png`, bars, places, metric })
 }
 
 // hiddenDistricts: districts the Legend hides. They are empty because they were left

@@ -29,7 +29,7 @@ export default function WelcomeLightbox({ onClose, onStart, helpOnly, mobile, in
         </div>
 
         <p className="lightbox-desc welcome-intro">
-          This map visualizes Vienna's urban infrastructure - layering saved locations, district preferences, and OpenStreetMap data over Wiener Linien's U-Bahn and tram network. Switch into Transmission mode to analyze transit reach from any origin: every reachable stop within your time budget shows a walking-radius circle, and the panel counts how many of your saved pins fall within range.
+          This map visualizes Vienna's urban infrastructure - layering saved locations, district preferences, and OpenStreetMap data over Wiener Linien's U-Bahn and tram network. Explore it in Map, Transportation or Transmission mode to compare, count and analyze your saved pins.
         </p>
         <strong style={{color:'#1e293b', fontSize: "14px", marginTop: "8px"}}>Use cases</strong>
         <ul className="welcome-usecases">

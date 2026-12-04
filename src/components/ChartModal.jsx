@@ -9,6 +9,7 @@
 // data: from metrics/lineChart.js (see barChartData for the shape)
 
 import { useState } from 'react'
+import { axisTicks } from '../utils/axisTicks.js'
 import { distribution, BINS, BIN_OPTIONS } from '../metrics/distribution.js'
 import DistributionIcon from './DistributionIcon.jsx'
 
@@ -18,20 +19,12 @@ const SINGLE = '#6366f1'
 const HISTOGRAM_FILL = '#a5b4fc'   // light purple
 const MEDIAN_COLOR = '#6366f1'     // primary purple
 
-// Axis ticks on whole numbers
-function ticks(max) {
-  const step = Math.max(1, Math.ceil(max / 5))
-  const out = []
-  for (let v = 0; v <= max + step - 1; v += step) { out.push(v); if (v >= max) break }
-  return out
-}
-
 function Chart({ data, selected, title, svgRef }) {
   const shown = selected === 'TOTAL' ? data.values : [selected]
   const colorOf = value => data.colors.get(value) || SINGLE
   const heightOf = bar => shown.reduce((n, v) => n + (bar.counts[v] || 0), 0)
   const yMax = Math.max(1, ...data.bars.map(heightOf))
-  const yTicks = ticks(yMax)
+  const yTicks = axisTicks(yMax)
   const top = yTicks.at(-1)
   const plotW = W - M.left - M.right, plotH = H - M.top - M.bottom
   const slot = plotW / Math.max(1, data.bars.length)
@@ -82,7 +75,7 @@ function HistogramChart({ counts, unit: unitName, bins, title, svgRef }) {
   const dist = distribution(counts, bins)
   const unit = unitName.toLowerCase()
   const yMax = Math.max(1, ...dist.bins.map(b => b.count))
-  const yTicks = ticks(yMax)
+  const yTicks = axisTicks(yMax)
   const top = yTicks.at(-1)
   const plotW = W - M.left - M.right, plotH = 380 - 52 - 70
   const span = dist.bins.length * dist.width   // every count owns a slot of width 1

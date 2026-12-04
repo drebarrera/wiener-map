@@ -39,7 +39,7 @@ function PinFilters({ places, pinFilters, setPinFilters, open, setOpen }) {
       </div>
       {open && <>
         {pinFilters.map((f, fi) => (
-          <div key={fi} className="pin-filter-row">
+          <div key={fi} className={`pin-filter-row${f.hidden ? ' pin-filter-row--off' : ''}`}>
             <select className="pin-filter-combinator" value={f.combinator || '&'}
               onChange={e => updateFilter(fi, x => ({ ...x, combinator: e.target.value }))}>
               <option value="&">&</option>
@@ -48,7 +48,7 @@ function PinFilters({ places, pinFilters, setPinFilters, open, setOpen }) {
               <option value="|!">|!</option>
             </select>
             <select className="pin-filter-select" value={f.key}
-              onChange={e => updateFilter(fi, x => ({ combinator: x.combinator || '&', key: e.target.value, value: '' }))}>
+              onChange={e => updateFilter(fi, x => ({ ...x, combinator: x.combinator || '&', key: e.target.value, value: '' }))}>
               <option value="">— key —</option>
               {withSelected(metaKeys, f.key).map(k => <option key={k} value={k}>{k}</option>)}
             </select>
@@ -60,6 +60,11 @@ function PinFilters({ places, pinFilters, setPinFilters, open, setOpen }) {
                 <option value={NO_VALUE}>No Value</option>
               </select>
             )}
+            <button className={`pin-filter-toggle${f.hidden ? ' off' : ''}`}
+              title={f.hidden ? 'Show this filter' : 'Hide this filter'} aria-pressed={!f.hidden}
+              onClick={() => updateFilter(fi, x => ({ ...x, hidden: !x.hidden }))}>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="14px" width="14px" fill="currentColor"><path d="M15.19,14.69q1.31-1.31 1.31-3.19T15.19,8.31T12,7T8.81,8.31T7.5,11.5t1.31,3.19T12,16t3.19-1.31ZM10.3,13.2q-0.7-0.7-0.7-1.7t0.7-1.7T12,9.1t1.7,0.7t0.7,1.7t-0.7,1.7T12,13.9t-1.7-0.7ZM5.07,17.26Q1.97,15.08 0.56,11.5Q1.97,7.92 5.07,5.74T12,3.56t6.93,2.18t4.51,5.76q-1.41,3.58-4.51,5.76T12,19.44T5.07,17.26ZM12,11.5Zm5.16,4.01q2.35-1.49 3.6-4.01q-1.25-2.51-3.6-4.01T12,6T6.84,7.49T3.24,11.5q1.25,2.51 3.6,4.01T12,17t5.16-1.49Z"/></svg>
+            </button>
             <button className="pin-filter-remove" onClick={() => setPinFilters(prev => prev.filter((_, i) => i !== fi))}>✕</button>
           </div>
         ))}
@@ -70,7 +75,7 @@ function PinFilters({ places, pinFilters, setPinFilters, open, setOpen }) {
 }
 
 function SavedPinEntry({
-  pin, highlighted, isExpanded, setExpandedPinId, isOsmOpen, setSavedOsmTooltipId,
+  pin, dotColor, highlighted, isExpanded, setExpandedPinId, isOsmOpen, setSavedOsmTooltipId,
   onFlyTo, onRename, onLink, onColor, onDelete,
 }) {
   const c = PIN_COLORS.find(x => x.id === pin.colorId) || PIN_COLORS[0]
@@ -78,7 +83,7 @@ function SavedPinEntry({
   return (
     <div data-pin-id={pin.id} className={`saved-pin-entry${highlighted ? ' pin-highlight' : ''}`}>
       <div className="saved-pin-row">
-        <span className="saved-pin-dot" style={{ color: c.fill }}>&#9679;</span>
+        <span className="saved-pin-dot" style={{ color: dotColor || c.fill }}>&#9679;</span>
         <span className="saved-pin-label" onClick={() => onFlyTo(pin)}>
           {pin.name || pin.label.split(',')[0]}
         </span>
@@ -148,6 +153,7 @@ function SavedPinEntry({
 
 export default function SavedPinList({
   listedPins,
+  metricColorOfPin,
   places,
   pinFilters,
   setPinFilters,
@@ -195,6 +201,7 @@ export default function SavedPinList({
             <SavedPinEntry
               key={pin.id}
               pin={pin}
+              dotColor={metricColorOfPin?.get(pin.id)}
               highlighted={highlightPinId === pin.id}
               isExpanded={expandedPinId === pin.id}
               setExpandedPinId={setExpandedPinId}

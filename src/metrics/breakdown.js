@@ -5,7 +5,9 @@ import { PIN_COLORS } from '../constants.jsx'
 // Returns [{ id, label, count, color, noValue }]. The counts add up to indices.length.
 //   Color rows follow the palette order.
 //   Metadata rows are sorted by count, with "No Value" last.
-export function breakdownRows(places, indices, metric) {
+// colors: optional Map of value label -> color (see chartData.js valueColors), so the rows
+// carry the same colors as the charts and the map pins. Unlisted values stay grey.
+export function breakdownRows(places, indices, metric, colors = null) {
   const counts = new Map()
   for (const i of indices) {
     const { colorId, fields } = places[i]
@@ -21,7 +23,7 @@ export function breakdownRows(places, indices, metric) {
       id: value === null ? 'none' : `v:${value}`,
       label: value === null ? 'No Value' : value,
       count,
-      color: '#94a3b8',
+      color: colors?.get(value === null ? 'No Value' : value) ?? '#94a3b8',
       noValue: value === null,
     }))
     .sort((a, b) => a.noValue - b.noValue || b.count - a.count || a.label.localeCompare(b.label))
