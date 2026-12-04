@@ -1,0 +1,47 @@
+series,comparison,radius_min,group,n_in,share_in_range,odds_ratio,flagged_lines,corridor_lines,flagged_overlap_with_primary
+markets,markets_5min,5,Turkish,76,0.7755102040816326,1.952258064516129,"['6', '11']","['6', '11']",1.0
+markets,markets_5min,5,Arab,34,0.8717948717948718,3.6017595307917887,"['6', '12', '31']",[],1.0
+markets,markets_5min,5,EastAsian,26,0.8666666666666667,3.381362007168459,[],[],1.0
+markets,markets_5min,5,PanAsian,24,0.75,1.6550284629981025,[],[],1.0
+markets,markets_5min,5,EastEuropean,23,0.8846153846153846,3.855299539170507,[],[],1.0
+markets,markets_5min,5,SouthEuropean,21,0.8076923076923077,2.244574780058651,['1'],"['U1', 'U4']",1.0
+markets,markets_10min,10,Turkish,92,0.9387755102040817,2.636790690225805,"['6', '11']",['11'],1.0
+markets,markets_10min,10,Arab,38,0.9743589743589743,4.755725190839694,"['U6', '5', '12', '31']",[],0.4
+markets,markets_10min,10,EastAsian,30,1.0,11.302567661346288,[],['U6'],1.0
+markets,markets_10min,10,PanAsian,29,0.90625,1.5617130960642411,['5'],"['U6', '6', '18']",0.0
+markets,markets_10min,10,EastEuropean,26,1.0,9.820263705759888,[],"['26', '27']",1.0
+markets,markets_10min,10,SouthEuropean,26,1.0,9.820263705759888,"['U2', 'U4', '1']","['U1', 'U2', '1', '2', '5', '12']",0.3333333333333333
+markets,markets_10min,10,Balkan,23,0.9583333333333334,2.902845246356697,[],[],
+markets,markets_AB_5min,5,Turkish,36,0.8181818181818182,2.465654648956357,[],['11'],0.0
+markets,markets_AB_5min,5,EastAsian,20,0.8695652173913043,3.3631336405529955,[],[],1.0
+markets,markets_AB_5min,5,EastEuropean,20,0.9090909090909091,4.708387096774193,[],[],1.0
+restaurants,restaurants_5min,5,SouthEuropean,405,0.7390510948905109,2.1245820108557094,['12'],[],1.0
+restaurants,restaurants_5min,5,EastAsian,261,0.7543352601156069,2.2995355125175965,"['U4', '5']",[],1.0
+restaurants,restaurants_5min,5,PanAsian,96,0.7218045112781954,1.9347755390597383,[],['42'],1.0
+restaurants,restaurants_5min,5,SEAsian,72,0.8181818181818182,3.3036087277868824,"['5', '12', '46']",['46'],1.0
+restaurants,restaurants_5min,5,SouthAsian,59,0.7866666666666666,2.7112375076319934,[],"['5', '12', '38']",1.0
+restaurants,restaurants_5min,5,Turkish,59,0.8428571428571429,3.8900364239937297,"['U1', '6', '11', '12', 'O']","['12', '49']",1.0
+restaurants,restaurants_5min,5,Balkan,52,0.8253968253968254,3.432385079994467,"['6', '9', '11']","['9', '11', '18', '49']",1.0
+restaurants,restaurants_5min,5,NorthAmerican,41,0.7454545454545455,2.151863092843822,['5'],['U6'],1.0
+restaurants,restaurants_5min,5,Latin,39,0.8125,3.126137188145337,[],[],1.0
+restaurants,restaurants_5min,5,Arab,28,0.8,2.857051961823966,[],[],1.0
+restaurants,restaurants_5min,5,PersianAfghan,20,1.0,30.82608695652174,['46'],[],1.0
+restaurants,restaurants_10min,10,SouthEuropean,496,0.9051094890510949,3.0314262875413953,"['12', '25']",[],0.5
+restaurants,restaurants_10min,10,EastAsian,319,0.9219653179190751,3.7241334205362984,['6'],[],0.0
+restaurants,restaurants_10min,10,PanAsian,122,0.9172932330827067,3.414485802662218,[],['25'],1.0
+restaurants,restaurants_10min,10,SEAsian,87,0.9886363636363636,18.698374633626432,"['U6', '5', '49']",['12'],0.2
+restaurants,restaurants_10min,10,SouthAsian,70,0.9333333333333333,4.108785698713756,[],"['U6', '12', '49']",1.0
+restaurants,restaurants_10min,10,Turkish,65,0.9285714285714286,3.8173824576702273,"['6', '11', 'O']",['12'],0.6
+restaurants,restaurants_10min,10,Balkan,61,0.9682539682539683,7.885371702637889,"['6', '9', '11', '18']",['9'],0.75
+restaurants,restaurants_10min,10,NorthAmerican,52,0.9454545454545454,4.808153477218226,"['5', '12']",[],0.5
+restaurants,restaurants_10min,10,Latin,47,0.9791666666666666,10.15054622968292,[],"['U2', '12']",1.0
+restaurants,restaurants_10min,10,Arab,33,0.9428571428571428,4.295283772981615,[],[],1.0
+restaurants,restaurants_10min,10,WesternEuropean,25,0.9615384615384616,5.449240607513989,[],"['2', '31', '71']",
+restaurants,restaurants_10min,10,PersianAfghan,20,1.0,13.14228617106315,"['U6', '5', '12']",[],0.0
+restaurants,restaurants_AB_5min,5,SouthEuropean,330,0.7746478873239436,2.5750086538937027,[],[],0.0
+restaurants,restaurants_AB_5min,5,EastAsian,207,0.7638376383763837,2.418760840793443,"['U4', '5']",['62'],1.0
+restaurants,restaurants_AB_5min,5,SEAsian,72,0.8275862068965517,3.516744774740875,"['5', '12', '46']","['U6', '46']",1.0
+restaurants,restaurants_AB_5min,5,SouthAsian,57,0.7916666666666666,2.7891424075531077,[],"['5', '12', '38']",1.0
+restaurants,restaurants_AB_5min,5,Turkish,49,0.875,4.962248144220573,"['U1', '6', '11', '12', 'O']","['U6', '49']",1.0
+restaurants,restaurants_AB_5min,5,Latin,32,0.8,2.8747426860457863,[],[],1.0
+restaurants,restaurants_AB_5min,5,Balkan,28,0.8484848484848485,3.895979947941772,[],[],0.0

@@ -2,9 +2,7 @@
 // Single source for values used by App.jsx and the components.
 
 export const DEFAULT_DEST = { coords: [16.387847, 48.173449], label: 'CEU, Quellenstraße 51, 1100 Wien' }
-export { WALK_SPEED_KMH, MAX_RANGE_MIN, walkMetres } from './metrics/units.js'
-export const MAX_ALIGHT_WALK_MIN = 25
-export const HOME_SNAP_M = 20
+export { WALK_SPEED_KMH, MAX_RANGE_MIN, MAX_ALIGHT_WALK_MIN, HOME_SNAP_M, walkMetres } from './metrics/units.js'
 
 export const WIEN_LOGO = (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" height="22px" width="33px" style={{flexShrink:0,marginRight:"6px"}} fill="none">
@@ -69,5 +67,8 @@ export const TOOLTIPS = {
   timeBudget: 'Maximum total travel time (transit ride + walk from the stop to your destination). Stops reachable within this budget show a walking-radius circle.',
   legend: 'District shading reflects your preferences from the Districts panel. Green = preferred, red = avoid, grey = neutral. Click a legend entry to filter out the pins in those districts.',
   savedPins: 'Locations saved for comparison. Click a pin name to fly to it. Expand the chevron to rename, add a link, or change color.',
-  mode: 'MAP shows the base map with pins and districts. TRANSPORTATION overlays Wiener Linien U-Bahn and tram lines. TRANSMISSION adds transit-reach analysis — walking-radius circles from a chosen origin within a time budget.',
+  mode: 'Choose what the map shows. Select Help in the header for details on each mode.',
+  breakdown: 'Choose which metric to show on pin counts and graphs.',
+  districts: 'Rate districts to shade the map. Counts show saved pins per district.',
+  lines: 'See pin counts and graphs for each U-Bahn and tram line. Lines can be toggled on and off in the legend.',
 }

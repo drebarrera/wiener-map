@@ -11,7 +11,8 @@
 import { useState, useEffect, useEffectEvent } from 'react'
 import { createPortal } from 'react-dom'
 import mapboxgl from 'mapbox-gl'
-import { LINE_COLORS, WALK_SPEED_KMH, MAX_ALIGHT_WALK_MIN, MAP_MODES } from '../constants.jsx'
+import { LINE_COLORS, MAX_ALIGHT_WALK_MIN, MAP_MODES, walkMetres } from '../constants.jsx'
+import { findOppositeStopId } from '../metrics/routes.js'
 import { BreakdownRows } from './Breakdown.jsx'
 import { breakdownRows } from '../metrics/breakdown.js'
 import { placesAtStop } from '../metrics/engine.js'
@@ -53,7 +54,7 @@ function LineBadges({ routes, lineData, isActive }) {
 }
 
 // Saved pins within the stop's walk radius, split by the Breakdown Metric
-function PinCount({ pins, places, metric, radiusM }) {
+function PinCount({ pins, places, metric, colors, radiusM }) {
   const [open, setOpen] = useState(false)
   const radius = formatMetricDist(radiusM)
   if (pins.length === 0) return <div style={mutedStyle}>No pins within {radius} walk</div>
@@ -64,7 +65,7 @@ function PinCount({ pins, places, metric, radiusM }) {
         <span style={{ color: '#64748b' }}>pins within {radius} walk</span>
         <span style={toggleStyle} onClick={() => setOpen(v => !v)}>{open ? '▼' : '▶'}</span>
       </div>
-      {open && <BreakdownRows key={metric} variant="popup" rows={breakdownRows(places, pins, metric)} />}
+      {open && <BreakdownRows key={metric} variant="popup" rows={breakdownRows(places, pins, metric, colors)} />}
     </>
   )
 }
@@ -73,7 +74,7 @@ function PinCount({ pins, places, metric, radiusM }) {
 function TravelTime({ option, timeBudget }) {
   const [open, setOpen] = useState(false)
   const remaining = timeBudget - option.total
-  const radiusM = remaining > 0 ? Math.round((remaining / 60) * WALK_SPEED_KMH * 1000) : 0
+  const radiusM = remaining > 0 ? Math.round(walkMetres(remaining)) : 0
   const legStyle = { display: 'flex', alignItems: 'center', gap: '5px' }
   return (
     <>
@@ -101,7 +102,6 @@ function TravelTime({ option, timeBudget }) {
 
 function TransportationContent({ clickedStop, rawData, transWalkMin, disabledLines, pinData }) {
   const rawStop = rawData?.stopData?.[clickedStop.osmId]
-  const radiusKm = (transWalkMin / 60) * WALK_SPEED_KMH
   const pins = pinData.at('transportation', clickedStop.osmId, rawStop?.coords)
   return (
     <>
@@ -109,7 +109,7 @@ function TransportationContent({ clickedStop, rawData, transWalkMin, disabledLin
       <LineBadges routes={rawStop?.routes || []} lineData={rawData?.lineData}
         isActive={line => !disabledLines.has(line)} />
       <div style={{ marginTop: '8px' }}>
-        <PinCount {...pins} radiusM={Math.round(radiusKm * 1000)} />
+        <PinCount {...pins} radiusM={Math.round(walkMetres(transWalkMin))} />
       </div>
     </>
   )
@@ -136,12 +136,7 @@ function TransmissionContent({ clickedStop, stopResults, rawData, timeBudget, di
   const validLines = new Set(activeOptions.map(o => o.line))
 
   // The stop across the road that serves `line` in the useful direction
-  const findOppositeId = (line) => result.opposite_ids?.[line] || Object.keys(stopResults).find(id => {
-    if (id === osmId) return false
-    if (rawData?.stopData?.[id]?.name !== name) return false
-    const routes = rawData?.stopData?.[id]?.routes || []
-    return routes.some(r => r.line === line) && stopResults[id]?.allOptions?.some(o => o.line === line)
-  }) || null
+  const findOppositeId = (line) => findOppositeStopId({ osmId, line, name, stopResults, stopData: rawData?.stopData })
 
   const selectPartner = (partnerId) => {
     const partner = rawData?.stopData?.[partnerId]
@@ -172,7 +167,6 @@ function TransmissionContent({ clickedStop, stopResults, rawData, timeBudget, di
 
   // Within budget
   if (activeBest && activeBest.total < timeBudget) {
-    const radiusKm = ((timeBudget - activeBest.total) / 60) * WALK_SPEED_KMH
     const pins = pinData.at('transmission', osmId, rawStop?.coords)
     return (
       <>
@@ -181,7 +175,7 @@ function TransmissionContent({ clickedStop, stopResults, rawData, timeBudget, di
         {oppositeHints}
         <TravelTime option={activeBest} timeBudget={timeBudget} />
         <div style={{ marginTop: '8px' }}>
-          <PinCount {...pins} radiusM={radiusKm * 1000} />
+          <PinCount {...pins} radiusM={walkMetres(timeBudget - activeBest.total)} />
         </div>
       </>
     )
@@ -237,6 +231,7 @@ export default function StopPopup({
   disabledLines,
   snapshot,
   metric,
+  colors,
   onSelectStop,
   onClose,
 }) {
@@ -265,7 +260,7 @@ export default function StopPopup({
     at(mode, stopId, coords) {
       const places = snapshot?.inputs.places || []
       const pins = snapshot ? placesAtStop(snapshot.result, mode, places, stopId, coords) : []
-      return { pins, places, metric }
+      return { pins, places, metric, colors }
     },
   }
   const Content = mapMode === MAP_MODES.TRANSPORTATION ? TransportationContent : TransmissionContent

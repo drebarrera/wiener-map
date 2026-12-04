@@ -1,0 +1,17 @@
+group,line,k,lq,flagged,top_station,top_share,n_above,run_len,run_p,pattern
+Arab,12,10,5.142314990512334,True,Brigittaplatz,0.6,5,2,0.6125387461253875,hub
+Arab,6,8,3.446740858505564,True,Gumpendorfer Straße,0.25,9,3,0.7841215878412159,"over-represented, scattered"
+Arab,31,8,3.2699849170437405,True,Gerhardusgasse,0.75,4,2,0.42355764423557646,hub
+Arab,U1,7,2.1459276018099547,False,Vorgartenstraße,0.42857142857142855,4,2,0.412958704129587,"over-represented, scattered"
+EastAsian,U1,6,2.405325443786982,False,Nestroyplatz,0.3333333333333333,3,1,1.0,"over-represented, scattered"
+PanAsian,12,5,3.64247311827957,False,Lange Gasse,0.4,6,2,0.7844215578442156,"over-represented, scattered"
+PanAsian,U1,7,3.0400641025641026,False,Kagraner Platz,0.14285714285714285,7,3,0.2568743125687431,"over-represented, scattered"
+PanAsian,U6,5,2.1305031446540883,False,Längenfeldgasse,0.2,5,2,0.6218378162183782,"over-represented, scattered"
+SouthEuropean,1,7,4.882882882882882,True,Paulanergasse,0.2857142857142857,9,4,0.09659034096590341,"over-represented, scattered"
+SouthEuropean,U4,6,3.6870748299319724,False,Salztorbrücke,0.16666666666666666,6,4,0.040495950404959506,corridor
+SouthEuropean,U1,6,2.9780219780219777,False,Resselgasse,0.3333333333333333,5,4,0.0082991700829917,corridor
+Turkish,11,15,3.056390977443609,True,Reumannplatz,0.26666666666666666,12,6,0.0198980101989801,corridor
+Turkish,6,13,2.5056899004267423,True,Neilreichgasse,0.3076923076923077,7,7,0.00029997000299970003,corridor
+Turkish,9,8,1.9017543859649122,False,Blumengasse,0.25,10,3,0.9043095690430957,"over-represented, scattered"
+Turkish,30,5,1.782894736842105,False,Floridsdorf,0.4,4,3,0.14058594140585942,"over-represented, scattered"
+Turkish,12,7,1.6103565365025465,False,Jungstraße,0.2857142857142857,7,3,0.2862713728627137,"over-represented, scattered"

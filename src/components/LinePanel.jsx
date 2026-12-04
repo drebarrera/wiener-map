@@ -13,7 +13,7 @@ import { BreakdownRows } from './Breakdown.jsx'
 import { compareLines } from '../metrics/lineOrder.js'
 import { breakdownRows } from '../metrics/breakdown.js'
 
-export default function LinePanel({ lineData, linePins, disabledLines, places, metric, onChart }) {
+export default function LinePanel({ lineData, linePins, disabledLines, places, metric, colors, onChart }) {
   const [expandedLine, setExpandedLine] = useState(null)
 
   return (
@@ -49,7 +49,7 @@ export default function LinePanel({ lineData, linePins, disabledLines, places, m
                 <div className="dp-pin-breakdown-total">
                   PINS <span style={{color:'#334155',fontWeight:700}}>{pins.length}</span>
                 </div>
-                <BreakdownRows key={metric} variant="panel" rows={breakdownRows(places, pins, metric)} />
+                <BreakdownRows key={metric} variant="panel" rows={breakdownRows(places, pins, metric, colors)} />
               </div>
             )}
           </div>

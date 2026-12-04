@@ -10,3 +10,18 @@ export const MAX_RANGE_MIN = 60
 export const MIN_REACH_M = 50
 
 export const walkMetres = minutes => (minutes / 60) * WALK_SPEED_KMH * 1000
+
+// Transmission mode: only platforms within this many metres of a line's track
+// count as stops of that line when looking for where to get off.
+export const HOME_SNAP_M = 20
+
+// Transmission mode: a stop whose best exit is further than this walk from the
+// origin has no usable service.
+export const MAX_ALIGHT_WALK_MIN = 25
+
+// Ride time is the track distance at the line's listed speed divided by this
+// factor (a calibration from the first version of the app, kept as it was).
+export const RIDE_SPEED_DIVISOR = 1.2
+
+export const walkMinutes = metres => (metres / 1000) / WALK_SPEED_KMH * 60
+export const rideMinutes = (km, speedKmh) => km / (speedKmh / RIDE_SPEED_DIVISOR) * 60

@@ -4,6 +4,8 @@
 // "turkish;kebab"). An empty row value means "the key has any value"; NO_VALUE
 // means "the key is missing or empty".
 //
+// A row can be hidden (hidden: true): it stays in the list but takes no part.
+//
 // Combinators: &  must match        &!  must not match
 //              |  at least one of the | rows must match
 //              |! none of the |! rows may match
@@ -12,7 +14,8 @@ export const NO_VALUE = '__no_value__'
 
 // fields: { lowercased key: non-empty string }, as built by metrics/places.js
 export function passesFilters(fields, filters) {
-  const active = filters.filter(f => f.key)
+  // A row switched to hidden (f.hidden) is skipped, exactly as if it had been removed
+  const active = filters.filter(f => f.key && !f.hidden)
   if (active.length === 0) return true
   const matches = ({ key, value }) => {
     const k = key.toLowerCase()

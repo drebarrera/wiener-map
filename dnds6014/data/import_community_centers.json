@@ -18,7 +18,9 @@
         "region": "Local",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "Local",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 567053586
@@ -40,7 +42,9 @@
         "region": "Western Asia",
         "international": false,
         "basis": "tag and name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "Turkish",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 1314636918
@@ -74,7 +78,9 @@
         "region": "Eastern Europe",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 2187527903
@@ -97,7 +103,9 @@
         "region": "Southern Europe",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "Balkan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 3759222639
@@ -120,7 +128,9 @@
         "region": "Western Asia",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "Turkish",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 3792919400
@@ -149,7 +159,9 @@
         "region": "Western Asia",
         "international": false,
         "basis": "web search",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "Turkish",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 7233511891
@@ -173,7 +185,9 @@
         "region": "Sub-Saharan Africa",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "African",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 7947199790
@@ -200,7 +214,9 @@
         "region": "Sub-Saharan Africa",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "African",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 8399946632
@@ -222,7 +238,9 @@
         "region": "Northern Africa",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "Arab",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 9107158161
@@ -249,7 +267,9 @@
         "region": "Eastern Asia",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "EastAsian",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 10013199532
@@ -275,7 +295,9 @@
         "region": "Eastern Europe",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 10819836561
@@ -299,7 +321,9 @@
         "region": "Southern Europe",
         "international": false,
         "basis": "web search",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "Balkan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11012060802
@@ -327,7 +351,9 @@
         "region": "Western Asia",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "Arab",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11650296422
@@ -355,7 +381,9 @@
         "region": "Western Asia",
         "international": false,
         "basis": "description",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "Turkish",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11682582603
@@ -380,7 +408,9 @@
         "region": "Western Asia",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "Turkish",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11725394932
@@ -406,7 +436,9 @@
         "region": "Local",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "Local",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11784504404
@@ -432,7 +464,9 @@
         "region": "Local",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "Local",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11784504405
@@ -458,7 +492,9 @@
         "region": "Southern Europe",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "SouthEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 11919997054
@@ -482,7 +518,9 @@
         "region": "Eastern Europe",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 12491950863
@@ -510,7 +548,9 @@
         "region": "Western Asia",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "Turkish",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 12505531733
@@ -538,7 +578,9 @@
         "region": "Western Asia",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "Turkish",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 12505531734
@@ -568,7 +610,9 @@
         "region": "Southern Asia",
         "international": false,
         "basis": "description and web search",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "PersianAfghan",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 12694678696
@@ -595,7 +639,9 @@
         "region": "Western Asia",
         "international": false,
         "basis": "web search",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "Turkish",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 12914286981
@@ -620,7 +666,9 @@
         "region": "Northern Africa",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "Arab",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 13082437994
@@ -642,7 +690,9 @@
         "region": "Eastern Europe",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "EastEuropean",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 13294322828
@@ -671,7 +721,9 @@
         "region": "",
         "international": true,
         "basis": "website",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "Unidentified",
+        "group:confidence": "A"
       },
       "osmType": "node",
       "osmId": 14341937753
@@ -703,7 +755,9 @@
         "region": "",
         "international": true,
         "basis": "background knowledge",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "Unidentified",
+        "group:confidence": "A"
       },
       "osmType": "way",
       "osmId": 28538646
@@ -732,10 +786,75 @@
         "region": "Latin America and the Caribbean",
         "international": false,
         "basis": "name",
-        "series": "community_centers"
+        "series": "community_centers",
+        "group": "Latin",
+        "group:confidence": "A"
       },
       "osmType": "way",
       "osmId": 161292171
+    },
+    {
+      "id": 1796248489676,
+      "coords": [
+        16.373114,
+        48.197344
+      ],
+      "label": "Schwindgasse 14, 1040 Vienna, Austria",
+      "name": "Hrvatski Centar",
+      "colorId": "yellow",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "country": "HRV",
+        "region": "Southern Europe",
+        "international": false,
+        "series": "community_centers",
+        "group": "Balkan",
+        "group:confidence": "A"
+      }
+    },
+    {
+      "id": 1796248529331,
+      "coords": [
+        16.372635,
+        48.172957
+      ],
+      "label": "Arthaberplatz 3, 1100 Vienna, Austria",
+      "name": "Srpski kulturni centar \"Stevan Mokranjac\" Beč",
+      "colorId": "yellow",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "country": "SRB",
+        "region": "Southern Europe",
+        "international": false,
+        "series": "community_centers",
+        "group": "Balkan",
+        "group:confidence": "A"
+      }
+    },
+    {
+      "id": 1796248560552,
+      "coords": [
+        16.34473,
+        48.199153
+      ],
+      "label": "Lindengasse 61-63, 1070 Vienna, Austria",
+      "name": "Srpski centar / Serbisches Zentrum",
+      "colorId": "yellow",
+      "link": "",
+      "metadata": {
+        "addr:city": "Wien",
+        "addr:country": "AT",
+        "country": "SRB",
+        "region": "Southern Europe",
+        "international": false,
+        "series": "community_centers",
+        "group": "Balkan",
+        "group:confidence": "A"
+      }
     }
   ],
   "sentiment": {

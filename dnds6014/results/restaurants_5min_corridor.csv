@@ -1,0 +1,58 @@
+group,line,k,lq,flagged,top_station,top_share,n_above,run_len,run_p,pattern
+Arab,U3,6,1.654566744730679,False,Stubentor,0.3333333333333333,5.0,3.0,0.11608839116088392,"over-represented, scattered"
+Arab,D,5,1.5869272237196765,False,,,,,,not tested (station list incomplete)
+Balkan,9,12,4.528846153846154,True,Schweglerstraße,0.25,9.0,8.0,0.0008999100089991,corridor
+Balkan,6,7,3.9627403846153846,True,Quellenplatz,0.2857142857142857,9.0,5.0,0.12488751124887511,"over-represented, scattered"
+Balkan,11,6,3.881868131868132,True,Quellenplatz,0.3333333333333333,10.0,5.0,0.023297670232976703,corridor
+Balkan,18,6,2.4702797202797204,False,Hauptbahnhof,0.16666666666666666,8.0,5.0,0.0357964203579642,corridor
+Balkan,49,7,1.5096153846153846,False,Schweglerstraße,0.42857142857142855,5.0,4.0,0.007599240075992401,corridor
+EastAsian,5,37,2.0233368164402648,True,"Mariahilfer Straße, Kaiserstraße",0.35135135135135137,15.0,7.0,0.14278572142785723,"over-represented, scattered"
+EastAsian,U4,46,1.8866248693834902,True,Kettenbrückengasse,0.2826086956521739,8.0,3.0,0.5446455354464553,"over-represented, scattered"
+EastAsian,52,11,1.6542145593869733,False,Westbahnhof,0.6363636363636364,6.0,3.0,0.3060693930606939,hub
+EastAsian,25,10,1.6405433646812957,False,Floridsdorf,0.3,6.0,2.0,0.8516148385161484,"over-represented, scattered"
+EastAsian,6,14,1.5790229885057472,False,Westbahnhof,0.5,6.0,3.0,0.28287171282871715,hub
+Latin,5,8,2.9277389277389276,False,Laudongasse,0.25,13.0,4.0,0.6373362663733627,"over-represented, scattered"
+Latin,12,5,2.3224852071005913,False,Laudongasse,0.4,8.0,4.0,0.09369063093690631,"over-represented, scattered"
+Latin,D,8,1.8229317851959361,False,,,,,,not tested (station list incomplete)
+Latin,U4,6,1.646853146853147,False,Kettenbrückengasse,0.3333333333333333,4.0,2.0,0.4874512548745126,"over-represented, scattered"
+Latin,U2,5,1.632016632016632,False,Schottentor,0.4,3.0,1.0,1.0,"over-represented, scattered"
+Latin,62,5,1.632016632016632,False,Paulanergasse,0.4,5.0,3.0,0.07039296070392961,"over-represented, scattered"
+NorthAmerican,5,10,3.481152993348115,True,Friedensbrücke,0.2,13.0,4.0,0.6511348865113489,"over-represented, scattered"
+NorthAmerican,12,7,3.0928705440900566,False,Friedensbrücke,0.2857142857142857,8.0,4.0,0.1034896510348965,"over-represented, scattered"
+NorthAmerican,U4,8,2.0886917960088693,False,Friedensbrücke,0.25,6.0,2.0,0.8517148285171483,"over-represented, scattered"
+NorthAmerican,U6,6,1.9693379790940766,False,Währinger Straße-Volksoper,0.3333333333333333,6.0,4.0,0.026297370262973702,corridor
+NorthAmerican,U2,6,1.8628872775214238,False,Karlsplatz,0.5,4.0,1.0,1.0,hub
+NorthAmerican,62,5,1.5524060646011866,False,Karlsplatz,0.6,5.0,3.0,0.0745925407459254,hub
+NorthAmerican,D,7,1.5172572480441786,False,,,,,,not tested (station list incomplete)
+PanAsian,42,5,1.752232142857143,False,Währinger Straße-Volksoper,0.4,5.0,5.0,0.0160983901609839,corridor
+PanAsian,12,9,1.6983173076923077,False,Spitalgasse,0.2222222222222222,9.0,2.0,0.9896010398960104,"over-represented, scattered"
+PanAsian,U6,12,1.6821428571428572,False,Alterlaa,0.16666666666666666,8.0,3.0,0.41825817418258177,"over-represented, scattered"
+PanAsian,5,11,1.6354166666666667,False,Spitalgasse,0.18181818181818182,11.0,2.0,0.9996000399960004,"over-represented, scattered"
+PanAsian,U1,19,1.5536458333333332,False,Resselgasse,0.21052631578947367,12.0,4.0,0.45895410458954106,"over-represented, scattered"
+PersianAfghan,46,5,6.926470588235294,True,Thaliastraße,0.6,5.0,4.0,0.04709529047095291,hub
+SEAsian,46,11,4.2328431372549025,True,Strozzigasse,0.45454545454545453,5.0,5.0,0.0053994600539946005,corridor
+SEAsian,5,21,4.162878787878788,True,Stollgasse,0.14285714285714285,19.0,7.0,0.6807319268073193,"over-represented, scattered"
+SEAsian,12,11,2.7676282051282053,True,Alserbachstraße,0.18181818181818182,11.0,5.0,0.1254874512548745,"over-represented, scattered"
+SEAsian,U6,9,1.6821428571428572,False,Westbahnhof,0.3333333333333333,7.0,4.0,0.051994800519948,"over-represented, scattered"
+SouthAsian,42,5,2.851089588377724,False,Vinzenzgasse,0.4,8.0,6.0,0.2506749325067493,"over-represented, scattered"
+SouthAsian,18,7,2.5400616332819723,False,Burggasse-Stadthalle,0.42857142857142855,6.0,2.0,0.8529147085291471,"over-represented, scattered"
+SouthAsian,5,10,2.4191063174114023,False,Kaiserstraße,0.3,13.0,7.0,0.0453954604539546,corridor
+SouthAsian,37,6,2.3949152542372882,False,Canisiusgasse,0.3333333333333333,6.0,4.0,0.10788921107889211,"over-represented, scattered"
+SouthAsian,U6,9,2.0527845036319614,False,Urban-Loritz-Platz,0.2222222222222222,8.0,4.0,0.09769023097690231,"over-represented, scattered"
+SouthAsian,41,5,1.9957627118644068,False,Aumannplatz,0.4,5.0,3.0,0.274972502749725,"over-represented, scattered"
+SouthAsian,40,5,1.900726392251816,False,Aumannplatz,0.4,5.0,3.0,0.2410758924107589,"over-represented, scattered"
+SouthAsian,12,6,1.8422425032594525,False,Franz-Josefs-Bahnhof,0.3333333333333333,10.0,6.0,0.0216978302169783,corridor
+SouthAsian,U2,8,1.7260650480989466,False,Rathaus,0.375,6.0,3.0,0.26247375262473754,"over-represented, scattered"
+SouthAsian,38,5,1.5966101694915253,False,Canisiusgasse,0.4,5.0,4.0,0.0342965703429657,corridor
+SouthAsian,D,10,1.5062360089542692,False,,,,,,not tested (station list incomplete)
+SouthEuropean,12,39,1.7444444444444445,True,Laudongasse,0.23076923076923078,14.0,4.0,0.7785221477852214,"over-represented, scattered"
+SouthEuropean,5,43,1.515375982042649,False,Laudongasse,0.20930232558139536,15.0,4.0,0.8742125787421258,"over-represented, scattered"
+SouthEuropean,46,22,1.5050108932461874,False,Auerspergstraße,0.2727272727272727,10.0,5.0,0.6205379462053795,"over-represented, scattered"
+Turkish,6,14,6.985169491525424,True,Reumannplatz,0.6428571428571429,8.0,6.0,0.012598740125987402,hub
+Turkish,11,11,6.272397094430993,True,Reumannplatz,0.8181818181818182,5.0,4.0,0.0046995300469953,hub
+Turkish,O,14,3.193220338983051,True,Laxenburger Straße/Gudrunstraße,0.42857142857142855,8.0,4.0,0.10128987101289871,"over-represented, scattered"
+Turkish,12,9,2.7633637548891787,True,Wallensteinplatz,0.3333333333333333,9.0,7.0,0.0013998600139986002,corridor
+Turkish,U1,18,2.3949152542372882,True,Reumannplatz,0.4444444444444444,5.0,3.0,0.08509149085091491,"over-represented, scattered"
+Turkish,U6,9,2.0527845036319614,False,Josefstädter Straße,0.3333333333333333,7.0,4.0,0.05469453054694531,"over-represented, scattered"
+Turkish,9,6,1.9957627118644068,False,Schweglerstraße,0.3333333333333333,5.0,3.0,0.1571842815718428,"over-represented, scattered"
+Turkish,49,8,1.5205811138014529,False,Urban-Loritz-Platz,0.25,8.0,5.0,0.019198080191980802,corridor
