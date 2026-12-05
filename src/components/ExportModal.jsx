@@ -7,7 +7,7 @@ import { useState } from 'react'
 import ExportMetaSelector from './ExportMetaSelector.jsx'
 import { buildSessionExport } from '../utils/buildSessionExport.js'
 import { stringifyCompact } from '../utils/stringifyCompact.js'
-import { summaryOptions } from '../metrics/summary.js'
+import { summaryOptions, SUMMARY_METRICS, COLOR_EXPORT_KEY } from '../metrics/summary.js'
 import { ChevronExpand, ChevronCollapse } from './Chevrons.jsx'
 
 function MetricPicker({ options, selected, setSelected, open, setOpen }) {
@@ -45,13 +45,16 @@ export default function ExportModal({
   exportNoMeta, setExportNoMeta, exportMetaCalloutOpen, setExportMetaCalloutOpen, summaryContext, onExportSummary,
 }) {
   const [view, setView] = useState('session')
-  const [unchecked, setUnchecked] = useState(() => new Set())     // metrics switched off; default is all on
+  const [unchecked, setUnchecked] = useState(() => new Set(Object.entries(SUMMARY_METRICS).filter(([, m]) => m.off).map(([id]) => id)))     // metrics switched off; default is all on except the large ones
   const [metricsOpen, setMetricsOpen] = useState(true)
   const [summaryKeys, setSummaryKeys] = useState([])              // empty = all metadata keys
   const [summaryKeysOpen, setSummaryKeysOpen] = useState(false)
   const [summaryNoMeta, setSummaryNoMeta] = useState(false)       // export with no metadata at all
 
   const allMetaKeys = [...new Set(savedPins.flatMap(p => p.metadata ? Object.keys(p.metadata) : []))].sort()
+  // The summary can also break counts down by pin color (unless a metadata key already has that name)
+  const summaryMetaKeys = allMetaKeys.some(k => k.toLowerCase() === 'color')
+    ? allMetaKeys : [...allMetaKeys, COLOR_EXPORT_KEY].sort()
   const close = () => setLightbox(null)
 
   let json = '', filteredOut = 0, pickers, options = [], selected = new Set()
@@ -75,7 +78,7 @@ export default function ExportModal({
             const next = update(selected)
             return new Set(options.filter(o => !next.has(o.id)).map(o => o.id))
           })} />
-        <ExportMetaSelector allKeys={allMetaKeys} selectedKeys={summaryKeys}
+        <ExportMetaSelector allKeys={summaryMetaKeys} selectedKeys={summaryKeys}
           setSelectedKeys={setSummaryKeys} open={summaryKeysOpen} setOpen={setSummaryKeysOpen}
           none={summaryNoMeta} setNone={setSummaryNoMeta} />
       </>
@@ -110,7 +113,7 @@ export default function ExportModal({
             : <button className="lightbox-btn primary" disabled={!summaryContext.ready || selected.size === 0}
                 onClick={() => {
                   const keys = summaryKeys.filter(k => k !== '')
-                  onExportSummary({ metrics: [...selected], keys: summaryNoMeta ? [] : keys.length ? keys : allMetaKeys })
+                  onExportSummary({ metrics: [...selected], keys: summaryNoMeta ? [] : keys.length ? keys : summaryMetaKeys })
                 }}>Export</button>}
           <button className="lightbox-btn" onClick={close}>Close</button>
         </div>

@@ -1,10 +1,10 @@
-// Transmission mode: how long each stop takes to reach the origin, per line.
+// Transmission mode: how long it takes to get between the origin pin and each stop, per line.
 //
 // For every stop and every route through it, find the stop on that route (past
 // this one) that is closest to the origin, ride there, and walk the rest. The
 // result is indexed by stop id:
 //   { name, coords, best, allOptions, wrongDirRoutes, opposite_ids }
-// where an option is { line, direction, transit_min, walk_min, total } in minutes.
+// where an option is { line, direction, alight_id, transit_min, walk_min, total } in minutes.
 
 import { distanceM } from './geo.js'
 import { HOME_SNAP_M, MAX_ALIGHT_WALK_MIN, walkMinutes, rideMinutes } from './units.js'
@@ -48,6 +48,7 @@ export function computeStopRoutes(stopData, lineData, origin) {
       if (transitMin < 0) continue
       validOptions.push({
         line, direction,
+        alight_id: alightEntry.id,
         transit_min: round1(transitMin),
         walk_min: round1(walkMin),
         total: round1(transitMin + walkMin),

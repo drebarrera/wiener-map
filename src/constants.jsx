@@ -62,13 +62,19 @@ export const LINE_COLORS = {
 // Overpass results are grey until saved as pins.
 export const QUERY_RESULT_COLOR = '#94a3b8'
 
+// Hubs (Transmission mode): where a rider can change course
+export const HUB_DEFAULT_MIN = 5
+export const HUB_MAX_MIN = 10
+export const HUB_COLOR = '#fdba74'
+
 export const TOOLTIPS = {
   destination: 'Your origin point for transit analysis. Walking-radius circles appear around every reachable stop within your time budget. Drag the indigo pin on the map to reposition.',
-  timeBudget: 'Maximum total travel time (transit ride + walk from the stop to your destination). Stops reachable within this budget show a walking-radius circle.',
+  timeBudget: 'Maximum total travel time from your origin pin to a stop (walk to the line + transit ride). Stops reachable within this budget show a walking-radius circle.',
   legend: 'District shading reflects your preferences from the Districts panel. Green = preferred, red = avoid, grey = neutral. Click a legend entry to filter out the pins in those districts.',
   savedPins: 'Locations saved for comparison. Click a pin name to fly to it. Expand the chevron to rename, add a link, or change color.',
   mode: 'Choose what the map shows. Select Help in the header for details on each mode.',
   breakdown: 'Choose which metric to show on pin counts and graphs.',
   districts: 'Rate districts to shade the map. Counts show saved pins per district.',
+  hubs: 'Places where you can change course: lines that cross, split or end, or stops a short walk apart. Hub size is how far you will walk to transfer. Lines running the same stretch together do not make hubs.',
   lines: 'See pin counts and graphs for each U-Bahn and tram line. Lines can be toggled on and off in the legend.',
 }

@@ -1,0 +1,298 @@
+change,line,direction,stop,id
+platform changed,1,Stefan-Fadinger-Platz,Paulanergasse,node/2297169772
+stop removed,1,Stefan-Fadinger-Platz,Karlsplatz,node/2525543991
+stop removed,10,Unter St. Veit,Penzinger Straße,node/1476835966
+platform changed,11,"Kaiserebersdorf, Zinnergasse",Svetelskystraße,node/2213420202
+platform changed,11,"Kaiserebersdorf, Zinnergasse",Valiergasse,node/2213420240
+platform changed,11,"Kaiserebersdorf, Zinnergasse",Arthaberplatz,node/2252414324
+stop removed,11,"Kaiserebersdorf, Zinnergasse",node/8274978600,node/8274978600
+platform changed,11,Otto-Probst-Platz,Arthaberplatz,node/2252414313
+stop removed,11,Otto-Probst-Platz,node/8274978600,node/8274978600
+stop removed,12,Hillerstraße,Blindengasse,node/317367327
+platform changed,18,Burggasse-Stadthalle,Ludwig-Koeßler-Platz,node/13356222637
+platform changed,18,Burggasse-Stadthalle,Westbahnhof,node/2211616098
+platform changed,18,Burggasse-Stadthalle,Schlachthausgasse,node/2309461620
+stop removed,18,Schlachthausgasse,Burggasse-Stadthalle,node/1401435770
+stop removed,18,Schlachthausgasse,Quartier Belvedere,node/1600416423
+stop removed,18,Schlachthausgasse,"Arbeitergasse, Gürtel",node/1606447012
+stop removed,18,Schlachthausgasse,Hauptbahnhof,node/1625876777
+stop removed,18,Schlachthausgasse,Blechturmgasse,node/2206791953
+stop removed,18,Schlachthausgasse,Matzleinsdorfer Platz,node/2206792118
+stop removed,18,Schlachthausgasse,Kliebergasse,node/2206792132
+stop removed,18,Schlachthausgasse,Eichenstraße,node/2206792167
+stop removed,18,Schlachthausgasse,Schlachthausgasse,node/2309461620
+stop removed,18,Schlachthausgasse,Wildgansplatz,node/2309506460
+stop removed,18,Schlachthausgasse,Viehmarktgasse,node/2309520117
+stop removed,18,Schlachthausgasse,Baumgasse,node/2309520157
+stop removed,18,Schlachthausgasse,St. Marx,node/2309520174
+stop removed,18,Schlachthausgasse,Westbahnhof,node/270328299
+stop removed,18,Schlachthausgasse,Gumpendorfer Straße,node/270328326
+stop removed,18,Schlachthausgasse,Urban-Loritz-Platz,node/270328327
+stop removed,18,Schlachthausgasse,Mariahilfer Gürtel,node/270328332
+stop removed,18,Schlachthausgasse,Heinrich-Drimmel-Platz,node/5034488481
+stop removed,18,Schlachthausgasse,Margaretengürtel,node/654084004
+stop removed,18,Schlachthausgasse,Fasangasse,node/84614127
+stop removed,2,Dornbach,Gredlerstraße,node/2309451663
+platform changed,2,Dornbach,Liebknechtgasse,node/2571251392
+platform changed,2,Dornbach,Dornbach,node/291164503
+stop removed,2,Friedrich-Engels-Platz,Marienbrücke,node/2309451720
+stop removed,2,Friedrich-Engels-Platz,Blindengasse,node/317367327
+platform changed,25,Aspern,Kapellenweg,node/1618210453
+platform changed,25,Floridsdorf,Hoßplatz,node/1618210430
+platform changed,27,Strebersdorf,Nordbrücke,node/1618210454
+platform changed,30,Floridsdorf,Floridsdorfer Markt,node/1597323835
+platform changed,31,Stammersdorf,Carabelligasse,node/60296296
+stop removed,37,Hohe Warte,Sensengasse,node/2291874259
+stop removed,38,Grinzing,Sensengasse,node/2291874259
+stop removed,38,Schottentor,Glatzgasse,node/2296971142
+platform changed,38,Schottentor,Schottentor,node/68162192
+stop removed,40,"Gersthof, Herbeckstraße",Sensengasse,node/2291874259
+stop removed,40,"Gersthof, Herbeckstraße","Gersthof, Wallrißstraße",node/2411950477
+stop removed,41,Pötzleinsdorf,Sensengasse,node/2291874259
+stop removed,42,Antonigasse,Sensengasse,node/2291874259
+platform changed,42,Antonigasse,Sommarugagasse,node/2407325778
+platform changed,43,Neuwaldegg,Dornbacher Straße,node/2571241755
+platform changed,43,Schottentor,Landesgerichtsstraße,node/2213581868
+platform changed,43,Schottentor,Skodagasse,node/2218418408
+platform changed,44,Maroltingergasse,Redtenbachergasse,node/2287912383
+platform changed,46,Joachimsthalerplatz,Rankgasse,node/2331986535
+stop removed,46,Joachimsthalerplatz,"Schmerlingplatz, Volkstheater",node/60676396
+platform changed,46,Joachimsthalerplatz,Joachimsthalerplatz,node/60676432
+platform changed,46,"Ring, Volkstheater",Strozzigasse,node/2373716937
+stop removed,49,Hütteldorf,Satzberggasse,node/2711859002
+stop removed,49,Hütteldorf,"Schmerlingplatz, Volkstheater",node/60676396
+platform changed,49,"Ring, Volkstheater",Kaiserstraße,node/2293993846
+platform changed,49,"Ring, Volkstheater",Siebensterngasse,node/2296833110
+platform changed,5,Praterstern,Nordbahnstraße,node/2268583608
+stop removed,52,Westbahnhof,Penzinger Straße,node/1476800353
+stop removed,52,Westbahnhof,Winckelmannstraße,node/1476800363
+platform changed,52,Westbahnhof,Geibelgasse,node/2424124784
+platform changed,6,Burggasse-Stadthalle,Westbahnhof,node/2211616098
+platform changed,6,Geiereckstraße,Schrankenberggasse,node/2260607851
+platform changed,60,Rodaun,Anton-Krieger-Gasse,node/252144651
+platform changed,60,Rodaun,Rodaun,node/285955105
+stop removed,60,Westbahnhof,Winckelmannstraße,node/1476800363
+platform changed,60,Westbahnhof,"Rudolfsheim, Anschützgasse",node/2424124597
+platform changed,60,Westbahnhof,Rustengasse,node/2424124763
+stop removed,62,"Lainz, Wolkersbergenstraße","Oper, Karlsplatz",node/1625876644
+stop removed,62,"Lainz, Wolkersbergenstraße",Resselgasse,node/2049552768
+stop removed,62,"Lainz, Wolkersbergenstraße",Laurenzgasse,node/2293821135
+stop removed,62,"Lainz, Wolkersbergenstraße",Paulanergasse,node/2297169712
+stop removed,62,"Lainz, Wolkersbergenstraße",Mayerhofgasse,node/2297169722
+stop removed,62,"Lainz, Wolkersbergenstraße",Johann-Strauß-Gasse,node/2503413064
+stop removed,62,"Lainz, Wolkersbergenstraße",Karlsplatz,node/2525543991
+stop removed,62,"Lainz, Wolkersbergenstraße",Altmannsdorfer Straße,node/2604978806
+platform changed,62,"Lainz, Wolkersbergenstraße",Kliebergasse,node/274242683
+platform changed,62,"Lainz, Wolkersbergenstraße","Lainz, Wolkersbergenstraße",node/300040641
+stop removed,62,"Oper, Karlsplatz","Speising, Hermesstraße",node/1449906342
+stop removed,62,"Oper, Karlsplatz",Versorgungsheimplatz,node/1449906356
+stop removed,62,"Oper, Karlsplatz",Klinik Hietzing,node/1449906380
+stop removed,62,"Oper, Karlsplatz",Atzgersdorfer Straße,node/1459029221
+stop removed,62,"Oper, Karlsplatz","Oper, Karlsplatz",node/1625876644
+stop removed,62,"Oper, Karlsplatz",Aßmayergasse,node/1630527820
+stop removed,62,"Oper, Karlsplatz",Sonnergasse,node/1939414316
+stop removed,62,"Oper, Karlsplatz",Resselgasse,node/2049552768
+stop removed,62,"Oper, Karlsplatz",Matzleinsdorfer Platz,node/2206792118
+stop removed,62,"Oper, Karlsplatz",Kliebergasse,node/2206792132
+stop removed,62,"Oper, Karlsplatz",Eichenstraße,node/2206792167
+stop removed,62,"Oper, Karlsplatz",Dörfelstraße,node/2208558389
+stop removed,62,"Oper, Karlsplatz",Bahnhof Meidling,node/2208558408
+stop removed,62,"Oper, Karlsplatz",Marx-Meidlinger-Straße,node/2210383837
+stop removed,62,"Oper, Karlsplatz",Flurschützstraße,node/2210383846
+stop removed,62,"Oper, Karlsplatz",Laurenzgasse,node/2213363753
+stop removed,62,"Oper, Karlsplatz",Mayerhofgasse,node/2297169719
+stop removed,62,"Oper, Karlsplatz",Paulanergasse,node/2297169772
+stop removed,62,"Oper, Karlsplatz",Wienerbergbrücke,node/2439289279
+stop removed,62,"Oper, Karlsplatz",Johann-Strauß-Gasse,node/2503413064
+stop removed,62,"Oper, Karlsplatz",Altmannsdorfer Straße,node/2604978806
+stop removed,62,"Oper, Karlsplatz",Hetzendorf,node/2604978812
+stop removed,62,"Oper, Karlsplatz",Rosenhügelstraße,node/2605038153
+stop removed,62,"Oper, Karlsplatz",Schloss Hetzendorf,node/2605038162
+stop removed,62,"Oper, Karlsplatz",Hofwiesengasse,node/271433884
+stop removed,62,"Oper, Karlsplatz",Wattmanngasse,node/271433893
+stop removed,62,"Oper, Karlsplatz","Lainz, Wolkersbergenstraße",node/300040641
+stop removed,62,"Oper, Karlsplatz",Karlsplatz,node/3993342688
+stop removed,71,Hauptwerkstätte,Parlament,node/1021931446
+stop removed,71,Hauptwerkstätte,Simmering,node/117526485
+stop removed,71,Hauptwerkstätte,Börse,node/122505897
+stop removed,71,Hauptwerkstätte,"Oper, Karlsplatz",node/1625876653
+stop removed,71,Hauptwerkstätte,Rathausplatz/Burgtheater,node/1625876768
+stop removed,71,Hauptwerkstätte,Hauffgasse,node/2177208341
+stop removed,71,Hauptwerkstätte,Rennweg,node/2177208344
+stop removed,71,Hauptwerkstätte,Zippererstraße,node/2177208369
+stop removed,71,Hauptwerkstätte,St. Marx,node/2177208371
+stop removed,71,Hauptwerkstätte,Kleistgasse,node/2177208377
+stop removed,71,Hauptwerkstätte,Unteres Belvedere,node/2177208394
+stop removed,71,Hauptwerkstätte,Schottentor,node/218267419
+stop removed,71,Hauptwerkstätte,Weißenböckstraße,node/2213481889
+stop removed,71,Hauptwerkstätte,Braunhubergasse,node/2213481897
+stop removed,71,Hauptwerkstätte,Fickeysstraße,node/2213481898
+stop removed,71,Hauptwerkstätte,Am Heumarkt,node/2223283829
+stop removed,71,Hauptwerkstätte,Litfaßstraße,node/2223283830
+stop removed,71,Hauptwerkstätte,Molitorgasse,node/2223283831
+stop removed,71,Hauptwerkstätte,Oberzellergasse,node/2223283832
+stop removed,71,Hauptwerkstätte,Zentralfriedhof 4. Tor,node/2250845352
+stop removed,71,Hauptwerkstätte,Zentralfriedhof 1. Tor,node/2250845400
+stop removed,71,Hauptwerkstätte,Zentralfriedhof 2. Tor,node/2250845514
+stop removed,71,Hauptwerkstätte,"Ring, Volkstheater",node/278312081
+stop removed,71,Hauptwerkstätte,Burgring,node/314318440
+stop removed,71,Hauptwerkstätte,Schottenring,node/559736595
+stop removed,71,Hauptwerkstätte,"Enkplatz, Grillgasse",node/62645831
+stop removed,71,Hauptwerkstätte,Zentralfriedhof 3. Tor,node/62648152
+stop removed,71,Hauptwerkstätte,Schwarzenbergplatz,node/66857971
+stop removed,71,Hauptwerkstätte,Hauptwerkstätte,node/6707844824
+stop removed,71,Hauptwerkstätte,node/8274978600,node/8274978600
+stop removed,71,Hauptwerkstätte,Schottenring,node/8778246146
+platform changed,71,"Kaiserebersdorf, Zinnergasse",Zentralfriedhof 2. Tor,node/2250845308
+stop removed,71,"Kaiserebersdorf, Zinnergasse",Hauptwerkstätte,node/2250845416
+stop removed,71,"Kaiserebersdorf, Zinnergasse",node/8274978600,node/8274978600
+stop removed,71,Schottenring,Hauptwerkstätte,node/2250845416
+stop removed,71,Schottenring,node/8274978600,node/8274978600
+platform changed,9,Gersthof,Gersthof,node/2360784501
+platform changed,9,Westbahnhof,Gersthof,node/2292452224
+platform changed,D,Absberggasse,Schloss Belvedere,node/1617706063
+platform changed,D,Absberggasse,Quartier Belvedere,node/66859499
+platform changed,D,Nußdorf Beethovengang,Schloss Belvedere,node/1617706064
+platform changed,D,Nußdorf Beethovengang,Quartier Belvedere,node/1617706065
+platform changed,D,Nußdorf Beethovengang,Sickenberggasse,node/1856057033
+platform changed,D,Nußdorf Beethovengang,Nußdorf,node/2216225705
+platform changed,O,Bruno-Marek-Allee,Arthaberplatz,node/2252414324
+stop removed,O,Bruno-Marek-Allee,Landstraße,node/4348401660
+platform changed,O,Bruno-Marek-Allee,Bruno-Marek-Allee,node/7881279866
+platform changed,O,Raxstraße,Raxstraße,node/1401452810
+platform changed,O,Raxstraße,Arthaberplatz,node/2252414313
+platform changed,O,Raxstraße,Laxenburger Straße/Troststraße,node/2309695325
+stop removed,O,Raxstraße,Landstraße,node/4348401660
+stop removed,U1,Leopoldau,Hauptbahnhof,node/1625876777
+stop removed,U1,Leopoldau,Resselgasse,node/2049552776
+stop removed,U1,Oberlaa,Resselgasse,node/2049552768
+stop removed,U2,Karlsplatz,Landesgerichtsstraße,node/2213581868
+platform changed,U2,Karlsplatz,Volkstheater,node/2216387652
+stop removed,U2,Seestadt,Landesgerichtsstraße,node/2213581868
+stop removed,U3,Ottakring,"Ring, Volkstheater",node/278312081
+platform changed,U3,Ottakring,Stephansplatz,node/3500528326
+platform changed,U3,Ottakring,Neubaugasse,node/4348437214
+platform changed,U3,Ottakring,Zieglergasse,node/4348437230
+platform changed,U3,Simmering,Stephansplatz,node/3500528320
+platform changed,U3,Simmering,Zieglergasse,node/60848217
+platform changed,U3,Simmering,Neubaugasse,node/60848313
+stop removed,U4,Hütteldorf,Salztorbrücke,node/1606920941
+stop removed,U6,Floridsdorf,Urban-Loritz-Platz,node/2293994095
+platform changed,U6,Siebenhirten,Währinger Straße-Volksoper,node/1629378078
+platform changed,1,Stefan-Fadinger-Platz,Paulanergasse,node/2297169712
+platform changed,11,"Kaiserebersdorf, Zinnergasse",Svetelskystraße,node/62650722
+platform changed,11,Otto-Probst-Platz,"Kaiserebersdorf, Zinnergasse",node/2213420231
+platform changed,12,Hillerstraße,Josefstädter Straße,node/317641598
+platform changed,18,Burggasse-Stadthalle,Schlachthausgasse,node/10130658816
+platform changed,18,Burggasse-Stadthalle,Ludwig-Koeßler-Platz,node/10231763705
+stop added,18,Burggasse-Stadthalle,Stadion,node/10925183048
+stop added,18,Burggasse-Stadthalle,"Stadion, Handelskai",node/12550895696
+stop added,18,Burggasse-Stadthalle,Dr.-Natterer-Gasse,node/12550895839
+stop added,18,Burggasse-Stadthalle,Wasserwiese,node/13993858523
+stop added,18,Burggasse-Stadthalle,Stadionbad,node/13993858525
+stop added,18,Burggasse-Stadthalle,Ernst-Happel-Stadion,node/13993858527
+platform changed,18,Burggasse-Stadthalle,Westbahnhof,node/2208875393
+stop added,18,Stadion,Stadionbad,node/12550895684
+stop added,18,Stadion,"Stadion, Handelskai",node/12550895696
+stop added,18,Stadion,Stadion,node/12550895697
+stop added,18,Stadion,Ludwig-Koeßler-Platz,node/13356222637
+stop added,18,Stadion,Wasserwiese,node/13993858524
+stop added,18,Stadion,Ernst-Happel-Stadion,node/13993858526
+stop added,18,Stadion,Burggasse-Stadthalle,node/1401435770
+stop added,18,Stadion,Quartier Belvedere,node/1600416423
+stop added,18,Stadion,"Arbeitergasse, Gürtel",node/1606447012
+stop added,18,Stadion,Hauptbahnhof,node/1625876777
+stop added,18,Stadion,Blechturmgasse,node/2206791953
+stop added,18,Stadion,Matzleinsdorfer Platz,node/2206792118
+stop added,18,Stadion,Kliebergasse,node/2206792132
+stop added,18,Stadion,Eichenstraße,node/2206792167
+stop added,18,Stadion,Schlachthausgasse,node/2309461620
+stop added,18,Stadion,Wildgansplatz,node/2309506460
+stop added,18,Stadion,Viehmarktgasse,node/2309520117
+stop added,18,Stadion,Baumgasse,node/2309520157
+stop added,18,Stadion,St. Marx,node/2309520174
+stop added,18,Stadion,Westbahnhof,node/270328299
+stop added,18,Stadion,Gumpendorfer Straße,node/270328326
+stop added,18,Stadion,Urban-Loritz-Platz,node/270328327
+stop added,18,Stadion,Mariahilfer Gürtel,node/270328332
+stop added,18,Stadion,Heinrich-Drimmel-Platz,node/5034488481
+stop added,18,Stadion,Margaretengürtel,node/654084004
+stop added,18,Stadion,Fasangasse,node/84614127
+stop added,2,Dornbach,Wilhelminenstraße,node/2374893627
+platform changed,2,Dornbach,Liebknechtgasse,node/2571251391
+stop added,2,Friedrich-Engels-Platz,Traisengasse,node/2269635411
+platform changed,25,Floridsdorf,Hoßplatz,node/1596658263
+platform changed,25,Floridsdorf,Floridsdorf,node/1618098129
+stop added,27,Aspern Nord,Aspern Nord Mayrederbrücke,node/13013049573
+stop added,27,Aspern Nord,Aspern Nord,node/5559701269
+stop added,27,Strebersdorf,Aspern Nord Mayrederbrücke,node/13013049574
+platform changed,27,Strebersdorf,Nordbrücke,node/1618210455
+stop added,27,Strebersdorf,Aspern Nord,node/5559701269
+platform changed,30,Floridsdorf,Floridsdorfer Markt,node/1597324678
+platform changed,31,Stammersdorf,Carabelligasse,node/1618098126
+platform changed,40,"Gersthof, Herbeckstraße",Herbeckstraße,node/2412012377
+platform changed,43,Neuwaldegg,Dornbacher Straße,node/2432462728
+platform changed,43,Schottentor,Landesgerichtsstraße,node/218263990
+platform changed,43,Schottentor,Skodagasse,node/2218418417
+platform changed,44,Maroltingergasse,Redtenbachergasse,node/2287912348
+platform changed,44,Schottentor,Maroltingergasse,node/2514946832
+platform changed,46,Joachimsthalerplatz,Rankgasse,node/2331986538
+platform changed,46,Joachimsthalerplatz,Joachimsthalerplatz,node/2331999553
+platform changed,46,"Ring, Volkstheater",Strozzigasse,node/2373693259
+platform changed,49,"Ring, Volkstheater",Kaiserstraße,node/2293994047
+platform changed,49,"Ring, Volkstheater",Siebensterngasse,node/2296833061
+platform changed,5,Praterstern,Nordbahnstraße,node/2268583609
+platform changed,52,Westbahnhof,Geibelgasse,node/2424132301
+platform changed,6,Burggasse-Stadthalle,Westbahnhof,node/2208875393
+platform changed,6,Burggasse-Stadthalle,Geiereckstraße,node/326889153
+platform changed,6,Geiereckstraße,Schrankenberggasse,node/2260607850
+platform changed,60,Rodaun,Anton-Krieger-Gasse,node/1443434913
+platform changed,60,Westbahnhof,Rustengasse,node/2424132219
+platform changed,60,Westbahnhof,"Rudolfsheim, Anschützgasse",node/323202808
+stop added,62,"Lainz, Wolkersbergenstraße",Quartier Belvedere,node/1600416485
+stop added,62,"Lainz, Wolkersbergenstraße",Blechturmgasse,node/1630527822
+platform changed,62,"Lainz, Wolkersbergenstraße",Kliebergasse,node/2206791983
+stop added,62,"Lainz, Wolkersbergenstraße",Hauptbahnhof,node/2206792110
+platform changed,62,"Lainz, Wolkersbergenstraße","Lainz, Wolkersbergenstraße",node/660751559
+stop added,62,Quartier Belvedere,"Speising, Hermesstraße",node/1449906342
+stop added,62,Quartier Belvedere,Versorgungsheimplatz,node/1449906356
+stop added,62,Quartier Belvedere,Klinik Hietzing,node/1449906380
+stop added,62,Quartier Belvedere,Atzgersdorfer Straße,node/1459029221
+stop added,62,Quartier Belvedere,Quartier Belvedere,node/1600416423
+stop added,62,Quartier Belvedere,Hauptbahnhof,node/1625876777
+stop added,62,Quartier Belvedere,Aßmayergasse,node/1630527820
+stop added,62,Quartier Belvedere,Sonnergasse,node/1939414316
+stop added,62,Quartier Belvedere,Blechturmgasse,node/2206791953
+stop added,62,Quartier Belvedere,Matzleinsdorfer Platz,node/2206792118
+stop added,62,Quartier Belvedere,Kliebergasse,node/2206792132
+stop added,62,Quartier Belvedere,Eichenstraße,node/2206792167
+stop added,62,Quartier Belvedere,Dörfelstraße,node/2208558389
+stop added,62,Quartier Belvedere,Bahnhof Meidling,node/2208558408
+stop added,62,Quartier Belvedere,Marx-Meidlinger-Straße,node/2210383837
+stop added,62,Quartier Belvedere,Flurschützstraße,node/2210383846
+stop added,62,Quartier Belvedere,Wienerbergbrücke,node/2439289279
+stop added,62,Quartier Belvedere,Altmannsdorfer Straße,node/2604978806
+stop added,62,Quartier Belvedere,Hetzendorf,node/2604978812
+stop added,62,Quartier Belvedere,Rosenhügelstraße,node/2605038153
+stop added,62,Quartier Belvedere,Schloss Hetzendorf,node/2605038162
+stop added,62,Quartier Belvedere,Hofwiesengasse,node/271433884
+stop added,62,Quartier Belvedere,Wattmanngasse,node/271433893
+stop added,62,Quartier Belvedere,"Lainz, Wolkersbergenstraße",node/300040641
+platform changed,71,"Kaiserebersdorf, Zinnergasse",Schottenring,node/559736595
+platform changed,71,Schottenring,"Kaiserebersdorf, Zinnergasse",node/2213420231
+platform changed,9,Gersthof,Gersthof,node/253233651
+platform changed,D,Absberggasse,Schloss Belvedere,node/1617706064
+platform changed,D,Absberggasse,Quartier Belvedere,node/1617706065
+stop added,D,Absberggasse,"Nußdorf, Beethovengang",node/325632222
+platform changed,D,Nußdorf Beethovengang,Nußdorf,node/1617676080
+platform changed,D,Nußdorf Beethovengang,Schloss Belvedere,node/1617706063
+platform changed,D,Nußdorf Beethovengang,Sickenberggasse,node/2297120444
+stop added,D,Nußdorf Beethovengang,"Nußdorf, Beethovengang",node/325632219
+platform changed,D,Nußdorf Beethovengang,Quartier Belvedere,node/66859499
+platform changed,O,Bruno-Marek-Allee,Bruno-Marek-Allee,node/7881279880
+platform changed,O,Raxstraße,Laxenburger Straße/Troststraße,node/2309695316
+stop added,U2,Karlsplatz,Seestadt,node/2249118907
+stop added,U2,Karlsplatz,Aspern Nord,node/2249119081
+platform changed,U2,Karlsplatz,Volkstheater,node/60093481
+stop added,U2,Seestadt,Aspern Nord,node/2012172246
+stop added,U2,Seestadt,Seestadt,node/2012172250

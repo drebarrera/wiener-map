@@ -33,6 +33,8 @@ Everything in Transportation Mode, but with transit distance from your origin at
 
 - **Set your origin and time budget** - search an address in the top bar; the nearest stop becomes your departure point. Use the slider to control the total transit + walk time.
 - **Reachable circles** - stops within your budget show a walking-radius circle showing how far you can get by transit then walking from the exit stop.
+- **Transit Hubs** - turn this on to let the network change lines where it can: stations where lines cross, split or end, or that are a short walk apart. Set the **Transit Hub Size** (0 to 10 min of walking) and the reach continues down the other lines from each hub, never looping back or reusing a line. Click a hub for the time to arrive and the directions each line covers there. The eye button hides the circles while hubs stay on.
+- **Multiple Origins** - replaces the origin search with flags on your saved pins. Stops use their nearest flagged origin, and the origins list shows how many pins are in range of each one, split by the Breakdown Metric.
 
 ## Using the App
 
@@ -41,7 +43,7 @@ Everything in Transportation Mode, but with transit distance from your origin at
 The Legend toggles (Positive / Negative / Neutral) filter which district colorings are visible. The Saved Pins panel has a Filter By control that filters pins by color category or metadata key-value pairs. Each Filter By row has an eye button: switching a row off ignores it exactly as if it were removed, but keeps it in the panel so you can switch it back on and compare what it does. These two controls work together and affect more than just the display:
 
 
-- **Map, list and counts** - filtered-out pins leave the map, the pin list, the heatmap and every count. Clear All deletes only the pins listed.
+- **Map, list and counts** - filtered-out pins leave the map, the pin list, the heatmap and every count. Clear All deletes only the pins listed, then clears the Filter by rows (the Breakdown Metric stays as it is).
 - **OSM results** - results always stay on the map and in their list. The Legend leaves them out of the in-range counts only. Save All saves every result.
 - **Export** - filtered-out pins are not exported, and importing the file will not bring them back. The metadata key selector narrows which fields are written out.
 - **Breakdown Metric** - choose Color or a metadata key to split the counts, including Districts, Lines and stop popups.
@@ -157,7 +159,17 @@ These files provide the regional data behind the map. To fit the app to another 
 
 ### Rebuilding the transit data
 
-The two GeoJSON files are OpenStreetMap exports (Overpass Turbo); the app does not use the Wiener Linien API or GTFS. `dnds6014/scripts/generate_stop_data.py` turns them into `stop_data.json` and `line_data.json`. It reads the GeoJSON files and writes the JSON files in the current directory, so run it from a folder holding the GeoJSON files (for example `cd public && python3 ../dnds6014/scripts/generate_stop_data.py`). `verify_routes.py` prints a diagnostic report on the result and has hard-coded input paths you may need to edit. `generate_line_stops.py` is an older version that produced `line_stops.json`, and `patch_overpass.py` is a one-off patcher that is no longer needed.
+The two GeoJSON files are OpenStreetMap exports (Overpass Turbo); the app does not use the Wiener Linien API or GTFS. `scripts/generate_stop_data.ipynb` turns them into `stop_data.json` and `line_data.json` and checks the result before writing it.
+
+- **Run it:** open the notebook and run all cells (Python 3 with `numpy` and `pandas`). It finds the repo root itself and writes `public/stop_data.json`, `public/line_data.json` and `public/wiener_linien_stops.geojson` (the stop dots on the map: patch nodes added, stops no route uses dropped), but only when there are no ERROR findings. Set `WRITE_OUTPUT = False` for a dry run.
+- **How stops are assigned:** a stop belongs to a line direction only if the OSM route relation lists it. Order comes from projecting the stops onto the route's track, and direction comes from the relation's `to` terminal.
+- **Inputs:** the two GeoJSON files in `public/`, plus `data/transit/osm_node_patch.geojson` and `data/transit/official_stops.json`.
+- **`osm_node_patch.geojson`:** stop nodes that routes use but the stops export is missing (it clips Aspern/Seestadt and a few terminals), copied from the OSM API. Remove entries once a fresh export includes them.
+- **`official_stops.json`:** stop lists copied from the Wiener Linien barrier-free line pages, used as an independent check, not as a source for the app.
+- **Reports:** written to `data/transit/reports/` (checks, comparison with the official lists, diff against the last committed data, and a readable `line_listing.txt`).
+- **After a fresh Overpass export:** replace the two GeoJSON files in `public/`, re-run the notebook, and review any WARN rows.
+
+The data files in `data/transit/` are used only by the notebook; the app never loads them.
 
 ## Data and attribution
 

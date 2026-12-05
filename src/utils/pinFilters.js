@@ -12,14 +12,18 @@
 
 export const NO_VALUE = '__no_value__'
 
+// A row on this key matches the pin's color (by its name, such as "Red") instead of a metadata value
+export const COLOR_KEY = '__color__'
+
 // fields: { lowercased key: non-empty string }, as built by metrics/places.js
-export function passesFilters(fields, filters) {
+// colorLabel: the name of the pin's color, for rows on COLOR_KEY
+export function passesFilters(fields, filters, colorLabel = null) {
   // A row switched to hidden (f.hidden) is skipped, exactly as if it had been removed
   const active = filters.filter(f => f.key && !f.hidden)
   if (active.length === 0) return true
   const matches = ({ key, value }) => {
     const k = key.toLowerCase()
-    const actual = Object.hasOwn(fields, k) ? fields[k] : null
+    const actual = key === COLOR_KEY ? colorLabel : Object.hasOwn(fields, k) ? fields[k] : null
     if (value === NO_VALUE) return actual === null
     if (actual === null) return false
     return value === '' || actual.toLowerCase() === value.trim().toLowerCase()

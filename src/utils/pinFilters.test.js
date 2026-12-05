@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { passesFilters } from './pinFilters.js'
+import { passesFilters, COLOR_KEY } from './pinFilters.js'
 
 const fields = { kind: 'bakery', origin: 'turkey' }
 
@@ -17,5 +17,11 @@ describe('passesFilters', () => {
     ]
     expect(passesFilters(fields, rows)).toBe(true)
     expect(passesFilters(fields, rows.map(r => ({ ...r, hidden: false })))).toBe(false)
+  })
+  it('filters on the pin color through the Color key', () => {
+    const red = [{ combinator: '&', key: COLOR_KEY, value: 'Red' }]
+    expect(passesFilters(fields, red, 'Red')).toBe(true)
+    expect(passesFilters(fields, red, 'Blue')).toBe(false)
+    expect(passesFilters(fields, [{ combinator: '&!', key: COLOR_KEY, value: 'Red' }], 'Red')).toBe(false)
   })
 })

@@ -1,0 +1,56 @@
+severity,check,scope,message
+WARN,official-stops,11__2 vs 11 -> Otto-Probst-Platz,"missing from OSM data: ['Zinnergasse, Kaiserebersdorf']; not in official list: []"
+WARN,official-stops,1__1 vs 1 -> Stefan-Fadinger-Platz,"missing from OSM data: []; not in official list: ['Ring, Volkstheater', 'Stefan-Fadinger-Platz']"
+WARN,official-stops,1__2 vs 1 -> Prater Hauptallee,"missing from OSM data: []; not in official list: ['Ring, Volkstheater']"
+WARN,official-stops,2__2 vs 2 -> Dornbach,"missing from OSM data: []; not in official list: ['Ring, Volkstheater']"
+WARN,official-stops,"71__1 vs 71 -> Kaiserebersdorf, Zinnergasse","missing from OSM data: []; not in official list: ['Ring, Volkstheater']"
+WARN,official-stops,D__1 vs D -> Nußdorf Beethovengang,"missing from OSM data: []; not in official list: ['Ring, Volkstheater']"
+WARN,official-stops,D__2 vs D -> Absberggasse,"missing from OSM data: []; not in official list: ['Ring, Volkstheater']"
+INFO,direction,25 -> Aspern,"terminal names differ from the relation tags: first 'Franz-Jonas-Platz/Schleife' vs from 'Floridsdorf', last 'Aspern, Oberdorfstraße' vs to 'Aspern'"
+INFO,direction,25 -> Floridsdorf,"terminal names differ from the relation tags: first 'Aspern, Oberdorfstraße' vs from 'Aspern', last 'Franz-Jonas-Platz/Schleife' vs to 'Floridsdorf'"
+INFO,direction,30 -> Floridsdorf,"terminal names differ from the relation tags: first 'Stammersdorf' vs from 'Stammersdorf', last 'Franz-Jonas-Platz/Schleife' vs to 'Floridsdorf'"
+INFO,direction,30 -> Stammersdorf,"terminal names differ from the relation tags: first 'Franz-Jonas-Platz/Schleife' vs from 'Floridsdorf', last 'Stammersdorf' vs to 'Stammersdorf'"
+INFO,duplicate-name,11 -> Otto-Probst-Platz,"Kaiserebersdorf, Zinnergasse appears twice in a row (node/10115152692, node/2213420231)"
+INFO,duplicate-name,12 -> Hillerstraße,"Josefstädter Straße appears twice in a row (node/1599466231, node/317641598)"
+INFO,duplicate-name,2 -> Dornbach,"Friedrich-Engels-Platz appears twice in a row (node/314051503, node/294453907)"
+INFO,duplicate-name,25 -> Aspern,"Floridsdorf appears twice in a row (node/2452077611, node/4146832189)"
+INFO,duplicate-name,25 -> Floridsdorf,"Floridsdorf appears twice in a row (node/1399347957, node/1618098129)"
+INFO,duplicate-name,26 -> Strebersdorf,"Hausfeldstraße appears twice in a row (node/5048401972, node/1132355367)"
+INFO,duplicate-name,44 -> Schottentor,"Maroltingergasse appears twice in a row (node/5037105802, node/2514946832)"
+INFO,duplicate-name,6 -> Burggasse-Stadthalle,"Geiereckstraße appears twice in a row (node/6739882374, node/326889153)"
+INFO,duplicate-name,"71 -> Kaiserebersdorf, Zinnergasse","Schottenring appears twice in a row (node/8778246146, node/559736595)"
+INFO,duplicate-name,71 -> Schottenring,"Kaiserebersdorf, Zinnergasse appears twice in a row (node/62650716, node/2213420231)"
+INFO,official-names,12__1 vs 12 -> Josefstädter Straße,"same stop, different name (official = OSM): [('Nußdorfer Straße', 'Alserbachstraße')]"
+INFO,official-names,2__1 vs 2 -> Friedrich-Engels-Platz,"same stop, different name (official = OSM): [('Parlament, U Volkstheater', 'Ring, Volkstheater')]"
+INFO,official-names,46__1 vs 46 -> Joachimsthalerplatz,"same stop, different name (official = OSM): [('Parlament, U Volkstheater', 'Ring, Volkstheater')]"
+INFO,official-names,"46__2 vs 46 -> Ring, Volkstheater","same stop, different name (official = OSM): [('Parlament, U Volkstheater', 'Ring, Volkstheater')]"
+INFO,official-names,49__1 vs 49 -> Hütteldorf,"same stop, different name (official = OSM): [('Parlament, U Volkstheater', 'Ring, Volkstheater')]"
+INFO,official-names,"49__2 vs 49 -> Ring, Volkstheater","same stop, different name (official = OSM): [('Parlament, U Volkstheater', 'Ring, Volkstheater')]"
+INFO,official-names,5__1 vs 5 -> Westbahnhof,"same stop, different name (official = OSM): [('Nußdorfer Straße', 'Alserbachstraße')]"
+INFO,official-names,62__1 vs 62 -> Quartier Belvedere,"same stop, different name (official = OSM): [('Pflegeheimplatz', 'Versorgungsheimplatz')]"
+INFO,official-terminus,18__2 vs 18 -> Burggasse-Stadthalle,differs only at the end of the line (official pages sometimes omit the arrival-only terminus): missing []; extra ['Burggasse-Stadthalle']
+INFO,official-terminus,25__2 vs 25 -> Aspern,"differs only at the end of the line (official pages sometimes omit the arrival-only terminus): missing []; extra ['Aspern, Oberdorfstraße']"
+INFO,official-terminus,37__1 vs 37 -> Hohe Warte,differs only at the end of the line (official pages sometimes omit the arrival-only terminus): missing []; extra ['Hohe Warte']
+INFO,official-terminus,43__1 vs 43 -> Neuwaldegg,differs only at the end of the line (official pages sometimes omit the arrival-only terminus): missing ['Neuwaldegg (Anfang-Hst.)']; extra []
+INFO,official-terminus,6__2 vs 6 -> Burggasse-Stadthalle,differs only at the end of the line (official pages sometimes omit the arrival-only terminus): missing []; extra ['Burggasse-Stadthalle']
+INFO,orphan-stops,stops export,"6 stop nodes are not used by any kept route (depot, short-turn or unused): ['Fickeysstraße', 'Hauptwerkstätte', 'Leebgasse', 'Oper, Karlsplatz', 'Schwarzenbergplatz']"
+INFO,symmetry,10,"stop only in ->Dornbach, Güpferlingstraße: ['Penzinger Straße']; only in ->Unter St. Veit: []"
+INFO,symmetry,11,"stop only in ->Kaiserebersdorf, Zinnergasse: []; only in ->Otto-Probst-Platz: ['Enkplatz, Gottschalkgasse']"
+INFO,symmetry,12,stop only in ->Hillerstraße: []; only in ->Josefstädter Straße: ['Blindengasse']
+INFO,symmetry,18,stop only in ->Burggasse-Stadthalle: ['Dr.-Natterer-Gasse']; only in ->Stadion: []
+INFO,symmetry,2,"stop only in ->Dornbach: ['Marienbrücke', 'Parlament', 'Blindengasse']; only in ->Friedrich-Engels-Platz: ['Gredlerstraße']"
+INFO,symmetry,37,stop only in ->Hohe Warte: ['Döblinger Bad']; only in ->Schottentor: ['Sensengasse']
+INFO,symmetry,38,stop only in ->Grinzing: ['Glatzgasse']; only in ->Schottentor: ['Sensengasse']
+INFO,symmetry,40,"stop only in ->Gersthof, Herbeckstraße: ['Schöffelgasse', 'Eckpergasse']; only in ->Schottentor: ['Sensengasse']"
+INFO,symmetry,41,stop only in ->Pötzleinsdorf: []; only in ->Schottentor: ['Sensengasse']
+INFO,symmetry,42,stop only in ->Antonigasse: []; only in ->Schottentor: ['Sensengasse']
+INFO,symmetry,44,"stop only in ->Maroltingergasse: ['Weinheimergasse', 'Johannes-Krawarik-Gasse']; only in ->Schottentor: ['Ottakring']"
+INFO,symmetry,46,"stop only in ->Joachimsthalerplatz: []; only in ->Ring, Volkstheater: ['Schmerlingplatz, Volkstheater']"
+INFO,symmetry,49,"stop only in ->Hütteldorf: []; only in ->Ring, Volkstheater: ['Satzberggasse']"
+INFO,symmetry,5,stop only in ->Praterstern: ['Mühlfeldgasse']; only in ->Westbahnhof: []
+INFO,symmetry,52,"stop only in ->Baumgarten: ['Winckelmannstraße', 'Penzinger Straße']; only in ->Westbahnhof: []"
+INFO,symmetry,60,stop only in ->Rodaun: ['Winckelmannstraße']; only in ->Westbahnhof: []
+INFO,symmetry,62,"stop only in ->Lainz, Wolkersbergenstraße: []; only in ->Quartier Belvedere: ['Altmannsdorfer Straße']"
+INFO,symmetry,9,"stop only in ->Gersthof: []; only in ->Westbahnhof: ['Schöffelgasse', 'Mayssengasse']"
+INFO,symmetry,O,stop only in ->Bruno-Marek-Allee: []; only in ->Raxstraße: ['Mühlfeldgasse']
+INFO,turnaround-platform,terminals,"departure platform dropped from the end of the arriving direction: ['46 -> Joachimsthalerplatz: Joachimsthalerplatz (node/60676432)', '60 -> Rodaun: Rodaun (node/285955105)', '62 -> Lainz, Wolkersbergenstraße: Lainz, Wolkersbergenstraße (node/300040641)', '62 -> Quartier Belvedere: Quartier Belvedere (node/1600416485)', 'O -> Bruno-Marek-Allee: Bruno-Marek-Allee (node/7881279866)', 'O -> Raxstraße: Raxstraße (node/1401452810)']"

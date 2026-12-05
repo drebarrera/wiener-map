@@ -2,7 +2,7 @@
 
 A reference for analysing where different kinds of places sit in Vienna relative to the Wiener Linien U-Bahn and tram network. It covers every figure, chart and export in the app, when each appears, what data it comes from, and which filters and aggregations produce it. The last sections list the assumptions and limits you need to know before drawing conclusions.
 
-Everything here describes the code in `src/metrics/` and the components that display it. The counting engine is `src/metrics/engine.js`, the Transmission trip times come from `src/metrics/routes.js`, and station logic is in `src/metrics/stations.js`. All counts come from one calculation, so figures on screen, charts and the Export Summary always agree with each other.
+Everything here describes the code in `src/metrics/` and the components that display it. The counting engine is `src/metrics/engine.js`, the Transmission trip times come from `src/metrics/routes.js` (one line) and `src/metrics/transmission.js` (changing lines at hubs, found by `src/metrics/hubs.js`), and station logic is in `src/metrics/stations.js`. All counts come from one calculation, so figures on screen, charts and the Export Summary always agree with each other.
 
 ---
 
@@ -37,7 +37,7 @@ Each district is marked Positive (+), Negative (-) or Neutral. The **Legend** ha
 
 Stops are never hidden by the Legend. Only toggling off every line serving a stop hides that stop.
 
-**Filter by** rows match on the whole value, ignoring capitals, so `turkish` does not match `turkish;kebab`. An empty value means "the key has any value". **No Value** means the key is missing. Combinators:
+**Filter by** rows match on the whole value, ignoring capitals, so `turkish` does not match `turkish;kebab`. An empty value means "the key has any value". **No Value** means the key is missing. The key **COLOR** matches the pin's color (Yellow, Red, Green, Blue, Purple or Pink). Combinators:
 
 | Combinator | Meaning |
 |---|---|
@@ -79,6 +79,23 @@ You choose an **origin** (default: CEU) and a **time budget** (5 to 60 min). For
 
 If a stop has options in both directions for a line, the faster one is used. A stop's circle, and its count, use the **largest** radius among its enabled lines. A line's own radius is used when counting pins per line and per station (sections 4 and 2.5).
 
+#### Transit Hubs (changing lines)
+
+With **Transit Hubs** on, a trip may change line at a hub (`src/metrics/transmission.js`). A hub is a station where lines cross, split or end, or stations that are within the **Transit Hub Size** (0 to 10 min of walking, default 5) of each other. Lines running the same stretch together do not make a hub, and nearby hubs merge into one circle. Size 0 turns hubs off. The eye button hides the circles on the map while hubs keep working in the calculation. Hubs are found only among lines that are switched on.
+
+The rules for a trip with changes:
+- A change is possible only at a hub, and the walk between the two platforms counts at the walking speed (2.2).
+- A trip only sprawls outwards: every leg ends farther from the origin than it began, so nothing loops back. A line is never used twice in one trip.
+- A change is skipped when the line you arrive on goes to the same next station as the line you change to.
+- Trip time is the sum of rides and walks and must stay inside the time budget. The walking radius left at a stop comes from its fastest trip.
+- To keep the calculation fast, the 4 fastest alternative trips are kept per boarding point. At a few stops this can give a slightly smaller radius than an exhaustive search.
+
+The stop popup lists the legs from the origin to the stop, and the hub popup shows the time to arrive and, for each line, the directions it covers there (click one to open that stop).
+
+#### Multiple Origins
+
+With **Multiple Origins** on, the origin search is replaced by saved pins you flag as origins. Each stop uses its nearest origin, per line and direction, so F counts pins in range of **any** flagged origin. Each origin is also counted on its own, with the same Legend, district and Filter by rules, in the origins list (a count with the Breakdown Metric split, sharing its space with the pin's OSM data).
+
 **What "in range" means in Transmission mode:** a pin is in range if you could walk from the pin to a boarding stop, ride, and walk to the origin within the budget. It is a catchment *toward* the origin (an accessibility measure of the origin), assuming travel time is the same in both directions.
 
 ### 2.5 Stations (per-line, per-station analysis)
@@ -101,7 +118,8 @@ The two platforms of a station are separate stops, so any per-stop count along a
 | 1 | Legend toggles and district +/- marks | which places are visible (and so almost everything) |
 | 2 | Line toggles (Legend lines, Transportation and Transmission modes) | which stops and lines have reach |
 | 3 | Walk radius slider (Transportation) | radius at every stop |
-| 4 | Origin and time budget (Transmission) | radius at every stop |
+| 4 | Origin (or the flagged origin pins with Multiple Origins) and time budget (Transmission) | radius at every stop |
+| 4b | Transit Hubs and Transit Hub Size (Transmission) | radius at stops reached by changing lines |
 | 5 | Filter by (saved pins), including each row's eye button | which saved pins are visible |
 | 6 | Breakdown Metric | how counts are split on screen and in charts. It never changes a total |
 | 7 | Heatmap cell size and X/Y translation (Map mode) | the grid, so metric B |
@@ -154,7 +172,7 @@ A dropdown under the Legend in the first sidebar section. **COLOR** (default) sp
 
 ### F. Pins in range (Transmission)
 - **Where / when:** Transmission Settings.
-- **What:** unique visible saved pins within the radius of at least one stop in range.
+- **What:** unique visible saved pins within the radius of at least one stop in range. With Multiple Origins, pins in range of any flagged origin; the origins list shows the same count for each origin on its own.
 - **Breakdown:** yes.
 
 ### G. OSM results in range (Transmission)
@@ -256,9 +274,11 @@ The app's metrics as one JSON object, for analysis outside the app (a notebook, 
 | `maxPerStop` | Transportation, Transmission, heatmap on | D |
 | `perLine` | Transportation, Transmission | I |
 | `perLineStation` | Transportation, Transmission | J |
+| `hubCount` | Transmission | number of hubs (2.4) |
+| `networkModel` | Transmission (off by default, as it is large) | the network as numbered station nodes and weighted edges |
 
   OSM results and every statistic derived from them are never exported.
-- **Metadata export callout.** Which metadata keys to break the counts down by. Empty (the default) means all keys that occur on saved pins. Tick **Export no metadata** to export no breakdowns at all, so the lists hold names and totals only and `metadataKeys` is empty. The callout has its own selection, separate from the Export Session one.
+- **Metadata export callout.** Which metadata keys to break the counts down by. Empty (the default) means all keys that occur on saved pins, plus **COLOR**, which breaks counts down by pin colour (Yellow, Red, Green, Blue, Purple, Pink; not offered if a metadata key is already called color). Tick **Export no metadata** to export no breakdowns at all, so the lists hold names and totals only and `metadataKeys` is empty. The callout has its own selection, separate from the Export Session one.
 
 **Shape of the JSON**
 
@@ -270,7 +290,8 @@ A top-level `settings` object, then one key per exported metric.
 |---|---|---|
 | `mode` | always | `MAP`, `TRANSPORTATION` or `TRANSMISSION` |
 | `walkRadiusMin` | Transportation | walk radius in minutes |
-| `origin` | Transmission | `{ label, coords }` of the origin |
+| `origin` | Transmission, one origin | `{ label, coords }` of the origin |
+| `multipleOrigins`, `origins` | Transmission, Multiple Origins on | `true` and the flagged pins as `[{ label, coords }]`, instead of `origin` |
 | `timeBudgetMin` | Transmission | time budget in minutes |
 | `metadataKeys` | always | the metadata keys used for the breakdowns |
 | `metrics` | always | the metric keys included |
@@ -281,7 +302,9 @@ A top-level `settings` object, then one key per exported metric.
 | `heatmap` | always | `{ on, opacity }`, plus `cellSizeM`, `offsetX`, `offsetY` in Map mode |
 | `pinsFilteredOut` | always | saved pins left out by the Legend and Filter by |
 
-Single-number metrics (`totalPins`, `pinsInRange`, `stopsInRange`) are `{ "total": n }`, plus, for each metadata key, `{ "<key>": { "<value>": count, ... } }`. `stopsInRange` has the total only.
+Single-number metrics (`totalPins`, `pinsInRange`, `stopsInRange`) are `{ "total": n }`, plus, for each metadata key, `{ "<key>": { "<value>": count, ... } }`. `stopsInRange` has the total only. `hubCount` is `{ total, hubSizeMin }`: hubs are found with the current Transit Hub Size, or the default of 5 min when Transit Hubs is off, among lines that are on.
+
+`networkModel` (`src/metrics/network.js`) writes the network as a graph whose nodes are stations only: `idToStops` maps each numerical id to the stop nodes (`{ id, name }`, the names used in the per-line station lists) of one station, meaning the same-named platforms standing together, whatever lines they serve. `edges` lists `[idA, idB, minutes, method]`. Method 1 is by transit: stations that follow each other on a line, each pair once, weighted with the ride time (at the line's effective speed, 2.4; the fastest where several lines or directions connect them). Method 0 is on foot: every two stations in the same hub, even if they share no line (a tram stop and the U-Bahn station next to it), weighted with the walking time between them. Hubs get no nodes of their own. `nodeCount` and `hubSizeMin` are included. With Multiple Origins, `pinsInRange` also has `perOrigin`: one entry per flagged origin with its `origin` label, `coords`, `total` and the same metadata breakdown. The top-level total is for all origins together.
 
 `maxPerCell` is `{ occupiedCells, mean, median, max, min }` over the occupied cells. `maxPerStop` is `{ stopsInRange, basis, mean, median, max, min }` over the stops in range, where `basis` states that it is per platform. Neither has a breakdown.
 
@@ -308,7 +331,7 @@ Single-number metrics (`totalPins`, `pinsInRange`, `stopsInRange`) are `{ "total
 ### 6.3 Saving, clearing and importing
 
 - **Save All** (OSM results) saves every result in the active list, whatever the filters. The filters then decide which saved pins are shown, and a notice says how many are filtered out.
-- **Clear All** (OSM) removes every result in the list. **Clear All** (saved pins) deletes only the pins currently listed, never the filtered-out ones.
+- **Clear All** (OSM) removes every result in the list. **Clear All** (saved pins) deletes only the pins currently listed, never the filtered-out ones. It also clears the Filter by rows, so the filtered-out pins reappear. The Breakdown Metric is left as it is.
 - **Import** either replaces the session (`"integration": "set"`, the default) or merges it (`"update"`). A merge skips imported pins at coordinates already present and merges the district marks over the current ones. A replace sets both outright.
 - Calculations run in a background worker. If one takes longer than about 0.3 s, a notice appears and is replaced when it finishes. Import shows a spinner. New pins show on the map only once the counts include them.
 
@@ -318,7 +341,7 @@ Single-number metrics (`totalPins`, `pinsInRange`, `stopsInRange`) are `{ "total
 
 **Distances and travel time**
 - Walking is a **straight line at 3.125 km/h**, not a street route. Rivers, rail lines, parks and barriers are ignored. Radii are therefore optimistic where the street network is indirect.
-- Transmission has **no waiting time and no transfers**. A trip is one line from the boarding stop to the alighting stop. Ride speed is the line speed divided by 1.2.
+- Transmission has **no waiting time**. Without Transit Hubs a trip is one line from the boarding stop to the alighting stop; with them it may change lines at hubs only, and the platform walk counts. Ride speed is the line speed divided by 1.2.
 - Only U-Bahn and tram stops exist in the model. Buses, S-Bahn and regional rail are absent, so areas served mainly by them look unserved.
 - Transmission is symmetric: it assumes travel from the pin to the origin takes as long as from the origin to the pin.
 - Travel times are rounded to 0.1 min, and a circle needs at least 50 m of walking left.

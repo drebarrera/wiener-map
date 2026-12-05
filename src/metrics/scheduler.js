@@ -4,7 +4,7 @@
 //   - onSlow fires if a change is still waiting after slowMs; onSettled follows.
 //   - A failed run keeps the previous result on screen and starts a fresh runner.
 
-const DATA_KEYS = ['places', 'districts', 'stops', 'stopResults']
+const DATA_KEYS = ['places', 'districts', 'stops', 'stopResults', 'originResults']
 
 export function createScheduler({ createRunner, onResult, onSlow, onSettled, onError, slowMs = 300 }) {
   let runner = null

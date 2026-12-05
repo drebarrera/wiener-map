@@ -16,7 +16,7 @@ import InfoTip from './InfoTip.jsx'
 import { ChevronExpand, ChevronCollapse } from './Chevrons.jsx'
 import { PIN_COLORS, TOOLTIPS } from '../constants.jsx'
 import { listKeys, listValues } from '../metrics/places.js'
-import { NO_VALUE } from '../utils/pinFilters.js'
+import { NO_VALUE, COLOR_KEY } from '../utils/pinFilters.js'
 
 // Always shown, so a filter can be changed even when it hides every pin
 function PinFilters({ places, pinFilters, setPinFilters, open, setOpen }) {
@@ -50,14 +50,20 @@ function PinFilters({ places, pinFilters, setPinFilters, open, setOpen }) {
             <select className="pin-filter-select" value={f.key}
               onChange={e => updateFilter(fi, x => ({ ...x, combinator: x.combinator || '&', key: e.target.value, value: '' }))}>
               <option value="">— key —</option>
-              {withSelected(metaKeys, f.key).map(k => <option key={k} value={k}>{k}</option>)}
+              <option value={COLOR_KEY}>COLOR</option>
+              {withSelected(metaKeys, f.key === COLOR_KEY ? '' : f.key).map(k => <option key={k} value={k}>{k}</option>)}
             </select>
             {f.key && (
               <select className="pin-filter-select" value={f.value}
                 onChange={e => updateFilter(fi, x => ({ ...x, value: e.target.value }))}>
                 <option value="">— any —</option>
-                {withSelected(listValues(places, f.key), f.value).map(v => <option key={v} value={v}>{v}</option>)}
-                <option value={NO_VALUE}>No Value</option>
+                {f.key === COLOR_KEY
+                  ? PIN_COLORS.filter(c => places.some(p => p.colorId === c.id) || c.label === f.value)
+                      .map(c => <option key={c.id} value={c.label}>{c.label}</option>)
+                  : <>
+                      {withSelected(listValues(places, f.key), f.value).map(v => <option key={v} value={v}>{v}</option>)}
+                      <option value={NO_VALUE}>No Value</option>
+                    </>}
               </select>
             )}
             <button className={`pin-filter-toggle${f.hidden ? ' off' : ''}`}
@@ -74,8 +80,10 @@ function PinFilters({ places, pinFilters, setPinFilters, open, setOpen }) {
   )
 }
 
-function SavedPinEntry({
-  pin, dotColor, highlighted, isExpanded, setExpandedPinId, isOsmOpen, setSavedOsmTooltipId,
+// compact: the row only (dot, name, OSM data, link, origin flag), without the editor; used for the origins list
+export function SavedPinEntry({
+  compact, badge, below, pin, dotColor, highlighted, isExpanded, setExpandedPinId, isOsmOpen, setSavedOsmTooltipId,
+  multiOrigin, isOrigin, onToggleOrigin,
   onFlyTo, onRename, onLink, onColor, onDelete,
 }) {
   const c = PIN_COLORS.find(x => x.id === pin.colorId) || PIN_COLORS[0]
@@ -87,6 +95,7 @@ function SavedPinEntry({
         <span className="saved-pin-label" onClick={() => onFlyTo(pin)}>
           {pin.name || pin.label.split(',')[0]}
         </span>
+        {badge}
         {pin.metadata && (
           <button className="pin-data-btn" title="View OSM data"
             onClick={() => setSavedOsmTooltipId(isOsmOpen ? null : pin.id)}>
@@ -99,12 +108,18 @@ function SavedPinEntry({
             className="pin-link-icon" title={pin.link}
             onClick={e => e.stopPropagation()}>&#8599;</a>
         )}
-        <button
+        {multiOrigin && (
+          <button className="pin-toggle-btn" aria-pressed={isOrigin}
+            style={{ fontSize: '13px', color: isOrigin ? '#6366f1' : '#94a3b8' }}
+            title={isOrigin ? 'Remove from origins' : 'Use as an origin'}
+            onClick={() => onToggleOrigin(pin.id)}>&#9873;</button>
+        )}
+        {!compact && <button
           className={`pin-toggle-btn${isExpanded ? ' open' : ''}`}
           onClick={() => setExpandedPinId(isExpanded ? null : pin.id)}
           title={isExpanded ? 'Collapse' : 'Edit pin'}>
           {isExpanded ? '▼' : '▶'}
-        </button>
+        </button>}
       </div>
 
       {/* OSM tag data */}
@@ -123,8 +138,10 @@ function SavedPinEntry({
         </div>
       )}
 
+      {below}
+
       {/* Expanded editor */}
-      {isExpanded && (
+      {!compact && isExpanded && (
         <div className="pin-editor">
           <input className="pin-name-input" value={pin.name || ''}
             placeholder="Rename pin..." autoFocus
@@ -167,6 +184,9 @@ export default function SavedPinList({
   setSavedOsmTooltipId,
   savedPinsOpen,
   setSavedPinsOpen,
+  multiOrigin,
+  originPinIds,
+  onToggleOrigin,
   onFlyTo,
   onRename,
   onLink,
@@ -207,6 +227,9 @@ export default function SavedPinList({
               setExpandedPinId={setExpandedPinId}
               isOsmOpen={savedOsmTooltipId === pin.id}
               setSavedOsmTooltipId={setSavedOsmTooltipId}
+              multiOrigin={multiOrigin}
+              isOrigin={originPinIds.has(pin.id)}
+              onToggleOrigin={onToggleOrigin}
               onFlyTo={onFlyTo}
               onRename={onRename}
               onLink={onLink}

@@ -102,4 +102,19 @@ describe('buildSummary', async () => {
     expect(Object.keys(one)).toEqual(['settings', 'totalPins'])
     expect(JSON.stringify(out)).not.toMatch(/osm/i)
   })
+
+  it('Multiple Origins: lists the origins and breaks pins in range down per origin as well as together', async () => {
+    const transmission = { ...inRange, byOrigin: { p1: { pins: [0, 1], osm: [] }, p2: { pins: [1, 2], osm: [] } } }
+    const multi = await buildSummary({
+      ...base, mapMode: MAP_MODES.TRANSMISSION, metrics: ['pinsInRange'],
+      snapshot: { ...snapshot, result: { ...snapshot.result, transmission } },
+      origins: [{ id: 'p1', label: 'First', coords: [1, 2] }, { id: 'p2', label: 'Second', coords: [3, 4] }],
+    })
+    expect(multi.settings.multipleOrigins).toBe(true)
+    expect(multi.settings.origin).toBeUndefined()
+    expect(multi.settings.origins.map(o => o.label)).toEqual(['First', 'Second'])
+    expect(multi.pinsInRange.total).toBe(3)
+    expect(multi.pinsInRange.perOrigin.map(o => [o.origin, o.total])).toEqual([['First', 2], ['Second', 2]])
+    expect(multi.pinsInRange.perOrigin[0].kind).toEqual({ x: 1, y: 1 })
+  })
 })

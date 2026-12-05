@@ -1,0 +1,1685 @@
+
+Line 1 -> Prater Hauptallee  [tram, 15 km/h, 30 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Stefan-Fadinger-Platz                     0.00            0.0  -
+2   Windtenstraße                             0.28    0.28    0.0  -
+3   Troststraße/Knöllgasse                    0.58    0.30    0.0  -
+4   Davidgasse                                0.94    0.35    0.0  -
+5   Knöllgasse                                1.18    0.24    0.0  -
+6   Matzleinsdorfer Platz                     1.58    0.41    0.0  -
+7   Kliebergasse                              2.03    0.45    0.0  -
+8   Laurenzgasse                              2.44    0.41    0.0  -
+9   Johann-Strauß-Gasse                       2.88    0.44    0.0  -
+10  Mayerhofgasse                             3.25    0.37    0.0  -
+11  Paulanergasse                             3.59    0.33    0.0  -
+12  Resselgasse                               3.97    0.39    0.0  -
+13  Karlsplatz                                4.19    0.22    0.0  -
+14  Oper, Karlsplatz                          4.55    0.36    0.0  -
+15  Burgring                                  5.02    0.47    0.0  -
+16  Ring, Volkstheater                        5.48    0.46    0.0  -
+17  Parlament                                 5.64    0.16    0.0  -
+18  Rathausplatz/Burgtheater                  5.88    0.24    0.0  -
+19  Schottentor                               6.28    0.40    0.0  -
+20  Börse                                     6.67    0.39    0.0  -
+21  Schottenring                              7.12    0.45    0.0  -
+22  Salztorbrücke                             7.46    0.34    0.0  -
+23  Schwedenplatz                             7.89    0.44    0.0  -
+24  Julius-Raab-Platz                         8.29    0.40    0.0  -
+25  Hintere Zollamtsstraße                    8.54    0.25    0.0  -
+26  Radetzkyplatz                             8.76    0.22    0.0  -
+27  Hetzgasse                                 9.12    0.37    0.0  -
+28  Löwengasse                                9.41    0.28    0.0  -
+29  Wittelsbachstraße                         9.82    0.41    0.0  -
+30  Prater Hauptallee                        10.48    0.66    0.0  -
+
+Line 1 -> Stefan-Fadinger-Platz  [tram, 15 km/h, 29 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Prater Hauptallee                         0.00            0.0  -
+2   Wittelsbachstraße                         0.64    0.64    0.0  -
+3   Löwengasse                                0.91    0.27    0.0  -
+4   Hetzgasse                                 1.28    0.38    0.0  -
+5   Radetzkyplatz                             1.59    0.31    0.0  -
+6   Hintere Zollamtsstraße                    1.86    0.27    0.0  -
+7   Julius-Raab-Platz                         2.18    0.33    0.0  -
+8   Schwedenplatz                             2.58    0.40    0.0  -
+9   Salztorbrücke                             2.95    0.37    0.0  -
+10  Schottenring                              3.38    0.43    0.0  -
+11  Börse                                     3.85    0.48    0.0  -
+12  Schottentor                               4.19    0.34    0.0  -
+13  Rathausplatz/Burgtheater                  4.55    0.36    0.0  -
+14  Parlament                                 4.75    0.20    0.0  -
+15  Ring, Volkstheater                        5.03    0.27    0.0  -
+16  Burgring                                  5.40    0.38    0.0  -
+17  Oper, Karlsplatz                          5.88    0.47    0.0  -
+18  Resselgasse                               6.36    0.49    0.0  -
+19  Paulanergasse                             6.72    0.36    0.0  -
+20  Mayerhofgasse                             7.03    0.31    0.0  -
+21  Johann-Strauß-Gasse                       7.25    0.22    0.0  -
+22  Laurenzgasse                              7.83    0.58    0.0  -
+23  Kliebergasse                              8.16    0.34    0.0  -
+24  Matzleinsdorfer Platz                     8.63    0.47    0.0  -
+25  Knöllgasse                                9.01    0.38    0.0  -
+26  Davidgasse                                9.28    0.27    0.0  -
+27  Troststraße/Knöllgasse                    9.63    0.35    0.0  -
+28  Windtenstraße                             9.93    0.29    0.0  -
+29  Stefan-Fadinger-Platz                    10.40    0.47    0.0  -
+
+Line 2 -> Dornbach  [tram, 15 km/h, 35 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Friedrich-Engels-Platz                    0.00            0.0  -
+2   Friedrich-Engels-Platz                    0.19    0.19    0.0  -
+3   Höchstädtplatz                            0.70    0.51    0.0  -
+4   Dresdner Straße                           1.05    0.35    0.0  -
+5   Traisengasse                              1.51    0.47    0.0  -
+6   Innstraße                                 1.92    0.41    0.0  -
+7   Rebhanngasse                              2.23    0.31    0.0  -
+8   Am Tabor                                  2.73    0.49    0.0  -
+9   Heinestraße                               3.04    0.32    0.0  -
+10  Taborstraße                               3.43    0.38    0.0  -
+11  Karmeliterplatz                           3.79    0.37    0.0  -
+12  Marienbrücke                              4.22    0.43    0.0  -
+13  Schwedenplatz                             4.48    0.26    0.0  -
+14  Julius-Raab-Platz                         4.92    0.43    0.0  -
+15  Stubentor                                 5.35    0.43    0.0  -
+16  Weihburggasse                             5.64    0.29    0.0  -
+17  Schwarzenbergplatz                        6.04    0.39    0.0  -
+18  Oper, Karlsplatz                          6.40    0.37    0.0  -
+19  Burgring                                  6.87    0.47    0.0  -
+20  Ring, Volkstheater                        7.33    0.46    0.0  -
+21  Parlament                                 7.49    0.16    0.0  -
+22  Rathaus                                   7.89    0.40    0.0  -
+23  Lederergasse                              8.36    0.47    0.0  -
+24  Albertgasse                               8.73    0.37    0.0  -
+25  Blindengasse                              9.00    0.28    0.0  -
+26  Josefstädter Straße                       9.14    0.14    0.0  -
+27  Brunnenmarkt                              9.35    0.21    0.0  -
+28  Haberlgasse                               9.72    0.37    0.0  -
+29  Johann-Nepomuk-Berger-Platz              10.23    0.51    0.0  -
+30  Mayssengasse                             10.51    0.28    0.0  -
+31  Wilhelminenstraße                        10.95    0.44    0.0  -
+32  Römergasse                               11.40    0.45    0.0  -
+33  Sandleitengasse                          11.84    0.44    0.0  -
+34  Liebknechtgasse                          12.38    0.54    0.0  -
+35  Dornbach                                 12.97    0.59    0.0  -
+
+Line 2 -> Friedrich-Engels-Platz  [tram, 15 km/h, 32 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Dornbach                                  0.00            0.0  -
+2   Liebknechtgasse                           0.42    0.42    0.0  -
+3   Sandleitengasse                           0.95    0.53    0.0  -
+4   Römergasse                                1.42    0.47    0.0  -
+5   Wilhelminenstraße                         1.84    0.43    0.0  -
+6   Mayssengasse                              2.30    0.45    0.0  -
+7   Johann-Nepomuk-Berger-Platz               2.59    0.29    0.0  -
+8   Haberlgasse                               3.03    0.44    0.0  -
+9   Brunnenmarkt                              3.43    0.40    0.0  -
+10  Josefstädter Straße                       3.71    0.28    0.0  -
+11  Albertgasse                               4.02    0.31    0.0  -
+12  Lederergasse                              4.40    0.38    0.0  -
+13  Rathaus                                   4.81    0.41    0.0  -
+14  Ring, Volkstheater                        5.50    0.69    0.0  -
+15  Burgring                                  5.88    0.38    0.0  -
+16  Oper, Karlsplatz                          6.36    0.47    0.0  -
+17  Schwarzenbergplatz                        6.80    0.45    0.0  -
+18  Weihburggasse                             7.15    0.34    0.0  -
+19  Stubentor                                 7.51    0.36    0.0  -
+20  Julius-Raab-Platz                         7.96    0.45    0.0  -
+21  Schwedenplatz                             8.40    0.44    0.0  -
+22  Gredlerstraße                             8.79    0.40    0.0  -
+23  Karmeliterplatz                           9.00    0.21    0.0  -
+24  Taborstraße                               9.36    0.35    0.0  -
+25  Heinestraße                               9.73    0.37    0.0  -
+26  Am Tabor                                 10.16    0.43    0.0  -
+27  Rebhanngasse                             10.54    0.38    0.0  -
+28  Innstraße                                10.96    0.43    0.0  -
+29  Traisengasse                             11.34    0.37    0.0  -
+30  Dresdner Straße                          11.87    0.53    0.0  -
+31  Höchstädtplatz                           12.07    0.20    0.0  -
+32  Friedrich-Engels-Platz                   12.69    0.63    0.0  -
+
+Line 5 -> Praterstern  [tram, 15 km/h, 25 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Westbahnhof                               0.00            0.0  -
+2   Mariahilfer Straße, Kaiserstraße          0.26    0.26    0.0  -
+3   Stollgasse                                0.47    0.21    0.0  -
+4   Kaiserstraße                              0.82    0.35    0.0  -
+5   Kaiserstraße, Burggasse                   1.09    0.27    0.0  -
+6   Kaiserstraße, Neustiftgasse               1.27    0.18    0.0  -
+7   Lerchenfelder Straße                      1.53    0.26    0.0  -
+8   Blindengasse                              1.84    0.30    0.0  -
+9   Albertgasse                               2.08    0.24    0.0  -
+10  Florianigasse                             2.34    0.26    0.0  -
+11  Laudongasse                               2.74    0.41    0.0  -
+12  Lange Gasse                               2.96    0.22    0.0  -
+13  Lazarettgasse                             3.41    0.45    0.0  -
+14  Spitalgasse                               3.81    0.40    0.0  -
+15  Alserbachstraße                           4.19    0.38    0.0  -
+16  Franz-Josefs-Bahnhof                      4.65    0.46    0.0  -
+17  Friedensbrücke                            5.00    0.36    0.0  -
+18  Klosterneuburger Straße/Wallensteins      5.24    0.23    0.0  -
+19  Wallensteinplatz                          5.47    0.24    0.0  -
+20  Rauscherstraße                            5.86    0.39    0.0  -
+21  Nordwestbahnstraße                        6.36    0.50    0.0  -
+22  Am Tabor                                  6.69    0.32    0.0  -
+23  Nordbahnstraße                            7.18    0.49    0.0  -
+24  Mühlfeldgasse                             7.56    0.39    0.0  -
+25  Praterstern                               8.03    0.47    0.0  -
+
+Line 5 -> Westbahnhof  [tram, 15 km/h, 23 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Praterstern                               0.00            0.0  -
+2   Nordbahnstraße                            0.61    0.61    0.0  -
+3   Am Tabor                                  1.09    0.48    0.0  -
+4   Nordwestbahnstraße                        1.52    0.42    0.0  -
+5   Rauscherstraße                            2.00    0.48    0.0  -
+6   Wallensteinplatz                          2.32    0.32    0.0  -
+7   Klosterneuburger Straße/Wallensteins      2.55    0.23    0.0  -
+8   Friedensbrücke                            2.90    0.34    0.0  -
+9   Franz-Josefs-Bahnhof                      3.24    0.34    0.0  -
+10  Alserbachstraße                           3.71    0.46    0.0  -
+11  Spitalgasse                               3.99    0.28    0.0  -
+12  Lazarettgasse                             4.39    0.40    0.0  -
+13  Lange Gasse                               4.82    0.44    0.0  -
+14  Laudongasse                               5.26    0.43    0.0  -
+15  Florianigasse                             5.46    0.20    0.0  -
+16  Albertgasse                               5.74    0.28    0.0  -
+17  Blindengasse                              5.98    0.25    0.0  -
+18  Lerchenfelder Straße                      6.26    0.28    0.0  -
+19  Kaiserstraße, Neustiftgasse               6.54    0.28    0.0  -
+20  Kaiserstraße, Burggasse                   6.73    0.19    0.0  -
+21  Kaiserstraße                              7.01    0.28    0.0  -
+22  Stollgasse                                7.36    0.34    0.0  -
+23  Westbahnhof                               7.71    0.36    0.0  -
+
+Line 6 -> Burggasse-Stadthalle  [tram, 15 km/h, 19 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Geiereckstraße                            0.00            0.0  -
+2   Geiereckstraße                            0.22    0.22    0.0  -
+3   Absberggasse                              0.85    0.63    0.0  -
+4   Schrankenberggasse                        1.21    0.35    0.0  -
+5   Gellertplatz                              1.63    0.42    0.0  -
+6   Reumannplatz                              2.02    0.39    0.0  -
+7   Quellenplatz                              2.31    0.29    0.0  -
+8   Neilreichgasse                            2.93    0.62    0.0  -
+9   Bernhardtstalgasse                        3.21    0.28    0.0  -
+10  Knöllgasse                                3.50    0.29    0.0  -
+11  Matzleinsdorfer Platz                     3.89    0.39    0.0  -
+12  Eichenstraße                              4.64    0.75    0.0  -
+13  Arbeitergasse, Gürtel                     5.18    0.54    0.0  -
+14  Margaretengürtel                          5.68    0.50    0.0  -
+15  Gumpendorfer Straße                       6.13    0.45    0.0  -
+16  Mariahilfer Gürtel                        6.47    0.34    0.0  -
+17  Westbahnhof                               6.91    0.44    0.0  -
+18  Urban-Loritz-Platz                        7.39    0.48    0.0  -
+19  Burggasse-Stadthalle                      7.48    0.10    0.0  -
+
+Line 6 -> Geiereckstraße  [tram, 15 km/h, 18 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Burggasse-Stadthalle                      0.00            0.0  -
+2   Urban-Loritz-Platz                        0.09    0.09    0.0  -
+3   Westbahnhof                               0.60    0.51    0.0  -
+4   Mariahilfer Gürtel                        1.01    0.40    0.0  -
+5   Gumpendorfer Straße                       1.27    0.26    0.0  -
+6   Margaretengürtel                          1.77    0.50    0.0  -
+7   Arbeitergasse, Gürtel                     2.30    0.53    0.0  -
+8   Eichenstraße                              2.83    0.54    0.0  -
+9   Matzleinsdorfer Platz                     3.52    0.69    0.0  -
+10  Knöllgasse                                3.90    0.38    0.0  -
+11  Bernhardtstalgasse                        4.24    0.34    0.0  -
+12  Neilreichgasse                            4.50    0.25    0.0  -
+13  Quellenplatz                              5.08    0.59    0.0  -
+14  Reumannplatz                              5.38    0.30    0.0  -
+15  Gellertplatz                              5.75    0.37    0.0  -
+16  Schrankenberggasse                        6.31    0.56    0.0  -
+17  Absberggasse                              6.55    0.24    0.0  -
+18  Geiereckstraße                            7.29    0.74    0.0  -
+
+Line 9 -> Gersthof  [tram, 15 km/h, 18 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Westbahnhof                               0.00            0.0  -
+2   Urban-Loritz-Platz                        0.38    0.38    0.0  -
+3   Beingasse                                 0.82    0.43    0.0  -
+4   Schweglerstraße                           1.12    0.30    0.0  -
+5   Guntherstraße                             1.59    0.48    0.0  -
+6   Camillo-Sitte-Gasse                       1.91    0.32    0.0  -
+7   Panikengasse                              2.45    0.54    0.0  -
+8   Feßtgasse                                 2.73    0.28    0.0  -
+9   Johann-Nepomuk-Berger-Platz               3.03    0.29    0.0  -
+10  Johann-Nepomuk-Berger-Platz               3.21    0.19    0.0  -
+11  Rosensteingasse                           3.73    0.51    0.0  -
+12  Elterleinplatz                            4.07    0.34    0.0  -
+13  Blumengasse                               4.36    0.29    0.0  -
+14  Vinzenzgasse                              4.78    0.42    0.0  -
+15  Sommarugagasse                            5.02    0.24    0.0  -
+16  Simonygasse                               5.40    0.39    0.0  -
+17  Gersthof                                  5.86    0.45    0.0  -
+18  Gersthof, Wallrißstraße                   6.03    0.17    0.0  -
+
+Line 9 -> Westbahnhof  [tram, 15 km/h, 19 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Gersthof, Wallrißstraße                   0.00            0.0  -
+2   Schöffelgasse                             0.08    0.08    0.0  -
+3   Gersthof                                  0.46    0.38    0.0  -
+4   Simonygasse                               0.88    0.42    0.0  -
+5   Sommarugagasse                            1.18    0.30    0.0  -
+6   Vinzenzgasse                              1.41    0.23    0.0  -
+7   Blumengasse                               1.85    0.45    0.0  -
+8   Elterleinplatz                            2.22    0.37    0.0  -
+9   Rosensteingasse                           2.55    0.33    0.0  -
+10  Mayssengasse                              2.95    0.40    0.0  -
+11  Johann-Nepomuk-Berger-Platz               3.24    0.30    0.0  -
+12  Feßtgasse                                 3.55    0.31    0.0  -
+13  Panikengasse                              3.81    0.26    0.0  -
+14  Camillo-Sitte-Gasse                       4.40    0.59    0.0  -
+15  Guntherstraße                             4.68    0.28    0.0  -
+16  Schweglerstraße                           5.26    0.57    0.0  -
+17  Beingasse                                 5.49    0.23    0.0  -
+18  Urban-Loritz-Platz                        5.90    0.41    0.0  -
+19  Westbahnhof                               6.33    0.44    0.0  -
+
+Line 10 -> Dornbach, Güpferlingstraße  [tram, 15 km/h, 21 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Unter St. Veit, Hummelgasse               0.00            0.0  -
+2   Unter St. Veit, Verbindungsbahn           0.22    0.22    0.0  -
+3   Fichtnergasse                             0.69    0.47    0.0  -
+4   Wenzgasse                                 1.01    0.33    0.0  -
+5   Dommayergasse                             1.38    0.37    0.0  -
+6   Hietzing                                  1.94    0.56    0.0  -
+7   Schloss Schönbrunn                        2.60    0.66    0.0  -
+8   Penzinger Straße                          2.88    0.28    0.0  -
+9   Linzer Straße                             3.30    0.42    0.0  -
+10  Reinlgasse                                3.52    0.22    0.0  -
+11  Märzstraße                                3.90    0.38    0.0  -
+12  Hütteldorfer Straße                       4.29    0.39    0.0  -
+13  Laurentiusplatz                           4.63    0.34    0.0  -
+14  Kendlerstraße                             4.90    0.27    0.0  -
+15  Gutraterplatz                             5.31    0.41    0.0  -
+16  Joachimsthalerplatz                       5.71    0.40    0.0  -
+17  Rankgasse                                 5.92    0.21    0.0  -
+18  Maroltingergasse                          6.20    0.28    0.0  -
+19  Sandleitengasse                           6.71    0.51    0.0  -
+20  Liebknechtgasse                           7.24    0.53    0.0  -
+21  Dornbach                                  7.83    0.59    0.0  -
+
+Line 10 -> Unter St. Veit  [tram, 15 km/h, 20 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Dornbach                                  0.00            0.0  -
+2   Liebknechtgasse                           0.43    0.43    0.0  -
+3   Sandleitengasse                           0.95    0.53    0.0  -
+4   Maroltingergasse                          1.44    0.48    0.0  -
+5   Rankgasse                                 1.74    0.30    0.0  -
+6   Joachimsthalerplatz                       1.94    0.21    0.0  -
+7   Gutraterplatz                             2.35    0.40    0.0  -
+8   Kendlerstraße                             2.77    0.43    0.0  -
+9   Laurentiusplatz                           3.04    0.27    0.0  -
+10  Hütteldorfer Straße                       3.44    0.40    0.0  -
+11  Märzstraße                                3.76    0.32    0.0  -
+12  Reinlgasse                                4.12    0.36    0.0  -
+13  Linzer Straße                             4.43    0.31    0.0  -
+14  Schloss Schönbrunn                        5.05    0.62    0.0  -
+15  Hietzing                                  5.78    0.73    0.0  -
+16  Dommayergasse                             6.28    0.50    0.0  -
+17  Wenzgasse                                 6.66    0.39    0.0  -
+18  Fichtnergasse                             7.00    0.34    0.0  -
+19  Unter St. Veit, Verbindungsbahn           7.52    0.52    0.0  -
+20  Unter St. Veit, Hummelgasse               7.86    0.34    0.0  -
+
+Line 11 -> Kaiserebersdorf, Zinnergasse  [tram, 15 km/h, 32 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Otto-Probst-Platz                         0.00            0.0  -
+2   Tesarekplatz                              0.30    0.30    0.0  -
+3   Otto-Probst-Straße                        0.79    0.49    0.0  -
+4   Frödenplatz                               1.19    0.40    0.0  -
+5   Wienerfeldgasse                           1.51    0.32    0.0  -
+6   Sahulkastraße                             1.92    0.41    0.0  -
+7   Raxstraße                                 2.31    0.39    0.0  -
+8   Neilreichgasse, Troststraße               2.81    0.50    0.0  -
+9   Laxenburger Straße/Troststraße            3.25    0.45    0.0  -
+10  Arthaberplatz                             3.61    0.35    0.0  -
+11  Quellenplatz                              3.99    0.38    0.0  -
+12  Reumannplatz                              4.30    0.31    0.0  -
+13  Gellertplatz                              4.67    0.37    0.0  -
+14  Schrankenberggasse                        5.23    0.56    0.0  -
+15  Absberggasse                              5.47    0.24    0.0  -
+16  Geiereckstraße                            6.20    0.73    0.0  -
+17  Geiselbergstraße                          6.67    0.47    0.0  -
+18  Polkorabplatz                             7.20    0.53    0.0  -
+19  Enkplatz, Grillgasse                      7.46    0.26    0.0  -
+20  Braunhubergasse                           7.79    0.34    0.0  -
+21  Simmering                                 8.04    0.24    0.0  -
+22  Fickeysstraße                             8.51    0.47    0.0  -
+23  Weißenböckstraße                          9.10    0.59    0.0  -
+24  Zentralfriedhof 1. Tor                    9.63    0.53    0.0  -
+25  Zentralfriedhof 2. Tor                   10.39    0.76    0.0  -
+26  Zentralfriedhof 3. Tor                   11.07    0.68    0.0  -
+27  Zentralfriedhof 4. Tor                   11.37    0.30    0.0  -
+28  Widholzgasse                             11.73    0.36    0.0  -
+29  Leberberg                                12.09    0.35    0.0  -
+30  Svetelskystraße                          12.55    0.46    0.0  -
+31  Valiergasse                              12.97    0.42    0.0  -
+32  Kaiserebersdorf, Zinnergasse             13.26    0.29    0.0  -
+
+Line 11 -> Otto-Probst-Platz  [tram, 15 km/h, 34 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Kaiserebersdorf, Zinnergasse              0.00            0.0  -
+2   Kaiserebersdorf, Zinnergasse              0.13    0.13    0.0  -
+3   Valiergasse                               0.42    0.29    0.0  -
+4   Svetelskystraße                           0.75    0.33    0.0  -
+5   Leberberg                                 1.31    0.56    0.0  -
+6   Widholzgasse                              1.66    0.36    0.0  -
+7   Zentralfriedhof 4. Tor                    2.11    0.45    0.0  -
+8   Zentralfriedhof 3. Tor                    2.34    0.23    0.0  -
+9   Zentralfriedhof 2. Tor                    2.93    0.59    0.0  -
+10  Zentralfriedhof 1. Tor                    3.73    0.80    0.0  -
+11  Weißenböckstraße                          4.23    0.50    0.0  -
+12  Fickeysstraße                             4.94    0.71    0.0  -
+13  Simmering                                 5.38    0.44    0.0  -
+14  Braunhubergasse                           5.53    0.15    0.0  -
+15  Enkplatz, Grillgasse                      5.84    0.31    0.0  -
+16  Enkplatz, Gottschalkgasse                 6.09    0.25    0.0  -
+17  Polkorabplatz                             6.33    0.23    0.0  -
+18  Geiselbergstraße                          6.72    0.39    0.0  -
+19  Geiereckstraße                            7.20    0.48    0.0  -
+20  Absberggasse                              7.84    0.63    0.0  -
+21  Schrankenberggasse                        8.19    0.35    0.0  -
+22  Gellertplatz                              8.61    0.42    0.0  -
+23  Reumannplatz                              9.01    0.39    0.0  -
+24  Quellenplatz                              9.30    0.29    0.0  -
+25  Arthaberplatz                             9.63    0.33    0.0  -
+26  Laxenburger Straße/Troststraße           10.22    0.59    0.0  -
+27  Neilreichgasse, Troststraße              10.53    0.31    0.0  -
+28  Raxstraße                                11.08    0.55    0.0  -
+29  Sahulkastraße                            11.44    0.36    0.0  -
+30  Wienerfeldgasse                          11.88    0.44    0.0  -
+31  Frödenplatz                              12.21    0.33    0.0  -
+32  Otto-Probst-Straße                       12.50    0.29    0.0  -
+33  Tesarekplatz                             12.94    0.44    0.0  -
+34  Otto-Probst-Platz                        13.18    0.23    0.0  -
+
+Line 12 -> Hillerstraße  [tram, 15 km/h, 25 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Josefstädter Straße                       0.00            0.0  -
+2   Josefstädter Straße                       0.14    0.14    0.0  -
+3   Albertgasse                               0.59    0.46    0.0  -
+4   Florianigasse                             0.85    0.26    0.0  -
+5   Laudongasse                               1.26    0.41    0.0  -
+6   Lange Gasse                               1.48    0.22    0.0  -
+7   Lazarettgasse                             1.92    0.45    0.0  -
+8   Spitalgasse                               2.32    0.40    0.0  -
+9   Alserbachstraße                           2.71    0.38    0.0  -
+10  Franz-Josefs-Bahnhof                      3.16    0.46    0.0  -
+11  Friedensbrücke                            3.52    0.36    0.0  -
+12  Klosterneuburger Straße/Wallensteins      3.75    0.23    0.0  -
+13  Wallensteinplatz                          3.99    0.24    0.0  -
+14  Brigittaplatz                             4.32    0.33    0.0  -
+15  Jägerstraße                               4.63    0.31    0.0  -
+16  Höchstädtplatz                            5.27    0.64    0.0  -
+17  Dresdner Straße                           5.60    0.33    0.0  -
+18  Traisengasse                              6.07    0.47    0.0  -
+19  Innstraße                                 6.48    0.41    0.0  -
+20  Rebhanngasse                              6.79    0.31    0.0  -
+21  Bruno-Marek-Allee                         7.20    0.40    0.0  -
+22  Haussteinstraße                           7.66    0.47    0.0  -
+23  Vorgartenstraße                           8.15    0.49    0.0  -
+24  Jungstraße                                8.63    0.48    0.0  -
+25  Hillerstraße                              8.80    0.17    0.0  -
+
+Line 12 -> Josefstädter Straße  [tram, 15 km/h, 25 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Hillerstraße                              0.00            0.0  -
+2   Jungstraße                                0.28    0.28    0.0  -
+3   Vorgartenstraße                           0.64    0.37    0.0  -
+4   Haussteinstraße                           1.23    0.58    0.0  -
+5   Bruno-Marek-Allee                         1.73    0.50    0.0  -
+6   Rebhanngasse                              1.99    0.26    0.0  -
+7   Innstraße                                 2.41    0.42    0.0  -
+8   Traisengasse                              2.79    0.37    0.0  -
+9   Dresdner Straße                           3.32    0.53    0.0  -
+10  Höchstädtplatz                            3.52    0.20    0.0  -
+11  Jägerstraße                               4.24    0.72    0.0  -
+12  Brigittaplatz                             4.49    0.25    0.0  -
+13  Wallensteinplatz                          4.81    0.32    0.0  -
+14  Klosterneuburger Straße/Wallensteins      5.04    0.23    0.0  -
+15  Friedensbrücke                            5.38    0.34    0.0  -
+16  Franz-Josefs-Bahnhof                      5.72    0.34    0.0  -
+17  Alserbachstraße                           6.19    0.46    0.0  -
+18  Spitalgasse                               6.47    0.28    0.0  -
+19  Lazarettgasse                             6.87    0.40    0.0  -
+20  Lange Gasse                               7.30    0.44    0.0  -
+21  Laudongasse                               7.74    0.43    0.0  -
+22  Florianigasse                             7.94    0.20    0.0  -
+23  Albertgasse                               8.22    0.28    0.0  -
+24  Blindengasse                              8.46    0.25    0.0  -
+25  Josefstädter Straße                       8.62    0.16    0.0  -
+
+Line 18 -> Burggasse-Stadthalle  [tram, 15 km/h, 27 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Stadion, Handelskai                       0.00            0.0  -
+2   Dr.-Natterer-Gasse                        0.31    0.31    0.0  -
+3   Stadion                                   0.57    0.26    0.0  -
+4   Ernst-Happel-Stadion                      0.98    0.41    0.0  -
+5   Stadionbad                                1.36    0.38    0.0  -
+6   Wasserwiese                               2.07    0.71    0.0  -
+7   Ludwig-Koeßler-Platz                      2.47    0.40    0.0  -
+8   Schlachthausgasse                         2.76    0.28    0.0  -
+9   Baumgasse                                 2.94    0.18    0.0  -
+10  Viehmarktgasse                            3.34    0.41    0.0  -
+11  St. Marx                                  3.66    0.32    0.0  -
+12  Wildgansplatz                             3.97    0.30    0.0  -
+13  Heinrich-Drimmel-Platz                    4.44    0.48    0.0  -
+14  Fasangasse                                4.88    0.44    0.0  -
+15  Quartier Belvedere                        5.31    0.43    0.0  -
+16  Hauptbahnhof                              5.80    0.49    0.0  -
+17  Blechturmgasse                            6.23    0.43    0.0  -
+18  Kliebergasse                              6.56    0.33    0.0  -
+19  Matzleinsdorfer Platz                     7.00    0.45    0.0  -
+20  Eichenstraße                              7.76    0.76    0.0  -
+21  Arbeitergasse, Gürtel                     8.30    0.54    0.0  -
+22  Margaretengürtel                          8.79    0.50    0.0  -
+23  Gumpendorfer Straße                       9.24    0.45    0.0  -
+24  Mariahilfer Gürtel                        9.59    0.34    0.0  -
+25  Westbahnhof                              10.03    0.44    0.0  -
+26  Urban-Loritz-Platz                       10.51    0.48    0.0  -
+27  Burggasse-Stadthalle                     10.60    0.10    0.0  -
+
+Line 18 -> Stadion  [tram, 15 km/h, 26 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Burggasse-Stadthalle                      0.00            0.0  -
+2   Urban-Loritz-Platz                        0.09    0.09    0.0  -
+3   Westbahnhof                               0.60    0.51    0.0  -
+4   Mariahilfer Gürtel                        1.01    0.40    0.0  -
+5   Gumpendorfer Straße                       1.27    0.26    0.0  -
+6   Margaretengürtel                          1.77    0.50    0.0  -
+7   Arbeitergasse, Gürtel                     2.30    0.53    0.0  -
+8   Eichenstraße                              2.83    0.54    0.0  -
+9   Matzleinsdorfer Platz                     3.52    0.69    0.3  -
+10  Kliebergasse                              3.99    0.47    0.0  -
+11  Blechturmgasse                            4.36    0.36    0.0  -
+12  Hauptbahnhof                              4.81    0.45    0.0  -
+13  Quartier Belvedere                        5.33    0.53    0.0  -
+14  Fasangasse                                5.67    0.33    0.0  -
+15  Heinrich-Drimmel-Platz                    6.16    0.49    0.0  -
+16  Wildgansplatz                             6.65    0.50    0.0  -
+17  St. Marx                                  6.99    0.34    0.0  -
+18  Viehmarktgasse                            7.31    0.31    0.0  -
+19  Baumgasse                                 7.63    0.32    0.0  -
+20  Schlachthausgasse                         7.93    0.31    0.0  -
+21  Ludwig-Koeßler-Platz                      8.19    0.25    0.0  -
+22  Wasserwiese                               8.68    0.49    0.0  -
+23  Stadionbad                                9.36    0.68    0.0  -
+24  Ernst-Happel-Stadion                      9.78    0.42    0.0  -
+25  Stadion                                  10.25    0.47    0.0  -
+26  Stadion, Handelskai                      10.40    0.15    0.0  -
+
+Line 25 -> Aspern  [tram, 15 km/h, 22 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Franz-Jonas-Platz/Schleife                0.00            0.0  -
+2   Floridsdorf                               0.24    0.24    0.0  -
+3   Floridsdorf                               0.39    0.15    0.0  -
+4   Hoßplatz                                  0.95    0.57    0.0  -
+5   Fultonstraße                              1.49    0.53    0.0  -
+6   Carminweg                                 1.93    0.45    0.0  -
+7   Josef-Baumann-Gasse                       2.64    0.71    0.0  -
+8   Prandaugasse                              3.15    0.52    0.0  -
+9   Kagran                                    3.77    0.61    0.0  -
+10  Siebeckstraße                             3.93    0.17    0.0  -
+11  Kagraner Brücke                           4.33    0.40    0.0  -
+12  Arminenstraße                             4.99    0.66    0.0  -
+13  Donaustadtstraße                          5.52    0.53    0.0  -
+14  Polgarstraße                              6.13    0.61    0.0  -
+15  Erzherzog-Karl-Straße                     6.37    0.24    0.0  -
+16  Konstanziagasse                           6.80    0.43    0.0  -
+17  Langobardenstraße                         7.18    0.38    0.0  -
+18  Hardeggasse                               7.68    0.50    0.0  -
+19  Donauspital                               8.23    0.54    0.0  -
+20  Kapellenweg                               8.57    0.35    0.0  -
+21  Trondheimgasse                            9.08    0.50    0.0  -
+22  Aspern, Oberdorfstraße                    9.36    0.29    0.0  -
+
+Line 25 -> Floridsdorf  [tram, 15 km/h, 22 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Aspern, Oberdorfstraße                    0.00            0.0  -
+2   Trondheimgasse                            0.21    0.21    0.0  -
+3   Kapellenweg                               0.74    0.52    0.0  -
+4   Donauspital                               1.14    0.41    0.0  -
+5   Hardeggasse                               1.67    0.53    0.0  -
+6   Langobardenstraße                         2.11    0.43    0.0  -
+7   Konstanziagasse                           2.53    0.42    0.0  -
+8   Erzherzog-Karl-Straße                     2.96    0.44    0.0  -
+9   Polgarstraße                              3.24    0.28    0.0  -
+10  Donaustadtstraße                          3.76    0.51    0.0  -
+11  Arminenstraße                             4.37    0.61    0.0  -
+12  Kagraner Brücke                           4.92    0.55    0.0  -
+13  Siebeckstraße                             5.34    0.42    0.0  -
+14  Kagran                                    5.67    0.34    0.0  -
+15  Prandaugasse                              6.18    0.50    0.0  -
+16  Josef-Baumann-Gasse                       6.64    0.46    0.0  -
+17  Carminweg                                 7.36    0.72    0.0  -
+18  Fultonstraße                              7.86    0.50    0.0  -
+19  Hoßplatz                                  8.40    0.54    0.0  -
+20  Floridsdorf                               9.00    0.60    0.0  -
+21  Floridsdorf                               9.17    0.17    0.0  -
+22  Franz-Jonas-Platz/Schleife                9.49    0.32    0.0  -
+
+Line 26 -> Hausfeldstraße  [tram, 15 km/h, 25 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Strebersdorf, Meriangasse                 0.00            0.0  -
+2   Rußbergstraße                             0.49    0.49    0.0  -
+3   Autokaderstraße                           1.69    1.20    0.0  -
+4   Winkeläckerstraße                         2.12    0.43    0.0  -
+5   Hopfengasse                               2.69    0.57    0.0  -
+6   Koloniestraße                             2.95    0.26    0.0  -
+7   Nordbrücke                                3.54    0.59    0.0  -
+8   Am Spitz                                  3.95    0.41    0.0  -
+9   Floridsdorf                               4.26    0.31    0.0  -
+10  Hoßplatz                                  4.82    0.57    0.0  -
+11  Fultonstraße                              5.36    0.53    0.0  -
+12  Carminweg                                 5.80    0.45    0.0  -
+13  Josef-Baumann-Gasse                       6.51    0.71    0.0  -
+14  Saikogasse                                6.98    0.47    0.0  -
+15  Kagraner Platz                            7.50    0.52    0.0  -
+16  Kraygasse                                 7.98    0.48    0.0  -
+17  Forstnergasse                             8.38    0.40    0.0  -
+18  Gewerbepark Stadlau                       9.04    0.66    0.0  -
+19  Oberfeldgasse                             9.65    0.61    0.0  -
+20  Spargelfeldstraße                        10.05    0.40    0.0  -
+21  Ziegelhofstraße                          10.44    0.39    0.0  -
+22  Prinzgasse                               10.79    0.36    0.0  -
+23  Zanggasse                                11.03    0.24    0.0  -
+24  Am Heidjöchl                             11.40    0.37    0.0  -
+25  Hausfeldstraße                           11.82    0.42    0.0  -
+
+Line 26 -> Strebersdorf  [tram, 15 km/h, 26 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Hausfeldstraße                            0.00            0.0  -
+2   Hausfeldstraße                            0.28    0.28    0.0  -
+3   Am Heidjöchl                              0.69    0.41    0.0  -
+4   Zanggasse                                 1.05    0.37    0.0  -
+5   Prinzgasse                                1.30    0.24    0.0  -
+6   Ziegelhofstraße                           1.65    0.35    0.0  -
+7   Spargelfeldstraße                         2.03    0.38    0.0  -
+8   Oberfeldgasse                             2.43    0.40    0.0  -
+9   Gewerbepark Stadlau                       3.03    0.61    0.0  -
+10  Forstnergasse                             3.65    0.61    0.0  -
+11  Kraygasse                                 4.03    0.38    0.0  -
+12  Kagraner Platz                            4.58    0.55    0.0  -
+13  Saikogasse                                5.08    0.51    0.0  -
+14  Josef-Baumann-Gasse                       5.46    0.38    0.0  -
+15  Carminweg                                 6.19    0.73    0.0  -
+16  Fultonstraße                              6.70    0.50    0.0  -
+17  Hoßplatz                                  7.24    0.54    0.0  -
+18  Floridsdorf                               7.83    0.60    0.0  -
+19  Am Spitz                                  8.15    0.32    0.0  -
+20  Nordbrücke                                8.54    0.38    0.0  -
+21  Koloniestraße                             9.01    0.48    0.0  -
+22  Hopfengasse                               9.41    0.40    0.0  -
+23  Winkeläckerstraße                         9.92    0.50    0.0  -
+24  Autokaderstraße                          10.35    0.43    0.0  -
+25  Rußbergstraße                            11.58    1.23    0.0  -
+26  Strebersdorf, Meriangasse                12.23    0.65    0.0  -
+
+Line 27 -> Aspern Nord  [tram, 15 km/h, 28 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Strebersdorf, Meriangasse                 0.00            0.0  -
+2   Rußbergstraße                             0.49    0.49    0.0  -
+3   Autokaderstraße                           1.69    1.20    0.0  -
+4   Winkeläckerstraße                         2.12    0.43    0.0  -
+5   Hopfengasse                               2.69    0.57    0.0  -
+6   Koloniestraße                             2.95    0.26    0.0  -
+7   Nordbrücke                                3.54    0.59    0.0  -
+8   Am Spitz                                  3.95    0.41    0.0  -
+9   Floridsdorf                               4.26    0.31    0.0  -
+10  Hoßplatz                                  4.82    0.57    0.0  -
+11  Fultonstraße                              5.36    0.53    0.0  -
+12  Carminweg                                 5.80    0.45    0.0  -
+13  Josef-Baumann-Gasse                       6.51    0.71    0.0  -
+14  Saikogasse                                6.98    0.47    0.0  -
+15  Kagraner Platz                            7.50    0.52    0.0  -
+16  Kraygasse                                 7.98    0.48    0.0  -
+17  Forstnergasse                             8.38    0.40    0.0  -
+18  Gewerbepark Stadlau                       9.04    0.66    0.0  -
+19  Oberfeldgasse                             9.65    0.61    0.0  -
+20  Spargelfeldstraße                        10.05    0.40    0.0  -
+21  Ziegelhofstraße                          10.44    0.39    0.0  -
+22  Prinzgasse                               10.79    0.36    0.0  -
+23  Berresgasse                              11.13    0.34    0.0  -
+24  Scheedgasse                              11.39    0.26    0.0  -
+25  Stemolakgasse                            11.74    0.35    0.0  -
+26  Schukowitzgasse                          12.11    0.37    0.0  -
+27  Aspern Nord Mayrederbrücke               12.64    0.53    0.0  -
+28  Aspern Nord                              13.20    0.56    0.0  -
+
+Line 27 -> Strebersdorf  [tram, 15 km/h, 28 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Aspern Nord                               0.00            0.0  -
+2   Aspern Nord Mayrederbrücke                0.29    0.29    0.0  -
+3   Schukowitzgasse                           0.81    0.51    0.0  -
+4   Stemolakgasse                             1.18    0.37    0.0  -
+5   Scheedgasse                               1.55    0.37    0.0  -
+6   Berresgasse                               1.80    0.26    0.0  -
+7   Prinzgasse                                2.14    0.34    0.0  -
+8   Ziegelhofstraße                           2.49    0.35    0.0  -
+9   Spargelfeldstraße                         2.87    0.38    0.0  -
+10  Oberfeldgasse                             3.27    0.40    0.0  -
+11  Gewerbepark Stadlau                       3.88    0.61    0.0  -
+12  Forstnergasse                             4.49    0.61    0.0  -
+13  Kraygasse                                 4.87    0.38    0.0  -
+14  Kagraner Platz                            5.42    0.55    0.0  -
+15  Saikogasse                                5.93    0.51    0.0  -
+16  Josef-Baumann-Gasse                       6.31    0.38    0.0  -
+17  Carminweg                                 7.04    0.73    0.0  -
+18  Fultonstraße                              7.54    0.50    0.0  -
+19  Hoßplatz                                  8.08    0.54    0.0  -
+20  Floridsdorf                               8.68    0.60    0.0  -
+21  Am Spitz                                  9.00    0.32    0.0  -
+22  Nordbrücke                                9.38    0.38    0.0  -
+23  Koloniestraße                             9.86    0.48    0.0  -
+24  Hopfengasse                              10.26    0.40    0.0  -
+25  Winkeläckerstraße                        10.76    0.50    0.0  -
+26  Autokaderstraße                          11.20    0.43    0.0  -
+27  Rußbergstraße                            12.42    1.23    0.0  -
+28  Strebersdorf, Meriangasse                13.08    0.65    0.0  -
+
+Line 30 -> Floridsdorf  [tram, 15 km/h, 13 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Stammersdorf                              0.00            0.0  -
+2   Van-Swieten-Kaserne                       0.80    0.80    0.0  -
+3   Anton-Schall-Gasse                        1.24    0.44    0.0  -
+4   Empergergasse                             1.54    0.30    0.0  -
+5   Hanreitergasse                            1.91    0.37    0.0  -
+6   Carabelligasse                            2.24    0.33    0.0  -
+7   Großjedlersdorf                           2.70    0.46    0.0  -
+8   Shuttleworthstraße                        3.28    0.57    0.0  -
+9   Brünner Straße                            3.70    0.43    0.0  -
+10  Bahnsteggasse                             4.10    0.40    0.0  -
+11  Floridsdorfer Markt                       4.37    0.27    0.0  -
+12  Floridsdorf                               5.12    0.75    0.0  -
+13  Franz-Jonas-Platz/Schleife                5.43    0.31    0.0  -
+
+Line 30 -> Stammersdorf  [tram, 15 km/h, 13 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Franz-Jonas-Platz/Schleife                0.00            0.0  -
+2   Floridsdorf                               0.24    0.24    0.0  -
+3   Floridsdorfer Markt                       0.81    0.57    0.0  -
+4   Bahnsteggasse                             1.19    0.38    0.0  -
+5   Brünner Straße                            1.66    0.47    0.0  -
+6   Shuttleworthstraße                        1.94    0.29    0.0  -
+7   Großjedlersdorf                           2.61    0.67    0.0  -
+8   Carabelligasse                            2.98    0.37    0.0  -
+9   Hanreitergasse                            3.42    0.43    0.0  -
+10  Empergergasse                             3.71    0.29    0.0  -
+11  Anton-Schall-Gasse                        4.05    0.35    0.0  -
+12  Van-Swieten-Kaserne                       4.61    0.55    0.0  -
+13  Stammersdorf                              5.11    0.50    0.0  -
+
+Line 31 -> Schottenring  [tram, 15 km/h, 25 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Stammersdorf                              0.00            0.0  -
+2   Van-Swieten-Kaserne                       0.81    0.81    0.0  -
+3   Anton-Schall-Gasse                        1.24    0.44    0.0  -
+4   Empergergasse                             1.55    0.30    0.0  -
+5   Hanreitergasse                            1.91    0.37    0.0  -
+6   Carabelligasse                            2.25    0.33    0.0  -
+7   Großjedlersdorf                           2.71    0.46    0.0  -
+8   Shuttleworthstraße                        3.28    0.57    0.0  -
+9   Brünner Straße                            3.71    0.43    0.0  -
+10  Bahnsteggasse                             4.11    0.40    0.0  -
+11  Floridsdorfer Markt                       4.38    0.27    0.0  -
+12  Floridsdorf                               5.12    0.75    0.0  -
+13  Matthäus-Jiszda-Straße                    5.64    0.52    0.0  -
+14  Hubertusdamm                              6.04    0.40    0.0  -
+15  Floridsdorfer Brücke                      6.41    0.37    0.0  -
+16  Friedrich-Engels-Platz                    7.25    0.83    0.0  -
+17  Höchstädtplatz                            7.76    0.51    0.0  -
+18  Jägerstraße                               8.44    0.68    0.0  -
+19  Wexstraße                                 8.74    0.29    0.0  -
+20  Gerhardusgasse                            9.18    0.44    0.0  -
+21  Klosterneuburger Straße/Wallensteins      9.54    0.36    0.0  -
+22  Gaußplatz                                 9.84    0.30    0.0  -
+23  Obere Augartenstraße                     10.49    0.65    0.0  -
+24  Obere Donaustraße                        10.92    0.43    0.0  -
+25  Schottenring                             11.31    0.39    0.0  -
+
+Line 31 -> Stammersdorf  [tram, 15 km/h, 25 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Schottenring                              0.00            0.0  -
+2   Obere Donaustraße                         0.40    0.40    0.0  -
+3   Obere Augartenstraße                      0.82    0.42    0.0  -
+4   Gaußplatz                                 1.37    0.55    0.0  -
+5   Klosterneuburger Straße/Wallensteins      1.66    0.30    0.0  -
+6   Gerhardusgasse                            2.04    0.38    0.0  -
+7   Wexstraße                                 2.57    0.53    0.0  -
+8   Jägerstraße                               2.87    0.30    0.0  -
+9   Höchstädtplatz                            3.45    0.59    0.0  -
+10  Friedrich-Engels-Platz                    4.09    0.64    0.0  -
+11  Floridsdorfer Brücke                      4.85    0.76    0.0  -
+12  Hubertusdamm                              5.26    0.41    0.0  -
+13  Matthäus-Jiszda-Straße                    5.73    0.47    0.0  -
+14  Floridsdorf                               6.25    0.52    0.0  -
+15  Floridsdorfer Markt                       6.81    0.57    0.0  -
+16  Bahnsteggasse                             7.20    0.38    0.0  -
+17  Brünner Straße                            7.66    0.47    0.0  -
+18  Shuttleworthstraße                        7.95    0.29    0.0  -
+19  Großjedlersdorf                           8.62    0.67    0.0  -
+20  Carabelligasse                            8.99    0.37    0.0  -
+21  Hanreitergasse                            9.43    0.44    0.0  -
+22  Empergergasse                             9.71    0.29    0.0  -
+23  Anton-Schall-Gasse                       10.06    0.35    0.0  -
+24  Van-Swieten-Kaserne                      10.62    0.55    0.0  -
+25  Stammersdorf                             11.12    0.50    0.0  -
+
+Line 37 -> Hohe Warte  [tram, 15 km/h, 15 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Schottentor                               0.00            0.0  -
+2   Schwarzspanierstraße                      0.39    0.39    0.0  -
+3   Spitalgasse                               1.10    0.72    0.0  -
+4   Alserbachstraße                           1.54    0.43    0.0  -
+5   Canisiusgasse                             1.79    0.26    0.0  -
+6   Nußdorfer Straße                          2.17    0.37    0.0  -
+7   Glatzgasse                                2.37    0.20    0.0  -
+8   Guneschgasse                              2.75    0.38    0.0  -
+9   Döblinger Hauptstraße, Gatterburggas      3.02    0.27    0.0  -
+10  Pokornygasse                              3.28    0.26    0.0  -
+11  Barawitzkagasse                           3.66    0.38    0.0  -
+12  Perntergasse                              4.16    0.50    0.0  -
+13  Hohe Warte                                4.46    0.30    0.0  -
+14  Döblinger Bad                             4.92    0.46    0.0  -
+15  Hohe Warte                                5.03    0.11    0.0  -
+
+Line 37 -> Schottentor  [tram, 15 km/h, 14 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Hohe Warte                                0.00            0.0  -
+2   Perntergasse                              0.22    0.22    0.0  -
+3   Barawitzkagasse                           0.73    0.50    0.0  -
+4   Pokornygasse                              1.11    0.39    0.0  -
+5   Döblinger Hauptstraße, Gatterburggas      1.38    0.26    0.0  -
+6   Guneschgasse                              1.65    0.28    0.0  -
+7   Glatzgasse                                1.99    0.34    0.0  -
+8   Nußdorfer Straße                          2.15    0.15    0.0  -
+9   Canisiusgasse                             2.62    0.47    0.0  -
+10  Alserbachstraße                           2.98    0.36    0.0  -
+11  Spitalgasse                               3.27    0.29    0.0  -
+12  Sensengasse                               3.52    0.25    0.0  -
+13  Schwarzspanierstraße                      3.99    0.47    0.0  -
+14  Schottentor                               4.54    0.55    0.0  -
+
+Line 38 -> Grinzing  [tram, 15 km/h, 15 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Schottentor                               0.00            0.0  -
+2   Schwarzspanierstraße                      0.39    0.39    0.0  -
+3   Spitalgasse                               1.10    0.72    0.0  -
+4   Alserbachstraße                           1.54    0.43    0.0  -
+5   Canisiusgasse                             1.79    0.26    0.0  -
+6   Nußdorfer Straße                          2.17    0.37    0.0  -
+7   Glatzgasse                                2.37    0.20    0.0  -
+8   Hardtgasse                                2.90    0.53    0.0  -
+9   Gatterburggasse                           3.15    0.24    0.0  -
+10  Silbergasse                               3.61    0.46    0.0  -
+11  Oberdöbling                               3.99    0.38    0.0  -
+12  Sieveringer Straße                        4.21    0.22    0.0  -
+13  Paradisgasse                              4.49    0.28    0.0  -
+14  An den langen Lüssen                      4.89    0.40    0.0  -
+15  Grinzing                                  5.35    0.46    0.0  -
+
+Line 38 -> Schottentor  [tram, 15 km/h, 15 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Grinzing                                  0.00            0.0  -
+2   An den langen Lüssen                      0.28    0.28    0.0  -
+3   Paradisgasse                              0.72    0.44    0.0  -
+4   Sieveringer Straße                        1.02    0.30    0.0  -
+5   Oberdöbling                               1.25    0.24    0.0  -
+6   Silbergasse                               1.63    0.37    0.0  -
+7   Gatterburggasse                           1.99    0.36    0.0  -
+8   Hardtgasse                                2.26    0.27    0.0  -
+9   Nußdorfer Straße                          2.92    0.66    0.0  -
+10  Canisiusgasse                             3.39    0.47    0.0  -
+11  Alserbachstraße                           3.75    0.36    0.0  -
+12  Spitalgasse                               4.04    0.29    0.0  -
+13  Sensengasse                               4.29    0.25    0.0  -
+14  Schwarzspanierstraße                      4.76    0.47    0.0  -
+15  Schottentor                               5.31    0.55    0.0  -
+
+Line 40 -> Gersthof, Herbeckstraße  [tram, 15 km/h, 14 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Schottentor                               0.00            0.0  -
+2   Schwarzspanierstraße                      0.39    0.39    0.0  -
+3   Spitalgasse                               1.10    0.72    0.0  -
+4   Währinger Straße-Volksoper                1.55    0.45    0.0  -
+5   Kutschkergasse                            1.91    0.36    0.0  -
+6   Martinstraße                              2.08    0.17    0.0  -
+7   Aumannplatz                               2.55    0.47    0.0  -
+8   Weinhauser Gasse                          3.01    0.46    0.0  -
+9   Gersthof                                  3.27    0.26    0.0  -
+10  Schöffelgasse                             3.52    0.25    0.0  -
+11  Alsegger Straße                           3.65    0.12    0.0  -
+12  Herbeckstraße                             4.13    0.49    0.0  -
+13  Eckpergasse                               4.35    0.21    0.0  -
+14  Herbeckstraße                             4.56    0.21    0.0  -
+
+Line 40 -> Schottentor  [tram, 15 km/h, 12 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Herbeckstraße                             0.00            0.0  -
+2   Alsegger Straße                           0.52    0.52    0.0  -
+3   Gersthof                                  0.94    0.42    0.0  -
+4   Weinhauser Gasse                          1.26    0.32    0.0  -
+5   Aumannplatz                               1.58    0.32    0.0  -
+6   Martinstraße                              2.05    0.47    0.0  -
+7   Kutschkergasse                            2.27    0.22    0.0  -
+8   Währinger Straße-Volksoper                2.68    0.41    0.0  -
+9   Spitalgasse                               3.05    0.37    0.0  -
+10  Sensengasse                               3.28    0.24    0.0  -
+11  Schwarzspanierstraße                      3.75    0.47    0.0  -
+12  Schottentor                               4.30    0.55    0.0  -
+
+Line 41 -> Pötzleinsdorf  [tram, 15 km/h, 13 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Schottentor                               0.00            0.0  -
+2   Schwarzspanierstraße                      0.39    0.39    0.0  -
+3   Spitalgasse                               1.10    0.72    0.0  -
+4   Währinger Straße-Volksoper                1.55    0.45    0.0  -
+5   Kutschkergasse                            1.91    0.36    0.0  -
+6   Martinstraße                              2.08    0.17    0.0  -
+7   Aumannplatz                               2.55    0.47    0.0  -
+8   Weinhauser Gasse                          3.01    0.46    0.0  -
+9   Gersthof                                  3.28    0.27    0.0  -
+10  Türkenschanzplatz                         3.70    0.43    0.0  -
+11  Erndtgasse                                4.14    0.44    0.0  -
+12  Scheibenbergstraße                        4.48    0.34    0.0  -
+13  Pötzleinsdorf                             5.08    0.60    0.0  -
+
+Line 41 -> Schottentor  [tram, 15 km/h, 14 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Pötzleinsdorf                             0.00            0.0  -
+2   Scheibenbergstraße                        0.56    0.56    0.0  -
+3   Erndtgasse                                1.00    0.44    0.0  -
+4   Türkenschanzplatz                         1.36    0.36    0.0  -
+5   Gersthof                                  1.80    0.43    0.0  -
+6   Weinhauser Gasse                          2.12    0.32    0.0  -
+7   Aumannplatz                               2.44    0.32    0.0  -
+8   Martinstraße                              2.91    0.47    0.0  -
+9   Kutschkergasse                            3.13    0.22    0.0  -
+10  Währinger Straße-Volksoper                3.53    0.41    0.0  -
+11  Spitalgasse                               3.90    0.37    0.0  -
+12  Sensengasse                               4.14    0.24    0.0  -
+13  Schwarzspanierstraße                      4.61    0.47    0.0  -
+14  Schottentor                               5.16    0.55    0.0  -
+
+Line 42 -> Antonigasse  [tram, 15 km/h, 10 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Schottentor                               0.00            0.0  -
+2   Schwarzspanierstraße                      0.39    0.39    0.0  -
+3   Spitalgasse                               1.10    0.72    0.0  -
+4   Währinger Straße-Volksoper                1.53    0.43    0.0  -
+5   Michelbeuern-AKH                          2.13    0.60    0.0  -
+6   Eduardgasse                               2.36    0.22    0.0  -
+7   Johann-Nepomuk-Vogl-Platz                 2.64    0.28    0.0  -
+8   Vinzenzgasse                              2.84    0.20    0.0  -
+9   Sommarugagasse                            3.06    0.22    0.0  -
+10  Antonigasse                               3.39    0.33    0.0  -
+
+Line 42 -> Schottentor  [tram, 15 km/h, 11 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Antonigasse                               0.00            0.0  -
+2   Sommarugagasse                            0.16    0.16    0.0  -
+3   Vinzenzgasse                              0.39    0.23    0.0  -
+4   Johann-Nepomuk-Vogl-Platz                 0.60    0.21    0.0  -
+5   Eduardgasse                               0.89    0.29    0.0  -
+6   Michelbeuern-AKH                          1.16    0.27    0.0  -
+7   Währinger Straße-Volksoper                1.70    0.53    0.0  -
+8   Spitalgasse                               2.12    0.42    0.0  -
+9   Sensengasse                               2.35    0.24    0.0  -
+10  Schwarzspanierstraße                      2.82    0.47    0.0  -
+11  Schottentor                               3.37    0.55    0.0  -
+
+Line 43 -> Neuwaldegg  [tram, 15 km/h, 15 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Schottentor                               0.00            0.0  -
+2   Landesgerichtsstraße                      0.41    0.41    0.0  -
+3   Lange Gasse                               0.85    0.44    0.0  -
+4   Skodagasse                                1.04    0.20    0.0  -
+5   Brünnlbadgasse                            1.22    0.18    0.0  -
+6   Alser Straße                              1.65    0.43    0.0  -
+7   Palffygasse                               2.06    0.41    0.0  -
+8   Elterleinplatz                            2.43    0.36    0.0  -
+9   Rosensteingasse                           2.81    0.38    0.0  -
+10  Hernals, Wattgasse                        3.28    0.47    0.0  -
+11  Hernals                                   3.83    0.56    0.0  -
+12  Dornbach                                  4.42    0.59    0.0  -
+13  Dornbacher Straße                         4.90    0.47    0.0  -
+14  Himmelmutterweg                           5.50    0.60    0.0  -
+15  Neuwaldegg                                6.01    0.51    0.0  -
+
+Line 43 -> Schottentor  [tram, 15 km/h, 15 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Neuwaldegg                                0.00            0.0  -
+2   Himmelmutterweg                           0.49    0.49    0.0  -
+3   Dornbacher Straße                         1.06    0.57    0.0  -
+4   Dornbach                                  1.63    0.56    0.0  -
+5   Hernals                                   2.18    0.55    0.0  -
+6   Hernals, Wattgasse                        2.74    0.56    0.0  -
+7   Rosensteingasse                           3.22    0.48    0.0  -
+8   Elterleinplatz                            3.66    0.44    0.0  -
+9   Palffygasse                               3.95    0.29    0.0  -
+10  Alser Straße                              4.36    0.41    0.0  -
+11  Brünnlbadgasse                            4.72    0.36    0.0  -
+12  Skodagasse                                4.98    0.26    0.0  -
+13  Lange Gasse                               5.10    0.12    0.0  -
+14  Landesgerichtsstraße                      5.48    0.38    0.0  -
+15  Schottentor                               5.97    0.49    0.0  -
+
+Line 44 -> Maroltingergasse  [tram, 15 km/h, 14 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Schottentor                               0.00            0.0  -
+2   Landesgerichtsstraße                      0.41    0.41    0.0  -
+3   Lange Gasse                               0.85    0.44    0.0  -
+4   Skodagasse                                1.04    0.20    0.0  -
+5   Brünnlbadgasse                            1.22    0.18    0.0  -
+6   Hernalser Gürtel                          1.57    0.35    0.0  -
+7   Yppengasse                                1.98    0.41    0.0  -
+8   Frauengasse                               2.51    0.52    0.0  -
+9   Johann-Nepomuk-Berger-Platz               2.70    0.19    0.0  -
+10  Familienplatz                             3.24    0.54    0.0  -
+11  Redtenbachergasse                         3.59    0.35    0.0  -
+12  Weinheimergasse                           3.86    0.27    0.0  -
+13  Johannes-Krawarik-Gasse                   4.06    0.20    0.0  -
+14  Maroltingergasse                          4.32    0.25    0.0  -
+
+Line 44 -> Schottentor  [tram, 15 km/h, 14 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Maroltingergasse                          0.00            0.0  -
+2   Maroltingergasse                          0.17    0.17    0.0  -
+3   Ottakring                                 0.60    0.43    0.0  -
+4   Redtenbachergasse                         0.88    0.28    0.0  -
+5   Familienplatz                             1.19    0.31    0.0  -
+6   Johann-Nepomuk-Berger-Platz               1.68    0.49    0.0  -
+7   Frauengasse                               1.97    0.29    0.0  -
+8   Yppengasse                                2.45    0.48    0.0  -
+9   Hernalser Gürtel                          2.83    0.38    0.0  -
+10  Brünnlbadgasse                            3.22    0.39    0.0  -
+11  Skodagasse                                3.47    0.25    0.0  -
+12  Lange Gasse                               3.60    0.12    0.0  -
+13  Landesgerichtsstraße                      3.97    0.38    0.0  -
+14  Schottentor                               4.47    0.49    0.0  -
+
+Line 46 -> Joachimsthalerplatz  [tram, 15 km/h, 13 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Ring, Volkstheater                        0.00            0.0  -
+2   Auerspergstraße                           0.32    0.32    0.0  -
+3   Strozzigasse                              0.81    0.49    0.0  -
+4   Schottenfeldgasse                         1.24    0.42    0.0  -
+5   Thaliastraße                              1.68    0.45    0.0  -
+6   Brunnengasse                              1.89    0.21    0.0  -
+7   Thaliastraße/Haberlgasse                  2.30    0.41    0.0  -
+8   Feßtgasse                                 2.62    0.33    0.0  -
+9   Schuhmeierplatz                           3.10    0.48    0.0  -
+10  Ottakring                                 3.73    0.63    0.0  -
+11  Maroltingergasse                          4.07    0.34    0.0  -
+12  Rankgasse                                 4.36    0.30    0.0  -
+13  Joachimsthalerplatz                       4.57    0.21    0.0  -
+
+Line 46 -> Ring, Volkstheater  [tram, 15 km/h, 14 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Joachimsthalerplatz                       0.00            0.0  -
+2   Rankgasse                                 0.22    0.22    0.0  -
+3   Maroltingergasse                          0.50    0.28    0.0  -
+4   Ottakring                                 0.93    0.42    0.0  -
+5   Schuhmeierplatz                           1.44    0.51    0.0  -
+6   Feßtgasse                                 1.89    0.46    0.0  -
+7   Thaliastraße/Haberlgasse                  2.29    0.40    0.0  -
+8   Brunnengasse                              2.71    0.42    0.0  -
+9   Thaliastraße                              2.98    0.27    0.0  -
+10  Schottenfeldgasse                         3.32    0.34    0.0  -
+11  Strozzigasse                              3.78    0.46    0.0  -
+12  Auerspergstraße                           4.26    0.48    0.0  -
+13  Schmerlingplatz, Volkstheater             4.53    0.27    0.0  -
+14  Ring, Volkstheater                        4.75    0.23    0.0  -
+
+Line 49 -> Hütteldorf  [tram, 15 km/h, 23 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Ring, Volkstheater                        0.00            0.0  -
+2   Volkstheater                              0.36    0.36    0.0  -
+3   Stiftgasse                                0.76    0.40    0.0  -
+4   Kirchengasse                              0.98    0.22    0.0  -
+5   Siebensterngasse                          1.17    0.19    0.0  -
+6   Westbahnstraße/Zieglergasse               1.51    0.33    0.0  -
+7   Kaiserstraße                              1.84    0.33    0.0  -
+8   Urban-Loritz-Platz                        2.11    0.27    0.0  -
+9   Beingasse                                 2.54    0.44    0.0  -
+10  Schweglerstraße                           2.85    0.30    0.0  -
+11  Huglgasse                                 3.17    0.32    0.0  -
+12  Johnstraße                                3.63    0.47    0.0  -
+13  Hütteldorfer Straße                       4.23    0.60    0.0  -
+14  Breitensee                                4.54    0.31    0.0  -
+15  Leyserstraße                              4.89    0.34    0.0  -
+16  Lützowgasse                               5.46    0.57    0.0  -
+17  Seckendorfstraße                          6.04    0.59    0.0  -
+18  Waidhausenstraße                          6.50    0.45    0.0  -
+19  Hochsatzengasse                           6.78    0.28    0.0  -
+20  Baumgarten                                7.20    0.42    0.0  -
+21  Deutschordenstraße                        7.57    0.38    0.0  -
+22  Rettichgasse                              8.00    0.42    0.0  -
+23  Hütteldorf, Bujattigasse                  8.53    0.53    0.0  -
+
+Line 49 -> Ring, Volkstheater  [tram, 15 km/h, 24 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Hütteldorf, Bujattigasse                  0.00            0.0  -
+2   Satzberggasse                             0.32    0.32    0.0  -
+3   Rettichgasse                              0.58    0.26    0.0  -
+4   Deutschordenstraße                        0.98    0.40    0.0  -
+5   Baumgarten                                1.31    0.33    0.0  -
+6   Hochsatzengasse                           1.77    0.46    0.0  -
+7   Waidhausenstraße                          1.98    0.22    0.0  -
+8   Seckendorfstraße                          2.48    0.50    0.0  -
+9   Lützowgasse                               3.07    0.59    0.0  -
+10  Leyserstraße                              3.62    0.55    0.0  -
+11  Breitensee                                3.99    0.36    0.0  -
+12  Hütteldorfer Straße                       4.37    0.39    0.0  -
+13  Johnstraße                                4.94    0.57    0.0  -
+14  Huglgasse                                 5.42    0.49    0.0  -
+15  Schweglerstraße                           5.74    0.31    0.0  -
+16  Beingasse                                 5.97    0.23    0.0  -
+17  Urban-Loritz-Platz                        6.47    0.51    0.0  -
+18  Kaiserstraße                              6.68    0.21    0.0  -
+19  Westbahnstraße/Zieglergasse               7.00    0.32    0.0  -
+20  Siebensterngasse                          7.31    0.30    0.0  -
+21  Kirchengasse                              7.56    0.25    0.0  -
+22  Stiftgasse                                7.76    0.21    0.0  -
+23  Volkstheater                              8.25    0.49    0.0  -
+24  Ring, Volkstheater                        8.54    0.29    0.0  -
+
+Line 52 -> Baumgarten  [tram, 15 km/h, 18 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Westbahnhof                               0.00            0.0  -
+2   Gerstnerstraße/Westbahnhof                0.14    0.14    0.0  -
+3   Staglgasse                                0.36    0.22    0.0  -
+4   Geibelgasse                               0.78    0.42    0.0  -
+5   Rustengasse                               1.08    0.30    0.0  -
+6   Rudolfsheim, Anschützgasse                1.44    0.36    0.0  -
+7   Winckelmannstraße                         1.62    0.18    0.0  -
+8   Penzinger Straße                          2.00    0.38    0.0  -
+9   Linzer Straße                             2.39    0.39    0.0  -
+10  Reinlgasse                                2.61    0.22    0.0  -
+11  Diesterweggasse                           3.00    0.39    0.0  -
+12  Ameisgasse                                3.53    0.53    0.0  -
+13  Linzer Straße/Lützowgasse                 3.83    0.30    0.0  -
+14  Gusenleithnergasse                        4.25    0.42    0.0  -
+15  Zehetnergasse                             4.53    0.27    0.0  -
+16  Gruschaplatz                              4.80    0.27    0.0  -
+17  Linzer Straße/Hochsatzengasse             5.27    0.47    0.0  -
+18  Baumgarten                                5.73    0.46    0.0  -
+
+Line 52 -> Westbahnhof  [tram, 15 km/h, 16 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Baumgarten                                0.00            0.0  -
+2   Linzer Straße/Hochsatzengasse             0.46    0.46    0.0  -
+3   Gruschaplatz                              1.01    0.55    0.0  -
+4   Zehetnergasse                             1.22    0.21    0.0  -
+5   Gusenleithnergasse                        1.51    0.29    0.0  -
+6   Linzer Straße/Lützowgasse                 1.93    0.41    0.0  -
+7   Ameisgasse                                2.22    0.30    0.0  -
+8   Diesterweggasse                           2.69    0.47    0.0  -
+9   Reinlgasse                                3.10    0.41    0.0  -
+10  Linzer Straße                             3.39    0.29    0.0  -
+11  Rudolfsheim, Anschützgasse                4.29    0.90    0.0  -
+12  Rustengasse                               4.64    0.34    0.0  -
+13  Geibelgasse                               5.01    0.38    0.0  -
+14  Staglgasse                                5.33    0.32    0.0  -
+15  Gerstnerstraße/Westbahnhof                5.64    0.31    0.0  -
+16  Westbahnhof                               5.82    0.18    0.0  -
+
+Line 60 -> Rodaun  [tram, 15 km/h, 26 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Westbahnhof                               0.00            0.0  -
+2   Gerstnerstraße/Westbahnhof                0.16    0.16    0.0  -
+3   Staglgasse                                0.38    0.22    0.0  -
+4   Geibelgasse                               0.80    0.42    0.0  -
+5   Rustengasse                               1.10    0.30    0.0  -
+6   Rudolfsheim, Anschützgasse                1.46    0.36    0.0  -
+7   Winckelmannstraße                         1.64    0.18    0.0  -
+8   Penzinger Straße                          2.02    0.38    0.0  -
+9   Schloss Schönbrunn                        2.32    0.31    0.0  -
+10  Hietzing                                  3.05    0.73    0.0  -
+11  Dommayergasse                             3.54    0.48    0.0  -
+12  Gloriettegasse                            4.24    0.70    0.0  -
+13  Stadlergasse                              4.70    0.45    0.0  -
+14  Jagdschloßgasse                           5.22    0.53    0.0  -
+15  Preyergasse                               5.65    0.43    0.0  -
+16  Hofwiesengasse                            6.08    0.42    0.0  -
+17  Speising, Hermesstraße                    6.40    0.32    0.0  -
+18  Riedelgasse                               7.12    0.72    0.0  -
+19  Sillerplatz                               7.56    0.44    0.0  -
+20  Franz-Asenbauer-Gasse                     8.22    0.66    0.0  -
+21  Maurer Hauptplatz                         8.80    0.58    0.0  -
+22  Maurer Lange Gasse                        9.09    0.29    0.0  -
+23  Anton-Krieger-Gasse                       9.63    0.54    0.0  -
+24  Rodaunbrücke                             10.15    0.53    0.0  -
+25  Kaiser-Franz-Josef-Straße                10.45    0.29    0.0  -
+26  Rodaun                                   11.02    0.57    0.0  -
+
+Line 60 -> Westbahnhof  [tram, 15 km/h, 25 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Rodaun                                    0.00            0.0  -
+2   Kaiser-Franz-Josef-Straße                 0.58    0.58    0.0  -
+3   Rodaunbrücke                              0.95    0.37    0.0  -
+4   Anton-Krieger-Gasse                       1.40    0.45    0.0  -
+5   Maurer Lange Gasse                        1.99    0.59    0.0  -
+6   Maurer Hauptplatz                         2.40    0.41    0.0  -
+7   Franz-Asenbauer-Gasse                     2.84    0.44    0.0  -
+8   Sillerplatz                               3.49    0.66    0.0  -
+9   Riedelgasse                               4.02    0.53    0.0  -
+10  Speising, Hermesstraße                    4.54    0.53    0.0  -
+11  Hofwiesengasse                            4.89    0.35    0.0  -
+12  Preyergasse                               5.43    0.54    0.0  -
+13  Jagdschloßgasse                           5.78    0.36    0.0  -
+14  Stadlergasse                              6.36    0.58    0.0  -
+15  Gloriettegasse                            6.86    0.49    0.0  -
+16  Dommayergasse                             7.44    0.59    0.0  -
+17  Hietzing                                  8.01    0.56    0.0  -
+18  Schloss Schönbrunn                        8.66    0.66    0.0  -
+19  Penzinger Straße                          8.94    0.28    0.0  -
+20  Rudolfsheim, Anschützgasse                9.55    0.61    0.0  -
+21  Rustengasse                               9.89    0.34    0.0  -
+22  Geibelgasse                              10.27    0.38    0.0  -
+23  Staglgasse                               10.58    0.32    0.0  -
+24  Gerstnerstraße/Westbahnhof               10.90    0.31    0.0  -
+25  Westbahnhof                              11.08    0.18    0.0  -
+
+Line 62 -> Lainz, Wolkersbergenstraße  [tram, 15 km/h, 23 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Quartier Belvedere                        0.00            0.0  -
+2   Hauptbahnhof                              0.49    0.49    0.0  -
+3   Blechturmgasse                            0.92    0.43    0.0  -
+4   Kliebergasse                              1.25    0.33    0.0  -
+5   Matzleinsdorfer Platz                     1.70    0.45    0.0  -
+6   Eichenstraße                              2.45    0.75    0.0  -
+7   Marx-Meidlinger-Straße                    2.91    0.46    0.0  -
+8   Flurschützstraße                          3.23    0.32    0.0  -
+9   Aßmayergasse                              3.43    0.20    0.0  -
+10  Dörfelstraße                              3.97    0.55    0.0  -
+11  Bahnhof Meidling                          4.26    0.29    0.0  -
+12  Wienerbergbrücke                          4.63    0.37    0.0  -
+13  Sonnergasse                               5.45    0.82    0.0  -
+14  Hetzendorf                                6.12    0.67    0.0  -
+15  Schloss Hetzendorf                        6.47    0.35    0.0  -
+16  Rosenhügelstraße                          7.07    0.60    0.0  -
+17  Atzgersdorfer Straße                      7.50    0.43    0.0  -
+18  Wattmanngasse                             7.86    0.36    0.0  -
+19  Hofwiesengasse                            8.18    0.32    0.0  -
+20  Speising, Hermesstraße                    8.51    0.32    0.0  -
+21  Klinik Hietzing                           8.93    0.42    0.0  -
+22  Versorgungsheimplatz                      9.42    0.50    0.0  -
+23  Lainz, Wolkersbergenstraße                9.76    0.34    0.0  -
+
+Line 62 -> Quartier Belvedere  [tram, 15 km/h, 24 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Lainz, Wolkersbergenstraße                0.00            0.0  -
+2   Versorgungsheimplatz                      0.26    0.26    0.0  -
+3   Klinik Hietzing                           0.72    0.46    0.0  -
+4   Speising, Hermesstraße                    1.12    0.40    0.0  -
+5   Hofwiesengasse                            1.45    0.33    0.0  -
+6   Wattmanngasse                             1.78    0.32    0.0  -
+7   Atzgersdorfer Straße                      2.16    0.38    0.0  -
+8   Rosenhügelstraße                          2.67    0.52    0.0  -
+9   Schloss Hetzendorf                        3.18    0.51    0.0  -
+10  Hetzendorf                                3.61    0.43    0.0  -
+11  Altmannsdorfer Straße                     3.90    0.28    0.0  -
+12  Sonnergasse                               4.22    0.32    0.0  -
+13  Wienerbergbrücke                          5.00    0.78    0.0  -
+14  Bahnhof Meidling                          5.46    0.46    0.0  -
+15  Dörfelstraße                              5.87    0.42    0.0  -
+16  Aßmayergasse                              6.33    0.46    0.0  -
+17  Flurschützstraße                          6.52    0.19    0.0  -
+18  Marx-Meidlinger-Straße                    6.85    0.33    0.0  -
+19  Eichenstraße                              7.35    0.50    0.0  -
+20  Matzleinsdorfer Platz                     8.04    0.69    0.3  -
+21  Kliebergasse                              8.51    0.47    0.0  -
+22  Blechturmgasse                            8.87    0.36    0.0  -
+23  Hauptbahnhof                              9.32    0.45    0.0  -
+24  Quartier Belvedere                        9.85    0.53    0.0  -
+
+Line 71 -> Kaiserebersdorf, Zinnergasse  [tram, 15 km/h, 34 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Schottenring                              0.00            0.0  -
+2   Schottenring                              0.20    0.20    0.0  -
+3   Börse                                     0.68    0.48    0.0  -
+4   Schottentor                               1.02    0.34    0.0  -
+5   Rathausplatz/Burgtheater                  1.38    0.36    0.0  -
+6   Parlament                                 1.58    0.20    0.0  -
+7   Ring, Volkstheater                        1.85    0.27    0.0  -
+8   Burgring                                  2.23    0.38    0.0  -
+9   Oper, Karlsplatz                          2.70    0.47    0.0  -
+10  Schwarzenbergplatz                        3.20    0.50    0.0  -
+11  Am Heumarkt                               3.51    0.31    0.0  -
+12  Unteres Belvedere                         3.85    0.34    0.0  -
+13  Rennweg                                   4.31    0.46    0.0  -
+14  Kleistgasse                               4.63    0.32    0.0  -
+15  Oberzellergasse                           5.06    0.43    0.0  -
+16  St. Marx                                  5.59    0.53    0.0  -
+17  Litfaßstraße                              6.29    0.70    0.0  -
+18  Molitorgasse                              6.48    0.19    0.0  -
+19  Zippererstraße                            6.84    0.35    0.0  -
+20  Hauffgasse                                7.06    0.23    0.0  -
+21  Enkplatz, Grillgasse                      7.51    0.45    0.0  -
+22  Braunhubergasse                           7.85    0.34    0.0  -
+23  Simmering                                 8.09    0.24    0.0  -
+24  Fickeysstraße                             8.56    0.47    0.0  -
+25  Weißenböckstraße                          9.16    0.59    0.0  -
+26  Zentralfriedhof 1. Tor                    9.68    0.53    0.0  -
+27  Zentralfriedhof 2. Tor                   10.44    0.76    0.0  -
+28  Zentralfriedhof 3. Tor                   11.13    0.68    0.0  -
+29  Zentralfriedhof 4. Tor                   11.43    0.30    0.0  -
+30  Widholzgasse                             11.79    0.36    0.0  -
+31  Leberberg                                12.14    0.35    0.0  -
+32  Svetelskystraße                          12.61    0.46    0.0  -
+33  Valiergasse                              13.02    0.42    0.0  -
+34  Kaiserebersdorf, Zinnergasse             13.32    0.29    0.0  -
+
+Line 71 -> Schottenring  [tram, 15 km/h, 34 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Kaiserebersdorf, Zinnergasse              0.00            0.0  -
+2   Kaiserebersdorf, Zinnergasse              0.13    0.13    0.0  -
+3   Valiergasse                               0.42    0.29    0.0  -
+4   Svetelskystraße                           0.75    0.33    0.0  -
+5   Leberberg                                 1.30    0.56    0.0  -
+6   Widholzgasse                              1.66    0.36    0.0  -
+7   Zentralfriedhof 4. Tor                    2.11    0.45    0.0  -
+8   Zentralfriedhof 3. Tor                    2.33    0.23    0.0  -
+9   Zentralfriedhof 2. Tor                    2.93    0.59    0.0  -
+10  Zentralfriedhof 1. Tor                    3.73    0.80    0.0  -
+11  Weißenböckstraße                          4.23    0.50    0.0  -
+12  Fickeysstraße                             4.94    0.71    0.0  -
+13  Simmering                                 5.38    0.44    0.0  -
+14  Braunhubergasse                           5.53    0.15    0.0  -
+15  Enkplatz, Grillgasse                      5.84    0.31    0.0  -
+16  Hauffgasse                                6.32    0.48    0.0  -
+17  Zippererstraße                            6.60    0.27    0.0  -
+18  Molitorgasse                              6.90    0.30    0.0  -
+19  Litfaßstraße                              7.29    0.39    0.0  -
+20  St. Marx                                  7.89    0.61    0.0  -
+21  Oberzellergasse                           8.38    0.49    0.0  -
+22  Kleistgasse                               8.81    0.43    0.0  -
+23  Rennweg                                   9.08    0.27    0.0  -
+24  Unteres Belvedere                         9.54    0.46    0.0  -
+25  Am Heumarkt                               9.93    0.39    0.0  -
+26  Schwarzenbergplatz                       10.28    0.36    0.0  -
+27  Oper, Karlsplatz                         10.68    0.39    0.0  -
+28  Burgring                                 11.15    0.47    0.0  -
+29  Ring, Volkstheater                       11.60    0.46    0.0  -
+30  Parlament                                11.76    0.16    0.0  -
+31  Rathausplatz/Burgtheater                 12.00    0.24    0.0  -
+32  Schottentor                              12.41    0.40    0.0  -
+33  Börse                                    12.79    0.39    0.0  -
+34  Schottenring                             13.30    0.51    0.0  -
+
+Line D -> Absberggasse  [tram, 15 km/h, 32 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Nußdorf, Beethovengang                    0.00            0.0  -
+2   Nußdorf                                   0.32    0.32    0.0  -
+3   Sickenberggasse                           0.55    0.23    0.0  -
+4   Grinzinger Straße                         1.00    0.44    0.0  -
+5   Halteraugasse                             1.27    0.27    0.0  -
+6   Heiligenstadt, 12.-Februar-Platz          1.61    0.34    0.0  -
+7   Gunoldstraße                              2.07    0.46    0.0  -
+8   Rampengasse                               2.56    0.49    0.0  -
+9   Spittelau                                 3.15    0.59    0.0  -
+10  Liechtenwerder Platz                      3.54    0.39    0.0  -
+11  Augasse                                   3.83    0.28    0.0  -
+12  Althanstraße                              4.04    0.21    0.0  -
+13  Franz-Josefs-Bahnhof                      4.45    0.42    0.0  -
+14  Seegasse                                  4.79    0.34    0.0  -
+15  Bauernfeldplatz                           5.01    0.22    0.0  -
+16  Schlickgasse                              5.42    0.41    0.0  -
+17  Börse                                     5.84    0.42    0.0  -
+18  Schottentor                               6.18    0.34    0.0  -
+19  Rathausplatz/Burgtheater                  6.54    0.36    0.0  -
+20  Parlament                                 6.74    0.20    0.0  -
+21  Ring, Volkstheater                        7.01    0.27    0.0  -
+22  Burgring                                  7.39    0.38    0.0  -
+23  Oper, Karlsplatz                          7.86    0.47    0.0  -
+24  Schwarzenbergplatz                        8.36    0.50    0.0  -
+25  Gußhausstraße                             8.76    0.41    0.0  -
+26  Plößlgasse                                9.05    0.29    0.0  -
+27  Schloss Belvedere                         9.38    0.32    0.0  -
+28  Quartier Belvedere                        9.92    0.54    0.0  -
+29  Hauptbahnhof Ost                         10.30    0.38    0.0  -
+30  Alfred-Adler-Straße                      10.63    0.32    0.0  -
+31  Hlawkagasse                              10.99    0.36    0.0  -
+32  Absberggasse                             11.62    0.63    0.0  -
+
+Line D -> Nußdorf Beethovengang  [tram, 15 km/h, 32 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Absberggasse                              0.00            0.0  -
+2   Hlawkagasse                               0.67    0.67    0.0  -
+3   Alfred-Adler-Straße                       1.04    0.36    0.0  -
+4   Hauptbahnhof Ost                          1.32    0.29    0.0  -
+5   Quartier Belvedere                        1.75    0.43    0.0  -
+6   Schloss Belvedere                         2.22    0.47    0.0  -
+7   Plößlgasse                                2.55    0.33    0.0  -
+8   Gußhausstraße                             3.00    0.45    0.0  -
+9   Schwarzenbergplatz                        3.35    0.34    0.0  -
+10  Oper, Karlsplatz                          3.74    0.39    0.0  -
+11  Burgring                                  4.21    0.47    0.0  -
+12  Ring, Volkstheater                        4.67    0.46    0.0  -
+13  Parlament                                 4.82    0.16    0.0  -
+14  Rathausplatz/Burgtheater                  5.06    0.24    0.0  -
+15  Schottentor                               5.47    0.40    0.0  -
+16  Börse                                     5.85    0.39    0.0  -
+17  Schlickgasse                              6.23    0.38    0.0  -
+18  Bauernfeldplatz                           6.59    0.35    0.0  -
+19  Seegasse                                  6.84    0.25    0.0  -
+20  Franz-Josefs-Bahnhof                      7.20    0.36    0.0  -
+21  Althanstraße                              7.57    0.37    0.0  -
+22  Augasse                                   7.80    0.23    0.0  -
+23  Liechtenwerder Platz                      8.10    0.30    0.0  -
+24  Spittelau                                 8.51    0.41    0.0  -
+25  Rampengasse                               9.10    0.59    0.0  -
+26  Gunoldstraße                              9.51    0.41    0.0  -
+27  Heiligenstadt, 12.-Februar-Platz         10.00    0.49    0.0  -
+28  Halteraugasse                            10.34    0.34    0.0  -
+29  Grinzinger Straße                        10.66    0.32    0.0  -
+30  Sickenberggasse                          11.05    0.39    0.0  -
+31  Nußdorf                                  11.28    0.23    0.0  -
+32  Nußdorf, Beethovengang                   11.67    0.39    0.0  -
+
+Line O -> Bruno-Marek-Allee  [tram, 15 km/h, 23 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Raxstraße                                 0.00            0.0  -
+2   Neilreichgasse, Troststraße               0.35    0.35    0.0  -
+3   Laxenburger Straße/Troststraße            0.79    0.45    0.0  -
+4   Arthaberplatz                             1.15    0.35    0.0  -
+5   Quellenplatz                              1.53    0.38    0.0  -
+6   Laxenburger Straße/Gudrunstraße           1.93    0.40    0.0  -
+7   Columbusplatz                             2.32    0.40    0.0  -
+8   Hauptbahnhof                              2.78    0.45    0.0  -
+9   Quartier Belvedere                        3.25    0.47    0.0  -
+10  Fasangasse                                3.58    0.33    0.0  -
+11  Kölblgasse                                3.90    0.32    0.0  -
+12  Rennweg                                   4.28    0.38    0.0  -
+13  Ungargasse/Neulinggasse                   4.79    0.51    0.0  -
+14  Sechskrügelgasse                          5.17    0.38    0.0  -
+15  Landstraße, Wien Mitte                    5.63    0.46    0.0  -
+16  Marxergasse                               5.84    0.21    0.0  -
+17  Hintere Zollamtsstraße                    6.25    0.41    0.0  -
+18  Radetzkyplatz                             6.46    0.21    0.0  -
+19  Franzensbrücke                            6.85    0.40    0.0  -
+20  Praterstern                               7.34    0.49    0.0  -
+21  Nordbahnstraße                            7.95    0.61    0.0  -
+22  Krakauer Straße                           8.31    0.36    0.0  -
+23  Bruno-Marek-Allee                         8.82    0.51    0.0  -
+
+Line O -> Raxstraße  [tram, 15 km/h, 24 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Bruno-Marek-Allee                         0.00            0.0  -
+2   Krakauer Straße                           0.47    0.47    0.0  -
+3   Nordbahnstraße                            0.75    0.28    0.0  -
+4   Mühlfeldgasse                             1.14    0.40    0.0  -
+5   Praterstern                               1.43    0.29    0.0  -
+6   Franzensbrücke                            1.91    0.48    0.0  -
+7   Radetzkyplatz                             2.21    0.30    0.0  -
+8   Hintere Zollamtsstraße                    2.45    0.24    0.0  -
+9   Marxergasse                               2.84    0.38    0.0  -
+10  Landstraße, Wien Mitte                    3.06    0.23    0.0  -
+11  Sechskrügelgasse                          3.67    0.60    0.0  -
+12  Ungargasse/Neulinggasse                   3.93    0.26    0.0  -
+13  Rennweg                                   4.35    0.42    0.0  -
+14  Kölblgasse                                4.81    0.46    0.0  -
+15  Fasangasse                                5.11    0.29    0.0  -
+16  Quartier Belvedere                        5.55    0.44    0.0  -
+17  Hauptbahnhof                              6.00    0.45    0.0  -
+18  Columbusplatz                             6.43    0.44    0.0  -
+19  Laxenburger Straße/Gudrunstraße           6.92    0.48    0.0  -
+20  Quellenplatz                              7.13    0.21    0.0  -
+21  Arthaberplatz                             7.46    0.33    0.0  -
+22  Laxenburger Straße/Troststraße            8.05    0.59    0.0  -
+23  Neilreichgasse, Troststraße               8.36    0.31    0.0  -
+24  Raxstraße                                 9.04    0.68    0.0  -
+
+Line U1 -> Leopoldau  [subway, 35 km/h, 24 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Oberlaa                                   0.00            0.0  -
+2   Neulaa                                    1.13    1.13    0.0  -
+3   Alaudagasse                               2.12    0.99    0.0  -
+4   Altes Landgut                             3.08    0.97    0.0  -
+5   Troststraße                               3.86    0.77    0.0  -
+6   Reumannplatz                              4.54    0.68    0.0  -
+7   Keplerplatz                               5.04    0.50    0.0  -
+8   Südtiroler Platz-Hauptbahnhof             5.92    0.88    0.0  -
+9   Taubstummengasse                          6.68    0.76    0.0  -
+10  Karlsplatz                                7.61    0.93    0.0  -
+11  Stephansplatz                             8.42    0.80    0.0  -
+12  Schwedenplatz                             8.98    0.56    0.0  -
+13  Nestroyplatz                              9.68    0.71    0.0  -
+14  Praterstern                              10.44    0.75    0.0  -
+15  Vorgartenstraße                          11.17    0.74    0.0  -
+16  Donauinsel                               12.16    0.99    0.0  -
+17  Kaisermühlen - VIC                       12.72    0.56    0.0  -
+18  Alte Donau                               13.58    0.86    0.0  -
+19  Kagran                                   14.38    0.80    0.0  -
+20  Kagraner Platz                           15.51    1.13    0.0  -
+21  Rennbahnweg                              16.46    0.94    0.0  -
+22  Aderklaaer Straße                        17.13    0.67    0.0  -
+23  Großfeldsiedlung                         18.04    0.91    0.0  -
+24  Leopoldau                                18.98    0.94    0.0  -
+
+Line U1 -> Oberlaa  [subway, 35 km/h, 24 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Leopoldau                                 0.00            0.0  -
+2   Großfeldsiedlung                          0.96    0.96    0.0  -
+3   Aderklaaer Straße                         1.87    0.91    0.0  -
+4   Rennbahnweg                               2.54    0.67    0.0  -
+5   Kagraner Platz                            3.48    0.94    0.0  -
+6   Kagran                                    4.61    1.13    0.0  -
+7   Alte Donau                                5.41    0.80    0.0  -
+8   Kaisermühlen - VIC                        6.27    0.86    0.0  -
+9   Donauinsel                                6.83    0.56    0.0  -
+10  Vorgartenstraße                           7.81    0.99    0.0  -
+11  Praterstern                               8.55    0.74    0.0  -
+12  Nestroyplatz                              9.31    0.76    0.0  -
+13  Schwedenplatz                            10.01    0.70    0.0  -
+14  Stephansplatz                            10.59    0.58    0.0  -
+15  Karlsplatz                               11.40    0.81    0.0  -
+16  Taubstummengasse                         12.35    0.95    0.0  -
+17  Südtiroler Platz-Hauptbahnhof            13.11    0.76    0.0  -
+18  Keplerplatz                              13.99    0.88    0.0  -
+19  Reumannplatz                             14.49    0.50    0.0  -
+20  Troststraße                              15.17    0.68    0.0  -
+21  Altes Landgut                            15.95    0.78    0.0  -
+22  Alaudagasse                              16.91    0.96    0.0  -
+23  Neulaa                                   17.90    1.00    0.0  -
+24  Oberlaa                                  19.03    1.13    0.0  -
+
+Line U2 -> Karlsplatz  [subway, 35 km/h, 21 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Seestadt                                  0.00            0.0  -
+2   Aspern Nord                               1.28    1.28    0.0  -
+3   Hausfeldstraße                            2.69    1.42    0.0  -
+4   Lina-Loos-Platz                           3.55    0.85    0.0  -
+5   Aspernstraße                              4.25    0.71    0.0  -
+6   Donauspital                               5.06    0.80    0.0  -
+7   Hardeggasse                               5.74    0.68    0.0  -
+8   Stadlau                                   6.38    0.64    0.0  -
+9   Donaustadtbrücke                          7.54    1.16    0.0  -
+10  Donaumarina                               8.42    0.88    0.0  -
+11  Stadion                                   9.49    1.07    0.0  -
+12  Krieau                                   10.18    0.69    0.0  -
+13  Messe-Prater                             10.96    0.77    0.0  -
+14  Praterstern                              11.79    0.83    0.0  -
+15  Taborstraße                              12.74    0.96    0.0  -
+16  Schottenring                             13.44    0.69    0.0  -
+17  Schottentor                              14.20    0.76    0.0  -
+18  Rathaus                                  15.14    0.94    0.0  -
+19  Volkstheater                             15.81    0.67    0.0  -
+20  Museumsquartier                          16.22    0.41    0.0  -
+21  Karlsplatz                               16.86    0.64    0.0  -
+
+Line U2 -> Seestadt  [subway, 35 km/h, 21 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Karlsplatz                                0.00            0.0  -
+2   Museumsquartier                           0.67    0.67    0.0  -
+3   Volkstheater                              1.02    0.35    0.0  -
+4   Rathaus                                   1.60    0.58    0.0  -
+5   Schottentor                               2.63    1.03    0.0  -
+6   Schottenring                              3.41    0.78    0.0  -
+7   Taborstraße                               4.09    0.68    0.0  -
+8   Praterstern                               5.02    0.94    0.0  -
+9   Messe-Prater                              5.86    0.83    0.0  -
+10  Krieau                                    6.63    0.77    0.0  -
+11  Stadion                                   7.31    0.69    0.0  -
+12  Donaumarina                               8.40    1.09    0.0  -
+13  Donaustadtbrücke                          9.29    0.88    0.0  -
+14  Stadlau                                  10.44    1.15    0.0  -
+15  Hardeggasse                              11.07    0.64    0.0  -
+16  Donauspital                              11.76    0.68    0.0  -
+17  Aspernstraße                             12.57    0.81    0.0  -
+18  Lina-Loos-Platz                          13.27    0.71    0.0  -
+19  Hausfeldstraße                           14.13    0.86    0.0  -
+20  Aspern Nord                              15.53    1.40    0.0  -
+21  Seestadt                                 16.80    1.27    0.0  -
+
+Line U3 -> Ottakring  [subway, 35 km/h, 21 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Simmering                                 0.00            0.0  -
+2   Enkplatz                                  0.70    0.70    0.0  -
+3   Zippererstraße                            1.39    0.69    0.0  -
+4   Gasometer                                 2.05    0.65    0.0  -
+5   Erdberg                                   2.92    0.88    0.0  -
+6   Schlachthausgasse                         3.59    0.66    0.0  -
+7   Kardinal-Nagl-Platz                       4.20    0.61    0.0  -
+8   Rochusgasse                               4.95    0.75    0.0  -
+9   Landstraße                                5.59    0.64    0.0  -
+10  Stubentor                                 6.09    0.50    0.0  -
+11  Stephansplatz                             6.67    0.58    0.0  -
+12  Herrengasse                               7.21    0.54    0.0  -
+13  Volkstheater                              7.85    0.64    0.0  -
+14  Neubaugasse                               8.74    0.89    0.0  -
+15  Zieglergasse                              9.26    0.52    0.0  -
+16  Westbahnhof                               9.87    0.60    0.0  -
+17  Schweglerstraße                          10.66    0.79    0.0  -
+18  Johnstraße                               11.28    0.62    0.0  -
+19  Hütteldorfer Straße                      12.05    0.77    0.0  -
+20  Kendlerstraße                            12.59    0.55    0.0  -
+21  Ottakring                                13.32    0.73    0.0  -
+
+Line U3 -> Simmering  [subway, 35 km/h, 21 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Ottakring                                 0.00            0.0  -
+2   Kendlerstraße                             0.73    0.73    0.0  -
+3   Hütteldorfer Straße                       1.29    0.56    0.0  -
+4   Johnstraße                                2.07    0.78    0.0  -
+5   Schweglerstraße                           2.70    0.63    0.0  -
+6   Westbahnhof                               3.46    0.76    0.0  -
+7   Zieglergasse                              4.07    0.61    0.0  -
+8   Neubaugasse                               4.59    0.52    0.0  -
+9   Volkstheater                              5.49    0.90    0.0  -
+10  Herrengasse                               6.12    0.63    0.0  -
+11  Stephansplatz                             6.64    0.52    0.0  -
+12  Stubentor                                 7.22    0.58    0.0  -
+13  Landstraße                                7.72    0.50    0.0  -
+14  Rochusgasse                               8.36    0.64    0.0  -
+15  Kardinal-Nagl-Platz                       9.11    0.75    0.0  -
+16  Schlachthausgasse                         9.72    0.61    0.0  -
+17  Erdberg                                  10.39    0.66    0.0  -
+18  Gasometer                                11.26    0.87    0.0  -
+19  Zippererstraße                           11.92    0.66    0.0  -
+20  Enkplatz                                 12.67    0.75    0.0  -
+21  Simmering                                13.37    0.70    0.0  -
+
+Line U4 -> Heiligenstadt  [subway, 35 km/h, 20 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Hütteldorf                                0.00            0.0  -
+2   Ober St. Veit                             1.33    1.33    0.0  -
+3   Unter St. Veit                            2.07    0.74    0.0  -
+4   Braunschweiggasse                         2.83    0.75    0.0  -
+5   Hietzing                                  3.51    0.68    0.0  -
+6   Schönbrunn                                4.60    1.09    0.0  -
+7   Meidling Hauptstraße                      5.32    0.72    0.0  -
+8   Längenfeldgasse                           5.89    0.57    0.0  -
+9   Margaretengürtel                          6.64    0.75    0.0  -
+10  Pilgramgasse                              7.63    0.99    0.0  -
+11  Kettenbrückengasse                        8.28    0.65    0.0  -
+12  Karlsplatz                                9.27    0.99    0.0  -
+13  Stadtpark                                10.18    0.91    0.0  -
+14  Landstraße                               10.79    0.62    0.0  -
+15  Schwedenplatz                            11.65    0.85    0.0  -
+16  Schottenring                             12.40    0.76    0.0  -
+17  Roßauer Lände                            13.14    0.74    0.0  -
+18  Friedensbrücke                           13.84    0.69    0.0  -
+19  Spittelau                                14.71    0.87    0.0  -
+20  Heiligenstadt                            16.30    1.58    0.0  -
+
+Line U4 -> Hütteldorf  [subway, 35 km/h, 20 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Heiligenstadt                             0.00            0.0  -
+2   Spittelau                                 1.59    1.59    0.0  -
+3   Friedensbrücke                            2.47    0.88    0.0  -
+4   Roßauer Lände                             3.17    0.69    0.0  -
+5   Schottenring                              3.91    0.74    0.0  -
+6   Schwedenplatz                             4.67    0.76    0.0  -
+7   Landstraße                                5.52    0.85    0.0  -
+8   Stadtpark                                 6.13    0.62    0.0  -
+9   Karlsplatz                                7.04    0.90    0.0  -
+10  Kettenbrückengasse                        8.03    1.00    0.0  -
+11  Pilgramgasse                              8.69    0.66    0.0  -
+12  Margaretengürtel                          9.67    0.98    0.0  -
+13  Längenfeldgasse                          10.43    0.75    0.0  -
+14  Meidling Hauptstraße                     10.99    0.56    0.0  -
+15  Schönbrunn                               11.71    0.72    0.0  -
+16  Hietzing                                 12.80    1.09    0.0  -
+17  Braunschweiggasse                        13.48    0.68    0.0  -
+18  Unter St. Veit                           14.23    0.75    0.0  -
+19  Ober St. Veit                            14.98    0.74    0.0  -
+20  Hütteldorf                               16.31    1.33    0.0  -
+
+Line U6 -> Floridsdorf  [subway, 35 km/h, 24 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Siebenhirten                              0.06            0.0  -
+2   Perfektastraße                            0.78    0.72    0.0  -
+3   Erlaaer Straße                            1.44    0.65    0.0  -
+4   Alterlaa                                  2.38    0.94    0.0  -
+5   Am Schöpfwerk                             3.67    1.29    0.0  -
+6   Tscherttegasse                            4.21    0.55    0.0  -
+7   Bahnhof Meidling                          5.22    1.01    0.0  -
+8   Niederhofstraße                           6.02    0.80    0.0  -
+9   Längenfeldgasse                           6.60    0.57    0.0  -
+10  Gumpendorfer Straße                       7.34    0.74    0.0  -
+11  Westbahnhof                               8.04    0.70    0.0  -
+12  Burggasse-Stadthalle                      8.78    0.73    0.0  -
+13  Thaliastraße                              9.29    0.51    0.0  -
+14  Josefstädter Straße                       9.71    0.42    0.0  -
+15  Alser Straße                             10.33    0.62    0.0  -
+16  Michelbeuern-AKH                         10.85    0.52    0.0  -
+17  Währinger Straße-Volksoper               11.52    0.67    0.0  -
+18  Nußdorfer Straße                         12.23    0.70    0.0  -
+19  Spittelau                                12.91    0.69    0.0  -
+20  Jägerstraße                              13.71    0.79    0.0  -
+21  Dresdner Straße                          14.62    0.91    0.0  -
+22  Handelskai                               15.29    0.68    0.0  -
+23  Neue Donau                               16.13    0.84    0.0  -
+24  Floridsdorf                              17.32    1.18    0.0  -
+
+Line U6 -> Siebenhirten  [subway, 35 km/h, 24 stops]
+#   stop                                    cum_km  gap_km  off_m  opposite
+1   Floridsdorf                               0.00            0.0  -
+2   Neue Donau                                1.19    1.19    0.0  -
+3   Handelskai                                2.02    0.83    0.0  -
+4   Dresdner Straße                           2.70    0.68    0.0  -
+5   Jägerstraße                               3.60    0.91    0.0  -
+6   Spittelau                                 4.40    0.79    0.0  -
+7   Nußdorfer Straße                          5.08    0.69    0.0  -
+8   Währinger Straße-Volksoper                5.79    0.71    0.0  -
+9   Michelbeuern-AKH                          6.46    0.67    0.0  -
+10  Alser Straße                              6.99    0.53    0.0  -
+11  Josefstädter Straße                       7.61    0.62    0.0  -
+12  Thaliastraße                              8.03    0.42    0.0  -
+13  Burggasse-Stadthalle                      8.54    0.51    0.0  -
+14  Westbahnhof                               9.30    0.76    0.0  -
+15  Gumpendorfer Straße                       9.98    0.68    0.0  -
+16  Längenfeldgasse                          10.71    0.74    0.0  -
+17  Niederhofstraße                          11.30    0.58    0.0  -
+18  Bahnhof Meidling                         12.10    0.80    0.0  -
+19  Tscherttegasse                           13.11    1.00    0.0  -
+20  Am Schöpfwerk                            13.65    0.55    0.0  -
+21  Alterlaa                                 14.94    1.29    0.0  -
+22  Erlaaer Straße                           15.88    0.94    0.0  -
+23  Perfektastraße                           16.54    0.65    0.0  -
+24  Siebenhirten                             17.26    0.73    0.0  -

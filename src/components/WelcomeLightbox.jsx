@@ -103,6 +103,8 @@ export default function WelcomeLightbox({ onClose, onStart, helpOnly, mobile, in
                 <ul style={{margin:'4px 0 0 14px', fontSize:'12px', lineHeight:'1.7'}}>
                   <li><strong>Set your origin and time budget</strong> - search an address in the top bar; the nearest stop becomes your departure point. Use the slider to control the total transit + walk time.</li>
                   <li><strong>Reachable circles</strong> - stops within your budget show a walking-radius circle showing how far you can get by transit then walking from the exit stop.</li>
+                  <li><strong>Transit Hubs</strong> - let the reach change lines where lines cross, split or end, or stations are a short walk apart (set the Transit Hub Size). Click a hub for its time to arrive and the directions each line covers. The eye button hides the circles.</li>
+                  <li><strong>Multiple Origins</strong> - flag saved pins as origins instead of searching one. The origins list counts the pins in range of each, split by the Breakdown Metric.</li>
                 </ul>
               </div>
               <strong style={{color:'#1e293b', fontSize: "14px", marginTop: "8px"}}>Using the App</strong>
@@ -110,7 +112,7 @@ export default function WelcomeLightbox({ onClose, onStart, helpOnly, mobile, in
                 <div className="help-section-title">Legend and Saved Pins</div>
                 <p>The Legend (Positive / Negative / Neutral) hides saved pins in districts of that kind. The Saved Pins panel has a <strong>Filter by</strong> control that matches whole metadata values, ignoring capitals; <strong>No Value</strong> finds pins without the key. A saved pin has to pass both to be shown:</p>
                 <ul style={{margin:'4px 0 0 14px', fontSize:'12px', lineHeight:'1.7'}}>
-                  <li><strong>Map, list and counts</strong> - filtered-out pins leave the map, the pin list, the heatmap and every count. Clear All deletes only the pins listed.</li>
+                  <li><strong>Map, list and counts</strong> - filtered-out pins leave the map, the pin list, the heatmap and every count. Clear All deletes only the pins listed, then clears the Filter by rows (the Breakdown Metric stays as it is).</li>
                   <li><strong>OSM results</strong> - results always stay on the map and in their list. The Legend leaves them out of the in-range counts only. Save All saves every result.</li>
                   <li><strong>Export</strong> - filtered-out pins are not exported, and importing the file will not bring them back. The metadata key selector narrows which fields are written out.</li>
                   <li><strong>Breakdown Metric</strong> - choose Color or a metadata key to split the counts, including Districts, Lines and stop popups.</li>

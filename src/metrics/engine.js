@@ -24,7 +24,7 @@ const emptyMode = () => ({ pins: [], osm: [], stopRadius: {}, stopCounts: {}, ma
 
 export const EMPTY_RESULT = Object.freeze({
   visibleSaved: [], visibleOsm: [], districts: {}, grid: { cells: [], max: 0 },
-  transportation: emptyMode(), transmission: emptyMode(),
+  transportation: emptyMode(), transmission: { ...emptyMode(), byOrigin: {} },
 })
 
 // For each place: its district and every stop within the farthest walk the
@@ -85,6 +85,7 @@ function inRange(reach, stops, near, visibleSaved, visibleOsm) {
 
 export function createEngine() {
   let places = [], stops = [], stopResults = null
+  let originResults = null   // Multiple Origins: [{ id, stopResults }], one entry per origin
   let districtOf = createDistrictLookup([])
   let cache = new Map()   // "lng,lat" -> locate() result
 
@@ -94,6 +95,7 @@ export function createEngine() {
       if (patch.districts) { districtOf = createDistrictLookup(patch.districts); cache = new Map() }
       if (patch.stops) { stops = patch.stops; cache = new Map() }
       if (patch.stopResults !== undefined) stopResults = patch.stopResults
+      if (patch.originResults !== undefined) originResults = patch.originResults
       if (patch.places) places = patch.places
     },
 
@@ -133,8 +135,16 @@ export function createEngine() {
         grid: { cells: cellList, max: cellList.reduce((max, c) => Math.max(max, c[2]), 0) },
         transportation: inRange(transportationReach(stops, disabledLines, walkMin),
           stops, near, visibleSaved, visibleOsm),
-        transmission: inRange(transmissionReach(stops, stopResults, disabledLines, timeBudget),
-          stops, near, visibleSaved, visibleOsm),
+        transmission: {
+          ...inRange(transmissionReach(stops, stopResults, disabledLines, timeBudget),
+            stops, near, visibleSaved, visibleOsm),
+          // The same count for each origin on its own (same filters): { originId: { pins, osm } }
+          byOrigin: Object.fromEntries((originResults || []).map(({ id, stopResults: own }) => {
+            const { pins, osm } = inRange(transmissionReach(stops, own, disabledLines, timeBudget),
+              stops, near, visibleSaved, visibleOsm)
+            return [id, { pins, osm }]
+          })),
+        },
       }
     },
   }

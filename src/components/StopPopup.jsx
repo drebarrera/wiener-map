@@ -3,7 +3,7 @@
 // React renders the contents into it through a portal.
 //
 //   TRANSPORTATION mode : lines at the stop + saved pins within the walk radius
-//   otherwise           : transit time to the origin, opposite-platform hints,
+//   otherwise           : travel time from the origin pin to the stop, opposite-platform hints,
 //                         and saved pins within the remaining walk radius
 //
 // Render only while a stop is selected and the map is ready.
@@ -84,14 +84,32 @@ function TravelTime({ option, timeBudget }) {
         <span style={toggleStyle} onClick={() => setOpen(v => !v)}>{open ? '▼' : '▶'}</span>
       </div>
       <div style={{ display: open ? 'block' : 'none', marginTop: '4px', paddingLeft: '4px', borderLeft: '2px solid #e2e8f0' }}>
-        <div style={{ ...legStyle, marginBottom: '2px' }}>
-          <span style={{ color: '#64748b' }}>Walk to stop</span>
-          <span style={{ fontWeight: 600 }}>{option.walk_min.toFixed(0)} min</span>
-        </div>
-        <div style={legStyle}>
-          <span style={{ color: '#64748b' }}>Transit ({option.line})</span>
-          <span style={{ fontWeight: 600 }}>{option.transit_min.toFixed(0)} min</span>
-        </div>
+        {/* Shown in travel order: from the origin pin out to this stop (legs are stored stop-first) */}
+        {option.legs?.length > 1
+          ? [...option.legs].reverse().map((leg, i, ordered) => (
+              <div key={i} style={{ marginBottom: '3px' }}>
+                {leg.walk_after_min > 0 && (
+                  <div style={legStyle}>
+                    <span style={{ color: '#94a3b8' }}>{i === 0 ? `Walk from your origin to ${leg.alight_name}` : `Walk to ${leg.alight_name}`}</span>
+                    <span style={{ fontWeight: 600 }}>{leg.walk_after_min.toFixed(0)} min</span>
+                  </div>
+                )}
+                <div style={legStyle}>
+                  <span style={{ color: '#64748b' }}>Ride {leg.line} to {leg.board_name}{i === ordered.length - 1 ? '' : ', change'}</span>
+                  <span style={{ fontWeight: 600 }}>{leg.ride_min.toFixed(0)} min</span>
+                </div>
+              </div>
+            ))
+          : <>
+              <div style={{ ...legStyle, marginBottom: '2px' }}>
+                <span style={{ color: '#64748b' }}>Walk from your origin to the line</span>
+                <span style={{ fontWeight: 600 }}>{option.walk_min.toFixed(0)} min</span>
+              </div>
+              <div style={legStyle}>
+                <span style={{ color: '#64748b' }}>Ride {option.line} to this stop</span>
+                <span style={{ fontWeight: 600 }}>{option.transit_min.toFixed(0)} min</span>
+              </div>
+            </>}
         {remaining > 0
           ? <div style={{ color: '#6366f1', marginTop: '3px' }}>{radiusM}m remaining walk radius</div>
           : <div style={{ color: '#f87171', marginTop: '3px' }}>Outside {timeBudget} min budget</div>}
@@ -120,7 +138,7 @@ function TransmissionContent({ clickedStop, stopResults, rawData, timeBudget, di
   const result = stopResults?.[osmId]
   const rawStop = rawData?.stopData?.[osmId]
   const name = result?.name || rawStop?.name || stopName
-  const noService = `No lines serve this stop within ${MAX_ALIGHT_WALK_MIN} min walk of destination`
+  const noService = `No lines serve this stop within ${MAX_ALIGHT_WALK_MIN} min walk of your origin pin`
 
   if (!result?.allOptions?.length && !result?.wrongDirRoutes?.length) {
     return rawStop

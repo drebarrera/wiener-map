@@ -1,0 +1,25 @@
+# Hospitals
+[out:json][timeout:60];
+nwr["amenity"="hospital"]({{bbox}});
+out center;
+
+# Pharmacies
+[out:json][timeout:60];
+nwr["amenity"="pharmacy"]({{bbox}});
+out center;
+
+# Food Support
+[out:json][timeout:60];
+(
+  nwr["social_facility"~"food_bank|soup_kitchen"]({{bbox}});
+  nwr["amenity"="food_bank"]({{bbox}});
+  nwr["shop"]["name"~"SOMA|Sozialmarkt|Le[+]O|Tafel"]({{bbox}});
+);
+out center;
+
+# Social Care Centers
+[out:json][timeout:60];
+nwr[~"^(name|operator)$"~"Caritas|Diakonie|Volkshilfe|Rotes Kreuz|Samariter|neunerhaus|Obdach Wien|Heilsarmee|Vinzi",i]
+  [~"^(amenity|office|social_facility)$"~"social|food_bank|charity|ngo|shelter|outreach",i]
+  ({{bbox}});
+out center;

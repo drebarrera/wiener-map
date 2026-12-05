@@ -11,6 +11,9 @@ import LinePanel from './components/LinePanel.jsx'
 import Navbar from './components/Navbar.jsx'
 import LightboxRouter from './components/LightboxRouter.jsx'
 import StopPopup from './components/StopPopup.jsx'
+import HubsControl from './components/HubsControl.jsx'
+import { TransmissionToggles, OriginsStat } from './components/TransmissionToggles.jsx'
+import HubPopup from './components/HubPopup.jsx'
 import Toast from './components/Toast.jsx'
 import OverpassPanel from './components/OverpassPanel.jsx'
 import SavedPinList from './components/SavedPinList.jsx'
@@ -26,6 +29,8 @@ import { isVisible } from './metrics/visibility.js'
 import { createDistrictLookup } from './metrics/geo.js'
 import { createGrid } from './metrics/grid.js'
 import { computeStopRoutes } from './metrics/routes.js'
+import { computeHubs } from './metrics/hubs.js'
+import { extendThroughHubs, combineOrigins } from './metrics/transmission.js'
 import { compareLines } from './metrics/lineOrder.js'
 import { heatmapColor, heatNorm } from './utils/heatmapColor.js'
 import { circleAt, districtPolyString } from './utils/geometry.js'
@@ -36,11 +41,13 @@ import { lineChartData, districtChartData, linesChartData, stopTotalsChartData, 
 import { getStopLines } from './utils/stopLines.js'
 import { loadJson } from './utils/loadJson.js'
 import { useIsMobile } from './utils/useIsMobile.js'
+import { useHubLayer } from './utils/useHubLayer.js'
+import { mergeLineDirections } from './utils/lineGeometry.js'
 import {
   DEFAULT_DEST, MAX_RANGE_MIN, walkMetres,
   WIEN_LOGO, PIN_COLORS, DISTRICT_NAMES, DEFAULT_SENTIMENT,
   LINE_COLORS, QUERY_RESULT_COLOR, TOOLTIPS, TRANSMISSION_HEATMAP_OPACITY,
-  EMPTY_CIRCLE_COLOR, MAP_MODES,
+  EMPTY_CIRCLE_COLOR, MAP_MODES, HUB_DEFAULT_MIN,
 } from './constants.jsx'
 
 // ── Environment ───────────────────────────────────────────────────────────────
@@ -87,7 +94,7 @@ export default function App() {
   // ── Transit data ──────────────────────────────────────────────────────────
   const [rawData, setRawData] = useState(null)           // { stopData, lineData } fetched from /public
   const [stopLines, setStopLines] = useState(null)             // { stopId: [line refs] }
-  const [stopResults, setStopResults] = useState(null)   // per-stop routes to `dest`, recomputed when dest changes
+  const [originRoutes, setOriginRoutes] = useState(null)   // per origin: per-stop routes (computeStopRoutes), recomputed when the origins change
 
   // ── View mode and map visibility ──────────────────────────────────────────
   const isMobile = useIsMobile()
@@ -151,6 +158,14 @@ export default function App() {
   const [heatmapOpacity, setHeatmapOpacity] = useState(0.30)
   const [heatmapTX, setHeatmapTX] = useState(0)                  // grid offset, 0-1 fraction of cell width
   const [heatmapTY, setHeatmapTY] = useState(0)                  // grid offset, 0-1 fraction of cell height
+
+  // ── Hubs (Transmission mode only) ─────────────────────────────────────────
+  const [hubsOn, setHubsOn] = useState(false)
+  const [hubMin, setHubMin] = useState(HUB_DEFAULT_MIN)          // hub size in walking minutes; 0 turns hubs off
+  const [hubsVisible, setHubsVisible] = useState(true)           // the eye: hide the circles, keep change-line transmission
+  const [multiOrigin, setMultiOrigin] = useState(false)           // flagged saved pins are the origins instead of the origin pin
+  const [originPinIds, setOriginPinIds] = useState(() => new Set())
+  const [selectedHub, setSelectedHub] = useState(null)           // { id, lngLat }; drives HubPopup
 
   // ── Overpass: query results ───────────────────────────────────────────────
   const [overpassQuerySets, setOverpassQuerySets] = useState([]) // [{ name, pins: [] }]
@@ -237,18 +252,52 @@ export default function App() {
     walkMin: transWalkMin, timeBudget, cellM: heatmapCellM, tx: heatmapTX, ty: heatmapTY,
   }), [sentiment, legendFilter, pinFilters, disabledLines, transWalkMin, timeBudget, heatmapCellM, heatmapTX, heatmapTY])
 
+  // Origins of the transmission: the origin pin, or the flagged saved pins in Multiple Origins mode
+  const originPins = useMemo(() => savedPins.filter(p => originPinIds.has(p.id)), [savedPins, originPinIds])
+  const originCoords = useMemo(
+    () => multiOrigin ? originPins.map(p => p.coords) : [dest.coords],
+    [multiOrigin, originPins, dest])
+  const toggleOriginPin = id => setOriginPinIds(prev => {
+    const next = new Set(prev)
+    if (!next.delete(id)) next.add(id)
+    return next
+  })
+
+  // Hubs exist only while shown: off, or outside Transmission mode, there are none
+  const hubsShown = hubsOn && mapMode === MAP_MODES.TRANSMISSION
+  const hubs = useMemo(() => hubsShown
+    ? computeHubs({ lineData: rawData?.lineData, stopData: rawData?.stopData, hubMin, disabledLines })
+    : [], [hubsShown, rawData, hubMin, disabledLines])
+  // With hubs on, transmission continues down other lines from each hub within the time budget
+  // Per origin: its routes, continued through hubs when Transit Hubs is on. routeResults is the
+  // nearest-origin combination of them, which is what the map and the totals use.
+  const perOrigin = useMemo(() => originRoutes && rawData
+    ? originRoutes.map((routes, i) => hubsShown
+        ? extendThroughHubs({ stopResults: routes, stopData: rawData.stopData, lineData: rawData.lineData, hubs, disabledLines, origin: originCoords[i], maxMin: timeBudget })
+        : routes)
+    : null, [originRoutes, rawData, hubsShown, hubs, disabledLines, originCoords, timeBudget])
+  const routeResults = useMemo(() => perOrigin ? combineOrigins(perOrigin.length ? perOrigin : [{}]) : null, [perOrigin])
+  const originResults = useMemo(
+    () => multiOrigin && perOrigin?.length === originPins.length ? originPins.map((pin, i) => ({ id: pin.id, stopResults: perOrigin[i] })) : null,
+    [multiOrigin, perOrigin, originPins])
+
   // District shapes load with the map, so nothing is calculated before mapReady
   const metricInputs = useMemo(
-    () => (mapReady ? { places, districts: districtFeatures, stops, stopResults, settings } : null),
-    [mapReady, places, districtFeatures, stops, stopResults, settings]
+    () => (mapReady ? { places, districts: districtFeatures, stops, stopResults: routeResults, originResults, settings } : null),
+    [mapReady, places, districtFeatures, stops, routeResults, originResults, settings]
   )
 
   // Export Summary builds in the background; the lightbox closes and a notice reports
   // progress, then offers the data. The calculation is read now, so it stays consistent.
   const handleExportSummary = async ({ metrics, keys }) => {
+    // Hubs as the Transit Hub Size sets them; the default size when hubs are off
+    const hubSizeMin = hubMin > 0 ? hubMin : HUB_DEFAULT_MIN
     const context = {
       snapshot, lineData: rawData?.lineData || {}, stopData: rawData?.stopData || {}, stopLines,
       mapMode, heatmapOn, heatmapOpacity, dest,
+      hubs: computeHubs({ lineData: rawData?.lineData, stopData: rawData?.stopData, hubMin: hubSizeMin, disabledLines }),
+      hubSizeMin,
+      origins: multiOrigin ? originPins.map(p => ({ id: p.id, label: p.name || p.label, coords: p.coords })) : null,
     }
     setLightbox(null)
     setExporting(true)
@@ -402,6 +451,16 @@ export default function App() {
     map.current.setPaintProperty('heatmap-grid-fill', 'fill-opacity', heatmapOpacity)
   }, [mapReady, heatmapOpacity])
 
+  useHubLayer({ map, mapReady, hubs, visible: hubsShown && hubsVisible, onSelect: setSelectedHub })
+  const toggleHubs = () => {
+    if (!hubsOn && hubMin === 0) setHubMin(HUB_DEFAULT_MIN)
+    setHubsOn(v => !v)
+  }
+  const changeHubMin = value => {
+    setHubMin(value)
+    if (value === 0) setHubsOn(false)
+  }
+
   // ════════════════════════════════════════════════════════════════════════════
   // EFFECTS: startup, data loading and map initialisation
   // ════════════════════════════════════════════════════════════════════════════
@@ -436,8 +495,8 @@ export default function App() {
 
   useEffect(() => {
     if (!rawData) return
-    setStopResults(computeStopRoutes(rawData.stopData, rawData.lineData, dest.coords))
-  }, [rawData, dest])
+    setOriginRoutes(originCoords.map(o => computeStopRoutes(rawData.stopData, rawData.lineData, o)))
+  }, [rawData, originCoords])
 
   useEffect(() => {
     if (!mapReady) return
@@ -536,9 +595,7 @@ export default function App() {
             'text-font':['DIN Pro Medium','Arial Unicode MS Regular'] },
           paint:{ 'text-color':'rgba(30,41,59,0.75)',   'text-halo-color':'rgba(255,255,255,0.9)', 'text-halo-width':2 } })
       }
-      const seenRefs = new Set()
-      const dedupedLines = { type:'FeatureCollection', features: lines.features
-        .filter(f => { const r = f.properties.ref; if (!r || seenRefs.has(r)) return false; seenRefs.add(r); return true })
+      const dedupedLines = { type:'FeatureCollection', features: mergeLineDirections(lines.features)
         .map(f => ({ ...f, properties: { ...f.properties, lineColor: getLineColor(f.properties.ref, f.properties.route) } }))
       }
       map.current.addSource('transit-lines', { type:'geojson', data:dedupedLines })
@@ -640,9 +697,9 @@ export default function App() {
     }
     // Hide origin pin in plain map mode
     if (destMarkerRef.current) {
-      destMarkerRef.current.getElement().style.display = mapMode === MAP_MODES.TRANSMISSION ? '' : 'none'
+      destMarkerRef.current.getElement().style.display = mapMode === MAP_MODES.TRANSMISSION && !multiOrigin ? '' : 'none'
     }
-  }, [mapMode, mapReady])
+  }, [mapMode, mapReady, multiOrigin])
 
   // Dim disabled transit lines on the map
   useEffect(() => {
@@ -768,11 +825,13 @@ export default function App() {
     setExpandedPinId(prev => prev === id ? null : prev)
   }, [])
 
-  // Clear All: the pins listed in the panel, not the filtered-out ones
+  // Clear All: the pins listed in the panel, not the filtered-out ones. It also clears the
+  // Filter by rows. The Breakdown Metric stays as it is.
   const handleClearListedPins = useCallback((ids) => {
     const listed = new Set(ids)
     setSavedPins(prev => prev.filter(p => !listed.has(p.id)))
     setExpandedPinId(prev => listed.has(prev) ? null : prev)
+    setPinFilters([])
   }, [])
 
   const handleLinkPin = useCallback((id, link) => {
@@ -1494,12 +1553,21 @@ export default function App() {
               <span className="collapsible-title">Transmission Settings</span>
             </div>
             {transmissionOpen && <>
-            <div className="sp-label">
-              <span style={{"fontSize":"14px"}}>&#9873;</span> Origin
-              <InfoTip text={TOOLTIPS.destination} />
-            </div>
-            <GeoSearch placeholder="Set destination..." icon="&#128205;" iconColor="#6366f1"
-              onSelect={setDest} initialLabel={DEFAULT_DEST.label} label={dest.label} />
+            <TransmissionToggles multiOn={multiOrigin} onMulti={() => setMultiOrigin(v => !v)}
+              hubsOn={hubsOn} onHubs={toggleHubs} hubsVisible={hubsVisible} onHubsVisible={setHubsVisible} />
+            {multiOrigin
+              ? <OriginsStat origins={originPins} metricColorOfPin={metricColorOfPin}
+                  pinsByOrigin={result.transmission.byOrigin} rowsFor={rowsFor} metric={breakdownKey}
+                  onToggleOrigin={toggleOriginPin}
+                  onGoTo={pin => { map.current?.flyTo({ center: pin.coords, zoom: 15, duration: 500 }); setScrollToPinId(pin.id) }} />
+              : <>
+                  <div className="sp-label" style={{marginTop:'8px'}}>
+                    <span style={{"fontSize":"14px"}}>&#9873;</span> Origin
+                    <InfoTip text={TOOLTIPS.destination} />
+                  </div>
+                  <GeoSearch placeholder="Set origin..." icon="&#128205;" iconColor="#6366f1"
+                    onSelect={setDest} initialLabel={DEFAULT_DEST.label} label={dest.label} />
+                </>}
 
             <div className="sp-label" style={{marginTop:'8px'}}>
               <span style={{"fontSize":"14px"}}>⏱</span> Time budget
@@ -1511,6 +1579,7 @@ export default function App() {
                 className="slider" />
               <span className="slider-val">{timeBudget} min</span>
             </div>
+            {hubsOn && <HubsControl hubMin={hubMin} onChange={changeHubMin} hubCount={hubs.length} />}
             <CountStat count={Object.keys(result.transmission.stopRadius).length} label="stops in range" />
             <CountStat count={result.transmission.pins.length} label="pins in range"
               rows={rowsFor(result.transmission.pins)} />
@@ -1537,6 +1606,9 @@ export default function App() {
               setSavedOsmTooltipId={setSavedOsmTooltipId}
               savedPinsOpen={savedPinsOpen}
               setSavedPinsOpen={setSavedPinsOpen}
+              multiOrigin={multiOrigin}
+              originPinIds={originPinIds}
+              onToggleOrigin={toggleOriginPin}
               onFlyTo={pin => { map.current?.flyTo({ center: pin.coords, zoom: 15, duration: 500 }); setHighlightPinId(pin.id) }}
               onRename={handleRenamePin}
               onLink={handleLinkPin}
@@ -1679,7 +1751,7 @@ export default function App() {
           map={map}
           clickedStop={clickedStop}
           mapMode={mapMode}
-          stopResults={stopResults}
+          stopResults={routeResults}
           rawData={rawData}
           timeBudget={timeBudget}
           transWalkMin={transWalkMin}
@@ -1689,6 +1761,21 @@ export default function App() {
           colors={metricColors}
           onSelectStop={setClickedStop}
           onClose={() => setClickedStop(null)}
+        />
+      )}
+
+      {mapReady && hubsVisible && selectedHub && hubs.find(h => h.id === selectedHub.id) && (
+        <HubPopup
+          map={map}
+          hub={hubs.find(h => h.id === selectedHub.id)}
+          lngLat={selectedHub.lngLat}
+          hubMin={hubMin}
+          rawData={rawData}
+          stopResults={routeResults}
+          timeBudget={timeBudget}
+          disabledLines={disabledLines}
+          onSelectStop={setClickedStop}
+          onClose={() => setSelectedHub(null)}
         />
       )}
 

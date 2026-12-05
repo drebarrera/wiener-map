@@ -8,7 +8,9 @@
 import { stationsOfLine, stationPins } from './stations.js'
 import { median } from './distribution.js'
 import { compareLines } from './lineOrder.js'
-import { DISTRICT_NAMES, MAP_MODES } from '../constants.jsx'
+import { buildNetworkModel } from './network.js'
+import { COLOR_KEY } from '../utils/pinFilters.js'
+import { DISTRICT_NAMES, MAP_MODES, PIN_COLORS } from '../constants.jsx'
 
 export const SUMMARY_METRICS = {
   totalPins:      { label: 'Total pins' },
@@ -19,6 +21,8 @@ export const SUMMARY_METRICS = {
   maxPerStop:     { label: 'Max pins per stop', modes: [MAP_MODES.TRANSPORTATION, MAP_MODES.TRANSMISSION], heatmap: true },
   perLine:        { label: 'Pins per line', modes: [MAP_MODES.TRANSPORTATION, MAP_MODES.TRANSMISSION] },
   perLineStation: { label: 'Pins per station on each line', modes: [MAP_MODES.TRANSPORTATION, MAP_MODES.TRANSMISSION] },
+  hubCount:       { label: 'Number of hubs', modes: [MAP_MODES.TRANSMISSION] },
+  networkModel:   { label: 'Network model (station IDs, edge list)', modes: [MAP_MODES.TRANSMISSION], off: true },
 }
 
 // The metrics the app shows in this mode: [{ id, label }]
@@ -43,14 +47,22 @@ function stats(values) {
 const byValue = (a, b) =>
   (a === 'No Value') - (b === 'No Value') || a.localeCompare(b, undefined, { numeric: true })
 
-const valueOf = (place, key) => Object.hasOwn(place.fields, key) ? place.fields[key] : 'No Value'
+// The metadata key that breaks counts down by pin color, as the Export Summary offers it
+export const COLOR_EXPORT_KEY = 'COLOR'
+
+// key: as written in the export. COLOR is the pin's color; anything else is a metadata key.
+const valueOf = (place, key) => {
+  if (key === COLOR_EXPORT_KEY) return PIN_COLORS.find(c => c.id === place.colorId)?.label ?? 'No Value'
+  const field = key.toLowerCase()
+  return Object.hasOwn(place.fields, field) ? place.fields[field] : 'No Value'
+}
 
 // Per key: { value: count } for one group of pins
 function splitTotals(places, indices, keys, valuesByKey) {
   const out = {}
   for (const key of keys) {
     const counts = Object.fromEntries(valuesByKey[key].map(v => [v, 0]))
-    for (const i of indices) counts[valueOf(places[i], key.toLowerCase())]++
+    for (const i of indices) counts[valueOf(places[i], key)]++
     out[key] = counts
   }
   return out
@@ -62,7 +74,7 @@ function splitLists(places, units, keys, valuesByKey) {
   for (const key of keys) {
     const lists = Object.fromEntries(valuesByKey[key].map(v => [v, units.map(() => 0)]))
     units.forEach((indices, u) => {
-      for (const i of indices) lists[valueOf(places[i], key.toLowerCase())][u]++
+      for (const i of indices) lists[valueOf(places[i], key)][u]++
     })
     out[key] = lists
   }
@@ -85,9 +97,11 @@ function listMetric({ places, names, units, measured, keys, valuesByKey, extra =
 }
 
 // keys: the metadata keys to break down by (as written in the export)
+// origins: with Multiple Origins on, the flagged pins as [{ id, label, coords }]; otherwise null
+// hubs, hubSizeMin: the hubs (hubs.js) and the Transit Hub Size they were found with, for hubCount and networkModel
 // yieldToUi: awaited between the heavy steps so the page can repaint (a spinner keeps turning)
 export async function buildSummary({
-  metrics, keys, snapshot, lineData, stopData, stopLines, mapMode, heatmapOn, heatmapOpacity, dest, yieldToUi,
+  metrics, keys, snapshot, lineData, stopData, stopLines, mapMode, heatmapOn, heatmapOpacity, dest, origins, hubs, hubSizeMin, yieldToUi,
 }) {
   const pause = async () => { if (yieldToUi) await yieldToUi() }
   const { result, inputs } = snapshot
@@ -99,7 +113,7 @@ export async function buildSummary({
   const valuesByKey = {}
   for (const key of keys) {
     const seen = new Set()
-    for (const i of result.visibleSaved) seen.add(valueOf(places[i], key.toLowerCase()))
+    for (const i of result.visibleSaved) seen.add(valueOf(places[i], key))
     valuesByKey[key] = [...seen].sort(byValue)
   }
   const common = { places, keys, valuesByKey }
@@ -110,13 +124,16 @@ export async function buildSummary({
     mode: mapMode,
     ...(mapMode === MAP_MODES.TRANSPORTATION ? { walkRadiusMin: settings.walkMin } : {}),
     ...(mapMode === MAP_MODES.TRANSMISSION
-      ? { origin: { label: dest.label, coords: dest.coords }, timeBudgetMin: settings.timeBudget } : {}),
+      ? { ...(origins
+            ? { multipleOrigins: true, origins: origins.map(({ label, coords }) => ({ label, coords })) }
+            : { origin: { label: dest.label, coords: dest.coords } }),
+          timeBudgetMin: settings.timeBudget } : {}),
     metadataKeys: keys,
     metrics: [...wanted],
     linesOff: [...settings.disabledLines].sort(compareLines),
     legend: settings.legend,
     districtSentiment: settings.sentiment,
-    filters: settings.filters.filter(f => f.key && !f.hidden),
+    filters: settings.filters.filter(f => f.key && !f.hidden).map(f => f.key === COLOR_KEY ? { ...f, key: COLOR_EXPORT_KEY } : f),
     heatmap: {
       on: heatmapOn,
       ...(mapMode === MAP_MODES.MAP
@@ -149,6 +166,13 @@ export async function buildSummary({
 
   if (wanted.has('pinsInRange')) {
     out.pinsInRange = { total: inRange.pins.length, ...splitTotals(places, inRange.pins, keys, valuesByKey) }
+    // Multiple Origins: the total above is the pins in range of any origin; this is each origin on its own
+    if (origins && mapMode === MAP_MODES.TRANSMISSION) {
+      out.pinsInRange.perOrigin = origins.map(({ id, label, coords }) => {
+        const own = inRange.byOrigin?.[id]?.pins || []
+        return { origin: label, coords, total: own.length, ...splitTotals(places, own, keys, valuesByKey) }
+      })
+    }
   }
 
   if (wanted.has('stopsInRange')) {
@@ -191,6 +215,17 @@ export async function buildSummary({
       perLine[ref] = listMetric({ ...common, names, units, measured })
     }
     out.perLineStation = perLine
+  }
+
+  if (wanted.has('hubCount')) {
+    out.hubCount = { total: hubs.length, hubSizeMin }
+  }
+
+  // Stations and hubs as numbered nodes: `stops` maps each id to the stop nodes (names as in the
+  // per-line station lists) and `edges` lists [idA, idB, minutes, method] (1 transit, 0 walk within a hub)
+  if (wanted.has('networkModel')) {
+    const { stops: idToStops, edges } = buildNetworkModel({ lineData, stopData, hubs, disabledLines: settings.disabledLines })
+    out.networkModel = { hubSizeMin, nodeCount: Object.keys(idToStops).length, idToStops, edges }
   }
 
   return out

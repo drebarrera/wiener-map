@@ -1,4 +1,7 @@
 import { passesFilters } from '../utils/pinFilters.js'
+import { PIN_COLORS } from '../constants.jsx'
+
+const colorName = id => PIN_COLORS.find(c => c.id === id)?.label ?? null
 
 // The one visibility rule.
 //   Legend + District sentiment applies to saved pins and OSM results.
@@ -8,5 +11,5 @@ export function isVisible(place, district, { sentiment, legend, filters }) {
   const value = district ? sentiment[district] ?? 0 : 0
   const shown = value === 1 ? legend.pos : value === -1 ? legend.neg : legend.neu
   if (!shown) return false
-  return place.source !== 'saved' || passesFilters(place.fields, filters)
+  return place.source !== 'saved' || passesFilters(place.fields, filters, colorName(place.colorId))
 }

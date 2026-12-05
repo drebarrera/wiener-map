@@ -9,6 +9,7 @@
 //
 // All state is owned by App; this component only routes and passes props.
 
+import { useEffect } from 'react'
 import WelcomeLightbox from './WelcomeLightbox.jsx'
 import ScreenshotModal from './ScreenshotModal.jsx'
 import ImportExportModal from './ImportExportModal.jsx'
@@ -49,6 +50,15 @@ export default function LightboxRouter({
   onExportSummary,
 }) {
   const close = () => setLightbox(null)
+
+  // Esc closes whichever lightbox is open (not the mobile notice, which has nothing behind it)
+  const closable = Boolean(lightbox) && !lightbox.mobile
+  useEffect(() => {
+    if (!closable) return
+    const onKey = e => { if (e.key === 'Escape') setLightbox(null) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [closable, setLightbox])
 
   switch (lightbox?.mode) {
     case 'welcome':

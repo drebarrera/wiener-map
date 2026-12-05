@@ -1,0 +1,475 @@
+{
+ "_note": "stop_position nodes that are route-relation members but absent from public/wiener_linien_stops.geojson (the Overpass stop export clips the Aspern/Seestadt area and a few terminals). Fetched from api.openstreetmap.org/api/0.6/nodes on 2026-12-04. Delete entries once the stops export includes them. Extended 2026-12-04 with stop nodes of the refreshed line 18 and 62 relations (osm_route_refresh.json).",
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "node/325632219",
+   "properties": {
+    "@id": "node/325632219",
+    "name": "Nußdorf, Beethovengang",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "ref": "88"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.3626407,
+     48.2597874
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/325632222",
+   "properties": {
+    "@id": "node/325632222",
+    "name": "Nußdorf, Beethovengang",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "ref": "90"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.3627383,
+     48.2595363
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/660751559",
+   "properties": {
+    "@id": "node/660751559",
+    "name": "Lainz, Wolkersbergenstraße",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "ref": "1732"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.2741042,
+     48.1755395
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/2012172246",
+   "properties": {
+    "@id": "node/2012172246",
+    "name": "Aspern Nord",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes",
+    "ref": "4275"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.5045054,
+     48.2344325
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/2012172250",
+   "properties": {
+    "@id": "node/2012172250",
+    "name": "Seestadt",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes",
+    "ref": "4276"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.5083256,
+     48.226283
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/2249118907",
+   "properties": {
+    "@id": "node/2249118907",
+    "name": "Seestadt",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes",
+    "ref": "4277"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.5084928,
+     48.2262475
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/2249119081",
+   "properties": {
+    "@id": "node/2249119081",
+    "name": "Aspern Nord",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "subway": "yes",
+    "ref": "4278"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.5044836,
+     48.2345668
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/5559701269",
+   "properties": {
+    "@id": "node/5559701269",
+    "name": "Aspern Nord",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "ref": "2874"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.5049467,
+     48.2336564
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13013049573",
+   "properties": {
+    "@id": "node/13013049573",
+    "name": "Aspern Nord Mayrederbrücke",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "ref": "2870"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.5033191,
+     48.2346601
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13013049574",
+   "properties": {
+    "@id": "node/13013049574",
+    "name": "Aspern Nord Mayrederbrücke",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "tram": "yes",
+    "ref": "2861"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.5033005,
+     48.2351493
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13993858524",
+   "properties": {
+    "@id": "node/13993858524",
+    "name": "Wasserwiese",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "opening_date": "2026-09",
+    "operator": "Wiener Linien",
+    "operator:short": "WL",
+    "operator:wikidata": "Q668849",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "ref": "3603",
+    "tram": "yes"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.413518,
+     48.1984822
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12550895684",
+   "properties": {
+    "@id": "node/12550895684",
+    "name": "Stadionbad",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "opening_date": "2026-09",
+    "operator": "Wiener Linien",
+    "operator:short": "WL",
+    "operator:wikidata": "Q668849",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "ref": "2632",
+    "tram": "yes"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.4162977,
+     48.2041992
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13993858526",
+   "properties": {
+    "@id": "node/13993858526",
+    "name": "Ernst-Happel-Stadion",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "opening_date": "2026-09",
+    "operator": "Wiener Linien",
+    "operator:short": "WL",
+    "operator:wikidata": "Q668849",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "ref": "3604",
+    "tram": "yes",
+    "wikidata": "Q141294214"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.4185233,
+     48.2075633
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12550895697",
+   "properties": {
+    "@id": "node/12550895697",
+    "name": "Stadion",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "opening_date": "2026-09",
+    "operator": "Wiener Linien",
+    "operator:short": "WL",
+    "operator:wikidata": "Q668849",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "ref": "2420",
+    "tram": "yes",
+    "wikidata": "Q141294217"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.4216178,
+     48.2111108
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12550895696",
+   "properties": {
+    "@id": "node/12550895696",
+    "name": "Stadion, Handelskai",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "opening_date": "2026-09",
+    "operator": "Wiener Linien",
+    "operator:short": "WL",
+    "operator:wikidata": "Q668849",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "ref": "3605",
+    "tram": "yes"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.4230887,
+     48.2120286
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/12550895839",
+   "properties": {
+    "@id": "node/12550895839",
+    "name": "Dr.-Natterer-Gasse",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "opening_date": "2026-09",
+    "operator": "Wiener Linien",
+    "operator:short": "WL",
+    "operator:wikidata": "Q668849",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "ref": "3606",
+    "tram": "yes"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.4204155,
+     48.2126047
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/10925183048",
+   "properties": {
+    "@id": "node/10925183048",
+    "name": "Stadion",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "opening_date": "2026-09",
+    "operator": "Wiener Linien",
+    "operator:short": "WL",
+    "operator:wikidata": "Q668849",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "ref": "2422",
+    "tram": "yes",
+    "wikidata": "Q141294217"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.4211489,
+     48.2107566
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13993858527",
+   "properties": {
+    "@id": "node/13993858527",
+    "name": "Ernst-Happel-Stadion",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "opening_date": "2026-09",
+    "operator": "Wiener Linien",
+    "operator:short": "WL",
+    "operator:wikidata": "Q668849",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "ref": "3607",
+    "tram": "yes",
+    "wikidata": "Q141294214"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.418458,
+     48.2076375
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13993858525",
+   "properties": {
+    "@id": "node/13993858525",
+    "name": "Stadionbad",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "opening_date": "2026-09",
+    "operator": "Wiener Linien",
+    "operator:short": "WL",
+    "operator:wikidata": "Q668849",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "ref": "2750",
+    "tram": "yes"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.4166198,
+     48.204523
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/13993858523",
+   "properties": {
+    "@id": "node/13993858523",
+    "name": "Wasserwiese",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "opening_date": "2026-09",
+    "operator": "Wiener Linien",
+    "operator:short": "WL",
+    "operator:wikidata": "Q668849",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "ref": "3608",
+    "tram": "yes"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.413591,
+     48.1986025
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "node/10231763705",
+   "properties": {
+    "@id": "node/10231763705",
+    "name": "Ludwig-Koeßler-Platz",
+    "network": "VOR",
+    "network:wikidata": "Q2516485",
+    "opening_date": "2026-09",
+    "operator": "Wiener Linien",
+    "operator:short": "WL",
+    "operator:wikidata": "Q668849",
+    "public_transport": "stop_position",
+    "railway": "tram_stop",
+    "ref": "3609",
+    "tram": "yes"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.4096212,
+     48.1961353
+    ]
+   }
+  }
+ ]
+}

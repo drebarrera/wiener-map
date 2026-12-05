@@ -37,14 +37,31 @@ const north = metres => [AT[0], AT[1] + metres / 111195]
 const oneStop = { S: { coords: AT, routes: [{ line: 'A' }, { line: 'B' }, { line: 'C' }] } }
 const oneStopResults = { S: { allOptions: [{ line: 'A', total: 20 }, { line: 'B', total: 28 }, { line: 'C', total: 35 }] } }
 
-function run({ pins = [], sets = [], settings = {}, stopData: data = oneStop, stopResults = oneStopResults, districts = [] }) {
+function run({ pins = [], sets = [], settings = {}, stopData: data = oneStop, stopResults = oneStopResults, districts = [], originResults }) {
   const engine = createEngine()
   const places = buildPlaces(pins, sets)
   const stops = buildStops(data, null)
-  engine.update({ places, stops, stopResults, districts })
+  engine.update({ places, stops, stopResults, districts, originResults })
   return { places, stops, result: engine.run({ ...baseSettings, ...settings }) }
 }
 const ids = (places, indices) => indices.map(i => places[i].id).sort()
+
+describe('per origin', () => {
+  it('counts the pins in range of each origin on its own, with the same filters', () => {
+    // Origin one reaches S after 20 min (10 left), origin two after 35 min (out of the 30 min budget)
+    const originResults = [
+      { id: 'one', stopResults: { S: { allOptions: [{ line: 'A', total: 20 }] } } },
+      { id: 'two', stopResults: { S: { allOptions: [{ line: 'A', total: 35 }] } } },
+    ]
+    const { places, result } = run({ pins: [pin(1, north(200)), pin(2, north(5000))], originResults })
+    expect(ids(places, result.transmission.byOrigin.one.pins)).toEqual([1])
+    expect(result.transmission.byOrigin.two.pins).toEqual([])
+  })
+
+  it('has no per-origin counts without Multiple Origins', () => {
+    expect(run({ pins: [pin(1, north(200))] }).result.transmission.byOrigin).toEqual({})
+  })
+})
 
 describe('line credit', () => {
   it('Transmission credits only lines whose own remaining walk covers the pin', () => {
