@@ -7,7 +7,7 @@ import { useState } from 'react'
 import ExportMetaSelector from './ExportMetaSelector.jsx'
 import { buildSessionExport } from '../../utils/data/buildSessionExport.js'
 import { stringifyCompact } from '../../utils/data/stringifyCompact.js'
-import { summaryOptions, SUMMARY_METRICS, COLOR_EXPORT_KEY } from '../../metrics/export/summary.js'
+import { summaryOptions, SUMMARY_METRICS, metadataKeysFor } from '../../metrics/export/summary.js'
 import { saveTextFile, datedName } from '../../utils/dom/download.js'
 import { ChevronExpand, ChevronCollapse } from '../shared/Chevrons.jsx'
 
@@ -54,8 +54,7 @@ export default function ExportModal({
 
   const allMetaKeys = [...new Set(savedPins.flatMap(p => p.metadata ? Object.keys(p.metadata) : []))].sort()
   // The summary can also break counts down by pin color (unless a metadata key already has that name)
-  const summaryMetaKeys = allMetaKeys.some(k => k.toLowerCase() === 'color')
-    ? allMetaKeys : [...allMetaKeys, COLOR_EXPORT_KEY].sort()
+  const summaryMetaKeys = metadataKeysFor(savedPins)
   const close = () => setLightbox(null)
 
   let json = '', filteredOut = 0, pickers, options = [], selected = new Set()

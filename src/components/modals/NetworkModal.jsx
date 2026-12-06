@@ -14,7 +14,8 @@ import { useState, useMemo, useRef, useEffect } from 'react'
 import { forceSimulation, forceManyBody, forceLink, forceCollide, forceX, forceY } from 'd3-force'
 import { buildNetworkModel, stationPositions } from '../../metrics/transit/network.js'
 import { computeHubs } from '../../metrics/transit/hubs.js'
-import { hopsOf } from '../../metrics/transit/outages.js'
+import { hopsOf, cutLines } from '../../metrics/transit/outages.js'
+import { computeStopRoutes } from '../../metrics/transit/routes.js'
 import { HUB_DEFAULT_MIN, getLineColor } from '../../config/constants.js'
 import { compareLines } from '../../metrics/transit/lineOrder.js'
 import InfoTip from '../shared/InfoTip.jsx'
@@ -32,6 +33,15 @@ import { walkMinutes } from '../../metrics/analysis/units.js'
 import { distanceM, createDistrictLookup } from '../../metrics/analysis/geo.js'
 import { formatMetricDist } from '../../utils/data/format.js'
 import { heatmapColor, heatNorm } from '../../utils/charts/heatmapColor.js'
+import ExportMetaSelector from './ExportMetaSelector.jsx'
+import RemovalChart, { RemovalButton } from './RemovalChart.jsx'
+import useRemovalRun from './useRemovalRun.js'
+import RobustnessChart from './RobustnessChart.jsx'
+import DistributionIcon from '../shared/DistributionIcon.jsx'
+import { runRobustness, gridOf } from '../../metrics/transit/robustness.js'
+import { buildNetworkExport } from '../../metrics/export/networkExport.js'
+import { stringifyCompact } from '../../utils/data/stringifyCompact.js'
+import { saveTextFile, datedName } from '../../utils/dom/download.js'
 import LineToggles from '../sidebar/LineToggles.jsx'
 import HubsControl from '../sidebar/HubsControl.jsx'
 
@@ -64,6 +74,10 @@ function CameraIcon() {
 // Communities are lettered A, B, ... Z, AA, AB, ... (districts keep their numbers)
 const letters = n => { let s = ''; for (let k = n; k > 0; k = Math.floor((k - 1) / 26)) s = String.fromCharCode(65 + (k - 1) % 26) + s; return s }
 
+// A group's stations as the panel counts them: all, accessible ones (reached by the walk), or those with accessible pins
+const stationsCounted = (ids, accessKind, pinsOf, reachOf) => accessKind === 'pin' ? ids.filter(id => (pinsOf[id]?.best || 0) > 0).length
+  : accessKind === 'reach' ? ids.filter(id => (reachOf[id] || 0) > 0).length : ids.length
+
 const PLAIN_LINK = '#94a3b8', WALK_LINK = '#475569', NODE_STROKE = '#111'
 
 // Force-directed layout, after the NetworkGraph model: nodes push apart, links pull together,
@@ -94,7 +108,15 @@ function project(positions) {
 // What the panel was left as, kept while the page is open: closing the panel to change something in
 // the app (or the mode) and opening it again brings it back as it was, with the new figures
 let remembered = null
+const randomUnit = Math.random   // not called in render, only when a removal is picked
 const copy = v => new Set(v)
+// What the Remove Random, Next Girvan-Newman and Robustness charts can show, each as a share of its whole
+const CHART_METRICS = {
+  pins: { label: 'Pins accessible', whole: 'pins' },
+  reach: { label: 'Stations under transmission', whole: 'stations' },
+  stationPins: { label: 'Stations under transmission with pin access', whole: 'stations' },
+}
+const METRIC_OPTIONS = Object.entries(CHART_METRICS).map(([key, { label }]) => ({ key, label }))
 
 export default function NetworkModal({ rawData, initial, heat: appHeat, metrics, mode, transmission, onClose }) {
   const { stopData, lineData } = rawData
@@ -123,6 +145,9 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
   const [linksDownOpen, setLinksDownOpen] = useState(sv.linksDownOpen ?? false)
   const [communitiesOpen, setCommunitiesOpen] = useState(sv.communitiesOpen ?? false)       // the list of communities
   const [communityPinsOpen, setCommunityPinsOpen] = useState(sv.communityPinsOpen ?? null)     // the community whose pin breakdown is open
+  const [exportKeys, setExportKeys] = useState(sv.exportKeys ?? [])      // metadata keys for the export; empty = all
+  const [exportNone, setExportNone] = useState(sv.exportNone ?? false)
+  const [exportOpen, setExportOpen] = useState(sv.exportOpen ?? false)
   const [heldCommunities, setHeldCommunities] = useState(sv.heldCommunities ?? null)   // communities kept as they were when links were put back
   const [communitiesShown, setCommunitiesShown] = useState(sv.communitiesShown ?? false)   // outline the communities on the graph
   const [downLinkHover, setDownLinkHover] = useState(null)       // a link of the list of links down, while the pointer is over it
@@ -172,7 +197,7 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
     for (const stopId of Object.keys(own.stopRadius || {})) {
       stopPins[stopId] = placesAtStop(result, mode === 'transmission' ? 'transmission' : 'transportation', metrics.places, stopId, stopData[stopId]?.coords)
     }
-    return { stopCounts: own.stopCounts, maxPerStop: own.maxPerStop, stopRadius: own.stopRadius, top, stopPins }
+    return { stopCounts: own.stopCounts, maxPerStop: own.maxPerStop, stopRadius: own.stopRadius, top, stopPins, visible: result.visibleSaved, inRange: own.pins }
   }, [rawData, stopData, metrics, disabledLines, downStops, downHops, unlinked, hubsOn, hubMin, mode, appHeat])
   const lngLat = useMemo(() => stationPositions(model.stops, stopData), [model.stops, stopData])
   const projected = useMemo(() => project(lngLat), [lngLat])
@@ -184,11 +209,11 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
     remembered = {
       disabledLines, hubsOn, hubMin, linkWeights, transmissionOn, betweennessOn, linkBetweennessOn, linksOpen, degreeListOpen,
       degreesOpen, originsOpen, downOpen, linksDownOpen, communitiesOpen, communityPinsOpen, communitiesShown, heatmapOn, maxMapOn,
-      heldCommunities, layout, down, downLinks, fitK, forceFitted, forcePos, view,
+      exportKeys, exportNone, exportOpen, heldCommunities, layout, down, downLinks, fitK, forceFitted, forcePos, view,
     }
   }, [disabledLines, hubsOn, hubMin, linkWeights, transmissionOn, betweennessOn, linkBetweennessOn, linksOpen, degreeListOpen,
     degreesOpen, originsOpen, downOpen, linksDownOpen, communitiesOpen, communityPinsOpen, communitiesShown, heatmapOn, maxMapOn,
-    heldCommunities, layout, down, downLinks, fitK, forceFitted, forcePos, view])
+    exportKeys, exportNone, exportOpen, heldCommunities, layout, down, downLinks, fitK, forceFitted, forcePos, view])
 
   const { degree, maxMin } = useMemo(() => {
     const degree = {}
@@ -326,26 +351,53 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
     }
     return Object.entries(byDistrict).sort((a, b) => Number(a[0]) - Number(b[0])).map(([n, ids]) => ({ n: Number(n), ids, name: names[n] || '' }))
   }, [communitiesShown, lngLat, metrics])
+  // The communities as listed: those held, or those the links now form, lettered
+  const communityList = useMemo(() => (heldCommunities ?? communities).map((ids, i) => ({ n: i + 1, tag: letters(i + 1), ids, name: '' })), [heldCommunities, communities])
   // The groups listed and outlined: the communities, or with Communities off the districts
-  const groupList = useMemo(() => communitiesShown ? (heldCommunities ?? communities).map((ids, i) => ({ n: i + 1, ids, name: '' })) : districtGroups, [communitiesShown, communities, heldCommunities, districtGroups])
+  const groupList = useMemo(() => communitiesShown ? communityList : districtGroups, [communitiesShown, communityList, districtGroups])
 
   // Each community with its color and the pins in range of any of its stations, split by the Breakdown Metric
-  // With Transmission on, the stations of a group are counted as those with access: reached by the walk from
-  // the origin, or (with Heatmap or Max-Map on) with at least one pin in range
-  const accessKind = mode === 'transmission' && transmissionOn ? (heatmapOn || maxMapOn ? 'pin' : 'reach') : null
+  // What a group (and the charts) count: with Transmission on, stations under transmission (reached by the walk from the
+  // origin); with Heatmap or Max-Map on, in either mode, the pins accessible (in range of a station in service)
+  const accessKind = mode === 'transmission'
+    ? (transmissionOn ? (heatmapOn || maxMapOn ? 'pin' : 'reach') : null)
+    : (heatmapOn || maxMapOn ? 'pin' : null)
+
+  // What the Remove Random and Next Girvan-Newman charts count, as a share of the whole: the stations in
+  // service (or still accessible), or with Heatmap / Max-Map on the pins still accessible, as a share of all
+  // visible pins; for links, with no transmission, the stations still joined by a link
+  const stationTotal = Object.keys(model.stops).length
+  const pinTotal = heat?.visible?.length || 0
+  // Every measure the charts can show is worked out at every step. In Transportation mode the charts show pins
+  // accessible (in range of a station in service); in Transmission mode a dropdown in the chart picks the measure.
+  const [chartMetric, setChartMetric] = useState('pins')
+  const metricKey = mode === 'transmission' ? chartMetric : 'pins'
+  const nowCounts = {
+    pins: heat?.inRange?.length || 0,
+    reach: stationsCounted(inService, 'reach', pinsOf, reachOf),
+    stationPins: stationsCounted(inService, 'pin', pinsOf, reachOf),
+  }
+  const nowShares = {
+    pins: pinTotal ? nowCounts.pins / pinTotal * 100 : 0,
+    reach: stationTotal ? nowCounts.reach / stationTotal * 100 : 0,
+    stationPins: stationTotal ? nowCounts.stationPins / stationTotal * 100 : 0,
+  }
+  const nowDone = Object.values(nowShares).every(v => v === 0)
+  const metricLabel = CHART_METRICS[metricKey].label
+  const ofAll = CHART_METRICS[metricKey].whole
+  const metricPick = mode === 'transmission' ? { key: metricKey, options: METRIC_OPTIONS, onChange: setChartMetric } : null
+  const rowShare = accessKind === 'pin' ? nowShares.pins : nowShares.reach
+  const withMetric = steps => steps.map(st => ({ ...st, pct: st.pcts[metricKey], count: st.counts[metricKey] }))
   const communityRows = useMemo(() => !communitiesOpen ? [] : groupList.map(g => {
     const { ids } = g
     const pinSet = new Set()
     for (const id of ids) for (const s of model.stops[id] || []) for (const p of heat?.stopPins?.[s.id] || []) pinSet.add(p)
     const pins = [...pinSet]
-    const inside = new Set(ids.map(Number))
-    const own = model.links.filter(e => inside.has(e[0]) && inside.has(e[1]))
-    const weight = own.length ? own.reduce((a, e) => a + e[2], 0) / own.length : 0
-    const stationCount = accessKind === 'pin' ? ids.filter(id => (pinsOf[id]?.best || 0) > 0).length
-      : accessKind === 'reach' ? ids.filter(id => (reachOf[id] || 0) > 0).length : ids.length
-    return { n: g.n, tag: communitiesShown ? letters(g.n) : String(g.n), ids, stationCount, name: g.name, weight, color: COMMUNITY_COLORS[(g.n - 1) % COMMUNITY_COLORS.length], pins,
+    const stationCount = accessKind === 'pin' ? pins.length : stationsCounted(ids, accessKind, pinsOf, reachOf)
+    const pinShare = pinTotal ? pins.length / pinTotal * 100 : 0
+    return { n: g.n, tag: communitiesShown ? letters(g.n) : String(g.n), ids, stationCount, pinShare, name: g.name, color: COMMUNITY_COLORS[(g.n - 1) % COMMUNITY_COLORS.length], pins,
       rows: communityPinsOpen === g.n ? breakdownRows(metrics?.places || [], pins, metrics?.breakdown?.key ?? null, metrics?.breakdown?.colors ?? null) : [] }
-  }), [communitiesOpen, communitiesShown, groupList, model.stops, model.links, heat, communityPinsOpen, metrics, accessKind, pinsOf, reachOf])
+  }), [communitiesOpen, communitiesShown, groupList, model.stops, heat, communityPinsOpen, metrics, accessKind, pinsOf, reachOf, pinTotal])
 
   const communityShapes = useMemo(() => {
     return groupList.map(g => {
@@ -494,6 +546,19 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
     savePng(svgUrl(markup), width, height, 'wiener-network-panel.png')
   }
 
+  // Copy the list of communities or districts as two tab-separated columns (letter or number, what is counted: stations, stations under transmission, or pins accessible with its share), for a spreadsheet
+  const [copied, setCopied] = useState(false)
+  const copyGroups = () => {
+    const pinsIn = ids => { const set = new Set(); for (const id of ids) for (const st of model.stops[id] || []) for (const p of heat?.stopPins?.[st.id] || []) set.add(p); return set.size }
+    const head = [communitiesShown ? 'Community' : 'District', ...(accessKind === 'pin' ? ['Pins accessible', 'Pins accessible (% of all pins)'] : [accessKind === 'reach' ? 'Stations under transmission' : 'Stations'])]
+    const rows = groupList.map(g => accessKind === 'pin'
+      ? [g.tag ?? g.n, pinsIn(g.ids), pinTotal ? Math.round(pinsIn(g.ids) / pinTotal * 1000) / 10 : 0]
+      : [g.tag ?? g.n, stationsCounted(g.ids, accessKind, pinsOf, reachOf)])
+    navigator.clipboard?.writeText([head, ...rows].map(r => r.join('\t')).join('\n'))
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
+  }
+
   const toggleHubs = () => {
     if (!hubsOn && hubMin === 0) setHubMin(HUB_DEFAULT_MIN)
     setHubsOn(v => !v)
@@ -507,6 +572,78 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
   const unit = (layout === 'force' ? 1.2 : 1) / Math.sqrt(k * (layout === 'force' ? fitK : 1))
   const showLinkLabels = (linkWeights || linkBetween) && k >= 3
   const nameOf = id => model.stops[id]?.[0]?.name
+
+  // Remove Random and Next Girvan-Newman: one press takes one out and records a step on a chart; the small
+  // button inside runs them 0.2 s apart. Only one chart shows at a time.
+  const [chartOf, setChartOf] = useState(null)   // 'nodes' | 'links' | null
+  const pickStation = () => {   // a random station in service, one that still has a link if any does
+    const live = inService.filter(id => degree[id] > 0)
+    const pool = live.length ? live : inService
+    if (!pool.length) return null
+    const id = pool[Math.floor(randomUnit() * pool.length)]
+    return { id, name: nameOf(id) ?? null }
+  }
+  const pickLink = () => {      // the link with the highest betweenness (the first of them, if several are equal)
+    if (!linkBetween || heldCommunities) return null
+    let best = null
+    for (const e of model.links) if (!best || (linkBetween[linkKey(e)] || 0) > (linkBetween[linkKey(best)] || 0)) best = e
+    if (!best) return null
+    const inside = communities.findIndex(g => g.includes(best[0]))   // the community the link lies in, as lettered now
+    return { id: linkKey(best), bet: linkBetween[linkKey(best)] || 0, name: `${nameOf(best[0])} - ${nameOf(best[1])}`, letter: inside >= 0 ? letters(inside + 1) : '' }
+  }
+  const nodeExtras = { left: inService.length, counts: nowCounts, pcts: nowShares, done: nowDone }
+  const linkExtras = { left: model.links.length, communities: communities.length, counts: nowCounts, pcts: nowShares, done: nowDone }
+  const nodeRun = useRemovalRun({ kind: mode, items: down, setItems: setDown, share: nowShares.pins, extras: nodeExtras, pickNext: pickStation,
+    setOpen: v => setChartOf(c => v ? 'nodes' : c === 'nodes' ? null : c) })
+  const linkRun = useRemovalRun({ kind: mode, items: downLinks, setItems: setDownLinks, share: nowShares.pins, extras: linkExtras, pickNext: pickLink,
+    setOpen: v => setChartOf(c => v ? 'links' : c === 'links' ? null : c) })
+
+  // Robustness Testing: tests that take stations out in a random order, off screen, until the share falls
+  // under a threshold; the distribution of how many each needed. Nothing here touches the network on show.
+  const ROBUST_STEP = 100
+  const [robust, setRobust] = useState({ kind: null, ks: [], curves: [], running: false })
+  const [robustUnder, setRobustUnder] = useState(null)   // the share the tests are measured against, in percent; null until typed in, then 75% of what the chart's measure is now
+  const robustToken = useRef(0)
+  useEffect(() => () => { robustToken.current++ }, [])   // stop the tests when the panel closes
+  const robustShown = robust.kind === mode ? robust : { ...robust, curves: [], running: false }
+  const simShare = removed => {   // every measure with these stations out as well as those already out
+    const gone = new Set(down)
+    for (const id of removed) gone.add(id)
+    const cut = new Set([...gone].flatMap(id => (allStops[id] || []).map(st => st.id)))
+    const result = networkMetrics({ rawData, inputs: metrics, view: { disabledLines, downStops: cut, downHops, unlinked, hubsOn, hubMin } })
+    const own = result?.[mode === 'transmission' ? 'transmission' : 'transportation']
+    if (!own) return { pins: 0, reach: 0, stationPins: 0 }
+    let reachN = 0, pinN = 0
+    for (const [sid, list] of Object.entries(model.stops)) {
+      if (gone.has(sid)) continue
+      if (Math.max(0, ...list.map(st => own.stopRadius?.[st.id] || 0)) > 0) reachN++
+      if (Math.max(0, ...list.map(st => own.stopCounts?.[st.id] || 0)) > 0) pinN++
+    }
+    return {
+      pins: result.visibleSaved.length ? own.pins.length / result.visibleSaved.length * 100 : 0,
+      reach: stationTotal ? reachN / stationTotal * 100 : 0,
+      stationPins: stationTotal ? pinN / stationTotal * 100 : 0,
+    }
+  }
+  const startRobust = async add => {
+    const token = ++robustToken.current
+    const kind = mode
+    const ks = gridOf(inService.length)
+    const keep = add && robust.kind === kind && robust.ks.join() === ks.join()
+    setRobust(prev => ({ kind, ks, curves: keep ? prev.curves : [], running: true }))
+    await runRobustness({
+      ids: inService, ks, count: ROBUST_STEP, shareOf: simShare,
+      cancelled: () => robustToken.current !== token,
+      onResult: ys => setRobust(prev => prev.kind === kind ? { ...prev, curves: [...prev.curves, ys] } : prev),
+    })
+    if (robustToken.current === token) setRobust(prev => ({ ...prev, running: false }))
+  }
+  const toggleRobust = () => {
+    if (chartOf === 'robust') { setChartOf(null); return }
+    setChartOf('robust')
+    if (robust.kind !== mode || (!robust.curves.length && !robust.running)) startRobust(false)
+  }
+  const pctLine = (v, label) => `${num(v, 1)}% ${label.toLowerCase()}`
   const shown = hovered && pos[hovered] ? hovered : null      // the station the pointer is over
   // In transmission mode the transmission toggle gates both the purple and the heatmap
   const heatOn = heatmapOn && (mode !== 'transmission' || transmissionOn) && !betweennessOn
@@ -532,6 +669,41 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
     : model.links, [model.links, linkBetween])
   const activeDegree = degreeHover ?? degreeHeld   // hovering previews; a click holds
   const ringed = originHover && closest[originHover]?.id
+
+  // For each origin, the stop on every line and direction nearest to it, with the walk there. Worked out only
+  // when the export is asked for, on the lines as the diagram has them (stations and links out of service cut).
+  const originRoutes = () => {
+    const cut = cutLines(rawData, downStops, downHops)
+    return (transmission?.origins || []).map(o => {
+      const byRoute = new Map()
+      for (const r of Object.values(computeStopRoutes(cut.stopData, cut.lineData, o.coords))) {
+        for (const op of r.allOptions || []) {
+          const stop = cut.stopData[op.alight_id]
+          if (disabledLines.has(op.line) || !stop) continue
+          byRoute.set(`${op.line}|${op.direction}`, { line: op.line, direction: op.direction, stopId: op.alight_id, walkMin: op.walk_min, metres: distanceM(o.coords, stop.coords) })
+        }
+      }
+      return { label: o.label, coords: o.coords, start: closest[o.id] ?? null, routes: [...byRoute.values()] }
+    })
+  }
+
+  // Export Network Discovery: the diagram as JSON, like the Export Summary
+  const exportNetwork = () => {
+    const allKeys = metrics?.metaKeys || []
+    const chosen = exportKeys.filter(k => k !== '')
+    const keys = exportNone ? [] : chosen.length ? chosen : allKeys
+    const places = metrics?.places || []
+    const visible = heat?.visible ?? places.flatMap((p, i) => p.source === 'saved' ? [i] : [])
+    const data = buildNetworkExport({
+      mode, keys, places, visible, model, lngLat, linesOf,
+      stopPins: heat?.stopPins || {}, stopRadius: heat?.stopRadius || {}, down, downLinks,
+      hubsOn, hubMin, hubSizeMin: hubMin > 0 ? hubMin : HUB_DEFAULT_MIN, lineRefs: Object.keys(lineData || {}), disabledLines,
+      communities: communityList, held: !!heldCommunities, origins: mode === 'transmission' ? originRoutes() : [],
+      settings: metrics?.settings || {}, accessKind, breakdownKey: metrics?.breakdown?.key ?? null,
+      view: { layout, linkWeights, heatmap: heatOn, maxMap: maxOn, nodeBetweenness: betweennessOn, linkBetweenness: !!linkBetween, communitiesOutlined: communitiesShown, ...(mode === 'transmission' ? { transmission: transmissionOn } : {}) },
+    })
+    saveTextFile(datedName(`wien-network-${mode}`), stringifyCompact(data))
+  }
 
   const purpleOn = mode === 'transmission' && transmissionOn && !heatOn && !maxOn && !betweennessOn
   const nodeFill = id => betweennessOn ? blue(Math.sqrt((between?.[id] || 0) / betweenMax)) : heatOn ? heatmapColor(heatNorm(pinsOf[id]?.best || 0, heatMax))
@@ -668,6 +840,37 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
               })()}
             </g>
           </svg>
+          {chartOf === 'robust' && (
+            <RobustnessChart ks={robustShown.ks} curves={robustShown.curves.map(c => c[metricKey] || [])} running={robustShown.running} label={metricLabel} metricPick={metricPick} threshold={robustUnder ?? Math.round(nowShares[metricKey] * 0.75 * 10) / 10} step={ROBUST_STEP}
+              onThreshold={setRobustUnder} onAdd={() => startRobust(true)} onRedo={() => startRobust(false)}
+              onClose={() => setChartOf(null)} />
+          )}
+          {chartOf === 'nodes' && nodeRun.steps.length > 0 && (
+            <RemovalChart metricPick={metricPick} steps={withMetric(nodeRun.steps)} title={`${metricLabel} as stations are removed at random`} label={metricLabel} xLabel="stations removed"
+              filename="wiener-network-removal.png" action={nodeRun.icon} copied={nodeRun.copied} hover={nodeRun.hover} held={nodeRun.held} line={null}
+              note={nodeRun.stale ? 'Stations were put back or taken out outside this run, so these results no longer match the network.' : null}
+              tipLines={st => [st.id == null ? `${st.n} removed (start)` : `${st.n} removed: ${st.name ?? ''}`, pctLine(st.pct, metricLabel)]}
+              onHover={nodeRun.hoverStep} onSelect={nodeRun.select} onLive={nodeRun.live} onHold={nodeRun.held != null ? nodeRun.hold : null} onAction={nodeRun.action} onReset={nodeRun.status === 'paused' ? nodeRun.reset : null}
+              onCopy={() => nodeRun.copy([['Stations removed', 'Last removed station', metricLabel, `${metricLabel} (% of all ${ofAll})`],
+                ...nodeRun.steps.map(st => [st.n, st.name ?? '', st.count, Math.round(st.pct * 100) / 100])])}
+              onClose={nodeRun.close} />
+          )}
+          {chartOf === 'links' && linkRun.steps.length > 0 && (
+            <RemovalChart metricPick={metricPick} steps={withMetric(linkRun.steps)} title={`${metricLabel}${communitiesShown ? ' and communities' : ''} as links are removed (Girvan-Newman)`} label={metricLabel} xLabel="links removed"
+              filename="wiener-network-girvan-newman.png" action={linkRun.icon} copied={linkRun.copied} hover={linkRun.hover} held={linkRun.held}
+              note={linkRun.stale ? 'Links were put back or taken out outside this run, so these results no longer match the network.' : null}
+              line={communitiesShown ? { key: 'communities', label: 'communities formed' } : null}
+              dotColor={st => COMMUNITY_COLORS[(Math.max(1, st.communities) - 1) % COMMUNITY_COLORS.length]}
+              tipLines={st => [
+                st.id == null ? (communitiesShown ? `Start (${st.communities})` : 'Start')
+                  : `${communitiesShown ? `${st.letter} (${st.communities}) ` : ''}${num(st.bet, 1)}`,
+                pctLine(st.pct, metricLabel)]}
+              onHover={linkRun.hoverStep} onSelect={linkRun.select} onLive={linkRun.live} onHold={linkRun.held != null ? linkRun.hold : null} onAction={linkRun.action} onReset={linkRun.status === 'paused' ? linkRun.reset : null}
+              onCopy={() => linkRun.copy([
+                [...(communitiesShown ? ['Community'] : []), 'Links removed', 'Link removed', 'Max betweenness', metricLabel, `${metricLabel} (% of all ${ofAll})`, ...(communitiesShown ? ['Communities formed'] : [])],
+                ...linkRun.steps.map(st => [...(communitiesShown ? [st.letter ?? ''] : []), st.n, st.name ?? '', st.id == null ? '' : Math.round(st.bet * 100) / 100, st.count, Math.round(st.pct * 100) / 100, ...(communitiesShown ? [st.communities] : [])])])}
+              onClose={linkRun.close} />
+          )}
           <div className="network-hint">Scroll to zoom, drag to move{layout === 'force' ? ' (drag a station to pull it)' : ''}, hover a station or link, click one to take it out of service</div>
           {summary && (
             <div className="network-hovercard">
@@ -812,9 +1015,6 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
               onClick={() => { if (!linkBetweennessOn) setLinkWeights(false); setLinkBetweennessOn(v => !v) }}
               title="Color the links by how many of the shortest routes between stations run along them">Edge Betweenness</button>
           </div>
-          {(hubsOn || downPairs.length > 0) && (
-            <div className="network-picked-note">Solid: ride. Dashed: walk. Red dots: removed. Click a link to step it: ride, walk (with Transit Hubs), removed, ride.</div>
-          )}
 
           {linkWeights && (
             <div className="network-scale">
@@ -856,6 +1056,32 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
           </div>
           {degreesOpen && (
             <div className="pins-range-breakdown">
+              <div className="stats-row pins-in-range-row">
+                <span className="stat-num">{num(averageDegree, 2)}</span>
+                <span className="stat-lbl"> average degree</span>
+                <button className="pins-range-toggle" onClick={() => setDegreeListOpen(v => !v)} title={degreeListOpen ? 'Collapse' : 'Expand'}>
+                  <span className="network-chevron">{degreeListOpen ? '▾' : '▸'}</span>
+                </button>
+              </div>
+              {degreeListOpen && (
+                <div onPointerLeave={() => setDegreeHover(null)}>
+                  {degreeRows.map(([d, n]) => (
+                    <div key={d} className={`network-origin network-degree${degreeHeld === d ? ' network-origin--held' : ''}`}
+                      onPointerEnter={() => setDegreeHover(d)}
+                      onClick={() => setDegreeHeld(h => h === d ? null : d)}>
+                      <span className="stat-num" style={{ fontSize: '13px' }}>{num(n)}</span>
+                      <span className="stat-lbl">{n === 1 ? 'station' : 'stations'}</span>
+                      <span style={{ marginLeft: 'auto', fontWeight: 600 }}>k={d}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {accessKind && (
+                <div className="stats-row" title={accessKind === 'pin' ? 'Share of all visible pins in range of a station in service' : 'Share of all stations that are still in service and reached by the walk from the origin'}>
+                  <span className="stat-num">{num(rowShare, 1)}%</span>
+                  <span className="stat-lbl"> {accessKind === 'pin' ? 'pins accessible' : 'stations under transmission'}</span>
+                </div>
+              )}
               <div className="stats-row"><span className="stat-num">{num(disconnected)}</span><span className="stat-lbl"> stations disconnected</span></div>
               <div className="stats-row pins-in-range-row">
                 <span className="stat-num" style={down.size ? { color: '#dc2626' } : undefined}>{down.size}</span>
@@ -880,27 +1106,15 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
                   )}
                 </div>
               )}
-
-              <div className="stats-row pins-in-range-row">
-                <span className="stat-num">{num(averageDegree, 2)}</span>
-                <span className="stat-lbl"> average degree</span>
-                <button className="pins-range-toggle" onClick={() => setDegreeListOpen(v => !v)} title={degreeListOpen ? 'Collapse' : 'Expand'}>
-                  <span className="network-chevron">{degreeListOpen ? '▾' : '▸'}</span>
+              <div className="heatmap-toggle-row" style={{ marginTop: '4px', marginBottom: '6px', alignItems: 'center', flexWrap: 'wrap', rowGap: '4px' }}>
+                <RemovalButton label="Remove Random" title="Take a random station out of service and chart it" disabled={inService.length === 0}
+                  run={nodeRun} canPlay={inService.length > 0} chartOpen={chartOf === 'nodes'} onChart={() => chartOf === 'nodes' ? nodeRun.close() : setChartOf('nodes')} />
+                <button className={'heatmap-toggle-btn network-robust-btn ' + (chartOf === 'robust' ? 'heatmap-on' : 'heatmap-off')} disabled={inService.length === 0}
+                  title="Simulate 100 random removals off screen and chart how many stations each needed" onClick={toggleRobust}>
+                  <DistributionIcon />Robustness Testing
                 </button>
               </div>
-              {degreeListOpen && (
-                <div onPointerLeave={() => setDegreeHover(null)}>
-                  {degreeRows.map(([d, n]) => (
-                    <div key={d} className={`network-origin network-degree${degreeHeld === d ? ' network-origin--held' : ''}`}
-                      onPointerEnter={() => setDegreeHover(d)}
-                      onClick={() => setDegreeHeld(h => h === d ? null : d)}>
-                      <span className="stat-num" style={{ fontSize: '13px' }}>{num(n)}</span>
-                      <span className="stat-lbl">{n === 1 ? 'station' : 'stations'}</span>
-                      <span style={{ marginLeft: 'auto', fontWeight: 600 }}>k={d}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
+
             </div>
           )}
           <div className="stats-row pins-in-range-row">
@@ -938,13 +1152,29 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
                   )}
                 </div>
               )}
+              {linkBetween && (
+                <>
+                  <div className="stats-row"><span className="stat-num">{num(linkBetweenMax, 1)}</span><span className="stat-lbl"> max betweenness</span></div>
+                  <div className="heatmap-toggle-row" style={{ marginTop: '2px', marginBottom: '6px', alignItems: 'center' }}>
+                    <RemovalButton label="Next Girvan-Newman" disabled={!model.links.length || !!heldCommunities}
+                      title={heldCommunities ? 'Release the hold first' : 'Take out the link with the highest betweenness (the first of them, if several are equal) and chart it'}
+                      run={linkRun} canPlay={model.links.length > 0 && !heldCommunities} chartOpen={chartOf === 'links'} onChart={() => chartOf === 'links' ? linkRun.close() : setChartOf('links')} />
+                  </div>
+                </>
+              )}
             </div>
           )}
           <div className="sp-label" style={{ marginTop: '12px' }}>{communitiesShown ? 'Community Formation' : 'Districts'}<InfoTip text={communitiesShown ? TOOLTIPS.networkCommunities : TOOLTIPS.networkDistricts} /></div>
           <div className="stats-row pins-in-range-row">
             <span className="stat-num">{num(groupList.length)}</span>
             <span className="stat-lbl"> {communitiesShown ? (groupList.length === 1 ? 'community formed' : 'communities formed') : (groupList.length === 1 ? 'district' : 'districts')}</span>
-            <button className="pins-range-toggle" onClick={() => setCommunitiesOpen(v => !v)} title={communitiesOpen ? 'Collapse' : 'Expand'}>
+            <button className="pins-range-toggle" style={{ marginRight: '2px' }} disabled={groupList.length === 0} onClick={copyGroups}
+              title={copied ? 'Copied' : `Copy ${communitiesShown ? 'each community' : 'each district'} and its stations for a spreadsheet`}>
+              {copied
+                ? <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M9.55 18.2 3.65 12.3l1.4-1.4 4.5 4.5 9.4-9.4 1.4 1.4z" /></svg>
+                : <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M9.49,18.16q-1.11,0-1.88-0.77T6.84,15.51V3.84q0-1.11 0.77-1.88T9.49,1.19h8.66q1.11,0 1.88,0.77t0.77,1.88V15.51q0,1.11-0.77,1.88t-1.88,0.77H9.49Zm0-2.65h8.66V3.84H9.49V15.51Zm-4.65,7.3q-1.11,0-1.88-0.77T2.19,20.16V5.84H4.84V20.16H16.16v2.65H4.84Zm4.65-7.3V3.84V15.51Z" /></svg>}
+            </button>
+            <button className="pins-range-toggle" style={{ marginLeft: 0 }} onClick={() => setCommunitiesOpen(v => !v)} title={communitiesOpen ? 'Collapse' : 'Expand'}>
               <span className="network-chevron">{communitiesOpen ? '▾' : '▸'}</span>
             </button>
           </div>
@@ -955,7 +1185,7 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
                   <div key={c.n} className="dp-district-block">
                     <div className="dp-row" style={{ cursor: 'default' }}>
                       <span style={{ width: 18, height: 18, borderRadius: '50%', background: c.color, color: '#fff', fontSize: 11, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{c.tag}</span>
-                      <span className="dp-name" style={{ whiteSpace: 'normal' }} title={accessKind === 'pin' ? 'Stations with pin access: at least one pin in range. Average weight: the mean minutes of the links inside the group' : accessKind === 'reach' ? 'Stations with access: reached by the walk from the origin. Average weight: the mean minutes of the links inside the group' : 'Average weight: the mean minutes of the links inside the group'}>{c.name ? `${c.name} \u2022 ` : ''}{num(c.stationCount)} {c.stationCount === 1 ? 'station' : 'stations'}{accessKind === 'pin' ? ' with pin access' : accessKind === 'reach' ? ' with access' : ''} &bull; {num(c.weight, 1)} average weight</span>
+                      <span className="dp-name" style={{ whiteSpace: 'normal' }} title={accessKind === 'pin' ? 'Pins accessible: the share of all visible pins in range of this group\'s stations' : accessKind === 'reach' ? 'Stations under transmission: reached by the walk from the origin' : undefined}>{c.name ? `${c.name} \u2022 ` : ''}{accessKind === 'pin' ? `${num(c.pinShare, 1)}% pins accessible` : `${num(c.stationCount)} ${c.stationCount === 1 ? 'station' : 'stations'}${accessKind === 'reach' ? ' under transmission' : ''}`}</span>
                       <button className={'dp-pin-count-btn' + (communityPinsOpen === c.n ? ' open' : '')}
                         onClick={() => setCommunityPinsOpen(v => v === c.n ? null : c.n)}
                         title={communityPinsOpen === c.n ? 'Collapse' : `${c.pins.length} pin${c.pins.length !== 1 ? 's' : ''} in range of this ${communitiesShown ? 'community' : 'district'}`}>
@@ -973,33 +1203,33 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
                 ))}
               </div>
             )}
-          {communitiesShown && linkBetween && (
-            <>
-              <div className="stats-row"><span className="stat-num">{num(linkBetweenMax, 1)}</span><span className="stat-lbl"> max betweenness</span></div>
-              <div className="heatmap-toggle-row" style={{ marginTop: '2px', marginBottom: '6px' }}>
-                <button className="heatmap-toggle-btn heatmap-off" disabled={!model.links.length || !!heldCommunities}
-                  title={heldCommunities ? 'Release the hold first' : 'Take out the link with the highest betweenness (the first of them, if several are equal)'}
-                  onClick={() => {
-                    let best = null
-                    for (const e of model.links) if (!best || (linkBetween[linkKey(e)] || 0) > (linkBetween[linkKey(best)] || 0)) best = e
-                    if (best) setDownLinks(set => new Set(set).add(linkKey(best)))
-                  }}>Next Girvan-Newman</button>
-              </div>
-            </>
-          )}
-          {communitiesShown && (
-            <div className="heatmap-toggle-row" style={{ marginTop: '2px', marginBottom: '6px', alignItems: 'center' }}>
-              <button className="heatmap-toggle-btn heatmap-off" disabled={!heldCommunities && downLinks.size === 0}
-                onClick={() => {
-                  if (heldCommunities) setHeldCommunities(null)
-                  else { setHeldCommunities(communities.map(ids => [...ids])); setDownLinks(new Set()) }
-                }}>{heldCommunities ? 'Release Hold' : 'Hold and Reset Links'}</button>
-              <InfoTip text={TOOLTIPS.networkHold} />
+          {communitiesShown && communityList.length > 1 && (
+            <div className="heatmap-toggle-row" style={{ marginTop: '2px', marginBottom: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
+              {communityList.length > 1 && (
+                <span className="heatmap-toggle-btn heatmap-off" style={{ display: 'inline-flex', alignItems: 'center', gap: '2px', cursor: 'default' }}>
+                  <button style={{ all: 'unset', cursor: !heldCommunities && downLinks.size === 0 ? 'not-allowed' : 'pointer', opacity: !heldCommunities && downLinks.size === 0 ? 0.5 : 1 }}
+                    disabled={!heldCommunities && downLinks.size === 0}
+                    onClick={() => {
+                      if (heldCommunities) setHeldCommunities(null)
+                      else { setHeldCommunities(communities.map(ids => [...ids])); setDownLinks(new Set()) }
+                    }}>{heldCommunities ? 'Release Hold' : 'Hold and Reset Links'}</button>
+                  <InfoTip text={TOOLTIPS.networkHold} />
+                </span>
+              )}
             </div>
           )}
-          <div className="heatmap-toggle-row network-capture-row" style={{ flexWrap: 'wrap', marginTop: '12px' }}>
-            <button className="heatmap-toggle-btn heatmap-off" onClick={captureGraph} title="Save the graph as an image"><CameraIcon />Capture Graph</button>
-            <button className="heatmap-toggle-btn heatmap-off" onClick={capturePanel} title="Save the whole panel as an image"><CameraIcon />Capture Panel</button>
+          <div className="network-capture-row">
+            <div className="sp-label" style={{ marginTop: '12px' }}>Save &amp; Export</div>
+            <div className="heatmap-toggle-row" style={{ flexWrap: 'wrap', marginTop: '4px' }}>
+              <button className="heatmap-toggle-btn heatmap-off" onClick={captureGraph} title="Save the graph as an image"><CameraIcon />Capture Graph</button>
+              <button className="heatmap-toggle-btn heatmap-off" onClick={capturePanel} title="Save the whole panel as an image"><CameraIcon />Capture Panel</button>
+            </div>
+            <div style={{ marginTop: '8px' }}>
+              <ExportMetaSelector allKeys={metrics?.metaKeys || []} selectedKeys={exportKeys} setSelectedKeys={setExportKeys}
+                open={exportOpen} setOpen={setExportOpen} none={exportNone} setNone={setExportNone}
+                footer={<button className="heatmap-toggle-btn heatmap-off" onClick={exportNetwork}
+                  title="Save the network, its statistics, stations, links and communities as a JSON file">Export Network Discovery</button>} />
+            </div>
           </div>
         </div>
       </div>

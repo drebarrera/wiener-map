@@ -21,7 +21,7 @@ import SavedPinList from './components/sidebar/SavedPinList.jsx'
 import { CountStat } from './components/shared/Breakdown.jsx'
 import { useMetrics, useMetricPins } from './metrics/runtime/useMetrics.js'
 import { stringifyCompact } from './utils/data/stringifyCompact.js'
-import { buildSummary } from './metrics/export/summary.js'
+import { buildSummary, metadataKeysFor } from './metrics/export/summary.js'
 import { buildPlaces, savedPlace, listKeys } from './metrics/analysis/places.js'
 import { buildStops } from './metrics/analysis/reach.js'
 import { isVisible } from './metrics/analysis/visibility.js'
@@ -1342,7 +1342,7 @@ export default function App() {
         metricLabel={breakdownKey === null ? 'Color' : breakdownKey}
         networkContext={{ rawData, initial: { disabledLines, hubsOn, hubMin, heatmapOn: heatmapOn && savedPins.length > 0, maxMapOn: maxMapOn && savedPins.length > 0 }, mode: mapMode === MAP_MODES.TRANSMISSION ? 'transmission' : 'transportation',
           heat: { stopCounts: inRange.stopCounts, maxPerStop: inRange.maxPerStop, stopRadius: inRange.stopRadius },
-          metrics: { places, districts: districtFeatures, stopLines, settings, multiOrigin, breakdown: { key: breakdownKey, colors: metricColors }, origins: multiOrigin ? originPins.map(p => ({ id: p.id, coords: p.coords })) : [{ id: 'origin', coords: dest.coords }] },
+          metrics: { places, districts: districtFeatures, stopLines, settings, multiOrigin, metaKeys: metadataKeysFor(savedPins), breakdown: { key: breakdownKey, colors: metricColors }, origins: multiOrigin ? originPins.map(p => ({ id: p.id, coords: p.coords })) : [{ id: 'origin', coords: dest.coords }] },
           transmission: { origins: multiOrigin ? originPins.map(p => ({ id: p.id, label: p.name || p.label || 'Pin', coords: p.coords, color: metricColorOfPin?.get(p.id) })) : [{ id: 'origin', label: dest.label, coords: dest.coords }], timeBudget } }}
         summaryContext={{ ready: snapshot !== null, mapMode, heatmapOn }}
         onExportSummary={handleExportSummary}

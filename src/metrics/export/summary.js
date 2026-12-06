@@ -32,9 +32,9 @@ export function summaryOptions(mapMode, heatmapOn) {
     .map(([id, m]) => ({ id, label: m.label }))
 }
 
-const round = n => Math.round(n * 1000) / 1000
+export const round = n => Math.round(n * 1000) / 1000
 
-function stats(values) {
+export function stats(values) {
   if (values.length === 0) return { mean: null, median: null, max: null, min: null }
   return {
     mean: round(values.reduce((a, b) => a + b, 0) / values.length),
@@ -44,21 +44,28 @@ function stats(values) {
   }
 }
 
-const byValue = (a, b) =>
+export const byValue = (a, b) =>
   (a === 'No Value') - (b === 'No Value') || a.localeCompare(b, undefined, { numeric: true })
 
 // The metadata key that breaks counts down by pin color, as the Export Summary offers it
 export const COLOR_EXPORT_KEY = 'COLOR'
 
+// The keys an export can break counts down by: every metadata key of the saved pins, and pin color
+// (unless a metadata key already has that name). `metadata` is each saved pin's metadata object.
+export function metadataKeysFor(savedPins) {
+  const keys = [...new Set(savedPins.flatMap(p => p.metadata ? Object.keys(p.metadata) : []))].sort()
+  return keys.some(k => k.toLowerCase() === 'color') ? keys : [...keys, COLOR_EXPORT_KEY].sort()
+}
+
 // key: as written in the export. COLOR is the pin's color; anything else is a metadata key.
-const valueOf = (place, key) => {
+export const valueOf = (place, key) => {
   if (key === COLOR_EXPORT_KEY) return PIN_COLORS.find(c => c.id === place.colorId)?.label ?? 'No Value'
   const field = key.toLowerCase()
   return Object.hasOwn(place.fields, field) ? place.fields[field] : 'No Value'
 }
 
 // Per key: { value: count } for one group of pins
-function splitTotals(places, indices, keys, valuesByKey) {
+export function splitTotals(places, indices, keys, valuesByKey) {
   const out = {}
   for (const key of keys) {
     const counts = Object.fromEntries(valuesByKey[key].map(v => [v, 0]))
@@ -69,7 +76,7 @@ function splitTotals(places, indices, keys, valuesByKey) {
 }
 
 // Per key: { value: [count per unit] }, in the order of `units` (each a list of indices)
-function splitLists(places, units, keys, valuesByKey) {
+export function splitLists(places, units, keys, valuesByKey) {
   const out = {}
   for (const key of keys) {
     const lists = Object.fromEntries(valuesByKey[key].map(v => [v, units.map(() => 0)]))

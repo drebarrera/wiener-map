@@ -5,8 +5,9 @@
 
 import { ChevronExpand, ChevronCollapse } from '../shared/Chevrons.jsx'
 
-export default function ExportMetaSelector({ allKeys, selectedKeys, setSelectedKeys, open, setOpen, none, setNone }) {
-  if (allKeys.length === 0) return null
+// footer: optional content kept inside the callout, below the header row and the key list (so it stays when collapsed)
+export default function ExportMetaSelector({ allKeys, selectedKeys, setSelectedKeys, open, setOpen, none, setNone, footer = null }) {
+  if (allKeys.length === 0) return footer ? <div className="op-district-callout" style={{marginBottom:'10px', padding:'8px 10px'}}>{footer}</div> : null
   const activeCount = selectedKeys.filter(k => k !== '').length
 
   return (
@@ -48,6 +49,7 @@ export default function ExportMetaSelector({ allKeys, selectedKeys, setSelectedK
           {!none && <button className="pin-filter-add" style={{marginTop:'6px'}} onClick={() => setSelectedKeys(prev => [...prev, ''])}>+ Add metadata key</button>}
         </div>
       )}
+      {footer && <div style={{ padding: '8px 10px 10px' }}>{footer}</div>}
     </div>
   )
 }
