@@ -5,10 +5,10 @@
 
 import { useState } from 'react'
 import ExportMetaSelector from './ExportMetaSelector.jsx'
-import { buildSessionExport } from '../utils/buildSessionExport.js'
-import { stringifyCompact } from '../utils/stringifyCompact.js'
-import { summaryOptions, SUMMARY_METRICS, COLOR_EXPORT_KEY } from '../metrics/summary.js'
-import { ChevronExpand, ChevronCollapse } from './Chevrons.jsx'
+import { buildSessionExport } from '../../utils/data/buildSessionExport.js'
+import { stringifyCompact } from '../../utils/data/stringifyCompact.js'
+import { summaryOptions, SUMMARY_METRICS, COLOR_EXPORT_KEY } from '../../metrics/export/summary.js'
+import { ChevronExpand, ChevronCollapse } from '../shared/Chevrons.jsx'
 
 function MetricPicker({ options, selected, setSelected, open, setOpen }) {
   return (

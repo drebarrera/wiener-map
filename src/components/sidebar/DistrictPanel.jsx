@@ -5,9 +5,9 @@
 // districtPins: { districtNum: [indices into places] } from the metrics engine
 
 import { useState } from 'react'
-import { DISTRICT_NAMES } from '../constants.jsx'
-import { BreakdownRows } from './Breakdown.jsx'
-import { breakdownRows } from '../metrics/breakdown.js'
+import { DISTRICT_NAMES } from '../../config/constants.js'
+import { BreakdownRows } from '../shared/Breakdown.jsx'
+import { breakdownRows } from '../../metrics/analysis/breakdown.js'
 
 export default function DistrictPanel({ sentiment, onChange, districtPins, places, metric, colors }) {
   const [expandedDistrict, setExpandedDistrict] = useState(null)

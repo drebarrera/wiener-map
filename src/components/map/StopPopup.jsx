@@ -11,12 +11,12 @@
 import { useState, useEffect, useEffectEvent } from 'react'
 import { createPortal } from 'react-dom'
 import mapboxgl from 'mapbox-gl'
-import { LINE_COLORS, MAX_ALIGHT_WALK_MIN, MAP_MODES, walkMetres } from '../constants.jsx'
-import { findOppositeStopId } from '../metrics/routes.js'
-import { BreakdownRows } from './Breakdown.jsx'
-import { breakdownRows } from '../metrics/breakdown.js'
-import { placesAtStop } from '../metrics/engine.js'
-import { formatMetricDist } from '../utils/format.js'
+import { LINE_COLORS, MAX_ALIGHT_WALK_MIN, MAP_MODES, walkMetres } from '../../config/constants.js'
+import { findOppositeStopId } from '../../metrics/transit/routes.js'
+import { BreakdownRows } from '../shared/Breakdown.jsx'
+import { breakdownRows } from '../../metrics/analysis/breakdown.js'
+import { placesAtStop } from '../../metrics/runtime/engine.js'
+import { formatMetricDist } from '../../utils/data/format.js'
 
 const mutedStyle = { color: '#94a3b8', fontSize: '11px' }
 const bigNumberStyle = { fontSize: '16px', fontWeight: 700, color: '#1e293b' }
@@ -71,11 +71,14 @@ function PinCount({ pins, places, metric, colors, radiusM }) {
 }
 
 // Total travel time, expandable into walk + transit legs
-function TravelTime({ option, timeBudget }) {
+function TravelTime({ option, timeBudget, stopData, stopId }) {
   const [open, setOpen] = useState(false)
   const remaining = timeBudget - option.total
   const radiusM = remaining > 0 ? Math.round(walkMetres(remaining)) : 0
   const legStyle = { display: 'flex', alignItems: 'center', gap: '5px' }
+  // The stop where the trip starts: the one on this line nearest the origin (the model works stop to origin)
+  const boardName = stopData?.[option.alight_id]?.name
+  const boardsHere = option.alight_id === stopId
   return (
     <>
       <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '8px' }}>
@@ -102,13 +105,17 @@ function TravelTime({ option, timeBudget }) {
             ))
           : <>
               <div style={{ ...legStyle, marginBottom: '2px' }}>
-                <span style={{ color: '#64748b' }}>Walk from your origin to the line</span>
+                <span style={{ color: '#64748b' }}>
+                  {boardsHere ? 'Walk from your origin to this stop' : boardName ? `Walk from your origin to ${boardName}` : 'Walk from your origin to the line'}
+                </span>
                 <span style={{ fontWeight: 600 }}>{option.walk_min.toFixed(0)} min</span>
               </div>
-              <div style={legStyle}>
-                <span style={{ color: '#64748b' }}>Ride {option.line} to this stop</span>
-                <span style={{ fontWeight: 600 }}>{option.transit_min.toFixed(0)} min</span>
-              </div>
+              {!boardsHere && (
+                <div style={legStyle}>
+                  <span style={{ color: '#64748b' }}>Ride {option.line} to this stop</span>
+                  <span style={{ fontWeight: 600 }}>{option.transit_min.toFixed(0)} min</span>
+                </div>
+              )}
             </>}
         {remaining > 0
           ? <div style={{ color: '#6366f1', marginTop: '3px' }}>{radiusM}m remaining walk radius</div>
@@ -191,7 +198,7 @@ function TransmissionContent({ clickedStop, stopResults, rawData, timeBudget, di
         <StopName>{name}</StopName>
         {badges}
         {oppositeHints}
-        <TravelTime option={activeBest} timeBudget={timeBudget} />
+        <TravelTime option={activeBest} timeBudget={timeBudget} stopData={rawData?.stopData} stopId={osmId} />
         <div style={{ marginTop: '8px' }}>
           <PinCount {...pins} radiusM={walkMetres(timeBudget - activeBest.total)} />
         </div>
@@ -206,7 +213,7 @@ function TransmissionContent({ clickedStop, stopResults, rawData, timeBudget, di
         <StopName>{name}</StopName>
         {badges}
         {oppositeHints}
-        <TravelTime option={activeBest} timeBudget={timeBudget} />
+        <TravelTime option={activeBest} timeBudget={timeBudget} stopData={rawData?.stopData} stopId={osmId} />
         <Muted marginTop="8px">Outside {timeBudget} min budget</Muted>
       </>
     )

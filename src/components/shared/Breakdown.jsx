@@ -4,7 +4,7 @@
 
 import { useState } from 'react'
 import { ChevronExpand, ChevronCollapse } from './Chevrons.jsx'
-import { topRows } from '../metrics/breakdown.js'
+import { topRows } from '../../metrics/analysis/breakdown.js'
 
 // Class names for the two list styles
 const STYLES = {

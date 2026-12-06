@@ -7,9 +7,9 @@
 import { useState, useEffect, useEffectEvent } from 'react'
 import { createPortal } from 'react-dom'
 import mapboxgl from 'mapbox-gl'
-import { LINE_COLORS, walkMetres } from '../constants.jsx'
-import { formatMetricDist } from '../utils/format.js'
-import { hubArrival, hubLineStops } from '../metrics/hubInfo.js'
+import { LINE_COLORS, walkMetres } from '../../config/constants.js'
+import { formatMetricDist } from '../../utils/data/format.js'
+import { hubArrival, hubLineStops } from '../../metrics/transit/hubInfo.js'
 
 const badgeStyle = (bg, selected) => ({
   background: bg, color: '#fff', borderRadius: '3px', fontSize: '10px', cursor: 'pointer',

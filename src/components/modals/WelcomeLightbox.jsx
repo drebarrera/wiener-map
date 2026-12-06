@@ -6,7 +6,8 @@
 //                      be dismissed and offers no way into the app
 
 import { useState } from 'react'
-import { WIEN_LOGO, DEFAULT_DEST } from '../constants.jsx'
+import { DEFAULT_DEST } from '../../config/constants.js'
+import WienLogo from '../shared/WienLogo.jsx'
 
 export default function WelcomeLightbox({ onClose, onStart, helpOnly, mobile, initialDest, initialBudget }) {
   const [importMode, setImportMode] = useState(false)
@@ -22,7 +23,7 @@ export default function WelcomeLightbox({ onClose, onStart, helpOnly, mobile, in
         )}
         <div className="lightbox-header">
           <div className="welcome-title-row nav-title-main" style={{display: "flex", flexDirection: "row", alignItems: "center", justifyContent: "center"}}>
-            {WIEN_LOGO}
+            <WienLogo />
             <span>Wien Social Data Map</span>
           </div>
           {!mobile && <button className="lightbox-close" onClick={onClose}>&#10005;</button>}
@@ -105,6 +106,19 @@ export default function WelcomeLightbox({ onClose, onStart, helpOnly, mobile, in
                   <li><strong>Reachable circles</strong> - stops within your budget show a walking-radius circle showing how far you can get by transit then walking from the exit stop.</li>
                   <li><strong>Transit Hubs</strong> - let the reach change lines where lines cross, split or end, or stations are a short walk apart (set the Transit Hub Size). Click a hub for its time to arrive and the directions each line covers. The eye button hides the circles.</li>
                   <li><strong>Multiple Origins</strong> - flag saved pins as origins instead of searching one. The origins list counts the pins in range of each, split by the Breakdown Metric.</li>
+                </ul>
+              </div>
+              <div className="help-section">
+                <div className="help-section-title">&#128376; Network Discovery</div>
+                <p>The graph button in the Transportation or Transmission settings opens Network Discovery: the transit network drawn as a graph, with each station a dot and each ride or walk a link. It starts from your app settings, and changing things there never changes the app.</p>
+                <ul style={{margin:'4px 0 0 14px', fontSize:'12px', lineHeight:'1.7'}}>
+                  <li><strong>Layout</strong> - Geographic puts stations on the map. Force-directed pulls linked stations together so clusters show; drag a station to move it.</li>
+                  <li><strong>Lines, Transit Hubs, Communities</strong> - switch lines off, add walking links between nearby stations (the hub size slider shows the hubs while you drag it), and outline the communities.</li>
+                  <li><strong>Node Settings</strong> - color stations by Heatmap, Max-Map (the most common Breakdown Metric value in range), Node Betweenness, or Transmission (walking time left).</li>
+                  <li><strong>Link Settings</strong> - color links by Link Weights (minutes) or Edge Betweenness (how many shortest routes use a link).</li>
+                  <li><strong>Robustness test</strong> - click a station to take it out of service, like a closure in the snow. Click a link to step it through ride, walk (only with Transit Hubs on, and only if the stations are within the hub size), removed, and back to ride. Removed links show as red dots. Pin counts and transmission update.</li>
+                  <li><strong>Community Formation</strong> - the communities are groups of stations that links still join. Next Girvan-Newman removes the busiest link to split the network step by step. Each community lists its stations, average link weight and pins in range.</li>
+                  <li><strong>Capture</strong> - save the graph or the whole panel as an image.</li>
                 </ul>
               </div>
               <strong style={{color:'#1e293b', fontSize: "14px", marginTop: "8px"}}>Using the App</strong>

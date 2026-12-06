@@ -7,8 +7,8 @@
 // lightboxSentiment / setLightboxSentiment: local override state lives in App
 // (needs to persist across lightbox open/close cycles on error)
 
-import { ChevronExpand, ChevronCollapse } from './Chevrons.jsx'
-import { DISTRICT_NAMES } from '../constants.jsx'
+import { ChevronExpand, ChevronCollapse } from '../shared/Chevrons.jsx'
+import { DISTRICT_NAMES } from '../../config/constants.js'
 
 export default function OverpassModal({
   lightbox,

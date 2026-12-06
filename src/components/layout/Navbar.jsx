@@ -2,8 +2,8 @@
 // Top navigation bar: app title/logo, POI address search + Save button,
 // and the OSM / Import / Export / Capture / Help action buttons.
 
-import GeoSearch from './GeoSearch.jsx'
-import { WIEN_LOGO } from '../constants.jsx'
+import GeoSearch from '../map/GeoSearch.jsx'
+import WienLogo from '../shared/WienLogo.jsx'
 
 export default function Navbar({
   poiGeoSearchRef,
@@ -23,7 +23,7 @@ export default function Navbar({
   return (
     <nav className="navbar">
       <div className="welcome-title-row nav-title-main" style={{display:'flex', flexDirection:'row', alignItems:'center', justifyContent:'center'}}>
-        {WIEN_LOGO}
+        <WienLogo />
         <span>Wien Social Data Map</span>
       </div>
 

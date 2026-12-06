@@ -9,9 +9,9 @@
 // data: from metrics/lineChart.js (see barChartData for the shape)
 
 import { useState } from 'react'
-import { axisTicks } from '../utils/axisTicks.js'
-import { distribution, BINS, BIN_OPTIONS } from '../metrics/distribution.js'
-import DistributionIcon from './DistributionIcon.jsx'
+import { axisTicks } from '../../utils/charts/axisTicks.js'
+import { distribution, BINS, BIN_OPTIONS } from '../../metrics/analysis/distribution.js'
+import DistributionIcon from '../shared/DistributionIcon.jsx'
 
 const W = 880, H = 380
 const M = { left: 44, right: 16, top: 52, bottom: 130 }

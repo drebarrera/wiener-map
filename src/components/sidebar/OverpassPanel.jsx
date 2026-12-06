@@ -4,7 +4,7 @@
 //   - Save-all / clear-all row with color picker
 //   - Per-result list: name, OSM data tooltip, save-to-pin, delete
 
-import { PIN_COLORS, QUERY_RESULT_COLOR } from '../constants.jsx'
+import { PIN_COLORS, QUERY_RESULT_COLOR } from '../../config/constants.js'
 
 export default function OverpassPanel({
   overpassQuerySets,

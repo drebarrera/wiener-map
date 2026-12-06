@@ -4,8 +4,8 @@
 // is left to the stop popup.
 
 import { useEffect, useEffectEvent, useRef } from 'react'
-import { circleAt } from './geometry.js'
-import { HUB_COLOR } from '../constants.jsx'
+import { circleAt } from '../utils/geo/geometry.js'
+import { HUB_COLOR } from '../config/constants.js'
 
 const SOURCE = 'hubs'
 const FILL = 'hubs-fill'

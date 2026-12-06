@@ -4,11 +4,11 @@
 // the parent can programmatically clear the input (e.g. after saving a pin).
 
 import { useState, useEffect, useRef, useCallback } from 'react'
+import { MAPBOX_TOKEN } from '../../config/mapbox.js'
 
-const MAPBOX_TOKEN = import.meta.env.VITE_MAPBOX_TOKEN
 
 export default function GeoSearch({ placeholder, icon, iconColor, onSelect, onClear, onRegisterClear, initialLabel, label }) {
-  const [query, setQuery] = useState(initialLabel || '')
+  const [query, setQuery] = useState(label !== undefined ? label : (initialLabel || ''))
   const [results, setResults] = useState([])
   const [loading, setLoading] = useState(false)
   const [open, setOpen] = useState(false)
@@ -16,7 +16,12 @@ export default function GeoSearch({ placeholder, icon, iconColor, onSelect, onCl
   const inputRef = useRef(null)
   const wrapRef = useRef(null)
 
-  useEffect(() => { if (label !== undefined) setQuery(label) }, [label])
+  // A new `label` from the parent replaces the text (adjusted while rendering, not in an effect)
+  const [shownLabel, setShownLabel] = useState(label)
+  if (label !== shownLabel) {
+    setShownLabel(label)
+    if (label !== undefined) setQuery(label)
+  }
 
   const clear = useCallback(() => {
     setQuery(''); setResults([]); setOpen(false); onClear?.()

@@ -6,6 +6,7 @@
 //   import | export  → ImportExportModal
 //   overpass         → OverpassModal
 //   chart            → ChartModal
+//   network          → NetworkModal
 //
 // All state is owned by App; this component only routes and passes props.
 
@@ -17,6 +18,7 @@ import ExportModal from './ExportModal.jsx'
 import SummaryResultModal from './SummaryResultModal.jsx'
 import OverpassModal from './OverpassModal.jsx'
 import ChartModal from './ChartModal.jsx'
+import NetworkModal from './NetworkModal.jsx'
 
 export default function LightboxRouter({
   lightbox,
@@ -45,6 +47,8 @@ export default function LightboxRouter({
   // charts
   chart,
   metricLabel,
+  // network diagram
+  networkContext,
   // export summary
   summaryContext,
   onExportSummary,
@@ -117,6 +121,9 @@ export default function LightboxRouter({
     case 'chart':
       return <ChartModal key={chart?.filename} data={chart} metricLabel={metricLabel}
         histogramOnly={Boolean(lightbox.histogramOnly)} onClose={close} />
+
+    case 'network':
+      return <NetworkModal rawData={networkContext.rawData} initial={networkContext.initial} heat={networkContext.heat} metrics={networkContext.metrics} mode={networkContext.mode} transmission={networkContext.transmission} onClose={close} />
 
     default:
       return null

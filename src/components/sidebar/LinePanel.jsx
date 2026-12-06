@@ -8,10 +8,10 @@
 // linePins: { line ref: [indices into places] } from the metrics engine
 
 import { useState } from 'react'
-import { LINE_COLORS } from '../constants.jsx'
-import { BreakdownRows } from './Breakdown.jsx'
-import { compareLines } from '../metrics/lineOrder.js'
-import { breakdownRows } from '../metrics/breakdown.js'
+import { LINE_COLORS } from '../../config/constants.js'
+import { BreakdownRows } from '../shared/Breakdown.jsx'
+import { compareLines } from '../../metrics/transit/lineOrder.js'
+import { breakdownRows } from '../../metrics/analysis/breakdown.js'
 
 export default function LinePanel({ lineData, linePins, disabledLines, places, metric, colors, onChart }) {
   const [expandedLine, setExpandedLine] = useState(null)

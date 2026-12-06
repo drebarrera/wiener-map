@@ -12,11 +12,12 @@
 //   listedPins : the saved pins that pass the Legend and "Filter by"
 //   places     : every saved pin as a metrics "place", for the filter options
 
-import InfoTip from './InfoTip.jsx'
-import { ChevronExpand, ChevronCollapse } from './Chevrons.jsx'
-import { PIN_COLORS, TOOLTIPS } from '../constants.jsx'
-import { listKeys, listValues } from '../metrics/places.js'
-import { NO_VALUE, COLOR_KEY } from '../utils/pinFilters.js'
+import InfoTip from '../shared/InfoTip.jsx'
+import { ChevronExpand, ChevronCollapse } from '../shared/Chevrons.jsx'
+import { PIN_COLORS } from '../../config/constants.js'
+import { TOOLTIPS } from '../../config/tooltips.js'
+import { listKeys, listValues } from '../../metrics/analysis/places.js'
+import { NO_VALUE, COLOR_KEY } from '../../utils/data/pinFilters.js'
 
 // Always shown, so a filter can be changed even when it hides every pin
 function PinFilters({ places, pinFilters, setPinFilters, open, setOpen }) {

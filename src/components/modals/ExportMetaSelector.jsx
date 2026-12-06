@@ -3,7 +3,7 @@
 // written to the JSON. Selection and open state live in App so they persist
 // across modal open/close cycles.
 
-import { ChevronExpand, ChevronCollapse } from './Chevrons.jsx'
+import { ChevronExpand, ChevronCollapse } from '../shared/Chevrons.jsx'
 
 export default function ExportMetaSelector({ allKeys, selectedKeys, setSelectedKeys, open, setOpen, none, setNone }) {
   if (allKeys.length === 0) return null

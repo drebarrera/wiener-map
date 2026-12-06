@@ -4,9 +4,9 @@
 // origin count with a list of the flagged saved pins.
 
 import { useState } from 'react'
-import { ChevronExpand, ChevronCollapse } from './Chevrons.jsx'
+import { ChevronExpand, ChevronCollapse } from '../shared/Chevrons.jsx'
 import { SavedPinEntry } from './SavedPinList.jsx'
-import { BreakdownRows } from './Breakdown.jsx'
+import { BreakdownRows } from '../shared/Breakdown.jsx'
 
 const EYE = 'M15.19,14.69q1.31-1.31 1.31-3.19T15.19,8.31T12,7T8.81,8.31T7.5,11.5t1.31,3.19T12,16t3.19-1.31ZM10.3,13.2q-0.7-0.7-0.7-1.7t0.7-1.7T12,9.1t1.7,0.7t0.7,1.7t-0.7,1.7T12,13.9t-1.7-0.7ZM5.07,17.26Q1.97,15.08 0.56,11.5Q1.97,7.92 5.07,5.74T12,3.56t6.93,2.18t4.51,5.76q-1.41,3.58-4.51,5.76T12,19.44T5.07,17.26ZM12,11.5Zm5.16,4.01q2.35-1.49 3.6-4.01q-1.25-2.51-3.6-4.01T12,6T6.84,7.49T3.24,11.5q1.25,2.51 3.6,4.01T12,17t5.16-1.49Z'
 
@@ -51,7 +51,7 @@ export function OriginsStat({ origins, metricColorOfPin, pinsByOrigin, rowsFor, 
         )}
       </div>
       {origins.length === 0 && (
-        <div style={{ color: '#94a3b8', fontSize: '11px' }}>Flag saved pins below to use them as origins</div>
+        <div style={{ color: '#94a3b8', fontSize: '12px' }}>Flag saved pins below to use them as origins</div>
       )}
       {open && origins.length > 0 && (
         <div className="pins-range-breakdown">
