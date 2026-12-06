@@ -61,6 +61,9 @@ function hull(points) {
 function CameraIcon() {
   return <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" style={{ verticalAlign: '-3px', marginRight: '4px' }}><path d="M12,17.61q1.92,0 3.27-1.34T16.61,13T15.27,9.73T12,8.39T8.73,9.73T7.39,13t1.34,3.27T12,17.61Zm0-2.37q-0.95,0-1.6-0.65T9.75,13t0.65-1.6T12,10.75t1.6,0.65T14.25,13T13.6,14.6T12,15.25ZM4.17,21.48q-1.11,0-1.88-0.77T1.52,18.83V7.17q0-1.11 0.77-1.88T4.17,4.52H6.9l2.05-2h6.11l2.05,2h2.73q1.11,0 1.88,0.77t0.77,1.88V18.83q0,1.11-0.77,1.88t-1.88,0.77H4.17Zm0-2.65H19.83V7.17H15.99l-1.98-2H10.03l-2.07,2H4.17V18.83ZM12,13Z"/></svg>
 }
+// Communities are lettered A, B, ... Z, AA, AB, ... (districts keep their numbers)
+const letters = n => { let s = ''; for (let k = n; k > 0; k = Math.floor((k - 1) / 26)) s = String.fromCharCode(65 + (k - 1) % 26) + s; return s }
+
 const PLAIN_LINK = '#94a3b8', WALK_LINK = '#475569', NODE_STROKE = '#111'
 
 // Force-directed layout, after the NetworkGraph model: nodes push apart, links pull together,
@@ -88,46 +91,54 @@ function project(positions) {
   return { points: Object.fromEntries(ids.map(id => [id, [offX + (positions[id][0] - lngMin) * stretch * s, offY + (latMax - positions[id][1]) * s]])), scale: s }
 }
 
+// What the panel was left as, kept while the page is open: closing the panel to change something in
+// the app (or the mode) and opening it again brings it back as it was, with the new figures
+let remembered = null
+const copy = v => new Set(v)
+
 export default function NetworkModal({ rawData, initial, heat: appHeat, metrics, mode, transmission, onClose }) {
   const { stopData, lineData } = rawData
-  const [disabledLines, setDisabledLines] = useState(() => new Set(initial.disabledLines))
-  const [hubsOn, setHubsOn] = useState(initial.hubsOn)
-  const [hubMin, setHubMin] = useState(initial.hubMin)
-  const [linkWeights, setLinkWeights] = useState(true)
-  const [transmissionOn, setTransmissionOn] = useState(true)   // transmission mode only: purple by walking reach
-  const [betweennessOn, setBetweennessOn] = useState(false)
-  const [linkBetweennessOn, setLinkBetweennessOn] = useState(false)
-  const [linksOpen, setLinksOpen] = useState(false)
-  const [degreeListOpen, setDegreeListOpen] = useState(false)
-  const [degreesOpen, setDegreesOpen] = useState(false)
+  const sv = remembered || {}
+  const [disabledLines, setDisabledLines] = useState(() => copy(sv.disabledLines ?? initial.disabledLines))
+  const [hubsOn, setHubsOn] = useState(sv.hubsOn ?? initial.hubsOn)
+  const [hubMin, setHubMin] = useState(sv.hubMin ?? initial.hubMin)
+  const [linkWeights, setLinkWeights] = useState(sv.linkWeights ?? true)
+  const [transmissionOn, setTransmissionOn] = useState(sv.transmissionOn ?? true)   // transmission mode only: purple by walking reach
+  const [betweennessOn, setBetweennessOn] = useState(sv.betweennessOn ?? false)
+  const [linkBetweennessOn, setLinkBetweennessOn] = useState(sv.linkBetweennessOn ?? false)
+  const [linksOpen, setLinksOpen] = useState(sv.linksOpen ?? false)
+  const [degreeListOpen, setDegreeListOpen] = useState(sv.degreeListOpen ?? false)
+  const [degreesOpen, setDegreesOpen] = useState(sv.degreesOpen ?? false)
   const [degreeHover, setDegreeHover] = useState(null)   // a degree, while the pointer is over its row
   const [degreeHeld, setDegreeHeld] = useState(null)     // a degree held by a click
-  const [originsOpen, setOriginsOpen] = useState(false)
+  const [originsOpen, setOriginsOpen] = useState(sv.originsOpen ?? false)
   const [originHover, setOriginHover] = useState(null)   // id of the origin the pointer is over
-  const [heatmapOn, setHeatmapOn] = useState(!!initial.heatmapOn)
-  const [maxMapOn, setMaxMapOn] = useState(!!initial.maxMapOn)   // color the stations by the value with the most pins in range
-  const [layout, setLayout] = useState('geographic')
-  const [down, setDown] = useState(() => new Set())     // stations taken out of service by a click (station ids)
-  const [downOpen, setDownOpen] = useState(false)
+  const [heatmapOn, setHeatmapOn] = useState(sv.heatmapOn ?? !!initial.heatmapOn)
+  const [maxMapOn, setMaxMapOn] = useState(sv.maxMapOn ?? !!initial.maxMapOn)   // color the stations by the value with the most pins in range
+  const [layout, setLayout] = useState(sv.layout ?? 'geographic')
+  const [down, setDown] = useState(() => copy(sv.down ?? []))     // stations taken out of service by a click (station ids)
+  const [downOpen, setDownOpen] = useState(sv.downOpen ?? false)
   const [downHover, setDownHover] = useState(null)       // a station of the list of stations down, while the pointer is over it
-  const [downLinks, setDownLinks] = useState(() => new Set())   // links taken out by a click: "a-b-1" transit, "a-b-0" walking (station ids)
-  const [linksDownOpen, setLinksDownOpen] = useState(false)
-  const [communitiesOpen, setCommunitiesOpen] = useState(false)       // the list of communities
-  const [communityPinsOpen, setCommunityPinsOpen] = useState(null)     // the community whose pin breakdown is open
-  const [communitiesShown, setCommunitiesShown] = useState(false)   // outline the communities on the graph
+  const [downLinks, setDownLinks] = useState(() => copy(sv.downLinks ?? []))   // links taken out by a click: "a-b-1" transit, "a-b-0" walking (station ids)
+  const [linksDownOpen, setLinksDownOpen] = useState(sv.linksDownOpen ?? false)
+  const [communitiesOpen, setCommunitiesOpen] = useState(sv.communitiesOpen ?? false)       // the list of communities
+  const [communityPinsOpen, setCommunityPinsOpen] = useState(sv.communityPinsOpen ?? null)     // the community whose pin breakdown is open
+  const [heldCommunities, setHeldCommunities] = useState(sv.heldCommunities ?? null)   // communities kept as they were when links were put back
+  const [communitiesShown, setCommunitiesShown] = useState(sv.communitiesShown ?? false)   // outline the communities on the graph
   const [downLinkHover, setDownLinkHover] = useState(null)       // a link of the list of links down, while the pointer is over it
   const [hovered, setHovered] = useState(null)        // shown while the pointer is over a station
   const [hoverLink, setHoverLink] = useState(null)
-  const [fitK, setFitK] = useState(1)                        // the zoom the force layout was fitted at
-  const [forceFitted, setForceFitted] = useState(false)    // the force layout has been placed in view
-  const [forcePos, setForcePos] = useState({})        // { id: [x, y] } while the force layout runs
-  const [view, setView] = useState({ tx: 0, ty: 0, k: 1 })
+  const [fitK, setFitK] = useState(sv.fitK ?? 1)                        // the zoom the force layout was fitted at
+  const [forceFitted, setForceFitted] = useState(sv.forceFitted ?? false)    // the force layout has been placed in view
+  const [forcePos, setForcePos] = useState(sv.forcePos ?? {})        // { id: [x, y] } while the force layout runs
+  const [view, setView] = useState(sv.view ?? { tx: 0, ty: 0, k: 1 })
   const svgRef = useRef(null)
   const panelRef = useRef(null)
   const drag = useRef(null)
   const sim = useRef(null)
-  const simNodes = useRef(new Map())   // id -> d3 node; kept across rebuilds so toggles do not jolt the layout
-  const fitted = useRef(false)
+  const simNodes = useRef(new Map(Object.entries(sv.forcePos ?? {}).map(([id, [x, y]]) => [id, { id, x, y }])))   // id -> d3 node; kept across rebuilds so toggles do not jolt the layout
+  const fitted = useRef(!!sv.forceFitted)
+  const restored = useRef(!!sv.forceFitted && sv.layout === 'force')   // the force layout comes back where it was: settle gently
 
   // Station ids do not change with the lines or the outages (every station stays a node), so the
   // stop nodes of a station can be read off the full network
@@ -167,6 +178,17 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
   const projected = useMemo(() => project(lngLat), [lngLat])
   const points = projected.points
   const [hubAdjusting, setHubAdjusting] = useState(false)   // the hub size slider is in use: show the hubs
+
+  // Remember the panel as it is, for when it is opened again
+  useEffect(() => {
+    remembered = {
+      disabledLines, hubsOn, hubMin, linkWeights, transmissionOn, betweennessOn, linkBetweennessOn, linksOpen, degreeListOpen,
+      degreesOpen, originsOpen, downOpen, linksDownOpen, communitiesOpen, communityPinsOpen, communitiesShown, heatmapOn, maxMapOn,
+      heldCommunities, layout, down, downLinks, fitK, forceFitted, forcePos, view,
+    }
+  }, [disabledLines, hubsOn, hubMin, linkWeights, transmissionOn, betweennessOn, linkBetweennessOn, linksOpen, degreeListOpen,
+    degreesOpen, originsOpen, downOpen, linksDownOpen, communitiesOpen, communityPinsOpen, communitiesShown, heatmapOn, maxMapOn,
+    heldCommunities, layout, down, downLinks, fitK, forceFitted, forcePos, view])
 
   const { degree, maxMin } = useMemo(() => {
     const degree = {}
@@ -267,8 +289,9 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
       .force('collide', forceCollide(FORCE.collide))
       .force('x', forceX(W / 2).strength(FORCE.center))
       .force('y', forceY(H / 2).strength(FORCE.center))
-      .alpha(1).alphaDecay(0.02)
-    s.stop(); s.tick(150)                       // settle most of the way before anything is drawn
+      .alpha(restored.current ? 0.02 : 1).alphaDecay(0.02)
+    s.stop(); if (!restored.current) s.tick(150)
+    restored.current = false                       // settle most of the way before anything is drawn
     sim.current = s
     let frame = 0
     const publish = () => {
@@ -304,9 +327,12 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
     return Object.entries(byDistrict).sort((a, b) => Number(a[0]) - Number(b[0])).map(([n, ids]) => ({ n: Number(n), ids, name: names[n] || '' }))
   }, [communitiesShown, lngLat, metrics])
   // The groups listed and outlined: the communities, or with Communities off the districts
-  const groupList = useMemo(() => communitiesShown ? communities.map((ids, i) => ({ n: i + 1, ids, name: '' })) : districtGroups, [communitiesShown, communities, districtGroups])
+  const groupList = useMemo(() => communitiesShown ? (heldCommunities ?? communities).map((ids, i) => ({ n: i + 1, ids, name: '' })) : districtGroups, [communitiesShown, communities, heldCommunities, districtGroups])
 
   // Each community with its color and the pins in range of any of its stations, split by the Breakdown Metric
+  // With Transmission on, the stations of a group are counted as those with access: reached by the walk from
+  // the origin, or (with Heatmap or Max-Map on) with at least one pin in range
+  const accessKind = mode === 'transmission' && transmissionOn ? (heatmapOn || maxMapOn ? 'pin' : 'reach') : null
   const communityRows = useMemo(() => !communitiesOpen ? [] : groupList.map(g => {
     const { ids } = g
     const pinSet = new Set()
@@ -315,9 +341,11 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
     const inside = new Set(ids.map(Number))
     const own = model.links.filter(e => inside.has(e[0]) && inside.has(e[1]))
     const weight = own.length ? own.reduce((a, e) => a + e[2], 0) / own.length : 0
-    return { n: g.n, ids, name: g.name, weight, color: COMMUNITY_COLORS[(g.n - 1) % COMMUNITY_COLORS.length], pins,
+    const stationCount = accessKind === 'pin' ? ids.filter(id => (pinsOf[id]?.best || 0) > 0).length
+      : accessKind === 'reach' ? ids.filter(id => (reachOf[id] || 0) > 0).length : ids.length
+    return { n: g.n, tag: communitiesShown ? letters(g.n) : String(g.n), ids, stationCount, name: g.name, weight, color: COMMUNITY_COLORS[(g.n - 1) % COMMUNITY_COLORS.length], pins,
       rows: communityPinsOpen === g.n ? breakdownRows(metrics?.places || [], pins, metrics?.breakdown?.key ?? null, metrics?.breakdown?.colors ?? null) : [] }
-  }), [communitiesOpen, groupList, model.stops, model.links, heat, communityPinsOpen, metrics])
+  }), [communitiesOpen, communitiesShown, groupList, model.stops, model.links, heat, communityPinsOpen, metrics, accessKind, pinsOf, reachOf])
 
   const communityShapes = useMemo(() => {
     return groupList.map(g => {
@@ -325,9 +353,9 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
       if (!pts.length) return null
       const h = hull(pts)
       const d = h.length === 1 ? `M${h[0][0]} ${h[0][1]}L${h[0][0]} ${h[0][1]}` : `M${h.map(q => q.join(' ')).join('L')}Z`
-      return { n: g.n, color: COMMUNITY_COLORS[(g.n - 1) % COMMUNITY_COLORS.length], d, top: h.reduce((a, q) => q[1] < a[1] ? q : a, h[0]) }
+      return { n: g.n, tag: communitiesShown ? letters(g.n) : String(g.n), color: COMMUNITY_COLORS[(g.n - 1) % COMMUNITY_COLORS.length], d, top: h.reduce((a, q) => q[1] < a[1] ? q : a, h[0]) }
     }).filter(Boolean)
-  }, [groupList, pos])
+  }, [groupList, communitiesShown, pos])
 
   // The hubs as circles, while the hub size is being set: at the map size in the geographic
   // layout (a degree of latitude is 111,320 m), around the member stations in the force layout
@@ -606,7 +634,7 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
               {communityShapes.map(c => (
                 <g key={`community-label-${c.n}`} style={{ pointerEvents: 'none' }}>
                   <circle cx={c.top[0]} cy={c.top[1] - 13 * unit} r={7 * unit} fill={c.color} stroke="#fff" strokeWidth={1.5 / k} />
-                  <text x={c.top[0]} y={c.top[1] - 13 * unit + 3.5 * unit} fontSize={10 * unit} fontWeight="700" textAnchor="middle" fill="#fff">{c.n}</text>
+                  <text x={c.top[0]} y={c.top[1] - 13 * unit + 3.5 * unit} fontSize={10 * unit} fontWeight="700" textAnchor="middle" fill="#fff">{c.tag}</text>
                 </g>
               ))}
               {downHover && pos[downHover] && (
@@ -926,8 +954,8 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
                 {communityRows.map(c => (
                   <div key={c.n} className="dp-district-block">
                     <div className="dp-row" style={{ cursor: 'default' }}>
-                      <span style={{ width: 18, height: 18, borderRadius: '50%', background: c.color, color: '#fff', fontSize: 11, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{c.n}</span>
-                      <span className="dp-name" style={{ whiteSpace: 'normal' }} title="Average weight: the mean minutes of the links inside the group">{c.name ? `${c.name} \u2022 ` : ''}{num(c.ids.length)} {c.ids.length === 1 ? 'station' : 'stations'} &bull; {num(c.weight, 1)} average weight</span>
+                      <span style={{ width: 18, height: 18, borderRadius: '50%', background: c.color, color: '#fff', fontSize: 11, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{c.tag}</span>
+                      <span className="dp-name" style={{ whiteSpace: 'normal' }} title={accessKind === 'pin' ? 'Stations with pin access: at least one pin in range. Average weight: the mean minutes of the links inside the group' : accessKind === 'reach' ? 'Stations with access: reached by the walk from the origin. Average weight: the mean minutes of the links inside the group' : 'Average weight: the mean minutes of the links inside the group'}>{c.name ? `${c.name} \u2022 ` : ''}{num(c.stationCount)} {c.stationCount === 1 ? 'station' : 'stations'}{accessKind === 'pin' ? ' with pin access' : accessKind === 'reach' ? ' with access' : ''} &bull; {num(c.weight, 1)} average weight</span>
                       <button className={'dp-pin-count-btn' + (communityPinsOpen === c.n ? ' open' : '')}
                         onClick={() => setCommunityPinsOpen(v => v === c.n ? null : c.n)}
                         title={communityPinsOpen === c.n ? 'Collapse' : `${c.pins.length} pin${c.pins.length !== 1 ? 's' : ''} in range of this ${communitiesShown ? 'community' : 'district'}`}>
@@ -949,8 +977,8 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
             <>
               <div className="stats-row"><span className="stat-num">{num(linkBetweenMax, 1)}</span><span className="stat-lbl"> max betweenness</span></div>
               <div className="heatmap-toggle-row" style={{ marginTop: '2px', marginBottom: '6px' }}>
-                <button className="heatmap-toggle-btn heatmap-off" disabled={!model.links.length}
-                  title="Take out the link with the highest betweenness (the first of them, if several are equal)"
+                <button className="heatmap-toggle-btn heatmap-off" disabled={!model.links.length || !!heldCommunities}
+                  title={heldCommunities ? 'Release the hold first' : 'Take out the link with the highest betweenness (the first of them, if several are equal)'}
                   onClick={() => {
                     let best = null
                     for (const e of model.links) if (!best || (linkBetween[linkKey(e)] || 0) > (linkBetween[linkKey(best)] || 0)) best = e
@@ -958,6 +986,16 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
                   }}>Next Girvan-Newman</button>
               </div>
             </>
+          )}
+          {communitiesShown && (
+            <div className="heatmap-toggle-row" style={{ marginTop: '2px', marginBottom: '6px', alignItems: 'center' }}>
+              <button className="heatmap-toggle-btn heatmap-off" disabled={!heldCommunities && downLinks.size === 0}
+                onClick={() => {
+                  if (heldCommunities) setHeldCommunities(null)
+                  else { setHeldCommunities(communities.map(ids => [...ids])); setDownLinks(new Set()) }
+                }}>{heldCommunities ? 'Release Hold' : 'Hold and Reset Links'}</button>
+              <InfoTip text={TOOLTIPS.networkHold} />
+            </div>
           )}
           <div className="heatmap-toggle-row network-capture-row" style={{ flexWrap: 'wrap', marginTop: '12px' }}>
             <button className="heatmap-toggle-btn heatmap-off" onClick={captureGraph} title="Save the graph as an image"><CameraIcon />Capture Graph</button>

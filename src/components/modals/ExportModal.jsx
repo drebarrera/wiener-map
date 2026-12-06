@@ -8,6 +8,7 @@ import ExportMetaSelector from './ExportMetaSelector.jsx'
 import { buildSessionExport } from '../../utils/data/buildSessionExport.js'
 import { stringifyCompact } from '../../utils/data/stringifyCompact.js'
 import { summaryOptions, SUMMARY_METRICS, COLOR_EXPORT_KEY } from '../../metrics/export/summary.js'
+import { saveTextFile, datedName } from '../../utils/dom/download.js'
 import { ChevronExpand, ChevronCollapse } from '../shared/Chevrons.jsx'
 
 function MetricPicker({ options, selected, setSelected, open, setOpen }) {
@@ -109,7 +110,10 @@ export default function ExportModal({
         )}
         <div className="lightbox-actions">
           {view === 'session'
-            ? <button className="lightbox-btn primary" onClick={() => navigator.clipboard?.writeText(json)}>Copy to clipboard</button>
+            ? <>
+                <button className="lightbox-btn primary" onClick={() => navigator.clipboard?.writeText(json)}>Copy to clipboard</button>
+                <button className="lightbox-btn" onClick={() => saveTextFile(datedName('wien-session'), json)}>Save to computer</button>
+              </>
             : <button className="lightbox-btn primary" disabled={!summaryContext.ready || selected.size === 0}
                 onClick={() => {
                   const keys = summaryKeys.filter(k => k !== '')

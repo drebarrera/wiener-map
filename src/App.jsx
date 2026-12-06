@@ -1213,7 +1213,7 @@ export default function App() {
             setSavedOsmTooltipId={setSavedOsmTooltipId}
             savedPinsOpen={savedPinsOpen}
             setSavedPinsOpen={setSavedPinsOpen}
-            multiOrigin={multiOrigin}
+            multiOrigin={multiOrigin && mapMode === MAP_MODES.TRANSMISSION}
             originPinIds={originPinIds}
             onToggleOrigin={toggleOriginPin}
             onFlyTo={pin => { map.current?.flyTo({ center: pin.coords, zoom: 15, duration: 500 }); setHighlightPinId(pin.id) }}

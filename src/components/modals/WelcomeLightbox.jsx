@@ -119,6 +119,7 @@ export default function WelcomeLightbox({ onClose, onStart, helpOnly, mobile, in
                   <li><strong>Robustness test</strong> - click a station to take it out of service, like a closure in the snow. Click a link to step it through ride, walk (only with Transit Hubs on, and only if the stations are within the hub size), removed, and back to ride. Removed links show as red dots. Pin counts and transmission update.</li>
                   <li><strong>Community Formation</strong> - the communities are groups of stations that links still join. Next Girvan-Newman removes the busiest link to split the network step by step. Each community lists its stations, average link weight and pins in range.</li>
                   <li><strong>Capture</strong> - save the graph or the whole panel as an image.</li>
+                  <li><strong>It remembers</strong> - close it to change something in the app, or to switch between Transportation and Transmission, and it reopens as you left it, with the figures updated. Reloading the page starts it afresh.</li>
                 </ul>
               </div>
               <strong style={{color:'#1e293b', fontSize: "14px", marginTop: "8px"}}>Using the App</strong>

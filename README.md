@@ -46,8 +46,9 @@ Open it with the graph button in the Transportation or Transmission settings. It
 - **Link Settings** - color links by Link Weights (minutes) or Edge Betweenness (how many shortest routes use a link).
 - **Robustness test** - click a station to take it out of service, or click a link to step it through ride, walk (with Transit Hubs), removed, and back. Pin counts, transmission and every measure update. Hover a station for its lines, degree, in- and out-degree, and pins in range.
 - **Network Summary** - station and link counts, disconnected and down stations, average degree and the stations by degree, and the links by type with the ones taken down.
-- **Community Formation** - a community is a group of stations that links still join. Each lists its stations, average link weight and pins in range, split by the Breakdown Metric. With Edge Betweenness on, Next Girvan-Newman removes the busiest link, so repeating it splits the network step by step.
+- **Community Formation** - a community is a group of stations that links still join. Each lists its stations, average link weight and pins in range, split by the Breakdown Metric. With Edge Betweenness on, Next Girvan-Newman removes the busiest link, so repeating it splits the network step by step. Hold and Reset Links keeps the communities as they are and puts every removed link back.
 - **Capture** - save the graph or the whole panel as an image.
+- **It remembers** - close the panel to change something in the app, or to switch between Transportation and Transmission, and it reopens as you left it (settings, stations and links out of service, layout, zoom, open lists), with the figures worked out for the new settings. Reloading the page starts it afresh.
 
 ## Using the App
 
@@ -88,7 +89,7 @@ The bar-chart buttons next to Districts, Lines, and each line open charts of pin
 
 The Export button in the header has two views:
 
-- **Export Session** (default) - your pins and district marks as JSON, to restore later with Import.
+- **Export Session** (default) - your pins and district marks as JSON, to restore later with Import. Copy it, or use Save to computer to download a `.json` file (to your browser's Downloads folder). Import accepts pasted JSON, or Import from computer to choose a `.json` file, which is imported at once. Export Summary results can be saved the same way.
 - **Export Summary** - the app's metrics as one JSON object for analysis elsewhere (a notebook, for example): totals, per-district, per-line and per-station counts, with breakdowns by the metadata keys you choose. You pick which metrics and which metadata keys to include. It is built in the background, and an Inspect data button opens the result for copying.
 
 Every figure, chart and export, and exactly how it is calculated, is documented in [docs/METRICS.md](docs/METRICS.md).
