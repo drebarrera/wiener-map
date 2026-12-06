@@ -14,6 +14,7 @@ export const TOOLTIPS = {
   networkSettings: 'Colors the stations. Heatmap: pins in range. Max-Map: the most common Breakdown Metric value in range. Node Betweenness: how many shortest routes pass through a station. Transmission: walking time left.',
   networkLinkSettings: 'Colors the links. Link Weights: minutes. Edge Betweenness: how many shortest routes use a link.',
   networkStats: 'Stations are the dots, links join them. Click a station or a link on the graph to take it out of service and see what breaks. Click again to restore it.',
+  networkDistricts: 'The districts the stations stand in, outlined on the graph. Turn Communities on to see the groups the links still join instead.',
   networkCommunities: 'A community is a group of stations that links still join. Take links out (Next Girvan-Newman does it by highest betweenness) to split the network into communities.',
   networkOrigins: 'The origins set in the app. Hover one to see its closest station.',
 }

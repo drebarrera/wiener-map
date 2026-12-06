@@ -41,7 +41,7 @@ Everything in Transportation Mode, but with transit distance from your origin at
 Open it with the graph button in the Transportation or Transmission settings. It draws the transit network as a graph: each station is a dot, and each ride or walk between stations is a link. It starts from your app settings (lines, Transit Hubs, hub size), and changing things inside it never changes the app.
 
 - **Layout** - Geographic puts stations where they are on the map. Force-directed pulls linked stations together so clusters show; drag a station to move it.
-- **Lines, Transit Hubs, Communities** - switch lines off for this view, add walking links between nearby stations (the hub circles show while you drag the hub size slider), and outline the communities.
+- **Lines, Transit Hubs, Communities** - switch lines off for this view, add walking links between nearby stations (the hub circles show while you drag the hub size slider), and outline the communities. With Communities off, the districts are outlined instead, and the Community Formation section becomes a Districts section with the same layout.
 - **Node Settings** - color stations by Heatmap (pins in range), Max-Map (the Breakdown Metric value with the most pins in range), Node Betweenness (how many shortest routes pass through a station), or, from Transmission, the walking time left.
 - **Link Settings** - color links by Link Weights (minutes) or Edge Betweenness (how many shortest routes use a link).
 - **Robustness test** - click a station to take it out of service, or click a link to step it through ride, walk (with Transit Hubs), removed, and back. Pin counts, transmission and every measure update. Hover a station for its lines, degree, in- and out-degree, and pins in range.

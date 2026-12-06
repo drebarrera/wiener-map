@@ -29,7 +29,7 @@ import { BreakdownRows } from '../shared/Breakdown.jsx'
 import { betweennessScores } from '../../metrics/analysis/betweenness.js'
 import { flowDegrees } from '../../metrics/analysis/flow.js'
 import { walkMinutes } from '../../metrics/analysis/units.js'
-import { distanceM } from '../../metrics/analysis/geo.js'
+import { distanceM, createDistrictLookup } from '../../metrics/analysis/geo.js'
 import { formatMetricDist } from '../../utils/data/format.js'
 import { heatmapColor, heatNorm } from '../../utils/charts/heatmapColor.js'
 import LineToggles from '../sidebar/LineToggles.jsx'
@@ -163,7 +163,8 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
     }
     return { stopCounts: own.stopCounts, maxPerStop: own.maxPerStop, stopRadius: own.stopRadius, top, stopPins }
   }, [rawData, stopData, metrics, disabledLines, downStops, downHops, unlinked, hubsOn, hubMin, mode, appHeat])
-  const projected = useMemo(() => project(stationPositions(model.stops, stopData)), [model.stops, stopData])
+  const lngLat = useMemo(() => stationPositions(model.stops, stopData), [model.stops, stopData])
+  const projected = useMemo(() => project(lngLat), [lngLat])
   const points = projected.points
   const [hubAdjusting, setHubAdjusting] = useState(false)   // the hub size slider is in use: show the hubs
 
@@ -290,26 +291,43 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
 
   const pos = useMemo(() => layout === 'force' ? { ...points, ...forcePos } : points, [layout, points, forcePos])
 
+  // With Communities off the graph groups the stations by district instead
+  const districtGroups = useMemo(() => {
+    if (communitiesShown) return []
+    const districtOf = createDistrictLookup(metrics?.districts || [])
+    const names = Object.fromEntries((metrics?.districts || []).map(f => [f.properties.districtNum, f.properties.districtName]))
+    const byDistrict = {}
+    for (const [id, c] of Object.entries(lngLat)) {
+      const d = districtOf(c)
+      if (d) (byDistrict[d] ||= []).push(id)
+    }
+    return Object.entries(byDistrict).sort((a, b) => Number(a[0]) - Number(b[0])).map(([n, ids]) => ({ n: Number(n), ids, name: names[n] || '' }))
+  }, [communitiesShown, lngLat, metrics])
+  // The groups listed and outlined: the communities, or with Communities off the districts
+  const groupList = useMemo(() => communitiesShown ? communities.map((ids, i) => ({ n: i + 1, ids, name: '' })) : districtGroups, [communitiesShown, communities, districtGroups])
+
   // Each community with its color and the pins in range of any of its stations, split by the Breakdown Metric
-  const communityRows = useMemo(() => !communitiesOpen ? [] : communities.map((ids, i) => {
+  const communityRows = useMemo(() => !communitiesOpen ? [] : groupList.map(g => {
+    const { ids } = g
     const pinSet = new Set()
     for (const id of ids) for (const s of model.stops[id] || []) for (const p of heat?.stopPins?.[s.id] || []) pinSet.add(p)
     const pins = [...pinSet]
     const inside = new Set(ids.map(Number))
     const own = model.links.filter(e => inside.has(e[0]) && inside.has(e[1]))
     const weight = own.length ? own.reduce((a, e) => a + e[2], 0) / own.length : 0
-    return { n: i + 1, ids, weight, color: COMMUNITY_COLORS[i % COMMUNITY_COLORS.length], pins,
-      rows: communityPinsOpen === i + 1 ? breakdownRows(metrics?.places || [], pins, metrics?.breakdown?.key ?? null, metrics?.breakdown?.colors ?? null) : [] }
-  }), [communitiesOpen, communities, model.stops, model.links, heat, communityPinsOpen, metrics])
+    return { n: g.n, ids, name: g.name, weight, color: COMMUNITY_COLORS[(g.n - 1) % COMMUNITY_COLORS.length], pins,
+      rows: communityPinsOpen === g.n ? breakdownRows(metrics?.places || [], pins, metrics?.breakdown?.key ?? null, metrics?.breakdown?.colors ?? null) : [] }
+  }), [communitiesOpen, groupList, model.stops, model.links, heat, communityPinsOpen, metrics])
 
-  // Each community's outline: its stations' convex hull, padded
-  const communityShapes = useMemo(() => !communitiesShown ? [] : communities.map((ids, i) => {
-    const pts = ids.filter(id => pos[id]).map(id => pos[id])
-    if (!pts.length) return null
-    const h = hull(pts)
-    const d = h.length === 1 ? `M${h[0][0]} ${h[0][1]}L${h[0][0]} ${h[0][1]}` : `M${h.map(q => q.join(' ')).join('L')}Z`
-    return { n: i + 1, color: COMMUNITY_COLORS[i % COMMUNITY_COLORS.length], d, top: h.reduce((a, q) => q[1] < a[1] ? q : a, h[0]) }
-  }).filter(Boolean), [communitiesShown, communities, pos])
+  const communityShapes = useMemo(() => {
+    return groupList.map(g => {
+      const pts = g.ids.filter(id => pos[id]).map(id => pos[id])
+      if (!pts.length) return null
+      const h = hull(pts)
+      const d = h.length === 1 ? `M${h[0][0]} ${h[0][1]}L${h[0][0]} ${h[0][1]}` : `M${h.map(q => q.join(' ')).join('L')}Z`
+      return { n: g.n, color: COMMUNITY_COLORS[(g.n - 1) % COMMUNITY_COLORS.length], d, top: h.reduce((a, q) => q[1] < a[1] ? q : a, h[0]) }
+    }).filter(Boolean)
+  }, [groupList, pos])
 
   // The hubs as circles, while the hub size is being set: at the map size in the geographic
   // layout (a degree of latitude is 111,320 m), around the member stations in the force layout
@@ -668,8 +686,11 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
 
         <div className="network-panel" ref={panelRef}>
           <div className="lightbox-header">
-            <span>Network</span>
+            <span>{mode === 'transmission' ? 'Network - Transmission' : 'Network - Transportation'}</span>
             <button className="lightbox-close" aria-label="Close" onClick={onClose}>&#10005;</button>
+          </div>
+          <div className="network-picked-note" style={{ marginTop: 0, marginBottom: '8px' }}>
+            All metrics here follow {mode === 'transmission' ? 'Transmission' : 'Transportation'} mode and the breakdown metric settings configured in the app.
           </div>
 
           <div className="sp-label">Layout<InfoTip text={TOOLTIPS.networkLayout} /></div>
@@ -688,8 +709,8 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
               aria-pressed={hubsOn} onClick={toggleHubs}
               title={hubsOn ? 'Remove the walking links' : 'Add walking links between the stations of a hub'}>Transit Hubs</button>
             <button className={`heatmap-toggle-btn${communitiesShown ? ' heatmap-on' : ' heatmap-off'}`}
-              aria-pressed={communitiesShown} onClick={() => setCommunitiesShown(v => !v)}
-              title="Outline and number the communities on the graph">Communities</button>
+              aria-pressed={communitiesShown} onClick={() => { setCommunitiesShown(v => !v); setCommunityPinsOpen(null) }}
+              title="Outline and number the communities on the graph (off: outline the districts)">Communities</button>
           </div>
           {hubsOn && <HubsControl hubMin={hubMin} onChange={changeHubMin} hubCount={hubs.length} onAdjust={setHubAdjusting} />}
 
@@ -891,25 +912,25 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
               )}
             </div>
           )}
-          <div className="sp-label" style={{ marginTop: '12px' }}>Community Formation<InfoTip text={TOOLTIPS.networkCommunities} /></div>
+          <div className="sp-label" style={{ marginTop: '12px' }}>{communitiesShown ? 'Community Formation' : 'Districts'}<InfoTip text={communitiesShown ? TOOLTIPS.networkCommunities : TOOLTIPS.networkDistricts} /></div>
           <div className="stats-row pins-in-range-row">
-            <span className="stat-num">{num(communities.length)}</span>
-            <span className="stat-lbl"> {communities.length === 1 ? 'community formed' : 'communities formed'}</span>
+            <span className="stat-num">{num(groupList.length)}</span>
+            <span className="stat-lbl"> {communitiesShown ? (groupList.length === 1 ? 'community formed' : 'communities formed') : (groupList.length === 1 ? 'district' : 'districts')}</span>
             <button className="pins-range-toggle" onClick={() => setCommunitiesOpen(v => !v)} title={communitiesOpen ? 'Collapse' : 'Expand'}>
               <span className="network-chevron">{communitiesOpen ? '▾' : '▸'}</span>
             </button>
           </div>
             {communitiesOpen && (
               <div className="pins-range-breakdown">
-                {communities.length === 0 && <div className="network-picked-note">No communities: no links join any stations.</div>}
+                {groupList.length === 0 && <div className="network-picked-note">{communitiesShown ? 'No communities: no links join any stations.' : 'No stations in a district.'}</div>}
                 {communityRows.map(c => (
                   <div key={c.n} className="dp-district-block">
                     <div className="dp-row" style={{ cursor: 'default' }}>
                       <span style={{ width: 18, height: 18, borderRadius: '50%', background: c.color, color: '#fff', fontSize: 11, fontWeight: 700, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{c.n}</span>
-                      <span className="dp-name" style={{ whiteSpace: 'normal' }} title="Average weight: the mean minutes of the links inside the community">{num(c.ids.length)} {c.ids.length === 1 ? 'station' : 'stations'} &bull; {num(c.weight, 1)} average weight</span>
+                      <span className="dp-name" style={{ whiteSpace: 'normal' }} title="Average weight: the mean minutes of the links inside the group">{c.name ? `${c.name} \u2022 ` : ''}{num(c.ids.length)} {c.ids.length === 1 ? 'station' : 'stations'} &bull; {num(c.weight, 1)} average weight</span>
                       <button className={'dp-pin-count-btn' + (communityPinsOpen === c.n ? ' open' : '')}
                         onClick={() => setCommunityPinsOpen(v => v === c.n ? null : c.n)}
-                        title={communityPinsOpen === c.n ? 'Collapse' : `${c.pins.length} pin${c.pins.length !== 1 ? 's' : ''} in range of this community`}>
+                        title={communityPinsOpen === c.n ? 'Collapse' : `${c.pins.length} pin${c.pins.length !== 1 ? 's' : ''} in range of this ${communitiesShown ? 'community' : 'district'}`}>
                         <span className="dp-pin-count-num">{num(c.pins.length)}</span>
                         <span className="dp-pin-count-chevron">{communityPinsOpen === c.n ? '▾' : '▸'}</span>
                       </button>
@@ -924,7 +945,7 @@ export default function NetworkModal({ rawData, initial, heat: appHeat, metrics,
                 ))}
               </div>
             )}
-          {linkBetween && (
+          {communitiesShown && linkBetween && (
             <>
               <div className="stats-row"><span className="stat-num">{num(linkBetweenMax, 1)}</span><span className="stat-lbl"> max betweenness</span></div>
               <div className="heatmap-toggle-row" style={{ marginTop: '2px', marginBottom: '6px' }}>
