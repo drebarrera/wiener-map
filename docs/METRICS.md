@@ -2,7 +2,7 @@
 
 A reference for analysing where different kinds of places sit in Vienna relative to the Wiener Linien U-Bahn and tram network. It covers every figure, chart and export in the app, when each appears, what data it comes from, and which filters and aggregations produce it. The last sections list the assumptions and limits you need to know before drawing conclusions.
 
-Everything here describes the code in `src/metrics/` and the components that display it. The counting engine is `src/metrics/engine.js`, the Transmission trip times come from `src/metrics/routes.js` (one line) and `src/metrics/transmission.js` (changing lines at hubs, found by `src/metrics/hubs.js`), and station logic is in `src/metrics/stations.js`. All counts come from one calculation, so figures on screen, charts and the Export Summary always agree with each other.
+Everything here describes the code in `src/metrics/` and the components that display it. The counting engine is `src/metrics/runtime/engine.js`, the Transmission trip times come from `src/metrics/transit/routes.js` (one line) and `src/metrics/transit/transmission.js` (changing lines at hubs, found by `src/metrics/transit/hubs.js`), and station logic is in `src/metrics/transit/stations.js`. The network diagram (5.3) is built from `src/metrics/transit/network.js`, `outages.js` and `networkMetrics.js`, with its measures in `src/metrics/analysis/betweenness.js` and `flow.js`. All counts come from one calculation, so figures on screen, charts and the Export Summary always agree with each other.
 
 ---
 
@@ -68,7 +68,7 @@ A stop whose lines are all toggled off has no reach in either mode.
 
 ### 2.4 Transmission mode travel time (the model behind the radii)
 
-You choose an **origin** (default: CEU) and a **time budget** (5 to 60 min). For each stop and each line serving it, the app builds one trip option (`computeStopRoutes` in `src/metrics/routes.js`, which uses the distance rule and walking speed of 2.2):
+You choose an **origin** (default: CEU) and a **time budget** (5 to 60 min). For each stop and each line serving it, the app builds one trip option (`computeStopRoutes` in `src/metrics/transit/routes.js`, which uses the distance rule and walking speed of 2.2):
 
 1. Board at that stop. Alight at the stop on the same line that is **closest in a straight line to the origin** (among stops snapped to the line track within 20 m).
 2. The straight-line walk from the alighting stop to the origin must be **25 minutes or less**, otherwise the option is dropped.
@@ -81,7 +81,7 @@ If a stop has options in both directions for a line, the faster one is used. A s
 
 #### Transit Hubs (changing lines)
 
-With **Transit Hubs** on, a trip may change line at a hub (`src/metrics/transmission.js`). A hub is a station where lines cross, split or end, or stations that are within the **Transit Hub Size** (0 to 10 min of walking, default 5) of each other. Lines running the same stretch together do not make a hub, and nearby hubs merge into one circle. Size 0 turns hubs off. The eye button hides the circles on the map while hubs keep working in the calculation. Hubs are found only among lines that are switched on.
+With **Transit Hubs** on, a trip may change line at a hub (`src/metrics/transit/transmission.js`). A hub is a station where lines cross, split or end, or stations that are within the **Transit Hub Size** (0 to 10 min of walking, default 5) of each other. Lines running the same stretch together do not make a hub, and nearby hubs merge into one circle. Size 0 turns hubs off. The eye button hides the circles on the map while hubs keep working in the calculation. Hubs are found only among lines that are switched on. A station that is out of service in the network diagram (5.3) is left out, and a line is cut where it stood, so stations on either side of the cut no longer share that line and link if they are within the hub size.
 
 The rules for a trip with changes:
 - A change is possible only at a hub, and the walk between the two platforms counts at the walking speed (2.2).
@@ -124,6 +124,7 @@ The two platforms of a station are separate stops, so any per-stop count along a
 | 6 | Breakdown Metric | how counts are split on screen and in charts. It never changes a total |
 | 7 | Heatmap cell size and X/Y translation (Map mode) | the grid, so metric B |
 | 8 | Mode selector and heatmap on/off | which metrics are shown, charts available, and exportable metrics |
+| 9 | Network diagram settings (its own lines, Transit Hubs and hub size, stations out of service) | only the diagram and the figures it recalculates for itself (5.3). They start from controls 2 and 4b and never change them |
 
 Saved pins added, imported, deleted, recoloured, or whose metadata changes, and OSM results searched, saved or cleared, also change the figures. Renaming a pin or editing its link does not.
 
@@ -135,7 +136,7 @@ Saved pins added, imported, deleted, recoloured, or whose metadata changes, and 
 
 ### Breakdown Metric (applies to the on-screen breakdowns and the charts)
 
-A dropdown under the Legend in the first sidebar section. **COLOR** (default) splits by pin colour. Otherwise it lists every metadata key, alphabetically, including keys found only on OSM results. A breakdown's rows always add up to the count above them. Rows are sorted by count (colours in palette order), then alphabetically. Keys with many values show the top 10 plus **No Value**, with an **Expand (N)** button, where N is the number of values. OSM results have no colour, so OSM counts can be split only by a metadata key.
+A dropdown under the Legend in the first sidebar section. **COLOR** (default) splits by pin colour. Otherwise it lists every metadata key, alphabetically, including keys found only on OSM results. A breakdown's rows always add up to the count above them. Rows are sorted by count, most first (equal counts keep the palette order for colours, and go alphabetically for values), with No Value last under a key. This holds for every breakdown, including the total in the side panel and the stop popup. Keys with many values show the top 10 plus **No Value**, with an **Expand (N)** button, where N is the number of values. OSM results have no colour, so OSM counts can be split only by a metadata key.
 
 **Colours follow the Breakdown Metric.** Under a metadata key, each value has one colour (the same one the charts use, see section 5). Breakdown row dots, saved pins on the map and the dots in the Saved Pins list all take the colour of their value. A value that exists only on OSM results has no colour and shows grey. Each pin's own colour choice is not changed by this, and shows again when the Breakdown Metric is set back to COLOR. The Export Summary does not use the Breakdown Metric; it has its own key selection (section 6.2).
 
@@ -197,7 +198,7 @@ A dropdown under the Legend in the first sidebar section. **COLOR** (default) sp
 - **Breakdown:** yes, in the chart (Breakdown Metric) and in the export (selected metadata keys).
 
 ### Stop popups
-Click a stop. The popup shows its lines and the visible saved pins within that **stop's** radius (Transportation: the walk radius; Transmission: the stop's largest remaining radius), with an expandable breakdown by the Breakdown Metric. In Transmission it also shows travel time, split into walk and ride. A popup describes one platform, so it can differ from the station count for the same place.
+Click a stop. The popup shows its lines and the visible saved pins within that **stop's** radius (Transportation: the walk radius; Transmission: the stop's largest remaining radius), with an expandable breakdown by the Breakdown Metric, listed from the most pins to the fewest (No Value last). In Transmission it also shows travel time, split into walk and ride. A popup describes one platform, so it can differ from the station count for the same place.
 
 ---
 
@@ -240,6 +241,43 @@ The Heatmap toggle colours places by count, normalised to the maximum with a whi
 | Transportation | each stop's walk circle and node, by pins within the walk radius |
 | Transmission | each reachable stop's circle (sized by remaining walk), by pins within it. Empty circles are grey and the highest counts are drawn on top |
 
+With the heatmap on, the Legend in the side panel shows the scale from 0 to the highest count: pins per cell in Map mode, pins per stop in the other two. The network diagram (5.3) can colour its stations with the same ramp.
+
+### 5.3 Network diagram
+
+The graph button in the Transportation Settings and Transmission Settings headers opens **Network Discovery** (the Help lightbox describes it too), a drawing of the network model, the same graph the Export Summary writes as `networkModel` (6.2): one dot per station, one link per connection, each link weighted with its minutes. Its settings are its own. They start from the side panel's values and changing them never changes the app.
+
+**Drawing.** Scrolling zooms, dragging moves, and hovering a link shows its weight (or its betweenness, below). Links are solid for rides and dashed for walks between the stations of a hub (darker when Link Weights is off, so they read apart from removed links). A removed link is drawn as red dots. Stations with no link are drawn faint. The two layouts:
+- **Geographic:** each station at its map position.
+- **Force-directed:** stations push each other apart and links pull their ends together (a d3-force simulation), starting from the geographic positions. Positions carry no map meaning, and a station can be dragged to pull its neighbours with it. The layout is fitted to the view when it opens.
+
+**Settings.** Under Lines sit the Transit Hubs and Communities buttons, then Node Settings (Heatmap, Max-Map, and Transmission in Transmission mode) and Link Settings (Link Weights, Edge Betweenness).
+- **Lines:** a line switched off loses its links. Its stations stay, so ids do not change, and a station no other line connects is left with no link.
+- **Transit Hubs and hub size:** add or remove the walking links (2.4). While the hub size slider is in use the hubs are drawn on the graph.
+- **Communities:** outlines and numbers the communities (below) on the graph, whatever the link colours. Off by default.
+- **Link Weights:** colours each link from green (short) to red (long) by its minutes, scaled to the 95th percentile of ride times so a few very long rides do not wash out the rest. Labels appear when zoomed in.
+- **Heatmap:** colours stations by the pins in range (2.3, 5.2). A station takes its busiest platform's count, because the platforms' circles overlap and adding them would count a pin twice. The link colours turn grey so the stations carry the colour.
+- **Transmission** (opened from Transmission mode): colours stations purple by the walking left at them (2.4), the largest circle among their platforms. Heatmap is offered only while Transmission is on, and replaces the purple. The origins set in the app are listed, and hovering one marks the station closest to it, with the distance.
+- **Max-Map:** next to Heatmap, in both modes (each turns the other off; the app has the same button, in Transportation and Transmission, and colours the stop nodes and circles the same way). The network diagram has no Max-Map legend. It colours each station by the value of the Breakdown Metric (pin colour by default) with the most pins in range of its busiest platform, in that value's colour; a station with no pins stays white. Ties go to the first value in the breakdown's order.
+- **Node Betweenness** (a Node Settings button) and **Edge Betweenness** (a Link Settings button) switch off the colours above for the stations or the links respectively (Heatmap and Transmission for Node Betweenness, Link Weights for Edge Betweenness).
+
+**Measures.** The Network Summary's Stations and Links dropdowns give these (large numbers are written with thousands separators):
+- **Average degree** and **degree k**: the average is the mean number of links per station in service; k is a station's number of links (only one link joins two stations, so there are no parallel links). Hovering a row of the list highlights the stations with that degree, and clicking holds it. **Stations disconnected** are those with degree 0 (stations out of service are counted apart).
+- **Node betweenness** (`src/metrics/analysis/betweenness.js`): b_i = sum over h, j (both different from i) of σ_hj(i) / σ_hj, where σ_hj is the number of shortest paths from h to j and σ_hj(i) the number of those that run through i. Shortest means least total minutes, over the links that are in the diagram. Each pair counts once, so the sum over ordered pairs is halved, and pairs with no path add nothing. The values are not normalised.
+- **Link (link) betweenness:** b_e = sum over h, j of σ_hj(e) / σ_hj, the share of the shortest paths between h and j that use link e, on the same terms. Parallel links between the same two stations are separate links, so the shorter one takes the whole share.
+- **In-degree and out-degree** (shown for a station while Transmission is on; `src/metrics/analysis/flow.js`): every station is given the least time to reach it from the origins' closest stations (plus the walk to them), over the diagram's links. A link points from the station reached first to the one reached later. In-degree counts the links that bring the spread to a station, out-degree those that carry it on. A link between two stations reached at the same time, or between two that are never reached, points nowhere.
+- The colour scales for betweenness are square-root scales, because a few stations and links carry most of the paths.
+
+**Stations out of service.** Clicking a station takes it out of service, and clicking it again restores it (the Stations dropdown lists them, with Restore all). A station that is down is removed and every line is cut where it stood (`src/metrics/transit/outages.js`): no one boards, alights or changes there, and a ride cannot pass through it, so the stations either side lose their link. The station keeps its id and its dot, drawn with a red cross. Stations either side of a cut link by walking if they are within the hub size (2.4). Hovering a station in the list highlights it on the graph.
+
+**Links out of service.** Clicking a link takes it out too, and clicking it again (or its row in the Links dropdown, which counts the links down and has Restore all) restores it. A transit link that is down cuts every line between its two stations (`hopsOf` and `cutLines` in `outages.js`), with both stations still in service. With Transit Hubs on, the stations either side of the cut link by walking when they are within the hub size and share no other stretch of line, so the walking link replaces it. **Click cycle.** Clicking a link steps it ride, then walk, then removed, then ride again (`cycleLink` in `NetworkModal.jsx`). The walk step exists only with Transit Hubs on and when the two stations are within the hub size; otherwise the cycle is ride, removed, ride. A removed link joins its two stations by neither ride nor walk until restored.
+
+The Community Formation group (below Network Summary) has a **communities formed** count (groups of two or more stations that links still join; a station nothing joins counts as disconnected instead), and a dropdown listing each community with its number in its colour, its stations, its **average weight** (the mean minutes of the links inside it) and its pins in range of any of those stations (a tag that opens the Breakdown Metric split, most to fewest), and a max betweenness figure (the highest link betweenness) and a Next Girvan-Newman button that takes out that link, the first of them if several are equal; repeated, it splits the network step by step. Removing a walking link applies to the hub's walk between those two stations only; where a hub joins three or more stations it can still hold them together through the others. A gap wider than the hub size is not bridged. While the Transit Hub Size slider is in use the hubs are drawn as circles (at the map's size in the geographic layout, around their stations in the force-directed one).
+
+**Recalculation.** The pin counts and walking reach shown in the diagram are worked out again for its own lines, Transit Hubs and outages (`src/metrics/transit/networkMetrics.js`), by the same routes, hubs and counting engine as the app. With nothing changed they agree with the side panel, and the degrees, betweenness and flow always follow the diagram's links.
+
+**Hovering a station** shows its lines, neighbours, node betweenness when it is on, in- and out-degree while Transmission is on, pins in range, and its nearest neighbours with the minutes to each. **Capture Graph** saves the drawing as an image and **Capture Panel** the whole panel, including the parts out of view.
+
 ---
 
 ## 6. Exporting
@@ -275,7 +313,7 @@ The app's metrics as one JSON object, for analysis outside the app (a notebook, 
 | `perLine` | Transportation, Transmission | I |
 | `perLineStation` | Transportation, Transmission | J |
 | `hubCount` | Transmission | number of hubs (2.4) |
-| `networkModel` | Transmission (off by default, as it is large) | the network as numbered station nodes and weighted edges |
+| `networkModel` | Transmission (off by default, as it is large) | the network as numbered station nodes and weighted links |
 
   OSM results and every statistic derived from them are never exported.
 - **Metadata export callout.** Which metadata keys to break the counts down by. Empty (the default) means all keys that occur on saved pins, plus **COLOR**, which breaks counts down by pin colour (Yellow, Red, Green, Blue, Purple, Pink; not offered if a metadata key is already called color). Tick **Export no metadata** to export no breakdowns at all, so the lists hold names and totals only and `metadataKeys` is empty. The callout has its own selection, separate from the Export Session one.
@@ -304,7 +342,7 @@ A top-level `settings` object, then one key per exported metric.
 
 Single-number metrics (`totalPins`, `pinsInRange`, `stopsInRange`) are `{ "total": n }`, plus, for each metadata key, `{ "<key>": { "<value>": count, ... } }`. `stopsInRange` has the total only. `hubCount` is `{ total, hubSizeMin }`: hubs are found with the current Transit Hub Size, or the default of 5 min when Transit Hubs is off, among lines that are on.
 
-`networkModel` (`src/metrics/network.js`) writes the network as a graph whose nodes are stations only: `idToStops` maps each numerical id to the stop nodes (`{ id, name }`, the names used in the per-line station lists) of one station, meaning the same-named platforms standing together, whatever lines they serve. `edges` lists `[idA, idB, minutes, method]`. Method 1 is by transit: stations that follow each other on a line, each pair once, weighted with the ride time (at the line's effective speed, 2.4; the fastest where several lines or directions connect them). Method 0 is on foot: every two stations in the same hub, even if they share no line (a tram stop and the U-Bahn station next to it), weighted with the walking time between them. Hubs get no nodes of their own. `nodeCount` and `hubSizeMin` are included. With Multiple Origins, `pinsInRange` also has `perOrigin`: one entry per flagged origin with its `origin` label, `coords`, `total` and the same metadata breakdown. The top-level total is for all origins together.
+`networkModel` (`src/metrics/transit/network.js`) writes the network as a graph whose nodes are stations only: `idToStops` maps each numerical id to the stop nodes (`{ id, name }`, the names used in the per-line station lists) of one station, meaning the same-named platforms standing together, whatever lines they serve. `links` lists `[idA, idB, minutes, method]`. Method 1 is by transit: stations that follow each other on a line, each pair once, weighted with the ride time (at the line's effective speed, 2.4; the fastest where several lines or directions connect them). Method 0 is on foot: every two stations in the same hub, even if they share no line (a tram stop and the U-Bahn station next to it), weighted with the walking time between them. A pair of stations has one link only, by priority: the ride, else the walk, else none. These walking links are written only while Transit Hubs is on (`walkingLinks` says which). Hubs get no nodes of their own. Every station of every line is a node, so the ids do not change when lines are switched: a line that is off loses its links only, and a station that no other line connects stays in the list with no links. `nodeCount`, `hubSizeMin` and `walkingLinks` are included. With Multiple Origins, `pinsInRange` also has `perOrigin`: one entry per flagged origin with its `origin` label, `coords`, `total` and the same metadata breakdown. The top-level total is for all origins together.
 
 `maxPerCell` is `{ occupiedCells, mean, median, max, min }` over the occupied cells. `maxPerStop` is `{ stopsInRange, basis, mean, median, max, min }` over the stops in range, where `basis` states that it is per platform. Neither has a breakdown.
 
@@ -352,6 +390,14 @@ Single-number metrics (`totalPins`, `pinsInRange`, `stopsInRange`) are `{ "total
 - Per-station analysis merges platforms, so it does not double count a station's two platforms. Max pins per stop (D) and the max-per-stop histogram, and stop popups, are still per platform.
 - Pins outside every district count as Neutral for the Legend and appear in no district row.
 
+**Network diagram**
+- Only stations on lines in the data are drawn. Stops that no line serves have no dot.
+- Betweenness depends on the minutes used as weights (ride time at the line's effective speed, walking time within a hub) and on which lines, hubs and stations are on. It is not normalised, so values from networks of different size are not comparable.
+- A station out of service is removed and its line cut. A real closure may instead let trains run through without stopping, which this does not model. Two stations farther apart than the largest hub size (10 min) are never joined by walking across a gap.
+- In-degree and out-degree describe the order in which a transmission from the origin reaches the stations. Travel is assumed symmetric (see above), so they say nothing about the direction of service.
+- A station's pin count in the diagram is its busiest platform, not the number of different pins near the station, so it can be lower than the true station count.
+- The force-directed layout is for reading structure. Distances in it mean nothing on the map.
+
 **Station order and names**
 - Station order is reconstructed from the direction lists and corrected by distance (2.5). It is right for the lines checked (U1, U2, U6, tram 2) but is a heuristic: confirm it for any line where the exact order of consecutive stations matters, and note that a few tram lines with loops or tight terminals are the most likely to be wrong.
 - A station is "all platforms with the same name on that line". Two stations with identical names on one line would be merged, which the data does not currently contain.
@@ -384,3 +430,4 @@ Single-number metrics (`totalPins`, `pinsInRange`, `stopsInRange`) are `{ "total
 - **How does the mix inside a catchment look?** Pick a metadata key as Breakdown Metric and open the breakdown under C or F, or choose the keys in the Export Summary. The stacked charts show which stations and lines carry which value.
 - **Where does the origin draw from?** In Transmission mode set the origin and budget. F and the stop popups show which stops feed it and how many pins sit within walking reach of each.
 - **Is a hotspot real or an artefact of the grid?** In Map mode, vary cell size and translation and see whether B and the max histogram keep their shape.
+- **How well does the network hold up if a station closes?** Open the network diagram, click the station to take it out of service, and compare the stations disconnected, the betweenness of its neighbours and, in Transmission, the stops in range and pins in range before and after. Raise the Transit Hub Size to see whether walking can bridge the gap.

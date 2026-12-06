@@ -36,6 +36,19 @@ Everything in Transportation Mode, but with transit distance from your origin at
 - **Transit Hubs** - turn this on to let the network change lines where it can: stations where lines cross, split or end, or that are a short walk apart. Set the **Transit Hub Size** (0 to 10 min of walking) and the reach continues down the other lines from each hub, never looping back or reusing a line. Click a hub for the time to arrive and the directions each line covers there. The eye button hides the circles while hubs stay on.
 - **Multiple Origins** - replaces the origin search with flags on your saved pins. Stops use their nearest flagged origin, and the origins list shows how many pins are in range of each one, split by the Breakdown Metric.
 
+### 🕸 Network Discovery
+
+Open it with the graph button in the Transportation or Transmission settings. It draws the transit network as a graph: each station is a dot, and each ride or walk between stations is a link. It starts from your app settings (lines, Transit Hubs, hub size), and changing things inside it never changes the app.
+
+- **Layout** - Geographic puts stations where they are on the map. Force-directed pulls linked stations together so clusters show; drag a station to move it.
+- **Lines, Transit Hubs, Communities** - switch lines off for this view, add walking links between nearby stations (the hub circles show while you drag the hub size slider), and outline the communities.
+- **Node Settings** - color stations by Heatmap (pins in range), Max-Map (the Breakdown Metric value with the most pins in range), Node Betweenness (how many shortest routes pass through a station), or, from Transmission, the walking time left.
+- **Link Settings** - color links by Link Weights (minutes) or Edge Betweenness (how many shortest routes use a link).
+- **Robustness test** - click a station to take it out of service, or click a link to step it through ride, walk (with Transit Hubs), removed, and back. Pin counts, transmission and every measure update. Hover a station for its lines, degree, in- and out-degree, and pins in range.
+- **Network Summary** - station and link counts, disconnected and down stations, average degree and the stations by degree, and the links by type with the ones taken down.
+- **Community Formation** - a community is a group of stations that links still join. Each lists its stations, average link weight and pins in range, split by the Breakdown Metric. With Edge Betweenness on, Next Girvan-Newman removes the busiest link, so repeating it splits the network step by step.
+- **Capture** - save the graph or the whole panel as an image.
+
 ## Using the App
 
 ### Legend and Saved Pins
@@ -59,6 +72,10 @@ Toggle the Heatmap button to overlay a density layer derived from your saved pin
 - **Map Mode** - shows raw pin density across the city; hotter areas have more saved pins.
 - **Transportation Mode** - density is weighted by the pins reachable from each stop within your walk radius, surfacing clusters near well-connected stations.
 - **Transmission Mode** - only pins inside a reachable walking circle contribute, so the heatmap reflects what's actually transit-accessible within your time budget.
+
+### Max-Map
+
+In Transportation and Transmission mode, Max-Map sits next to Heatmap (turning one on turns the other off). Instead of how many pins are in range, it colors each stop by the Breakdown Metric value with the most pins in range of it. Stops with no pins in range stay white. The Breakdown Metric lists the colors.
 
 ### Districts
 Mark districts as preferred (+) or to avoid (-) from the Districts panel. The map shades them green or red. Each district row tracks the number of saved pins located within it. District preferences export with your session and can be used to scope Overpass queries.
@@ -89,13 +106,9 @@ Sign up at https://mapbox.com and copy your public token (starts with `pk.`). In
 
 ### 2. Add environment variables
 
-Create a file named `.env` in the project root:
+Copy `.env.example` to `.env` in the project root and fill it in:
 
-```
-VITE_MAPBOX_TOKEN=<your Mapbox public token>
-```
-
-| Variable | Purpose |
+| Variable | Required | Purpose |
 |---|---|---|
 | `VITE_MAPBOX_TOKEN` | yes | Map tiles and address search. Without it the map does not load |
 | `VITE_OVERPASS_CH_TOKEN` | no | Adds a private overpass.ch endpoint as the first one tried for OSM queries. The public endpoints are used without it |
@@ -127,20 +140,58 @@ vercel
 
 Or connect your GitHub repo at vercel.com and add the variable there. The app is a static site and needs no server.
 
+## Testing
+
+Tests use [Vitest](https://vitest.dev) and run in plain Node, with no browser.
+
+```
+npm test                                          # run everything once
+npx vitest                                        # watch mode
+npx vitest run src/metrics/transit/outages.test.js  # one file
+```
+
+- **Where they are:** next to the code they test, as `*.test.js`. They cover the calculation core (routes, transmission, hubs, network model and outages, betweenness, flow, leading values, counts, the engine and its scheduler, the Export Summary) and the helpers (filters, session import and export, geometry, Overpass, colors).
+- **Real-data tests:** `*.real.test.js` run on the files in `public/` (for example, the engine against a brute-force count of pins in range). They are slower and fail if the data files change in a way that matters.
+- **Not covered:** the React components. After a UI change, run the app and check by hand: the map in each mode, the side panel, and the Network Discovery lightbox (take a station and a link out of service, restore them, and use the capture buttons).
+- **When you change a metric:** change its test and the matching section of [docs/METRICS.md](docs/METRICS.md) in the same commit.
+- **If Vitest will not start** (for example, a missing native build for your platform), reinstall with `rm -rf node_modules package-lock.json && npm install`, and check that your Node version matches the requirements above.
+
+## Technical reference
+
+- [docs/METRICS.md](docs/METRICS.md) documents every metric, chart and export, exactly how it is calculated, and the limits of each, including the network model, outages, betweenness and communities in Network Discovery.
+- The calculation core (`src/metrics/`) is plain JavaScript with no React. It runs in a Web Worker (`runtime/metrics.worker.js`), and the app and the tests use the same functions.
+
 ## Project layout
 
 ```
 src/
-  App.jsx          Main component: map setup, state and wiring (still large)
-  components/      Panels, lightboxes and popups
-  metrics/         The calculation core: one engine runs in a Web Worker and
-                   feeds every count, chart and export (see docs/METRICS.md)
-  utils/           Pure helpers: colors, geometry, formatting, filters, export
-  constants.jsx    Shared constants, colors and tooltip text
+  App.jsx          The app shell: owns the state, runs the map and metrics effects,
+                   and hands slices of it to the components
+  components/
+    layout/        Navbar, SidePanel, ToastStack
+    sidebar/       The side panel sections: mode, heatmap, transportation,
+                   transmission, saved pins, Overpass results, districts, lines
+    map/           MapView, the stop and hub popups, address search
+    modals/        Lightboxes: help, import/export, Overpass, charts, summary,
+                   and NetworkModal (Network Discovery)
+    shared/        Small pieces used in several places (legend, tooltips, counts)
+  hooks/           State hooks (heatmap, hubs and origins, notices) and map hooks
+  metrics/         The calculation core (see docs/METRICS.md)
+    runtime/       The engine, its scheduler and the Web Worker that runs it
+    transit/       Routes, transmission, hubs, stations, the network model,
+                   outages, and the network view's own recalculation
+    analysis/      Counts, breakdowns, charts, places, districts, the grid,
+                   betweenness, flow and leading values
+    export/        The Export Summary builder
+  services/        Outside access with no React in it (Overpass)
+  utils/           Pure helpers: geo/, charts/, data/ (filters, session, format), dom/
+  config/          Constants, colors, tooltip text and the Mapbox token (plain values, no JSX)
 public/            Data files served to the app (see below)
+data/transit/      Inputs and reports for the transit data notebook
+scripts/           The notebook that builds the transit data
 docs/METRICS.md    Reference for every metric, chart and export
-dnds6014/          Course research: notebook, data exports, figures, and the
-                   scripts that build the transit data (not part of the app)
+dnds6014/          Course research: notebook, data exports and figures
+                   (not part of the app)
 ```
 
 ## Data files in /public
